@@ -5,14 +5,17 @@ inclusion: always
 # Architecture boundaries
 
 ```text
-app definition (YAML/JSON/TS) -> @swiperkit/schema (validate) -> @swiperkit/core (engine) -> @swiperkit/ui (render) -> app
+build time:  raw dataset -> @swiperkit/data (map, select) -> deck.json
+run time:    swiper.config.ts + deck.json -> @swiperkit/schema (validate) -> @swiperkit/core (order, effects, result) -> @swiperkit/ui (render) -> Next.js app
 ```
+
+The five stages (map, select, order, effects, result) are specified in `docs/decisions/0002-from-dataset-to-game.md`. Each is declared in config. The one escape hatch per stage is a **named function the app registers**; the core looks it up by name and never imports app code.
 
 ## `packages/` MUST NOT
 
 - reference an application domain (food, travel, destinations, nutrition, ...);
 - import from `foodsense-app/` or `traveltaste-app/`;
-- import React inside `@swiperkit/core` or `@swiperkit/schema`;
+- import React or Next.js inside `@swiperkit/core`, `@swiperkit/schema` or `@swiperkit/data`, or Next.js inside `@swiperkit/ui`;
 - hard-code swipe directions to meanings. Directions map to **semantic action ids** declared in the app definition.
 
 `scripts/check-boundaries.mjs` enforces the first three. A hook runs it whenever a file under `packages/` changes.
@@ -34,3 +37,5 @@ If an app needs a capability the core lacks, add a **generic** extension point t
 5. Preference scores stay inside their declared range.
 6. The same input sequence produces the same result (determinism).
 7. Serialize -> restore of session state is lossless.
+8. Rule evaluation is total: any rule over any record returns true or false and never throws; a missing field means "no match".
+9. Deck build is deterministic: the same config, data and seed give a byte-identical `deck.json`.

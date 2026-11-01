@@ -5,7 +5,7 @@
   "version": "1",
   "when": {
     "type": "fileEdited",
-    "patterns": ["*-app/**/*.swiper.{yaml,yml,json}", "*-app/**/decks/**/*.json"]
+    "patterns": ["*-app/swiper.config.ts", "*-app/deck.config.ts", "*-app/deck.json"]
   },
   "then": {
     "type": "askAgent",

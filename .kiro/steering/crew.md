@@ -12,11 +12,11 @@ Ten Kiro Crew mates build this repo, and the work is spec-first. The full plan i
 |---|---|
 | `docs/plan.md`, `docs/crew-plan.md`, `docs/hackathon/`, `.kiro/steering/`, `.kiro/hooks/`, root config files | Producer |
 | `.kiro/specs/**` (requirements, design, task text) | Spec Architect |
-| `docs/design/`, `*-app/theme.ts`, `packages/ui/src/tokens/` | Designer |
-| `*-app/decks/`, `*-app/ATTRIBUTION.md`, `scripts/data/` | Curator |
-| `packages/schema/`, `packages/core/` | Engine |
+| `docs/design/`, `*-app/theme.css`, `packages/ui/src/tokens/` | Designer |
+| `*-app/deck.config.ts`, `*-app/data/`, `*-app/deck.json`, `*-app/deck.report.json`, `*-app/ATTRIBUTION.md` | Curator |
+| `packages/schema/`, `packages/core/`, `packages/data/` | Engine |
 | `packages/ui/` (except tokens) | UI |
-| rest of `foodsense-app/`, `traveltaste-app/`, generated apps | App Builder |
+| `templates/next-app/`, rest of `foodsense-app/`, `traveltaste-app/`, generated apps | App Builder |
 | `e2e/` | QA |
 | `docs/kiro-usage.md`, `docs/launch/` | Storyteller |
 

@@ -2,7 +2,8 @@
 // Enforces the SwiperKit architecture boundary:
 //  - packages/* must not import application folders
 //  - packages/* must not mention application domains
-//  - packages/core and packages/schema must not depend on React
+//  - packages/core, packages/schema and packages/data must not depend on React or Next.js
+//  - packages/ui must not depend on Next.js
 // Exit code 1 on any violation.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -12,8 +13,9 @@ const PACKAGES = join(ROOT, "packages");
 
 const APP_IMPORT = /from\s+["'][^"']*(foodsense-app|traveltaste-app)[^"']*["']/;
 const DOMAIN_WORDS = /\b(food|foodsense|nutrition|broccoli|travel|traveltaste|destination|itinerary)\b/i;
-const REACT_IMPORT = /from\s+["']react(-dom)?(\/[^"']*)?["']/;
-const REACT_FREE = new Set(["core", "schema"]);
+const REACT_IMPORT = /from\s+["'](react(-dom)?|next)(\/[^"']*)?["']/;
+const NEXT_IMPORT = /from\s+["']next(\/[^"']*)?["']/;
+const REACT_FREE = new Set(["core", "schema", "data"]);
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -34,7 +36,8 @@ for (const pkg of readdirSync(PACKAGES)) {
       const where = `${relative(ROOT, file)}:${i + 1}`;
       if (APP_IMPORT.test(line)) violations.push(`${where} imports an application folder`);
       if (DOMAIN_WORDS.test(line)) violations.push(`${where} mentions an application domain: "${line.trim()}"`);
-      if (REACT_FREE.has(pkg) && REACT_IMPORT.test(line)) violations.push(`${where} imports React inside @swiperkit/${pkg}`);
+      if (REACT_FREE.has(pkg) && REACT_IMPORT.test(line)) violations.push(`${where} imports React or Next.js inside @swiperkit/${pkg}`);
+      if (pkg === "ui" && NEXT_IMPORT.test(line)) violations.push(`${where} imports Next.js inside @swiperkit/ui (apps own Next.js)`);
     });
   }
 }
