@@ -50,6 +50,7 @@ Each screen has designed loading, empty, error and completed states. No blank sc
 
 - User-facing labels use plain, everyday words ("Not for me", "Love it", "Healthy", "Occasional"). Never engine terms like "action id", "mode", "schema" or "strategy".
 - Explain every score or metric where it appears: what it is and how to read it. No bare acronyms or numbers.
+- **Never an icon alone.** Every stat icon carries a visible text label and its current value, always on screen, not only on hover or focus. Anything that previews an effect (which stats a card will move) names the stat and shows the direction (up or down) in words or a clear arrow, not just a dot.
 
 ## Layout
 
