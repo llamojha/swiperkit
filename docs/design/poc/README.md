@@ -11,11 +11,12 @@ Open `docs/design/poc/index.html` in a browser (double-click works). Pick FoodSe
 | File | Role |
 |---|---|
 | `swipe.js` | The one shared skeleton: drag with tilt, labels, buttons, arrow keys, live announcements, progress, resume, state screens. Knows nothing about food or travel. |
-| `foodsense.js`, `traveltaste.js` | Each app: its cards, scoring and result markup. |
+| `foodsense.js`, `traveltaste.js` | Each app: its cards, scoring, default copy (`texts`) and result markup. |
+| `haunted-copy.js` | Haunted copy map: a plain config object of a few wording swaps per app. Action labels are never in it. |
 | `tokens.css` | The shared token names with neutral defaults. |
 | `skeleton.css` | Shared structure. Reads tokens only. |
 | `theme-foodsense.css`, `theme-traveltaste.css` | Per-app token values plus that app's card and result layout. |
 | `haunted.css` | Haunted layer: works on either app. |
-| `screenshots/` | Captured with headless Chrome at 2x. |
+| `screenshots/` | Viewport shots (phone 390x844 at 2x, desktop 1440x900); see its README. |
 
 Progress is saved in `localStorage` on this device; "Start over" or "Play again" clears it.

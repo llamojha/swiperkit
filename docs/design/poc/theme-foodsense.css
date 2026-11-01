@@ -16,12 +16,12 @@
   --sk-font-display: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
   --sk-weight-display: 800;
   --sk-leading: 1.5;
-  --sk-text-sm: 1rem;  --sk-text-base: 1.125rem;
+  --sk-text-sm: 0.9375rem;  --sk-text-base: 1.0625rem;
   --sk-text-lg: 1.375rem; --sk-text-xl: 1.875rem; --sk-text-2xl: 2.5rem;
 
   --sk-space-unit: 5px;
   --sk-radius-card: 32px;  --sk-radius-button: 999px;
-  --sk-border-width: 4px;
+  --sk-border-width: 3px;
   --sk-shadow-card: 6px 6px 0 var(--sk-color-border);
   --sk-shadow-button: 0 4px 0 var(--sk-color-border);
   --sk-app-width: 480px;
@@ -35,10 +35,10 @@ body[data-app="foodsense"] {
   background-image: radial-gradient(color-mix(in srgb, var(--sk-color-border) 14%, transparent) 2px, transparent 2.5px);
   background-size: 22px 22px;
 }
-/* card: centred emoji tile, big name, fact chips */
-.fs-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--sk-space-unit) * 3); height: 100%; padding: calc(var(--sk-space-unit) * 5); text-align: center; }
-.fs-tile { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: var(--sk-color-chip); border: var(--sk-border-width) solid var(--sk-color-border); font-size: 76px; line-height: 1; }
-.fs-name { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-2xl); line-height: 1.1; }
+/* card: centred emoji tile, big name, fact chips. Sizes follow the card height (cqh) so it fits any screen. */
+.fs-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; height: 100%; padding: 3cqh calc(var(--sk-space-unit) * 4); text-align: center; }
+.fs-tile { display: grid; place-items: center; width: clamp(64px, 34cqh, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--sk-color-chip); border: var(--sk-border-width) solid var(--sk-color-border); font-size: clamp(32px, 17cqh, 80px); line-height: 1; }
+.fs-name { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: clamp(1.5rem, 9cqh, 2.5rem); line-height: 1.1; }
 .fs-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--sk-space-unit) * 2); margin: 0; padding: 0; list-style: none; }
 .fs-facts li { padding: 4px 14px; border-radius: 999px; background: var(--sk-color-chip); color: var(--sk-color-on-chip); font-weight: 700; font-size: var(--sk-text-sm); }
 /* result: one centred column, ring + stickers + review cards */

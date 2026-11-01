@@ -25,15 +25,20 @@ html[data-theme="haunted"] body {
   background-image:
     radial-gradient(ellipse at 50% 0%, rgb(107 51 163 / 0.55), transparent 60%),
     radial-gradient(ellipse at 50% 100%, rgb(255 138 31 / 0.16), transparent 55%);
+  background-size: auto; background-repeat: no-repeat; /* undo the FoodSense dot-pattern tiling */
 }
-/* drifting mist and a corner web: decorative pseudo-elements, invisible to assistive tech */
+/* Decorations sit BEHIND the page (z-index -1) and the cobweb only appears in the empty gutter on wide screens,
+   so a decoration can never cover text or a control. They are pseudo-elements: invisible to assistive tech. */
 html[data-theme="haunted"] body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: var(--sk-decor-opacity);
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--sk-decor-opacity);
   background: radial-gradient(ellipse 60% 22% at 20% 85%, rgb(245 236 255 / 0.10), transparent), radial-gradient(ellipse 55% 20% at 80% 92%, rgb(245 236 255 / 0.08), transparent);
   animation: sk-mist 14s ease-in-out infinite alternate;
 }
-html[data-theme="haunted"] body::after {
-  content: "🕸️"; position: fixed; top: 0; right: 4px; font-size: 56px; opacity: 0.55; pointer-events: none; transform: scaleX(-1);
+html[data-theme="haunted"] body::after { content: none; }
+@media (min-width: 900px) {
+  html[data-theme="haunted"] body::after {
+    content: "🕸️"; position: fixed; top: 0; right: 8px; z-index: -1; font-size: 72px; line-height: 1; opacity: 0.6; pointer-events: none; transform: scaleX(-1);
+  }
 }
 html[data-theme="haunted"] .sk-title::after { content: " 👻"; }
 html[data-theme="haunted"] .sk-title { text-shadow: var(--sk-glow); }

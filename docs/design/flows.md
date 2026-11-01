@@ -4,18 +4,19 @@ Wireframes for both apps at phone width (320–390px). All of these exist in the
 
 Shared rules for every screen:
 
-- Plain labels only. The two actions are named by the app: **Occasional / Healthy** and **Not for me / Love it**.
+- Plain labels only. The two actions are named by the app: **Sometimes food / Everyday food** and **Not for me / Love it**.
 - Every action has a button, an arrow key (← →) and a drag. The keys are printed under the buttons.
-- A hidden `aria-live="polite"` region speaks every result. The visible feedback panel is for sighted users; it is not a second live region, so nothing is read twice.
+- A hidden `aria-live="polite"` region speaks every result. The visible banner is for sighted users; it is not a second live region, so nothing is read twice.
 - Focus ring on every control (3px, theme focus colour, 3px offset). Targets are at least 44×44px.
 - With `prefers-reduced-motion`, cards fade out instead of flying, there is no tilt and no snap-back animation, and mist and flicker stop.
+- Phone first: at 390x844 the card and both buttons are visible without scrolling. The how-to text shows only before the first answer; the **How to play** toggle reopens it.
 - Resume: progress is saved on this device after every card.
 
 ## Flow
 
 ```
 FoodSense                                   TravelTaste
-Card 1 ─ answer ─▶ explanation ─ Next ─▶    Card 1 ─ love / pass ─▶ trait note ─▶ Card 2
+Card 1 ─ answer ─▶ banner (Why?) + Card 2 live  Card 1 ─ love / pass ─▶ trait note ─▶ Card 2
   ... 8 cards ...                             ... 8 cards ...
   ▶ Results (score, review) ─ Play again      ▶ Results (type, traits, places, share card) ─ Start again
 
@@ -29,68 +30,64 @@ Deck cannot load ─▶ Error ─ Try again       Deck has no cards ─▶ Empty
 
 ### 1.1 First screen and card
 
-The first screen is the first card, with a short "How to play" strip. The strip disappears after the first answer.
+One header row, one meta row, then the how-to strip (before the first answer only), the card and the two buttons.
 
 ```
 ┌──────────────────────────────┐
-│ ← All demos   [🎃 Haunted: off] │
-│ FoodSense                      │
-│ Sort each food: everyday or    │
-│ sometimes?                     │
-│ Card 1 of 8  ▭▭▭▭▭▭▭▭▭▭       │
-│ ⭐ Score 0 (1 point per right) │
-│ 🔥 Streak 0 (right in a row)   │
-│ ┌ How to play: drag the food ┐ │
-│ │ to Healthy (right) or      │ │
-│ │ Occasional (left)…         │ │
-│ └────────────────────────────┘ │
+│ ← Demos FoodSense [🎃 Haunted: off]│
+│ Card 1 of 8          [How to play] │
+│ ⭐ 0 right · 🔥 0 in a row     │
+│ ▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭ │
+│ ┌ Sort each food: Everyday food ┐│
+│ └ or Sometimes food? Drag … ┘  │
 │ ╔══════════════════════════╗   │
 │ ║        ( 🥦 )            ║   │
 │ ║        Broccoli          ║   │
 │ ║ [Lots of fibre][Vitamins]║   │
 │ ╚══════════════════════════╝   │
-│ [🍩 Occasional ←] [🥦 Healthy →]│
-│ Keyboard: ← Occasional  → Healthy│
+│ [🍩 Sometimes food] [🥦 Everyday food]│
+│ [← not every day]   [→ most days]    │
 └──────────────────────────────┘
 ```
 
-Keyboard: Tab order is back link, Haunted switch, Occasional, Healthy. ← and → answer from anywhere on the page.
+Keyboard: Tab order is back link, Haunted switch, How to play, Sometimes food, Everyday food. ← and → answer from anywhere on the page.
 Screen reader: the card is a group named "Card 1 of 8: Broccoli". Progress bar reads "0 of 8 cards finished".
 
 ### 1.2 Drag feedback
 
 ```
         ╔════════════════╗  tilts up to 18°
- [HEALTHY]║  ( 🥦 )       ║   label grows in with distance dragged
-        ╚════════════════╝  (Occasional label appears top right when dragging left)
+ [EVERYDAY]║  ( 🥦 )       ║   label grows in with distance dragged
+        ╚════════════════╝  (Sometimes food label appears top right when dragging left)
 ```
 
 Release past about a quarter of the card width to answer. Release earlier and the card springs back. The buttons give the same effect: the label flashes, then the card flies off.
 Screen reader: dragging is not announced step by step; the result is.
 
-### 1.3 Answer feedback (explanation)
+### 1.3 Answer feedback (banner, non-blocking)
 
-The card flies away and a panel explains. The game waits here so a child can read.
+The card flies away, a short banner appears between the card and the buttons, and the next card is live at once. **Why?** opens the one-line explanation. Nothing waits for it.
 
 ```
-│ ⭐ Score 1   🔥 Streak 1        │
+│ ⭐ 1 right · 🔥 1 in a row      │
+│ (next card is already here)    │
 │ ┌────────────────────────────┐ │
-│ │ [✔ Correct!]               │ │
+│ │ [✔ Correct!] Broccoli is an│ │
+│ │ Everyday food.     [Why?]  │ │
+│ └────────────────────────────┘ │
+   Why? open:
 │ │ Broccoli is full of fibre  │ │
 │ │ and vitamins, so it is a   │ │
 │ │ great everyday food.       │ │
-│ │ [ Next card → ]            │ │
-│ └────────────────────────────┘ │
 ```
 
-Wrong answer: badge reads "✖ Not quite" (brick colour) with the same explanation. Colour is never the only cue.
-Keyboard: focus moves to **Next card**. Enter or Space presses it; → also advances. The card actions are off until then.
-Screen reader (live): "Broccoli: correct. Broccoli is full of fibre and vitamins… Score 1. Streak 1."
-After Next, focus moves to the new card (group "Card 2 of 8: Fizzy drink") and it is read.
+Wrong answer: badge reads "✖ Not quite" with the right group named. Colour is never the only cue. A new answer replaces the banner and closes Why?.
+Keyboard: Why? is a button reached with Tab (aria-expanded). The arrow keys keep answering.
+Screen reader (live): "Broccoli: correct. Broccoli is an Everyday food. Score 1. Streak 1 in a row. Press the Why button to hear why. Next: Fizzy drink." The explanations also fill "Review these" on the results screen.
 
 ### 1.4 Progress
 
-Text "Card 3 of 8" plus a bar. The bar counts finished cards. Score and streak each carry a short explanation in brackets.
+Text "Card 3 of 8" plus a thin bar. The bar counts finished cards. The info line reads "2 right · 1 in a row", and How to play says what score and streak mean.
 
 ### 1.5 Results
 
@@ -106,7 +103,7 @@ Text "Card 3 of 8" plus a bar. The bar counts finished cards. Score and streak e
 │ You know these well            │
 │ (✔ Vegetables) (✔ Dairy)       │
 │ Review these                   │
-│ ┌ 🥤 Fizzy drink is Occasional ┐│
+│ ┌ 🥤 Fizzy drink is a Sometimes food ┐│
 │ │ A fizzy drink holds several… ││
 │ └──────────────────────────────┘│
 │ [ Play again ]  [ All demos ]  │
@@ -141,32 +138,28 @@ Loading is announced politely (`role="status"`); the shimmer is still under redu
 
 ```
 ┌──────────────────────────────┐
-│ ← All demos   [🎃 Haunted: off] │
-│ TravelTaste                    │
-│ Eight places, no wrong answers.│
-│ Card 1 of 8  ▭▭▭▭▭▭▭▭          │
-│ Adventure 0%   Culture 0%      │
-│ Food 0%        Nature 0%       │
-│ Nightlife 0%   Relaxation 0%   │
-│ Each bar grows when you love a │
-│ place that has that trait.     │
-│ ┌ Drag a place to Love it (right)│
-│ │ or Not for me (left)…        │
+│ ← Demos TravelTaste [🎃 Haunted: off]│
+│ Card 1 of 8          [How to play] │
+│ 50% is neutral · ▲ up ▼ down  │
+│ ▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭▭ │
+│ Adventure not seen yet  Culture not seen yet │
+│ Food      not seen yet  Nature  not seen yet │
+│ Nightlife not seen yet  Relaxation not seen yet │
+│ ┌ Eight places … Drag a place ┐│
 │ ┌──────────────────────────┐   │
-│ │  ░░░░ art ░░░░    ┌┄┐stamp│  │
-│ │       ⛰️                  │  │
+│ │  ░░░░ art ░░░░  (ALPS)▭ │   │
+│ │       ⛰️          stamp  │   │
 │ ├──────────────────────────┤   │
 │ │ ALPS · 3 DAYS             │  │
 │ │ Hiking between mountain   │  │
 │ │ huts                      │  │
-│ │ A bunk each night, soup…  │  │
 │ └──────────────────────────┘   │
 │ [✕ Not for me ←] [♥ Love it →] │
-│ Keyboard: ← Not for me → Love it│
 └──────────────────────────────┘
 ```
 
-Keyboard and screen reader as in 1.1. The card group is named "Card 1 of 8: Hiking between mountain huts". Art is decorative (`aria-hidden`); the title and line carry the meaning.
+The stamp is an inline SVG: a perforated postage stamp with a round postmark that prints the place's region on its arc. It is decorative (`aria-hidden`) and sits in the art panel, never over text.
+Keyboard and screen reader as in 1.1. The card group is named "Card 1 of 8: Hiking between mountain huts". The how-to strip also says every bar starts at 50%, which is neutral.
 
 ### 2.2 Drag feedback
 
@@ -174,21 +167,22 @@ Same behaviour as FoodSense with a gentler feel: tilt up to 6°, no overshoot. L
 
 ### 2.3 Trait nudge
 
-No pause. After each swipe the next card arrives at once. A one-line note under the meter says what changed and the touched bars highlight.
+No pause. After each swipe the next card arrives at once. A one-line note under the card says what changed and the touched bars show ▲ or ▼ next to the value.
 
 ```
-│ Adventure 100% ▮▮▮▮▮  Culture 0% │
-│ ...                              │
-│ [♥ Loved it] Your Adventure and  │
+│ Adventure 81% ▲   Culture 25%   │
+│ Nature 100% ▲     Relaxation 100% ▲│
+│ [♥ Loved it] Your Relaxation and │
 │ Nature bars went up.             │
 ```
 
-Pass: "[✕ Passed] Nothing added. We will look for what you do like."
-Screen reader (live): "Hiking between mountain huts: loved. Adventure and Nature went up. Next: A night market, one stall at a time." Trait bars are text first ("Adventure 37%"), so the bar graphic is optional for a screen reader.
+Pass: "[✕ Passed] Your Adventure and Nature bars went down a little."
+Maths (engine formula): every trait starts at 50%. `score = clamp01(0.5 + 0.5 × profile / exposure)`, where Love it adds `+1 × weight`, Not for me adds `-0.5 × weight`, and exposure is the total weight of the answered cards with that trait. A trait with no answered card shows "not seen yet" and a dashed bar at the neutral mark. Each bar has a tick at 50%.
+Screen reader (live): "Hiking between mountain huts: loved. Adventure and Nature went up. Next: A night market, one stall at a time." Values are text first, so the bar is optional for a screen reader.
 
 ### 2.4 Progress
 
-"Card 4 of 8" and a bar. The meter above explains itself: "Each bar grows when you love a place that has that trait. A full bar means you loved every place with it."
+"Card 4 of 8" and a thin bar. The meter explains itself: "50% is neutral", and How to play explains that Love it raises and Not for me lowers.
 
 ### 2.5 Results
 
@@ -196,35 +190,37 @@ Mobile order: type, traits, places, share card. At 720px and wider the traits an
 
 ```
 │ YOUR TRAVEL STYLE                │
-│ The Trailblazer                  │
-│ You lean most towards adventure  │
-│ and nature. Your type is named   │
+│ The Wanderer                     │
+│ You lean most towards nature and │
+│ adventure. Your type is named    │
 │ after your strongest trait.      │
 │ Your traits                      │
-│ Each percentage shows how much of│
-│ that trait you loved in these    │
-│ eight places. 100% means all.    │
-│ Adventure  100% ▮▮▮▮▮▮▮▮▮▮      │
-│ You like challenge, effort and…  │
-│ …                                │
+│ Each score starts at 50%, which  │
+│ is neutral. Loved places push it │
+│ up, passed places push it down.  │
+│ Nature     89% ▮▮▮▮▮▮▮▮▮▯       │
+│ You look for quiet landscapes…   │
+│ …sorted high to low…             │
 │ Places you may enjoy             │
 │ Match is the average of your     │
-│ scores for what each place is    │
-│ known for.                       │
-│ 1 Kyoto           87% match      │
-│   Old temples, tea houses…       │
+│ scores for the traits a place is │
+│ known for, strongest traits first│
+│ 1 Iceland         86% match      │
 │ …                                │
-│ Share your card                  │
+│ Share your card (preview)        │
 │ ┌ MY TRAVEL STYLE ┐              │
-│ │ The Trailblazer │ 4:5 card     │
-│ │ Adventure 100%  │              │
-│ │ Food 88%  Nature 88%           │
+│ │ The Wanderer    │ 4:5 card     │
+│ │ one-line trait  │              │
+│ │ Nature 89%  Adventure 88%      │
+│ │ Culture 79%     │              │
+│ │ TRY NEXT Iceland · 86% match   │
 │ └─ 🧭 TravelTaste ┘              │
 │ [ Start again ]  [ All demos ]   │
 ```
 
-If every card was passed: type reads "The Open Mind" and the text asks the user to try again.
-Keyboard: focus lands on the results block. Screen reader: "Results. Your travel style is The Trailblazer." Headings: h2 for the type, h3 for each section. The share card is one image with a text description of the type and top three traits. Saving it as an image is out of scope for the PoC.
+Recommendation match = `sum(weight × score) / sum(weight)` over the place's trait weights, shown as a percentage.
+If no trait rose above neutral the type reads "The Open Mind" and the text asks the user to try again.
+Keyboard: focus lands on the results block. Screen reader: "Results. Your travel style is The Wanderer." Headings: h2 for the type, h3 for each section. The share card is one image with a text description of the type, top three traits and the recommendation. It is a preview only: no image export.
 
 ### 2.6 States
 
@@ -243,4 +239,4 @@ Keyboard and screen-reader behaviour as in 1.6.
 
 ## 3. Haunted theme on any screen
 
-Same screens and same labels. Only colours, glow and decoration change. Decoration is in pseudo-elements, so a screen reader hears nothing extra, apart from the 👻 added after the app title, which is also a pseudo-element. The switch is a toggle button with `aria-pressed`.
+Same screens, same action labels and same action meaning. Colours, glow and decoration change, plus a few copy swaps from the theme's copy map (`poc/haunted-copy.js`): the subtitle, the button sublabels ("a crypt treat", "monster fuel", "sign me up"), the results headline ("Spooky snacks, sorted!", "Phantom traveller") and one section title. Decoration is in pseudo-elements placed behind the page, so it cannot cover text or controls, and a screen reader hears nothing extra, apart from the 👻 after the app title. The switch is a toggle button with `aria-pressed`; switching updates the copy in place.
