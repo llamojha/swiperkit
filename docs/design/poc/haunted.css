@@ -1,0 +1,45 @@
+/* Haunted layer: colour, glow and decoration only. Works on either app.
+   It sets tokens and styles generic hooks; it needs no component changes. */
+html[data-theme="haunted"],
+html[data-theme="haunted"] [data-app],
+html[data-theme="haunted"][data-app],
+html[data-theme="haunted"] body[data-app] {
+  --sk-color-bg: #140b22;        --sk-color-text: #f5ecff;
+  --sk-color-muted: #c9b8e0;
+  --sk-color-surface: #231338;   --sk-color-on-surface: #f5ecff;
+  --sk-color-accent: #ff8a1f;    --sk-color-on-accent: #1a0b00;
+  --sk-color-left: #6b33a3;      --sk-color-on-left: #ffffff;
+  --sk-color-right: #ff8a1f;     --sk-color-on-right: #1a0b00;
+  --sk-color-good: #7cffb2;      --sk-color-on-good: #06240f;
+  --sk-color-bad: #ff7b7b;       --sk-color-on-bad: #2b0000;
+  --sk-color-chip: #3a2459;      --sk-color-on-chip: #f5ecff;
+  --sk-color-border: #ff8a1f;    --sk-color-focus: #7cffb2;
+  --sk-color-track: #3a2459;
+  --sk-glow: 0 0 22px rgb(255 138 31 / 0.45);
+  --sk-shadow-card: 0 0 0 1px var(--sk-color-border), 0 0 28px rgb(255 138 31 / 0.35), 0 18px 40px rgb(0 0 0 / 0.6);
+  --sk-shadow-button: 0 0 14px rgb(255 138 31 / 0.35);
+  --sk-art-filter: saturate(0.55) brightness(0.6) hue-rotate(250deg);
+  --sk-decor-opacity: 1;
+}
+html[data-theme="haunted"] body {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(107 51 163 / 0.55), transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgb(255 138 31 / 0.16), transparent 55%);
+}
+/* drifting mist and a corner web: decorative pseudo-elements, invisible to assistive tech */
+html[data-theme="haunted"] body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: var(--sk-decor-opacity);
+  background: radial-gradient(ellipse 60% 22% at 20% 85%, rgb(245 236 255 / 0.10), transparent), radial-gradient(ellipse 55% 20% at 80% 92%, rgb(245 236 255 / 0.08), transparent);
+  animation: sk-mist 14s ease-in-out infinite alternate;
+}
+html[data-theme="haunted"] body::after {
+  content: "🕸️"; position: fixed; top: 0; right: 4px; font-size: 56px; opacity: 0.55; pointer-events: none; transform: scaleX(-1);
+}
+html[data-theme="haunted"] .sk-title::after { content: " 👻"; }
+html[data-theme="haunted"] .sk-title { text-shadow: var(--sk-glow); }
+html[data-theme="haunted"] .sk-card.is-current { animation: sk-flicker 6s steps(1) infinite; }
+@keyframes sk-mist { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+@keyframes sk-flicker { 0%, 92%, 96%, 100% { opacity: 1; } 93% { opacity: 0.86; } 95% { opacity: 0.94; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="haunted"] body::before, html[data-theme="haunted"] .sk-card.is-current { animation: none; }
+}

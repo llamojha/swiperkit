@@ -1,0 +1,70 @@
+/* TravelTaste: adults. Dark, editorial, serif, a postcard that glides. Left-aligned. */
+[data-app="traveltaste"] {
+  --sk-color-bg: #0f2230;        --sk-color-text: #f3eee2;
+  --sk-color-muted: #b9c4cc;
+  --sk-color-surface: #f6f0e4;   --sk-color-on-surface: #1b2a33;
+  --sk-color-accent: #e9b44c;    --sk-color-on-accent: #1b1405;
+  --sk-color-left: #2c4455;      --sk-color-on-left: #f3eee2;
+  --sk-color-right: #f2836b;     --sk-color-on-right: #2a0f08;
+  --sk-color-good: #7fd6a4;      --sk-color-on-good: #06240f;
+  --sk-color-bad: #f2836b;       --sk-color-on-bad: #2a0f08;
+  --sk-color-chip: #e3d9c3;      --sk-color-on-chip: #1b2a33;
+  --sk-color-border: #e9b44c;    --sk-color-focus: #7cc4ff;
+  --sk-color-track: #27465a;
+
+  --sk-font-body: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --sk-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sk-weight-display: 500;
+  --sk-letter-display: -0.01em;
+  --sk-leading: 1.55;
+  --sk-text-sm: 0.8125rem; --sk-text-base: 0.9375rem;
+  --sk-text-lg: 1.125rem;  --sk-text-xl: 1.75rem; --sk-text-2xl: 2.5rem;
+
+  --sk-space-unit: 4px;
+  --sk-radius-card: 4px;   --sk-radius-button: 2px;
+  --sk-border-width: 1px;
+  --sk-shadow-card: 0 24px 48px -12px rgb(0 0 0 / 0.55);
+  --sk-app-width: 720px;
+
+  --sk-motion-fly: 520ms;      --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-return: 360ms;   --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-feedback: 400ms;
+  --sk-tilt-max: 6deg;
+}
+body[data-app="traveltaste"] {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--sk-color-accent) 9%, transparent), transparent 40%);
+}
+/* card: postcard = art panel on top, serif caption below, stamp corner */
+.tt-card { display: flex; flex-direction: column; height: 100%; }
+.tt-art { position: relative; flex: 1 1 58%; display: grid; place-items: center; background: linear-gradient(160deg, var(--art-a), var(--art-b)); filter: var(--sk-art-filter); font-size: 92px; }
+.tt-art::after { content: ""; position: absolute; right: 12px; top: 12px; width: 44px; height: 54px; border: 2px dashed rgb(255 255 255 / 0.85); border-radius: 2px; }
+.tt-body { flex: 1 1 42%; padding: calc(var(--sk-space-unit) * 4); display: grid; align-content: start; gap: 8px; }
+.tt-kicker { margin: 0; font-size: var(--sk-text-sm); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+.tt-title { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-xl); line-height: 1.15; letter-spacing: var(--sk-letter-display); }
+.tt-line { margin: 0; font-size: var(--sk-text-base); }
+/* live trait meter */
+.tt-meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 16px; margin: 0; padding: 0; list-style: none; width: 100%; }
+.tt-meter li, .tt-traits li { display: grid; gap: 3px; font-size: var(--sk-text-sm); }
+.tt-meter .row, .tt-traits .row { display: flex; justify-content: space-between; gap: 8px; }
+.tt-bar { height: 6px; background: var(--sk-color-track); border-radius: 3px; overflow: hidden; }
+.tt-bar > i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--sk-color-accent); transition: width var(--sk-motion-feedback) ease; }
+.tt-meter li.is-up .row b { color: var(--sk-color-accent); }
+/* result: editorial. Big serif type, then two columns (traits | places), then share card */
+.tt-result { display: grid; gap: 32px; }
+.tt-eyebrow { margin: 0; letter-spacing: 0.18em; text-transform: uppercase; font-size: var(--sk-text-sm); color: var(--sk-color-accent); font-weight: 600; }
+.tt-type { margin: 4px 0 8px; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-2xl); line-height: 1.05; letter-spacing: var(--sk-letter-display); }
+.tt-cols { display: grid; gap: 32px; }
+.tt-result h3 { margin: 0 0 12px; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-lg); border-bottom: 1px solid var(--sk-color-border); padding-bottom: 6px; }
+.tt-traits { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.tt-traits .what { color: var(--sk-color-muted); }
+.tt-places { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.tt-places li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; counter-increment: p; }
+.tt-places li::before { content: counter(p); grid-row: span 2; font-family: var(--sk-font-display); font-size: var(--sk-text-xl); color: var(--sk-color-accent); line-height: 1; }
+.tt-places b { font-family: var(--sk-font-display); font-size: var(--sk-text-lg); font-weight: var(--sk-weight-display); }
+.tt-places p { grid-column: 2 / 4; margin: 0; color: var(--sk-color-muted); }
+.tt-share { justify-self: start; width: min(100%, 320px); aspect-ratio: 4 / 5; display: grid; align-content: space-between; padding: 24px; background: var(--sk-color-surface); color: var(--sk-color-on-surface); border-radius: var(--sk-radius-card); box-shadow: var(--sk-shadow-card), var(--sk-glow); outline: 1px solid var(--sk-color-border); outline-offset: -10px; }
+.tt-share .big { font-family: var(--sk-font-display); font-size: var(--sk-text-xl); line-height: 1.1; margin: 4px 0 0; }
+.tt-share ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.tt-share small { font-size: var(--sk-text-sm); }
+@media (min-width: 720px) { .tt-cols { grid-template-columns: 1fr 1fr; } }
+.tt-share .tt-bar > i { background: var(--sk-color-on-surface); }

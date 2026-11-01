@@ -1,0 +1,46 @@
+/* SwiperKit design tokens (PoC). Neutral defaults only.
+   Each app overrides them in theme-<app>.css; haunted.css overrides colours on top.
+   Component rules in skeleton.css read ONLY these variables. */
+:root {
+  /* colour: every "on-" token is the text colour for the token without it */
+  --sk-color-bg: #fbfaf7;        --sk-color-text: #1c1c1c;
+  --sk-color-muted: #4a4a4a;     /* secondary text on bg */
+  --sk-color-surface: #ffffff;   --sk-color-on-surface: #1c1c1c;
+  --sk-color-accent: #1f4fd1;    --sk-color-on-accent: #ffffff;
+  --sk-color-left: #e7e7e7;      --sk-color-on-left: #1c1c1c;
+  --sk-color-right: #cfe0ff;     --sk-color-on-right: #0b1f55;
+  --sk-color-good: #1b6e3a;      --sk-color-on-good: #ffffff;
+  --sk-color-bad: #a8321b;       --sk-color-on-bad: #ffffff;
+  --sk-color-chip: #ececec;      --sk-color-on-chip: #1c1c1c;
+  --sk-color-border: #1c1c1c;    /* outlines of cards and buttons, 3:1+ on bg */
+  --sk-color-focus: #1d4ed8;     /* focus ring, 3:1+ on bg */
+  --sk-color-track: #d6d6d6;     /* empty part of a bar */
+
+  /* type */
+  --sk-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sk-font-display: var(--sk-font-body);
+  --sk-weight-display: 700;
+  --sk-leading: 1.45;
+  --sk-letter-display: 0;
+  --sk-text-sm: 0.875rem;  --sk-text-base: 1rem;
+  --sk-text-lg: 1.25rem;   --sk-text-xl: 1.625rem;  --sk-text-2xl: 2.125rem;
+
+  /* shape and space */
+  --sk-space-unit: 4px;
+  --sk-radius-card: 16px;  --sk-radius-button: 12px;
+  --sk-border-width: 2px;
+  --sk-shadow-card: 0 6px 20px rgb(0 0 0 / 0.15);
+  --sk-shadow-button: none;
+  --sk-app-width: 560px;
+
+  /* motion (durations are read by swipe.js) */
+  --sk-motion-fly: 320ms;      --sk-motion-ease-fly: ease-in;
+  --sk-motion-return: 260ms;   --sk-motion-ease-return: ease-out;
+  --sk-motion-feedback: 200ms;
+  --sk-tilt-max: 12deg;
+
+  /* theme effects (used by haunted.css; neutral here) */
+  --sk-glow: 0 0 0 0 transparent;
+  --sk-decor-opacity: 0;
+  --sk-art-filter: none;
+}

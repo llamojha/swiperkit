@@ -1,0 +1,55 @@
+/* FoodSense: kids and families. Warm, chunky, bouncy, one centred column. */
+[data-app="foodsense"] {
+  --sk-color-bg: #fff6e5;        --sk-color-text: #2a1f14;
+  --sk-color-muted: #5e4b3a;
+  --sk-color-surface: #ffffff;   --sk-color-on-surface: #2a1f14;
+  --sk-color-accent: #c2410c;    --sk-color-on-accent: #ffffff;
+  --sk-color-left: #ffc27a;      --sk-color-on-left: #3b1f00;
+  --sk-color-right: #8ee08a;     --sk-color-on-right: #0e3a12;
+  --sk-color-good: #1e7a3c;      --sk-color-on-good: #ffffff;
+  --sk-color-bad: #b3361b;       --sk-color-on-bad: #ffffff;
+  --sk-color-chip: #ffe3a8;      --sk-color-on-chip: #2a1f14;
+  --sk-color-border: #2a1f14;    --sk-color-focus: #1d4ed8;
+  --sk-color-track: #f0dcc0;
+
+  --sk-font-body: ui-rounded, "Nunito", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --sk-font-display: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  --sk-weight-display: 800;
+  --sk-leading: 1.5;
+  --sk-text-sm: 1rem;  --sk-text-base: 1.125rem;
+  --sk-text-lg: 1.375rem; --sk-text-xl: 1.875rem; --sk-text-2xl: 2.5rem;
+
+  --sk-space-unit: 5px;
+  --sk-radius-card: 32px;  --sk-radius-button: 999px;
+  --sk-border-width: 4px;
+  --sk-shadow-card: 6px 6px 0 var(--sk-color-border);
+  --sk-shadow-button: 0 4px 0 var(--sk-color-border);
+  --sk-app-width: 480px;
+
+  --sk-motion-fly: 480ms;      --sk-motion-ease-fly: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sk-motion-return: 420ms;   --sk-motion-ease-return: cubic-bezier(0.34, 1.9, 0.5, 1);
+  --sk-motion-feedback: 320ms;
+  --sk-tilt-max: 18deg;
+}
+body[data-app="foodsense"] {
+  background-image: radial-gradient(color-mix(in srgb, var(--sk-color-border) 14%, transparent) 2px, transparent 2.5px);
+  background-size: 22px 22px;
+}
+/* card: centred emoji tile, big name, fact chips */
+.fs-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--sk-space-unit) * 3); height: 100%; padding: calc(var(--sk-space-unit) * 5); text-align: center; }
+.fs-tile { display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; background: var(--sk-color-chip); border: var(--sk-border-width) solid var(--sk-color-border); font-size: 76px; line-height: 1; }
+.fs-name { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-2xl); line-height: 1.1; }
+.fs-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--sk-space-unit) * 2); margin: 0; padding: 0; list-style: none; }
+.fs-facts li { padding: 4px 14px; border-radius: 999px; background: var(--sk-color-chip); color: var(--sk-color-on-chip); font-weight: 700; font-size: var(--sk-text-sm); }
+/* result: one centred column, ring + stickers + review cards */
+.fs-result { display: grid; gap: calc(var(--sk-space-unit) * 5); justify-items: center; text-align: center; }
+.fs-ring { --pct: 0; display: grid; place-items: center; width: 180px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--sk-color-good) calc(var(--pct) * 1%), var(--sk-color-track) 0); border: var(--sk-border-width) solid var(--sk-color-border); }
+.fs-ring-in { display: grid; place-items: center; width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--sk-color-surface); color: var(--sk-color-on-surface); font-family: var(--sk-font-display); font-weight: 800; font-size: var(--sk-text-2xl); line-height: 1; text-align: center; }
+.fs-ring-in small { display: block; font-size: var(--sk-text-sm); font-weight: 700; }
+.fs-stickers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fs-stickers li { padding: 6px 14px; border-radius: 999px; background: var(--sk-color-good); color: var(--sk-color-on-good); font-weight: 800; }
+.fs-review { display: grid; gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
+.fs-review li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 14px; border: var(--sk-border-width) solid var(--sk-color-border); border-radius: 24px; background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: 4px 4px 0 var(--sk-color-border); }
+.fs-review .fs-em { grid-row: span 2; font-size: 2.2rem; }
+.fs-review strong { font-family: var(--sk-font-display); }
+.fs-review p { margin: 0; }
