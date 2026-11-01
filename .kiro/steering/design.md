@@ -7,6 +7,19 @@ fileMatchPattern: ["packages/ui/**", "*-app/**", "**/*.css", "**/*.tsx"]
 
 Design and Presentation are 40% of the judged score. A finished, polished product beats more features.
 
+## Visual language: slick and minimal
+
+The reference is the card-swiping kingdom game *Reigns*: one card in the centre, a few stat icons along the top, flat art, a small palette and a lot of calm space. Use it for the **feel only**. Never copy its art, icons, fonts, names or layout pixel for pixel.
+
+- **No emojis anywhere** in UI, cards, copy, docs screenshots or the demo. All imagery is original inline SVG or CSS shapes: flat, geometric, 2–3 colours per illustration.
+- **Flat surfaces:** no gradients, textures, patterns or glows. At most one soft shadow, under the card.
+- **Small palette:** one background, one card colour, one ink colour and one accent per theme, plus the semantic colours for right and wrong.
+- **One typeface family per app**, using size, weight, letter-spacing and small caps for hierarchy. Prefer few words on screen.
+- **Layout grammar shared by every app:** stat row on top, prompt above the card, the card, choice labels that appear on the card as it tilts, then quiet text buttons underneath for button and keyboard users.
+- **Motion is the delight:** the card pivots from its bottom edge, the next card flips in, and stat icons fill or drain with a short pulse. All of it is off under reduced motion.
+- **Apps differ by palette, illustration subject and result layout.** They share the grammar above, and that shared grammar is the skeleton.
+- **The Haunted theme** follows the same rules: a palette swap plus one quiet motif. No mist, cobwebs or flicker.
+
 ## Theming
 
 - All visual values (color, type, spacing, radius, shadow, motion) are **theme tokens** from the app's theme config, exposed as CSS custom properties. No hard-coded colors or sizes in `@swiperkit/ui` components.
