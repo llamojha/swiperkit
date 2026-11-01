@@ -4,8 +4,9 @@
      exposure[t]  = sum of w over the cards answered so far
      score[t]     = clamp01(0.5 + 0.5 * profile[t] / exposure[t])      (50% = neutral; unseen traits stay unseen)
    Place match = sum(w * score) / sum(w) over the place's trait weights.
-   The stat row is six trait gauges. While a card is dragged, a dot above each trait the card will move shows
-   (dot size = weight). Release or button press then fills or drains those gauges with a short pulse. */
+   The stat row is six trait gauges, each with its name and value always visible. While a card is dragged, an arrow above each
+   trait the card will move shows the direction (up for Love it, down for Not for me; bigger or doubled by weight) and a live
+   line names them. Release or button press then fills or drains those gauges with a pulse and a "+12" / "-6" change. */
 (function () {
   var E = SwipeKit.esc, A = TravelArt;
   var traits = [
@@ -61,18 +62,26 @@
   function topPlaces(s) { return places.map(function (pl) { return { pl: pl, m: match(pl, s) }; }).sort(function (a, b) { return b.m - a.m; }); }
   function list(names) { return names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]; }
 
-  /* ---- stat row: six gauges. Words live in the sr-only text and in the tip (hover, focus). ---- */
+  /* ---- stat row: six trait gauges. Each shows its icon, its value and its name, always (never icon alone).
+     Unseen traits show "--" (screen readers hear "not seen yet"). ---- */
   function words(t, v) { return v == null ? t.name + ': not seen yet' : t.name + ': ' + pct(v) + ' percent. 50 percent is neutral.'; }
-  function tip(t, v) { return v == null ? t.name + ' \u00b7 not seen yet' : t.name + ' \u00b7 ' + pct(v) + '%'; }
+  function shown(v) { return v == null ? '--' : pct(v) + '%'; }
   function renderStats(ans) {
     var s = scores(ans);
     return traits.map(function (t) {
       var v = s[t.k];
-      return '<li class="sk-stat tt-stat' + (v == null ? ' is-unseen' : '') + '" tabindex="0" data-k="' + t.k + '"><span class="sk-dot"></span><span class="sk-ico">' + A.gauge(t.k, v == null ? 0 : pct(v)) + '</span>' +
-        '<span class="sk-sr-only" data-words>' + words(t, v) + '</span><span class="sk-tip" aria-hidden="true" data-tip>' + tip(t, v) + '</span></li>';
+      return '<li class="sk-stat tt-stat' + (v == null ? ' is-unseen' : '') + '" tabindex="0" data-k="' + t.k + '"><span class="sk-pre" aria-hidden="true" data-pre></span><span class="sk-delta" aria-hidden="true" data-delta></span>' +
+        '<span class="sk-ico">' + A.gauge(t.k, v == null ? 0 : pct(v)) + '</span><b class="sk-val" aria-hidden="true" data-val>' + shown(v) + '</b><span class="sk-lab" aria-hidden="true">' + t.name + '</span>' +
+        '<span class="sk-sr-only" data-words>' + words(t, v) + '</span></li>';
     }).join('');
   }
-  function pulse(li) { li.classList.remove('is-pulse'); void li.offsetWidth; li.classList.add('is-pulse'); }
+  function sign(d) { return d > 0 ? '+' + d : d < 0 ? '\u2212' + (-d) : '0'; }
+  function pulse(li, d) {
+    var el = li.querySelector('[data-delta]');
+    el.textContent = sign(d); el.className = 'sk-delta ' + (d > 0 ? 'sk-delta--up' : d < 0 ? 'sk-delta--down' : 'sk-delta--zero');
+    li.classList.remove('is-pulse', 'is-delta'); void li.offsetWidth; li.classList.add('is-pulse', 'is-delta');
+    clearTimeout(li._t); li._t = setTimeout(function () { li.classList.remove('is-delta'); }, 1800);
+  }
   function updateStats(el, ans, res) {
     var s = scores(ans), hit = (res.up || []).concat(res.down || []);
     el.querySelectorAll('[data-k]').forEach(function (li) {
@@ -80,18 +89,35 @@
       li.classList.toggle('is-unseen', v == null);
       li.querySelector('.tt-gauge').style.setProperty('--v', v == null ? 0 : pct(v));
       li.querySelector('[data-words]').textContent = words(t, v);
-      li.querySelector('[data-tip]').textContent = tip(t, v);
-      if (hit.indexOf(k) > -1) pulse(li);
+      li.querySelector('[data-val]').textContent = shown(v);
+      if (hit.indexOf(k) > -1) pulse(li, res.deltas ? res.deltas[k] : 0);
     });
   }
-  /* while dragging: a dot above every trait this card will move, sized by its weight */
+  /* while dragging: every trait the card will move gets a coloured arrow (up on the Love it side, down on the Not for me side),
+     bigger for weight 2, doubled for weight 3, and its name is underlined in the same colour. The others step back. */
+  function arrow(dir, size) {
+    var d = dir === 'right' ? 'M12 20 V5 M6 11 L12 5 L18 11' : 'M12 4 V19 M6 13 L12 19 L18 13';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" focusable="false"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
   function preview(card, dir, el) {
+    el.classList.toggle('has-pre', !!dir);
     el.querySelectorAll('[data-k]').forEach(function (li) {
-      var w = card.w[li.getAttribute('data-k')];
-      if (w) li.style.setProperty('--d', (4 + w * 2) + 'px');
-      li.classList.toggle('is-pre', !!(dir && w));
+      var w = card.w[li.getAttribute('data-k')], on = !!(dir && w);
+      li.classList.toggle('is-pre', on); li.classList.toggle('is-up', on && dir === 'right'); li.classList.toggle('is-down', on && dir === 'left');
+      li.querySelector('[data-pre]').innerHTML = on ? (w >= 3 ? arrow(dir, 15) + arrow(dir, 15) : arrow(dir, w === 2 ? 15 : 11)) : '';
     });
   }
+  /* the live line above the card, strongest trait first: "Love it: Relaxation and Nature go up" */
+  function previewLine(card, dir) {
+    var ks = Object.keys(card.w).sort(function (a, b) { return card.w[b] - card.w[a]; });
+    return (dir === 'right' ? 'Love it' : 'Not for me') + ': ' + list(ks.map(nameOf)) + (dir === 'right' ? ' go up' : ' go down');
+  }
+  function deltas(ans, c) {
+    var before = scores(ans.slice(0, -1)), after = scores(ans), d = {};
+    for (var k in c.w) d[k] = pct(after[k]) - (before[k] == null ? 50 : pct(before[k]));
+    return d;
+  }
+  function spoken(d) { return Object.keys(d).map(function (k) { return nameOf(k) + (d[k] > 0 ? ' up ' + d[k] : d[k] < 0 ? ' down ' + (-d[k]) : ' unchanged'); }).join(', '); }
 
   SwipeKit.initTheme();
   SwipeKit.mount(document.getElementById('app'), {
@@ -100,7 +126,7 @@
     actions: { left: { label: 'Not for me' }, right: { label: 'Love it' } },
     texts: {
       'prompt': 'Would you go?',
-      'tagline': 'Drag right to love it, left to pass. Traits start at neutral.',
+      'tagline': 'Each trait starts at 50%. Love a place to raise its traits.',
       'left.sub': 'skip it',
       'right.sub': 'more like this',
       'result.eyebrow': 'Your travel style',
@@ -112,11 +138,11 @@
       return '<div class="tt-card"><div class="tt-art">' + A.scene(c.id) + '</div>' +
         '<div class="tt-cap"><p class="tt-kicker">' + E(c.kicker) + '</p><h2 class="tt-title">' + E(c.title) + '</h2><p class="tt-line">' + E(c.line) + '</p></div></div>';
     },
-    renderStats: renderStats, updateStats: updateStats, preview: preview,
-    evaluate: function (c, side) {
-      var ks = Object.keys(c.w), names = list(ks.map(nameOf));
-      if (side === 'right') return { kind: 'neutral', icon: 'up', title: 'Loved it', text: 'Your ' + names + ' went up.', up: ks, down: [], announce: c.title + ': loved. ' + names + ' went up.' };
-      return { kind: 'neutral', icon: 'down', title: 'Passed', text: 'Your ' + names + ' went down a little.', up: [], down: ks, announce: c.title + ': not for me. ' + names + ' went down a little.' };
+    renderStats: renderStats, updateStats: updateStats, preview: preview, previewLine: previewLine,
+    evaluate: function (c, side, ans) {
+      var ks = Object.keys(c.w), names = list(ks.map(nameOf)), d = deltas(ans, c);
+      if (side === 'right') return { kind: 'neutral', icon: 'up', title: 'Loved it', text: 'Your ' + names + ' went up.', up: ks, down: [], deltas: d, announce: c.title + ': loved. ' + spoken(d) + '.' };
+      return { kind: 'neutral', icon: 'down', title: 'Passed', text: 'Your ' + names + ' went down a little.', up: [], down: ks, deltas: d, announce: c.title + ': not for me. ' + spoken(d) + '.' };
     },
     renderResults: function (ans, T) {
       var s = scores(ans), top = ranked(s), best = s[top[0].k], open = best == null || best <= 0.5;

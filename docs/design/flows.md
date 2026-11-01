@@ -9,9 +9,10 @@ Shared rules for every screen:
 - Every action has a button, an arrow key (← →) and a drag. The key caps are printed on the buttons.
 - **Choice label on tilt.** While dragging, a small pill with the action name appears on the card in the top corner on the side you tilt toward, and fades in with distance. Release past about a quarter of the card width to answer. Release earlier and the card springs back.
 - A hidden `aria-live="polite"` region speaks every result. The visible feedback line is for sighted users and is not a second live region, so nothing is read twice.
-- Focus ring on every control (2px, theme focus colour, 3px offset). Targets are at least 44×44px. Stat icons are focusable so their label shows on keyboard focus.
+- Focus ring on every control (2px, theme focus colour, 3px offset). Targets are at least 44×44px. Stat icons are focusable and their screen-reader sentence is read on focus.
 - With `prefers-reduced-motion`: no tilt, no card flip, no spring, no pulse, no gauge transition. The card fades out and the next one appears.
-- Phone first: at 390×844 the stat row, card and both buttons are visible without scrolling. The how-to is one faint line before the first answer; afterwards the same line reads "3 / 8".
+- Never an icon alone: every stat shows its icon, its current value and a short label under it, always (no hover needed).
+- Phone first: at 390×844 the stat row, card and both buttons are visible without scrolling. The faint line is one sentence explaining the stat row before the first answer; afterwards it reads "3 / 8"; while dragging in TravelTaste it is the live effect line.
 - Resume: progress is saved on this device after every card.
 - No emojis. All imagery is inline SVG.
 
@@ -38,9 +39,11 @@ Deck cannot load ─-> Error ─ Try again          Deck has no cards ─-> Empt
 ┌──────────────────────────────────┐
 │ < Demos   (mark) FoodSense  ghost Haunted off │
 │ ──────────────────────────────── │  2px progress line
-│     star 0     flame 0     cards 8    │  stat row: score, streak, cards left
+│    star 0      flame 0      cards 8   │  stat row: icon + value
+│    SCORE       STREAK       LEFT      │  ... and its label, always visible
 │   Everyday food or Sometimes food?│  prompt
-│ Drag the card, or use the buttons │  one faint line (becomes "2 / 8")
+│ Sort each food. Get it right to   │  one faint sentence (becomes "2 / 8")
+│ grow your streak.                 │
 │    ┌──────────────────────────┐   │
 │    │        ( [art] )         │   │  round wash, flat food
 │    │        Broccoli          │   │
@@ -52,7 +55,7 @@ Deck cannot load ─-> Error ─ Try again          Deck has no cards ─-> Empt
 └──────────────────────────────────┘
 ```
 
-The stat row shows icons and numbers only and **never previews the answer**. Hover or focus on an icon shows its name (Score, Streak, Cards left). The screen-reader text reads "Score: 3 foods sorted right".
+The stat row shows each icon with its number and a small-caps label (Score, Streak, Left), always on screen, and **never previews the answer**. The screen-reader text reads "Score: 3 foods sorted right".
 Keyboard: Tab order is back link, Haunted switch, the three stat icons, Sometimes food, Everyday food. ← and → answer from anywhere on the page.
 Screen reader: the card is a group named "Card 1 of 8: Broccoli". The progress bar reads "0 of 8 cards finished".
 
@@ -157,19 +160,21 @@ Keyboard and screen reader as in 1.1. The card group is named "Card 1 of 8: Hiki
 ### 2.2 Drag feedback and stat-row preview
 
 ```
-   · ·                          small dots above the traits this card will move
- peak temple bowl LEAF moon SUN       dot size = the card's weight for that trait
+          ↑        ↑ ↑          arrows above the traits this card will move
+  62%  50%  --  71%  50%  --          value under each icon, always
+ Advent Cult Food NATURE Night RELAX  name under each, affected ones underlined
+   Love it: Relaxation and Nature go up    live line, replaces the faint line
           ┌────────────────┐
           │      [LOVE IT] │  pill in the top right corner, tilting right (6° max)
           │  [flat scene]  │
           └────────────────┘
 ```
 
-As soon as the card moves a few pixels, a dot appears above each trait the card carries (Nature and Relaxation in the villa card: a medium and a large dot). The dots go away on release or spring-back. The preview shows what is at stake, not which way it moves. Tilt up to 6°, no overshoot. Labels read **Love it** (top right when tilting right) and **Not for me** (top left when tilting left).
+As soon as the card moves a few pixels, each trait the card carries gets a coloured arrow: up on the Love it side, down on the Not for me side. Size follows weight (small, larger, or doubled for weight 3), the trait name is underlined in the arrow's colour, and the other traits dim. The line above the card says it in words, strongest trait first: "Love it: Relaxation and Nature go up", or "Not for me: Relaxation and Nature go down", and the same sentence is announced once per side. Arrows, underline and line all clear on release or spring-back. Tilt up to 6°, no overshoot. Labels read **Love it** (top right when tilting right) and **Not for me** (top left when tilting left).
 
 ### 2.3 Trait change
 
-No pause. After each swipe the next card flips in at once. The touched gauges fill (Love it) or drain a little (Not for me) and pulse once. One feedback line says what changed.
+No pause. After each swipe the next card flips in at once. The touched gauges fill (Love it) or drain a little (Not for me) and pulse once, and each shows its change above the icon (`+12` or `−6`, fading out in about 1.7s; static for reduced motion, then removed). One feedback line says what changed.
 
 ```
 │ ^ Loved it. Your Nature and Relaxation went up.  │

@@ -33,15 +33,20 @@ The shared grammar is the skeleton story. FoodSense and TravelTaste differ in pa
 ```
 
 - **Choice label.** While dragging, a small pill with the action name appears ON the card in the top corner on the side you tilt toward (right drag, top right). It fades in with distance.
-- **Stat row.** FoodSense: score, streak, cards left as three icons with numbers. It never previews the answer. TravelTaste: six trait gauges (below).
+- **Stat row.** Never an icon alone. Every stat is a column of three things, always visible (never only on hover or focus): the icon, its current value, and a short text label under it. FoodSense: **Score**, **Streak**, **Left** (icon and number side by side, the label in small caps under them). TravelTaste: six trait gauges with the value (`62%`, or `--` when unseen) and the trait name under each (below). Labels never change with the theme; Haunted only swaps the colours. The hover tip is gone because the words are already on screen. Screen readers get one full sentence per stat ("Score: 3 foods sorted right"), and the visible pieces are hidden from them so nothing is read twice.
+- **First-run line.** Before the first swipe the faint line under the prompt is one sentence that explains the stat row: TravelTaste "Each trait starts at 50%. Love a place to raise its traits."; FoodSense "Sort each food. Get it right to grow your streak." After the first swipe it becomes the quiet "2 / 8".
 - **Buttons.** Quiet text buttons, left and right, each with a key cap, the action label and one muted line. They stay visible at all times and are at least 44px tall.
 - **Feedback.** One line in a reserved slot between card and buttons, so nothing jumps. "Why?" opens a short explanation over the lower card edge. It never blocks the next card.
 
 ### TravelTaste trait gauges and preview
 
-Six flat silhouettes (Adventure peak, Culture temple, Food bowl, Nature leaf, Nightlife moon, Relaxation sun on a horizon). Each fills from the bottom like a gauge: empty (track colour) means 0, full accent means 100%, half means 50% (neutral). A trait no card has touched yet stays empty and its label says "not seen yet". The exact percentage shows on hover and focus (a small tip) and is always in a screen-reader-only label ("Nature: 79 percent. 50 percent is neutral.").
+Six flat silhouettes (Adventure peak, Culture temple, Food bowl, Nature leaf, Nightlife moon, Relaxation sun on a horizon). Each fills from the bottom like a gauge: empty (track colour) means 0, full accent means 100%, half means 50% (neutral). A trait no card has touched yet stays empty, shows `--` as its value and reads "not seen yet" to screen readers. The percentage is always printed under the icon, with the trait name beneath it ("Nature: 79 percent. 50 percent is neutral." for screen readers).
 
-While a card is dragged, a small dot appears above each trait the card will move. Dot size follows the card's weight for that trait (6, 8 or 10px for weight 1, 2, 3). On release the affected icons fill or drain and pulse once. Trait maths is unchanged (engine formula, ADR 0002): every trait starts at 50%, Love it adds `+1 × w` to the profile, Not for me adds `-0.5 × w`, `score = clamp01(0.5 + 0.5 × profile / exposure)`, place match is `sum(w × score) / sum(w)`.
+**Effect preview while dragging.** Every trait the card will move gets a coloured arrow above its icon: an up arrow in the `good` colour on the Love it side, a down arrow in the `bad` colour on the Not for me side. Size follows the card's weight for that trait: a small arrow for weight 1, a larger arrow for weight 2, two larger arrows for weight 3. The trait's name is underlined in the same colour, and the traits the card will not move dim to 45%. Direction is carried by the arrow shape and the words, not by colour alone. One live line replaces the faint line above the card and names the traits, strongest first: "Love it: Relaxation and Nature go up", or "Not for me: Relaxation and Nature go down". The same sentence goes to the aria-live region once each time the drag crosses to a side. Everything returns to normal on release or spring-back.
+
+**Change after a swipe.** On release (or a button press) the affected gauges fill or drain and pulse once, and the change appears in the same slot the arrows used, above the icon: `+12` in the `good` colour or `−6` in the `bad` colour (`0` in muted ink when nothing moved). It fades out over about 1.7s. With `prefers-reduced-motion` it appears without any animation and is removed after the same time. The aria-live announcement carries the numbers ("Relaxation up 50, Nature unchanged").
+
+Label fit: at 390px the six columns are about 62px wide. Labels are sentence case at 12px with no extra letter spacing, because uppercase or synthesised small caps made "Relaxation" wider than its column. FoodSense, with only three stats, uses real uppercase small labels. Below 360px the TravelTaste row becomes two rows of three (icon on the left, value over name on the right). Trait maths is unchanged (engine formula, ADR 0002): every trait starts at 50%, Love it adds `+1 × w` to the profile, Not for me adds `-0.5 × w`, `score = clamp01(0.5 + 0.5 × profile / exposure)`, place match is `sum(w × score) / sum(w)`.
 
 ### Motion
 
@@ -51,9 +56,9 @@ While a card is dragged, a small dot appears above each trait the card will move
 | Release past the threshold | The card flies off and keeps tilting. | `--sk-motion-fly`, `--sk-motion-ease-fly` |
 | Release before it | The card springs back. | `--sk-motion-return`, `--sk-motion-ease-return` |
 | Next card | The next card flips in from its back (a Y rotation, backface hidden). The back shows the app mark, or the ghost in Haunted. | `--sk-motion-flip` |
-| Stat change | The affected icons scale up and settle once. TravelTaste gauges also fill or drain. | `--sk-motion-pulse`, `--sk-motion-feedback` |
+| Stat change | The affected icons scale up and settle once. TravelTaste gauges also fill or drain, and a `+12` / `−6` fades out above them. | `--sk-motion-pulse`, `--sk-motion-feedback` |
 
-FoodSense is springy (overshoot on snap-back, 12° tilt, bigger pulse). TravelTaste glides (no overshoot, 6° tilt, slower fills). **Under `prefers-reduced-motion`** there is no tilt, flip, pulse, spring or fill transition. The card fades out instantly and the next card simply appears. Animations never wait on network or storage.
+FoodSense is springy (overshoot on snap-back, 12° tilt, bigger pulse). TravelTaste glides (no overshoot, 6° tilt, slower fills). **Under `prefers-reduced-motion`** there is no tilt, flip, pulse, spring or fill transition, and the `+12` / `−6` change shows without fading (then disappears after the same 1.7s). The card fades out instantly and the next card simply appears. Animations never wait on network or storage.
 
 ## FoodSense
 
@@ -89,7 +94,7 @@ FoodSense is springy (overshoot on snap-back, 12° tilt, bigger pulse). TravelTa
 
 ## Above the fold (phones)
 
-At 390×844 the stat row, prompt, card and both buttons fit without scrolling in both apps and both themes (verified in headless Chrome: lowest button edge at 836px, no horizontal scroll). The stage takes the height that is left, the card is sized inside it and the card content scales with the card height (container query units). At 320×568 it still fits (lowest button edge at 560px). Below 360px wide the nav drops the words "Demos" and "Haunted" and keeps the icons (they keep accessible names).
+At 390×844 the stat row, prompt, card and both buttons fit without scrolling in both apps and both themes (verified in headless Chrome: lowest button edge at 836px, no horizontal scroll). The stage takes the height that is left, the card is sized inside it and the card content scales with the card height (container query units). At 320×568 it still fits (lowest button edge at 560px). Stat row heights: TravelTaste 78px at 390 and 88px at 320 (two rows); FoodSense 55px at both. Below 360px wide the nav drops the words "Demos" and "Haunted" and keeps the icons (they keep accessible names).
 
 ## Contrast (WCAG AA)
 

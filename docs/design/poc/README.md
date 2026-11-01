@@ -11,7 +11,7 @@ Open `docs/design/poc/index.html` in a browser (double-click works). Pick FoodSe
 | File | Role |
 |---|---|
 | `swipe.js` | The one shared skeleton: drag with tilt from the bottom edge, choice label on the card, buttons, arrow keys, card flip, live announcements, progress, resume, state screens, theme switch. Knows nothing about food or travel. |
-| `foodsense.js`, `traveltaste.js` | Each app: its cards, scoring, default copy (`texts`), stat row and result markup. TravelTaste also supplies the drag preview (`preview`) and gauge updates (`updateStats`). |
+| `foodsense.js`, `traveltaste.js` | Each app: its cards, scoring, default copy (`texts`), stat row and result markup. TravelTaste also supplies the drag preview (`preview`, `previewLine`) and gauge updates with swipe deltas (`updateStats`). |
 | `art-foodsense.js`, `art-traveltaste.js` | The app art: flat SVG illustrations, stat icons and the wordmark mark. |
 | `haunted-copy.js` | Haunted copy map: a plain config object of a few wording swaps per app. Action labels are never in it. |
 | `tokens.css` | The shared token names with neutral defaults. |

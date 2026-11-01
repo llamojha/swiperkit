@@ -173,7 +173,13 @@
     function tags(c) { return { l: c.querySelector('.sk-tag--left'), r: c.querySelector('.sk-tag--right') }; }
     function bindDrag(c, card) {
       var lastDir = null;
-      function preview(dir) { if (dir === lastDir) return; lastDir = dir; if (cfg.preview) cfg.preview(card, dir, q('[data-stats]')); }
+      /* preview: the app marks the affected stats; a live line replaces the faint hint above the card and is announced */
+      function preview(dir) {
+        if (dir === lastDir) return; lastDir = dir;
+        if (cfg.preview) cfg.preview(card, dir, q('[data-stats]'));
+        var h = q('[data-hint]'), line = dir && cfg.previewLine ? cfg.previewLine(card, dir) : null;
+        if (line) { h.textContent = line; h.classList.add('is-live'); say(line); } else if (h) { h.classList.remove('is-live'); setHint(); }
+      }
       c.addEventListener('pointerdown', function (e) {
         if (phase !== 'deck' || c.classList.contains('is-leaving') || (e.button && e.button > 0)) return;
         drag = { x: e.clientX, y: e.clientY, dx: 0 }; c.setPointerCapture(e.pointerId); c.classList.add('is-dragging');

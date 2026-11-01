@@ -21,7 +21,7 @@
   --sk-shadow-card: 0 26px 34px -22px rgb(0 0 0 / 0.75);
   --sk-card-ratio: 1.3;
   --sk-app-width: 560px;
-  --sk-stats-gap: 12px;
+  --sk-stats-gap: 0px;
 
   --sk-motion-fly: 520ms;      --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
   --sk-motion-return: 380ms;   --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -46,6 +46,20 @@
 .tt-g-base { color: var(--sk-color-track); }
 .tt-g-fill { color: var(--sk-color-accent); clip-path: inset(calc((22 - var(--v) * 0.2) / 24 * 100%) 0 0 0); transition: clip-path var(--sk-motion-feedback) ease; }
 .is-unseen .tt-g-fill { visibility: hidden; }
+
+/* six stats share the width equally. Name sits under the value in small, lightly spaced type so "Relaxation" fits a 390px phone.
+   Below 360px the six drop into two rows of three, each icon beside its value and name. */
+.tt-stat { flex: 1 1 0; min-width: 0; padding-top: 16px; }
+.tt-stat .sk-val { font-size: var(--sk-text-sm); font-weight: 600; color: var(--sk-color-text); }
+.tt-stat.is-unseen .sk-val { color: var(--sk-color-muted); }
+.tt-stat .sk-lab { letter-spacing: 0; }
+.sk-stats { margin-inline: -6px; }
+@media (max-width: 359px) {
+  .sk-stats { flex-wrap: wrap; margin-inline: 0; }
+  .tt-stat { flex: 1 1 33%; grid-template-columns: auto auto; grid-template-areas: "ico val" "ico lab"; column-gap: 8px; justify-content: center; justify-items: start; align-content: center; padding-top: 14px; }
+  .tt-stat .sk-ico { grid-area: ico; align-self: center; } .tt-stat .sk-val { grid-area: val; align-self: end; } .tt-stat .sk-lab { grid-area: lab; align-self: start; }
+  .tt-stat .tt-gauge { width: 26px; height: 26px; }
+}
 
 /* card: a flat scene on top, small-caps kicker and a serif title below */
 .tt-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }

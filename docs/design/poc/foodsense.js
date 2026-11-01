@@ -26,16 +26,16 @@
     return { score: score, streak: streak, best: best, misses: misses };
   }
 
-  /* stat row: score, streak, cards left. Icons pulse when their number changes. */
-  function stat(icon, value, tip, words, pulse) {
-    return '<li class="sk-stat fs-stat' + (pulse ? ' is-pulse' : '') + '" tabindex="0"><span class="sk-ico">' + A.icons[icon] + '</span><b>' + value + '</b>' +
-      '<span class="sk-sr-only">' + words + '</span><span class="sk-tip" aria-hidden="true">' + tip + '</span></li>';
+  /* stat row: score, streak, cards left. Icon + number + a short visible label, always. Icons pulse when their number changes. */
+  function stat(icon, value, label, words, pulse) {
+    return '<li class="sk-stat fs-stat' + (pulse ? ' is-pulse' : '') + '" tabindex="0"><span class="sk-ico">' + A.icons[icon] + '</span><b class="sk-val" aria-hidden="true">' + value + '</b>' +
+      '<span class="sk-lab" aria-hidden="true">' + label + '</span><span class="sk-sr-only">' + words + '</span></li>';
   }
   function renderStats(ans, res) {
     var t = tally(ans), left = cards.length - ans.length, ok = res && res.kind === 'good', had = res && !ok && ans.length > 1 && tally(ans.slice(0, -1)).streak > 0;
     return stat('score', t.score, 'Score', 'Score: ' + t.score + ' foods sorted right', ok) +
       stat('streak', t.streak, 'Streak', 'Streak: ' + t.streak + ' right in a row', ok || had) +
-      stat('cards', left, 'Cards left', 'Cards left: ' + left, !!res);
+      stat('cards', left, 'Left', 'Cards left: ' + left, !!res);
   }
 
   SwipeKit.initTheme();
@@ -45,7 +45,7 @@
     actions: { left: { label: SOME }, right: { label: EVERY } },
     texts: {
       'prompt': EVERY + ' or ' + SOME + '?',
-      'tagline': 'Drag the card, or use the buttons or arrow keys.',
+      'tagline': 'Sort each food. Get it right to grow your streak.',
       'left.sub': 'not every day',
       'right.sub': 'most days',
       'result.high': 'Food whiz!',

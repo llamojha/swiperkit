@@ -21,7 +21,7 @@
   --sk-shadow-card: 0 20px 28px -18px rgb(80 50 20 / 0.38);
   --sk-card-ratio: 1.2;
   --sk-app-width: 480px;
-  --sk-stats-gap: 28px;
+  --sk-stats-gap: 32px;
 
   --sk-motion-fly: 400ms;      --sk-motion-ease-fly: cubic-bezier(0.5, 0, 0.9, 0.5);
   --sk-motion-return: 460ms;   --sk-motion-ease-return: cubic-bezier(0.34, 1.8, 0.5, 1);
@@ -38,10 +38,11 @@
 .ill--yogurt   { --c1: #4F86C6; --c2: #5AAE6B; --c3: #F6F1E6; }
 .ill--spread   { --c1: #5B3424; --c2: #C2410C; --c3: #F4E4C8; }
 
-/* stat row: three plain icons with a number */
-.fs-stat { color: var(--sk-color-text); }
+/* stat row: icon and number side by side, a small-caps label under them */
+.fs-stat { grid-template-columns: auto auto; column-gap: 6px; row-gap: 1px; color: var(--sk-color-text); }
 .fs-stat .sk-ico { width: 24px; height: 24px; color: var(--sk-color-accent); }
-.fs-stat b { font-size: var(--sk-text-lg); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.fs-stat .sk-val { font-size: var(--sk-text-lg); font-weight: 800; align-self: center; }
+.fs-stat .sk-lab { grid-column: 1 / -1; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; }
 
 /* card: round illustration on a soft wash, big name, one muted line */
 .fs-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 3cqh; height: 100%; padding: 9cqh 6cqw 7cqh; text-align: center; }
