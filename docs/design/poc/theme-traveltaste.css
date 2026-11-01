@@ -1,87 +1,86 @@
-/* TravelTaste: adults. Dark, editorial, serif, a postcard that glides. Left-aligned. */
+/* TravelTaste: adults. Dark, muted, one serif family, gliding motion, left-aligned editorial results.
+   Palette: deep slate page, slightly lighter card, warm paper ink, one gold accent, plus sage / clay for right / wrong. */
 [data-app="traveltaste"] {
-  --sk-color-bg: #0f2230;        --sk-color-text: #f3eee2;
-  --sk-color-muted: #b9c4cc;
-  --sk-color-surface: #f6f0e4;   --sk-color-on-surface: #1b2a33;
-  --sk-color-accent: #e9b44c;    --sk-color-on-accent: #1b1405;
-  --sk-color-left: #2c4455;      --sk-color-on-left: #f3eee2;
-  --sk-color-right: #f2836b;     --sk-color-on-right: #2a0f08;
-  --sk-color-good: #7fd6a4;      --sk-color-on-good: #06240f;
-  --sk-color-bad: #f2836b;       --sk-color-on-bad: #2a0f08;
-  --sk-color-chip: #e3d9c3;      --sk-color-on-chip: #1b2a33;
-  --sk-color-border: #e9b44c;    --sk-color-focus: #7cc4ff;
-  --sk-color-track: #27465a;
+  --sk-color-bg: #141B22;          --sk-color-text: #ECE6D8;
+  --sk-color-muted: #A9B3BB;
+  --sk-color-surface: #232F3A;     --sk-color-on-surface: #ECE6D8;
+  --sk-color-surface-muted: #A9B3BB;
+  --sk-color-accent: #D9A94A;      --sk-color-on-accent: #1A1405;
+  --sk-color-good: #7FC8A0;        --sk-color-bad: #E8917B;
+  --sk-color-track: #5F6E7B;       --sk-color-wash: #2B3945;
+  --sk-color-focus: #8EC5FF;
 
-  --sk-font-body: "Avenir Next", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --sk-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sk-weight-display: 500;
-  --sk-letter-display: -0.01em;
+  --sk-font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sk-leading: 1.55;
-  --sk-text-sm: 0.8125rem; --sk-text-base: 0.9375rem;
-  --sk-text-lg: 1.125rem;  --sk-text-xl: 1.75rem; --sk-text-2xl: 2.5rem;
+  --sk-weight-title: 600;
+  --sk-caps: 0.18em;
+  --sk-text-xs: 0.75rem; --sk-text-sm: 0.8125rem; --sk-text-base: 0.9375rem;
+  --sk-text-lg: 1.125rem; --sk-text-xl: 1.75rem; --sk-text-2xl: 2.75rem; --sk-text-3xl: 3.5rem;
 
-  --sk-space-unit: 4px;
-  --sk-radius-card: 4px;   --sk-radius-button: 2px;
-  --sk-border-width: 1px;
-  --sk-shadow-card: 0 24px 48px -12px rgb(0 0 0 / 0.55);
-  --sk-app-width: 720px;
+  --sk-radius-card: 6px;
+  --sk-shadow-card: 0 26px 34px -22px rgb(0 0 0 / 0.75);
+  --sk-card-ratio: 1.3;
+  --sk-app-width: 560px;
+  --sk-stats-gap: 12px;
 
   --sk-motion-fly: 520ms;      --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --sk-motion-return: 360ms;   --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --sk-motion-feedback: 400ms;
+  --sk-motion-return: 380ms;   --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-flip: 520ms;     --sk-motion-pulse: 640ms;
+  --sk-motion-feedback: 420ms;
   --sk-tilt-max: 6deg;
 }
-body[data-app="traveltaste"] {
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--sk-color-accent) 9%, transparent), transparent 40%);
-}
-/* card: postcard = art panel on top with a stamp + postmark, serif caption below. Sizes follow card height (cqh). */
-.tt-card { display: flex; flex-direction: column; height: 100%; }
-.tt-art { position: relative; flex: 1 1 56%; min-height: 0; display: grid; place-items: center; background: linear-gradient(160deg, var(--art-a), var(--art-b)); filter: var(--sk-art-filter); }
-.tt-emoji { font-size: clamp(48px, 20cqh, 96px); line-height: 1; }
-.tt-stamp { position: absolute; right: 8px; top: 8px; width: clamp(64px, 18cqh, 104px); height: auto; transform: rotate(6deg); color: #fff; }
-.tt-body { flex: 1 1 44%; min-height: 0; overflow: hidden; padding: calc(var(--sk-space-unit) * 3) calc(var(--sk-space-unit) * 4); display: grid; align-content: start; gap: 6px; }
-.tt-kicker { margin: 0; font-size: var(--sk-text-sm); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
-.tt-title { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: clamp(1.15rem, 5.4cqh, 1.75rem); line-height: 1.15; letter-spacing: var(--sk-letter-display); }
-.tt-line { margin: 0; font-size: var(--sk-text-base); }
-@container (max-height: 340px) { .tt-line { display: none; } }
-/* live trait meter: 2 columns x 3 rows, bar has a tick at 50% (neutral) */
-.tt-meter { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 16px; margin: 0; padding: 0; list-style: none; width: 100%; }
-.tt-meter li, .tt-traits li { display: grid; gap: 2px; font-size: var(--sk-text-sm); line-height: 1.25; }
-.tt-meter .row, .tt-traits .row { display: flex; justify-content: space-between; gap: 8px; }
-.tt-meter .row b { white-space: nowrap; }
-.tt-meter li.is-unseen .row b { font-weight: 500; color: var(--sk-color-muted); }
-.tt-bar { position: relative; height: 6px; background: var(--sk-color-track); border-radius: 3px; overflow: hidden; }
-.tt-bar > i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--sk-color-accent); transition: width var(--sk-motion-feedback) ease; }
-.tt-bar::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--sk-color-bg); }
-.tt-meter li.is-unseen .tt-bar > i { background: repeating-linear-gradient(90deg, var(--sk-color-muted) 0 3px, transparent 3px 6px); }
-.tt-meter li.is-up .row b { color: var(--sk-color-accent); }
-.tt-meter li.is-down .row b { color: var(--sk-color-right); }
-/* result: editorial. Big serif type, then two columns (traits | places), then share card */
-.tt-result { display: grid; gap: 32px; }
-.tt-eyebrow { margin: 0; letter-spacing: 0.18em; text-transform: uppercase; font-size: var(--sk-text-sm); color: var(--sk-color-accent); font-weight: 600; }
-.tt-type { margin: 4px 0 8px; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-2xl); line-height: 1.05; letter-spacing: var(--sk-letter-display); }
-.tt-cols { display: grid; gap: 32px; }
-.tt-result h3 { margin: 0 0 12px; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-lg); border-bottom: 1px solid var(--sk-color-border); padding-bottom: 6px; }
-.tt-traits { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
-.tt-traits .what { color: var(--sk-color-muted); }
-.tt-places { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
-.tt-places li { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; counter-increment: p; }
-.tt-places li::before { content: counter(p); grid-row: span 2; font-family: var(--sk-font-display); font-size: var(--sk-text-xl); color: var(--sk-color-accent); line-height: 1; }
-.tt-places b { font-family: var(--sk-font-display); font-size: var(--sk-text-lg); font-weight: var(--sk-weight-display); }
-.tt-places p { grid-column: 2 / 4; margin: 0; color: var(--sk-color-muted); }
-.tt-note { margin: 0 0 12px; color: var(--sk-color-muted); }
-.tt-places li > p { grid-column: 2 / 4; }
-.tt-share { width: min(100%, 340px); aspect-ratio: 4 / 5; display: flex; flex-direction: column; gap: 14px; padding: 22px; background: var(--sk-color-surface); color: var(--sk-color-on-surface); border-radius: var(--sk-radius-card); box-shadow: var(--sk-shadow-card), var(--sk-glow); outline: 1px solid var(--sk-color-border); outline-offset: -10px; }
-.tt-share small { font-size: var(--sk-text-sm); letter-spacing: 0.14em; font-weight: 600; }
-.tt-share .big { font-family: var(--sk-font-display); font-size: 2.25rem; line-height: 1.05; margin: 4px 0 0; }
-.tt-share-head { flex: none; }
-.tt-share-sub { margin: 8px 0 0; font-size: var(--sk-text-base); }
-.tt-share-traits { flex: 1 1 auto; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; }
-.tt-share-traits .row { display: flex; justify-content: space-between; font-size: var(--sk-text-lg); }
-.tt-share-traits .tt-bar { height: 10px; background: var(--sk-color-chip); }
-.tt-share .tt-bar > i { background: var(--sk-color-on-surface); }
-.tt-share .tt-bar::after { background: var(--sk-color-surface); }
-.tt-share-rec { flex: none; padding-top: 12px; border-top: 1px solid var(--sk-color-border); }
-.tt-share-rec p { margin: 2px 0 0; font-size: var(--sk-text-lg); font-family: var(--sk-font-display); }
-.tt-share-brand { flex: none; opacity: 0.8; }
-@media (min-width: 720px) { .tt-cols { grid-template-columns: 1fr 1fr; } }
+/* scene colour roles: f0 sky or background, f1 and f2 shapes, f3 the one bright detail */
+.ill--huts    { --c0: #39546A; --c1: #5E7F92; --c2: #22333F; --c3: #E2B65C; }
+.ill--market  { --c0: #2B2431; --c1: #8A4440; --c2: #4A3A47; --c3: #E8C27A; }
+.ill--villa   { --c0: #284F5C; --c1: #D9BE8C; --c2: #3F7F86; --c3: #F0E4C8; }
+.ill--museum  { --c0: #3B3752; --c1: #8F849A; --c2: #55506B; --c3: #E6DCC6; }
+.ill--camper  { --c0: #1E3442; --c1: #496B6B; --c2: #2A4040; --c3: #E6B95E; }
+.ill--rooftop { --c0: #2A2346; --c1: #43386E; --c2: #1B1631; --c3: #E6709B; }
+.ill--spa     { --c0: #3A5A6E; --c1: #6C93A0; --c2: #284656; --c3: #E7EFEF; }
+.ill--cooking { --c0: #5B4636; --c1: #B5573A; --c2: #3B2D24; --c3: #E8C77A; }
+
+/* stat row: six trait icons that fill from the bottom like gauges */
+.tt-gauge { position: relative; display: block; width: 30px; height: 30px; }
+.tt-gauge svg { display: block; width: 100%; height: 100%; }
+.tt-g-base, .tt-g-fill { position: absolute; inset: 0; display: block; }
+.tt-g-base { color: var(--sk-color-track); }
+.tt-g-fill { color: var(--sk-color-accent); clip-path: inset(calc((22 - var(--v) * 0.2) / 24 * 100%) 0 0 0); transition: clip-path var(--sk-motion-feedback) ease; }
+.is-unseen .tt-g-fill { visibility: hidden; }
+
+/* card: a flat scene on top, small-caps kicker and a serif title below */
+.tt-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.tt-art { min-height: 0; overflow: hidden; }
+.tt-art svg { display: block; width: 100%; height: 100%; }
+.tt-cap { padding: 14px 18px 20px; }
+.tt-kicker { margin: 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-surface-muted); }
+.tt-title { margin: 4px 0 0; font-size: clamp(1.1rem, 4.8cqh, 1.5rem); line-height: 1.2; font-weight: 600; }
+.tt-line { margin: 6px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
+@container (max-height: 430px) { .tt-line { display: none; } }
+
+/* result: editorial, left-aligned. Type as the title, gauges, three places, a flat poster */
+.tt-result { display: grid; gap: 32px; padding-top: 12px; }
+.tt-eyebrow { margin: 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-accent); }
+.tt-type { margin: 6px 0 8px; font-size: clamp(2.2rem, 10vw, var(--sk-text-2xl)); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
+.tt-lead { margin: 0; color: var(--sk-color-muted); }
+.tt-result h3 { margin: 0 0 6px; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; font-weight: 600; color: var(--sk-color-muted); }
+.tt-note { margin: 0 0 16px; color: var(--sk-color-muted); font-size: var(--sk-text-sm); }
+.tt-gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 8px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.tt-gauges li { display: grid; justify-items: center; gap: 4px; }
+.tt-gauges .tt-gauge { width: 44px; height: 44px; }
+.tt-gauges b { font-size: var(--sk-text-lg); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tt-gauges li > span:last-child { font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+.tt-places { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.tt-places li { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 12px; align-items: baseline; counter-increment: p; }
+.tt-places li::before { content: counter(p); grid-row: span 2; color: var(--sk-color-accent); font-size: var(--sk-text-lg); }
+.tt-places b { font-size: var(--sk-text-lg); font-weight: 500; }
+.tt-places em { font-style: normal; font-size: var(--sk-text-sm); color: var(--sk-color-muted); font-variant-numeric: tabular-nums; }
+.tt-places p { grid-column: 2 / 4; margin: 2px 0 0; color: var(--sk-color-muted); font-size: var(--sk-text-sm); }
+.tt-poster { width: min(100%, 300px); aspect-ratio: 4 / 5; display: grid; grid-template-rows: 54% 1fr; overflow: hidden; border-radius: var(--sk-radius-card); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); }
+.tt-poster svg.ill { display: block; width: 100%; height: 100%; }
+.tt-poster-body { display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 14px 18px 12px; }
+.tt-poster small { font-size: 0.6875rem; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-surface-muted); }
+.tt-poster-type { margin: 0; font-size: 1.65rem; line-height: 1.05; font-weight: 500; }
+.tt-poster-traits { margin: 2px 0 0; font-size: var(--sk-text-sm); color: var(--sk-color-surface-muted); }
+.tt-poster-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--sk-text-sm); }
+.tt-poster-brand { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.04em; font-weight: 600; }
+.tt-poster-brand svg { width: 16px; height: 16px; }

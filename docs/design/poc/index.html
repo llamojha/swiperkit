@@ -10,38 +10,53 @@
 <link rel="stylesheet" href="theme-traveltaste.css">
 <link rel="stylesheet" href="haunted.css">
 <style>
-  .pick { display: grid; gap: 16px; }
+  .pick { display: grid; gap: 16px; margin-top: 8px; }
   @media (min-width: 640px) { .pick { grid-template-columns: 1fr 1fr; } }
-  .tile { display: grid; gap: 8px; padding: 20px; text-decoration: none; background: var(--sk-color-bg); color: var(--sk-color-text); font-family: var(--sk-font-body); border: var(--sk-border-width) solid var(--sk-color-border); border-radius: var(--sk-radius-card); box-shadow: var(--sk-shadow-card); }
-  .tile h2 { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: var(--sk-text-xl); }
-  .tile p { margin: 0; }
-  .tile .go { justify-self: start; padding: 10px 18px; min-height: 44px; display: inline-flex; align-items: center; border: var(--sk-border-width) solid var(--sk-color-border); border-radius: var(--sk-radius-button); background: var(--sk-color-accent); color: var(--sk-color-on-accent); font-weight: 800; }
-  .tile .big { font-size: 48px; line-height: 1; }
-  .states { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 16px; }
-  .states a { color: var(--sk-color-text); min-height: 44px; display: inline-flex; align-items: center; }
+  .tile { display: grid; gap: 6px; padding: 14px 14px 18px; text-decoration: none; background: var(--sk-color-bg); color: var(--sk-color-text); font-family: var(--sk-font); border-radius: var(--sk-radius-card); box-shadow: var(--sk-shadow-card); }
+  .tile .art { aspect-ratio: 16 / 10; border-radius: calc(var(--sk-radius-card) / 2); overflow: hidden; background: var(--sk-color-surface); display: grid; place-items: center; }
+  .tile .art svg { height: 100%; width: 100%; }
+  .tile h2 { margin: 8px 0 0; font-size: var(--sk-text-xl); font-weight: var(--sk-weight-title); line-height: 1.1; }
+  .tile p { margin: 0; color: var(--sk-color-muted); }
+  .tile .go { margin-top: 6px; justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--sk-color-accent); color: var(--sk-color-on-accent); font-weight: var(--sk-weight-title); }
+  .states { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .states a { color: var(--sk-color-muted); min-height: 44px; display: inline-flex; align-items: center; font-size: var(--sk-text-sm); }
+  .states a:hover { color: var(--sk-color-text); }
+  .idx-h { margin: 24px 0 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; font-weight: 700; color: var(--sk-color-muted); }
+  .lead { margin: 4px 0 0; color: var(--sk-color-muted); max-width: 44ch; }
+  .big-title { margin: 0; display: flex; align-items: center; gap: 10px; font-size: var(--sk-text-xl); font-weight: 700; letter-spacing: 0.01em; }
+  .big-title svg { width: 30px; height: 30px; }
 </style>
 </head>
 <body>
 <div class="sk-app">
-  <nav class="sk-nav" aria-label="Demo navigation"><span></span><button type="button" class="sk-toggle" data-theme-toggle aria-pressed="false">🎃 Haunted: off</button></nav>
-  <header><h1 class="sk-title">SwiperKit</h1><p class="sk-tagline">One swipe foundation, two different products. Design prototype only. Pick one, then try the Haunted switch on either.</p></header>
+  <nav class="sk-nav" aria-label="Demo navigation"><span></span><span></span><button type="button" class="sk-toggle" data-theme-toggle aria-pressed="false">Haunted off</button></nav>
+  <header>
+    <h1 class="big-title"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="mark-c" x="9" y="2.5" width="12" height="16" rx="3" opacity="0.5" transform="rotate(10 15 10)"/><rect class="mark-c" x="3" y="5" width="12" height="16" rx="3"/></svg>SwiperKit</h1>
+    <p class="lead">One swipe foundation, two different products. Design prototype only. Pick one, then try the Haunted switch.</p>
+  </header>
   <main class="pick">
-    <a class="tile" data-app="foodsense" data-keep-theme href="foodsense.html"><span class="big" aria-hidden="true">🥦</span><h2>FoodSense</h2><p>For kids and families. Sort foods into Everyday food or Sometimes food and learn why.</p><span class="go">Play FoodSense →</span></a>
-    <a class="tile" data-app="traveltaste" data-keep-theme href="traveltaste.html"><span class="big" aria-hidden="true">🧭</span><h2>TravelTaste</h2><p>For adults. Swipe places you love and discover your travel style.</p><span class="go">Try TravelTaste →</span></a>
+    <a class="tile" data-app="foodsense" data-keep-theme href="foodsense.html"><span class="art" aria-hidden="true" id="art-fs"></span><h2>FoodSense</h2><p>For kids and families. Sort foods into Everyday food or Sometimes food.</p><span class="go">Play</span></a>
+    <a class="tile" data-app="traveltaste" data-keep-theme href="traveltaste.html"><span class="art" aria-hidden="true" id="art-tt"></span><h2>TravelTaste</h2><p>For adults. Swipe places you love and find your travel style.</p><span class="go">Try it</span></a>
   </main>
-  <section aria-labelledby="st"><h2 id="st" style="font-size:var(--sk-text-lg);margin:8px 0">Preview the other screens</h2>
-    <ul class="states">
-      <li><a data-keep-theme href="foodsense.html?state=loading">FoodSense loading</a></li>
-      <li><a data-keep-theme href="foodsense.html?state=error">FoodSense error</a></li>
-      <li><a data-keep-theme href="foodsense.html?state=empty">FoodSense empty</a></li>
-      <li><a data-keep-theme href="foodsense.html?state=resume">FoodSense resume</a></li>
-      <li><a data-keep-theme href="traveltaste.html?state=loading">TravelTaste loading</a></li>
-      <li><a data-keep-theme href="traveltaste.html?state=error">TravelTaste error</a></li>
-      <li><a data-keep-theme href="traveltaste.html?state=empty">TravelTaste empty</a></li>
-      <li><a data-keep-theme href="traveltaste.html?state=resume">TravelTaste resume</a></li>
-    </ul></section>
+  <h2 class="idx-h">Other screens</h2>
+  <ul class="states">
+    <li><a data-keep-theme href="foodsense.html?state=loading">FoodSense loading</a></li>
+    <li><a data-keep-theme href="foodsense.html?state=error">FoodSense error</a></li>
+    <li><a data-keep-theme href="foodsense.html?state=empty">FoodSense empty</a></li>
+    <li><a data-keep-theme href="foodsense.html?state=resume">FoodSense resume</a></li>
+    <li><a data-keep-theme href="traveltaste.html?state=loading">TravelTaste loading</a></li>
+    <li><a data-keep-theme href="traveltaste.html?state=error">TravelTaste error</a></li>
+    <li><a data-keep-theme href="traveltaste.html?state=empty">TravelTaste empty</a></li>
+    <li><a data-keep-theme href="traveltaste.html?state=resume">TravelTaste resume</a></li>
+  </ul>
 </div>
 <script src="swipe.js"></script>
-<script>SwipeKit.initTheme();</script>
+<script src="art-foodsense.js"></script>
+<script src="art-traveltaste.js"></script>
+<script>
+  document.getElementById('art-fs').innerHTML = FoodArt.art('broccoli', true);
+  document.getElementById('art-tt').innerHTML = TravelArt.scene('huts');
+  SwipeKit.initTheme();
+</script>
 </body>
 </html>

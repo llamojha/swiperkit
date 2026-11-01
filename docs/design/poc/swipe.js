@@ -1,8 +1,9 @@
 /* SwiperKit design PoC: ONE swipe skeleton used by both apps.
-   It knows nothing about food or travel. An app passes cards, two actions,
+   It knows nothing about food or travel. An app passes cards, two actions, a stat row,
    a card renderer, an evaluate() step and a results renderer.
    Copy that can change per theme lives in cfg.texts; the theme layer overrides it
-   through SwipeKit.copyMaps (see haunted-copy.js). Action meaning never changes. */
+   through SwipeKit.copyMaps (see haunted-copy.js). Action meaning never changes.
+   Imagery: no emoji anywhere. Generic UI glyphs below are inline SVG; app art comes from the app. */
 (function (g) {
   'use strict';
   var doc = document, root = doc.documentElement;
@@ -14,6 +15,24 @@
   function tok(name) { return getComputedStyle(doc.body).getPropertyValue(name).trim(); }
   function ms(v) { return parseFloat(v) * (/ms$/.test(v) ? 1 : 1000); }
   function store(key, val) { try { if (val === undefined) return localStorage.getItem(key); if (val === null) localStorage.removeItem(key); else localStorage.setItem(key, val); } catch (e) { return null; } }
+
+  /* ---------- generic UI glyphs (24x24, drawn with currentColor) ---------- */
+  var S = ' fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"';
+  var GLYPH = {
+    back: '<path d="M15 5 L8 12 L15 19"' + S + '/>',
+    check: '<path d="M5 12.5 L10 17.5 L19 7"' + S + '/>',
+    cross: '<path d="M6 6 L18 18 M18 6 L6 18"' + S + '/>',
+    up: '<path d="M12 5 L20 17 H4Z" fill="currentColor"/>',
+    down: '<path d="M12 19 L4 7 H20Z" fill="currentColor"/>',
+    ghost: '<path fill="currentColor" fill-rule="evenodd" d="M12 2.5C7.4 2.5 4.5 6 4.5 10.5V21.5L7.5 19L10 21.5L12 19.5L14 21.5L16.5 19L19.5 21.5V10.5C19.5 6 16.6 2.5 12 2.5ZM9.3 10a1.4 1.4 0 1 0 .01 0ZM14.7 10a1.4 1.4 0 1 0 .01 0Z"/>',
+    loading: '<circle cx="5" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/>',
+    empty: '<rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>',
+    error: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7V13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.4" fill="currentColor"/>',
+    resume: '<path d="M5.2 12a7 7 0 1 0 2.1-5"' + S.replace('2.4', '2') + '/><path d="M4.2 3.8V8.6H9"' + S.replace('2.4', '2') + '/>'
+  };
+  function icon(name, cls) {
+    return '<svg class="sk-i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + GLYPH[name] + '</svg>';
+  }
 
   function updateLinks() {
     var v = root.getAttribute('data-theme') === 'haunted' ? 'haunted' : 'normal';
@@ -31,8 +50,8 @@
       if (v === 'haunted') root.setAttribute('data-theme', 'haunted'); else root.removeAttribute('data-theme');
       store('sk-poc-theme', v);
       doc.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-        b.setAttribute('aria-pressed', v === 'haunted' ? 'true' : 'false');
-        b.textContent = v === 'haunted' ? '🎃 Haunted: on' : '🎃 Haunted: off';
+        b.setAttribute('aria-pressed', v === 'haunted' ? 'true' : 'false'); b.setAttribute('aria-label', 'Haunted theme');
+        b.innerHTML = icon('ghost', 'sk-i--sm') + '<span>Haunted ' + (v === 'haunted' ? 'on' : 'off') + '</span>';
       });
       updateLinks();
       themeListeners.forEach(function (f) { f(v); });
@@ -47,7 +66,7 @@
   function mount(el, cfg) {
     var cards = cfg.cards, n = cards.length;
     var key = 'sk-poc-' + cfg.id;
-    var answers = [], index = 0, phase = 'init', howtoSeen = false;
+    var answers = [], index = 0, phase = 'init';
     var L = cfg.actions.left, R = cfg.actions.right;
 
     /* copy lookup: theme copy map first, then the app default */
@@ -69,7 +88,8 @@
       phase = kind;
       var role = kind === 'error' ? 'alert' : 'status';
       main.innerHTML = (kind === 'loading' ? '<div class="sk-skeleton" aria-hidden="true"></div>' : '') +
-        '<div class="sk-state" role="' + role + '"><span class="sk-emoji" aria-hidden="true">' + c.emoji + '</span><h2 tabindex="-1">' + esc(c.title) + '</h2><p>' + esc(c.body) + '</p>' + (extra || '') + '</div>';
+        '<div class="sk-state" role="' + role + '">' + icon(c.icon, 'sk-i--state sk-st-ic') + icon('ghost', 'sk-i--state sk-st-ghost') +
+        '<h2 tabindex="-1">' + esc(c.title) + '</h2><p>' + esc(c.body) + '</p>' + (extra || '') + '</div>';
       updateLinks(); var h = main.querySelector('h2'); if (kind !== 'loading') h.focus();
     }
 
@@ -88,68 +108,72 @@
       deck();
     }
 
-    function sideButton(side, a) {
-      return '<button type="button" class="sk-btn sk-btn--' + side + '" data-side="' + side + '">' +
-        '<span class="sk-btn-top"><span aria-hidden="true">' + (a.icon || '') + '</span><span>' + esc(a.label) + '</span></span>' +
-        '<span class="sk-btn-sub"><kbd aria-hidden="true">' + (side === 'left' ? '←' : '→') + '</kbd><span data-copy="' + side + '.sub"></span></span></button>';
+    function actionBtn(side, a) {
+      var kb = '<kbd aria-hidden="true">' + (side === 'left' ? '\u2190' : '\u2192') + '</kbd>', lb = '<span>' + esc(a.label) + '</span>';
+      return '<button type="button" class="sk-btn sk-btn--act sk-btn--' + side + '" data-side="' + side + '" aria-label="' + esc(a.label) + '" aria-keyshortcuts="' + (side === 'left' ? 'ArrowLeft' : 'ArrowRight') + '">' +
+        '<span class="sk-btn-top">' + (side === 'left' ? kb + lb : lb + kb) + '</span><span class="sk-btn-sub" aria-hidden="true" data-copy="' + side + '.sub"></span></button>';
     }
 
     function deck() {
       phase = 'deck';
-      howtoSeen = answers.length > 0;
       main.innerHTML =
-        '<div class="sk-meta"><div class="sk-meta-row"><div class="sk-meta-info"><span class="sk-progress-text" data-ptext></span><span class="sk-info" data-info></span></div>' +
-        '<button type="button" class="sk-howto-btn" data-howto-btn aria-expanded="' + (howtoSeen ? 'false' : 'true') + '" aria-controls="sk-howto">How to play</button></div>' +
-        '<div class="sk-bar" role="progressbar" aria-label="Cards finished" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="0"><span class="sk-bar-fill"></span></div>' +
-        (cfg.renderMeter ? '<div class="sk-meter" data-meter></div>' : '') + '</div>' +
-        '<div class="sk-hint" id="sk-howto" data-howto' + (howtoSeen ? ' hidden' : '') + '><p data-copy="tagline"></p><p data-copy="howto"></p></div>' +
+        '<div class="sk-progress" role="progressbar" aria-label="Cards finished" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="0"><i></i></div>' +
+        '<ul class="sk-stats" data-stats aria-label="' + esc(cfg.statsLabel) + '"></ul>' +
+        '<p class="sk-prompt" data-copy="prompt"></p>' +
+        '<p class="sk-hint" data-hint></p>' +
         '<div class="sk-stage" data-stage></div>' +
-        '<div class="sk-feedback" data-feedback hidden></div>' +
-        '<div class="sk-actions">' + sideButton('left', L) + sideButton('right', R) + '</div>';
+        '<div class="sk-feedback" data-feedback></div>' +
+        '<div class="sk-actions">' + actionBtn('left', L) + actionBtn('right', R) + '</div>';
       applyCopy();
       showCard();
     }
 
     function applyCopy() {
       main.querySelectorAll('[data-copy]').forEach(function (e) { var v = T(e.getAttribute('data-copy')); if (v != null) e.innerHTML = v; });
+      setHint();
+    }
+    /* one faint line: the how-to before the first swipe, then a quiet "n / 8" in the same spot */
+    function setHint() {
+      var h = q('[data-hint]'); if (!h) return;
+      if (answers.length === 0) h.innerHTML = T('tagline'); else h.textContent = Math.min(index + 1, n) + ' / ' + n;
     }
 
     function updateMeta(res) {
-      var done = Math.min(answers.length, n);
-      q('[data-ptext]').textContent = 'Card ' + Math.min(index + 1, n) + ' of ' + n;
-      var bar = q('.sk-bar'); bar.setAttribute('aria-valuenow', done); bar.setAttribute('aria-valuetext', done + ' of ' + n + ' cards finished');
-      q('.sk-bar-fill').style.width = (done / n * 100) + '%';
-      q('[data-info]').innerHTML = cfg.renderInfo(answers);
-      var m = q('[data-meter]'); if (m) m.innerHTML = cfg.renderMeter(answers, res || null);
-    }
-
-    function setHowto(open) {
-      var p = q('[data-howto]'), b = q('[data-howto-btn]');
-      p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var done = Math.min(answers.length, n), bar = q('.sk-progress');
+      bar.setAttribute('aria-valuenow', done); bar.setAttribute('aria-valuetext', done + ' of ' + n + ' cards finished');
+      bar.firstChild.style.width = (done / n * 100) + '%';
+      setHint();
+      var st = q('[data-stats]');
+      if (res && cfg.updateStats) cfg.updateStats(st, answers, res); else st.innerHTML = cfg.renderStats(answers, res || null);
     }
 
     function showFeedback(res) {
       var fb = q('[data-feedback]'), kind = res.kind || 'neutral';
-      fb.hidden = false;
-      fb.innerHTML = '<div class="sk-fb-row"><span class="sk-badge sk-badge--' + kind + '">' + esc(res.title) + '</span><span class="sk-fb-text">' + res.text + '</span>' +
+      fb.className = 'sk-feedback sk-fb--' + kind;
+      fb.innerHTML = '<div class="sk-fb-row">' + icon(res.icon || (kind === 'bad' ? 'cross' : 'check'), 'sk-fb-ic') + '<span class="sk-fb-text"><b class="sk-fb-title">' + esc(res.title) + '</b> ' + res.text + '</span>' +
         (res.why ? '<button type="button" class="sk-why" data-why aria-expanded="false" aria-controls="sk-why-p">Why?</button>' : '') + '</div>' +
         (res.why ? '<p class="sk-why-text" id="sk-why-p" hidden>' + res.why + '</p>' : '');
       fb.style.animation = 'none'; void fb.offsetWidth; fb.style.animation = '';
     }
 
     var drag = null;
-    function showCard() {
+    function showCard(keepStats) {
       var c = cards[index], stage = q('[data-stage]');
       var a = doc.createElement('article');
       a.className = 'sk-card is-current'; a.setAttribute('role', 'group'); a.setAttribute('aria-roledescription', 'card');
       a.setAttribute('aria-label', 'Card ' + (index + 1) + ' of ' + n + ': ' + cfg.cardLabel(c));
-      a.innerHTML = cfg.renderCard(c, index, n) +
-        '<span class="sk-tag sk-tag--right" aria-hidden="true">' + esc(R.label) + '</span><span class="sk-tag sk-tag--left" aria-hidden="true">' + esc(L.label) + '</span>';
-      stage.appendChild(a); bindDrag(a); updateMeta(null);
+      a.innerHTML = '<div class="sk-face sk-front">' + cfg.renderCard(c, index, n) +
+        '<span class="sk-tag sk-tag--right" aria-hidden="true">' + esc(R.label) + '</span><span class="sk-tag sk-tag--left" aria-hidden="true">' + esc(L.label) + '</span></div>' +
+        '<div class="sk-face sk-back" aria-hidden="true"><span class="sk-back-mark">' + (cfg.brandMark || '') + '</span>' + icon('ghost', 'sk-back-ghost') + '</div>';
+      stage.appendChild(a); bindDrag(a, c); if (!keepStats) updateMeta(null);
+      /* the next card flips in from its back */
+      if (!reduced()) a.animate([{ transform: 'perspective(900px) rotateY(180deg)' }, { transform: 'perspective(900px) rotateY(0deg)' }], { duration: ms(tok('--sk-motion-flip')), easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
     }
 
     function tags(c) { return { l: c.querySelector('.sk-tag--left'), r: c.querySelector('.sk-tag--right') }; }
-    function bindDrag(c) {
+    function bindDrag(c, card) {
+      var lastDir = null;
+      function preview(dir) { if (dir === lastDir) return; lastDir = dir; if (cfg.preview) cfg.preview(card, dir, q('[data-stats]')); }
       c.addEventListener('pointerdown', function (e) {
         if (phase !== 'deck' || c.classList.contains('is-leaving') || (e.button && e.button > 0)) return;
         drag = { x: e.clientX, y: e.clientY, dx: 0 }; c.setPointerCapture(e.pointerId); c.classList.add('is-dragging');
@@ -159,11 +183,12 @@
         var w = c.offsetWidth, dx = e.clientX - drag.x, dy = (e.clientY - drag.y) * 0.25; drag.dx = dx;
         var rot = reduced() ? 0 : dx / (w / 2) * parseFloat(tok('--sk-tilt-max'));
         c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
-        var p = Math.min(1, Math.abs(dx) / threshold(c)), t = tags(c);
+        var p = Math.min(1, Math.abs(dx) / threshold(c) * 2.5), t = tags(c);
         t.r.style.opacity = dx > 0 ? p : 0; t.l.style.opacity = dx < 0 ? p : 0;
+        preview(dx > 10 ? 'right' : dx < -10 ? 'left' : null);
       });
       function end() {
-        if (!drag) return; var dx = drag.dx; drag = null; c.classList.remove('is-dragging');
+        if (!drag) return; var dx = drag.dx; drag = null; c.classList.remove('is-dragging'); preview(null);
         if (Math.abs(dx) >= threshold(c)) commit(dx > 0 ? 'right' : 'left');
         else springBack(c);
       }
@@ -179,7 +204,7 @@
       var dir = side === 'left' ? -1 : 1, t = tags(c); (dir > 0 ? t.r : t.l).style.opacity = 1;
       if (reduced()) return c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' }).finished;
       var from = c.style.transform && c.style.transform !== 'none' ? c.style.transform : 'translate(0,0) rotate(0deg)', tilt = parseFloat(tok('--sk-tilt-max'));
-      return c.animate([{ transform: from, opacity: 1 }, { transform: 'translate(' + (dir * c.offsetWidth * 1.3) + 'px,-30px) rotate(' + (dir * tilt * 1.6) + 'deg)', opacity: 0 }],
+      return c.animate([{ transform: from, opacity: 1 }, { transform: 'translate(' + (dir * c.offsetWidth * 1.3) + 'px,-20px) rotate(' + (dir * tilt * 1.6) + 'deg)', opacity: 0 }],
         { duration: ms(tok('--sk-motion-fly')), easing: tok('--sk-motion-ease-fly'), fill: 'forwards' }).finished;
     }
 
@@ -191,7 +216,6 @@
       c0.classList.remove('is-current'); c0.classList.add('is-leaving');
       answers.push({ id: c.id, side: side }); save(); index++;
       var res = cfg.evaluate(c, side, answers), done = index >= n;
-      if (!howtoSeen) { howtoSeen = true; setHowto(false); }
       showFeedback(res);
       say(res.announce + (done ? ' That was the last card.' : ' Next: ' + cfg.cardLabel(cards[index]) + '.'));
       var fl = fly(c0, side);
@@ -201,7 +225,7 @@
         main.querySelectorAll('[data-side]').forEach(function (b) { b.disabled = true; });
         fl.then(function () { cleanup(); results(false); }, function () { cleanup(); results(false); });
       } else {
-        showCard(); updateMeta(res);
+        showCard(true); updateMeta(res);
         fl.then(cleanup, cleanup);
       }
     }
@@ -209,7 +233,7 @@
     function results(quiet) {
       phase = 'results';
       main.innerHTML = '<div class="sk-result" tabindex="-1" data-result>' + cfg.renderResults(answers, T) +
-        '<div class="sk-result-actions" style="margin-top:24px"><button type="button" class="sk-btn sk-btn--primary" data-restart>' + esc(cfg.restartLabel) + '</button><a class="sk-btn sk-btn--left" href="index.html" data-keep-theme>All demos</a></div></div>';
+        '<div class="sk-result-actions"><button type="button" class="sk-btn sk-btn--primary" data-restart>' + esc(cfg.restartLabel) + '</button><a class="sk-btn sk-btn--plain" href="index.html" data-keep-theme>All demos</a></div></div>';
       updateLinks();
       if (!quiet) { q('[data-result]').focus({ preventScroll: false }); say(cfg.resultAnnounce ? cfg.resultAnnounce(answers) : 'Results are ready.'); }
     }
@@ -221,7 +245,6 @@
       var b = e.target.closest('button'); if (!b) return;
       if (b.hasAttribute('data-side')) commit(b.getAttribute('data-side'));
       else if (b.hasAttribute('data-why')) { var p = q('#sk-why-p'), open = p.hidden; p.hidden = !open; b.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-      else if (b.hasAttribute('data-howto-btn')) setHowto(q('[data-howto]').hidden);
       else if (b.hasAttribute('data-restart')) restart();
       else if (b.hasAttribute('data-continue')) { deck(); }
       else if (b.hasAttribute('data-retry')) { location.href = location.pathname + (root.getAttribute('data-theme') === 'haunted' ? '?theme=haunted' : ''); }
@@ -238,5 +261,5 @@
     return { commit: commit };
   }
 
-  g.SwipeKit = { mount: mount, initTheme: initTheme, esc: esc, updateLinks: updateLinks, copyMaps: {} };
+  g.SwipeKit = { mount: mount, initTheme: initTheme, esc: esc, icon: icon, updateLinks: updateLinks, copyMaps: {} };
 })(window);

@@ -1,46 +1,40 @@
-/* SwiperKit design tokens (PoC). Neutral defaults only.
-   Each app overrides them in theme-<app>.css; haunted.css overrides colours on top.
-   Component rules in skeleton.css read ONLY these variables. */
+/* SwiperKit design tokens (PoC, round 3). Neutral defaults only.
+   Each app overrides them in theme-<app>.css; haunted.css swaps the colours on top.
+   Component rules in skeleton.css read ONLY these variables.
+   A theme is: 1 background, 1 card, 1 ink, 1 accent, plus good / bad. Everything else is derived. */
 :root {
-  /* colour: every "on-" token is the text colour for the token without it */
-  --sk-color-bg: #fbfaf7;        --sk-color-text: #1c1c1c;
-  --sk-color-muted: #4a4a4a;     /* secondary text on bg */
-  --sk-color-surface: #ffffff;   --sk-color-on-surface: #1c1c1c;
-  --sk-color-accent: #1f4fd1;    --sk-color-on-accent: #ffffff;
-  --sk-color-left: #e7e7e7;      --sk-color-on-left: #1c1c1c;
-  --sk-color-right: #cfe0ff;     --sk-color-on-right: #0b1f55;
-  --sk-color-good: #1b6e3a;      --sk-color-on-good: #ffffff;
-  --sk-color-bad: #a8321b;       --sk-color-on-bad: #ffffff;
-  --sk-color-chip: #ececec;      --sk-color-on-chip: #1c1c1c;
-  --sk-color-border: #1c1c1c;    /* outlines of cards and buttons, 3:1+ on bg */
-  --sk-color-focus: #1d4ed8;     /* focus ring, 3:1+ on bg */
-  --sk-color-track: #d6d6d6;     /* empty part of a bar */
+  /* colour. "on-surface" is the ink on a card; the rest sit on the page background. */
+  --sk-color-bg: #fbfaf7;           --sk-color-text: #1c1c1c;
+  --sk-color-muted: #555555;        /* secondary text on the page */
+  --sk-color-surface: #ffffff;      --sk-color-on-surface: #1c1c1c;
+  --sk-color-surface-muted: #5a5a5a;/* secondary text on a card */
+  --sk-color-accent: #1f4fd1;       --sk-color-on-accent: #ffffff;
+  --sk-color-good: #1b6e3a;         --sk-color-bad: #a8321b;   /* text and icons on page and card */
+  --sk-color-track: #e4e1da;        /* empty part of a gauge or progress line */
+  --sk-color-wash: #f1eee8;         /* flat tint behind an illustration */
+  --sk-color-focus: #1d4ed8;
 
-  /* type */
-  --sk-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --sk-font-display: var(--sk-font-body);
-  --sk-weight-display: 700;
+  /* type: ONE family per app */
+  --sk-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --sk-leading: 1.45;
-  --sk-letter-display: 0;
-  --sk-text-sm: 0.875rem;  --sk-text-base: 1rem;
-  --sk-text-lg: 1.25rem;   --sk-text-xl: 1.625rem;  --sk-text-2xl: 2.125rem;
+  --sk-weight-title: 700;
+  --sk-caps: 0.12em;                /* letter-spacing for small-caps labels */
+  --sk-text-xs: 0.75rem;   --sk-text-sm: 0.875rem;  --sk-text-base: 1rem;
+  --sk-text-lg: 1.25rem;   --sk-text-xl: 1.75rem;   --sk-text-2xl: 2.5rem;  --sk-text-3xl: 4rem;
 
   /* shape and space */
   --sk-space-unit: 4px;
-  --sk-radius-card: 16px;  --sk-radius-button: 12px;
-  --sk-border-width: 2px;
-  --sk-shadow-card: 0 6px 20px rgb(0 0 0 / 0.15);
-  --sk-shadow-button: none;
-  --sk-app-width: 560px;
+  --sk-radius-card: 16px;
+  --sk-shadow-card: 0 18px 28px -18px rgb(0 0 0 / 0.35);   /* the one shadow */
+  --sk-card-ratio: 1.25;            /* card height / width */
+  --sk-card-max: 340px;
+  --sk-app-width: 520px;
 
   /* motion (durations are read by swipe.js) */
-  --sk-motion-fly: 320ms;      --sk-motion-ease-fly: ease-in;
-  --sk-motion-return: 260ms;   --sk-motion-ease-return: ease-out;
-  --sk-motion-feedback: 200ms;
-  --sk-tilt-max: 12deg;
-
-  /* theme effects (used by haunted.css; neutral here) */
-  --sk-glow: 0 0 0 0 transparent;
-  --sk-decor-opacity: 0;
-  --sk-art-filter: none;
+  --sk-motion-fly: 360ms;      --sk-motion-ease-fly: ease-in;
+  --sk-motion-return: 280ms;   --sk-motion-ease-return: ease-out;
+  --sk-motion-flip: 420ms;
+  --sk-motion-pulse: 420ms;
+  --sk-motion-feedback: 240ms;
+  --sk-tilt-max: 10deg;
 }

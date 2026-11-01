@@ -1,55 +1,66 @@
-/* FoodSense: kids and families. Warm, chunky, bouncy, one centred column. */
+/* FoodSense: kids and families. Light, warm, friendly rounded sans, springy motion, centred results.
+   Palette: cream page, white card, warm ink, one terracotta accent, plus green / brick for right / wrong. */
 [data-app="foodsense"] {
-  --sk-color-bg: #fff6e5;        --sk-color-text: #2a1f14;
-  --sk-color-muted: #5e4b3a;
-  --sk-color-surface: #ffffff;   --sk-color-on-surface: #2a1f14;
-  --sk-color-accent: #c2410c;    --sk-color-on-accent: #ffffff;
-  --sk-color-left: #ffc27a;      --sk-color-on-left: #3b1f00;
-  --sk-color-right: #8ee08a;     --sk-color-on-right: #0e3a12;
-  --sk-color-good: #1e7a3c;      --sk-color-on-good: #ffffff;
-  --sk-color-bad: #b3361b;       --sk-color-on-bad: #ffffff;
-  --sk-color-chip: #ffe3a8;      --sk-color-on-chip: #2a1f14;
-  --sk-color-border: #2a1f14;    --sk-color-focus: #1d4ed8;
-  --sk-color-track: #f0dcc0;
+  --sk-color-bg: #F8EFDF;          --sk-color-text: #2B2118;
+  --sk-color-muted: #6A5846;
+  --sk-color-surface: #FFFDF9;     --sk-color-on-surface: #2B2118;
+  --sk-color-surface-muted: #6A5846;
+  --sk-color-accent: #C2410C;      --sk-color-on-accent: #FFFFFF;
+  --sk-color-good: #1E7A3C;        --sk-color-bad: #B3361B;
+  --sk-color-track: #E8D8BE;       --sk-color-wash: #F6E8D2;
+  --sk-color-focus: #1D4ED8;
 
-  --sk-font-body: ui-rounded, "Nunito", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --sk-font-display: ui-rounded, "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
-  --sk-weight-display: 800;
+  --sk-font: ui-rounded, "SF Pro Rounded", "Nunito", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
   --sk-leading: 1.5;
-  --sk-text-sm: 0.9375rem;  --sk-text-base: 1.0625rem;
-  --sk-text-lg: 1.375rem; --sk-text-xl: 1.875rem; --sk-text-2xl: 2.5rem;
+  --sk-weight-title: 800;
+  --sk-caps: 0.1em;
+  --sk-text-xs: 0.8125rem; --sk-text-sm: 0.9375rem; --sk-text-base: 1.0625rem;
+  --sk-text-lg: 1.375rem;  --sk-text-xl: 1.875rem;  --sk-text-2xl: 2.5rem; --sk-text-3xl: 4.5rem;
 
-  --sk-space-unit: 5px;
-  --sk-radius-card: 32px;  --sk-radius-button: 999px;
-  --sk-border-width: 3px;
-  --sk-shadow-card: 6px 6px 0 var(--sk-color-border);
-  --sk-shadow-button: 0 4px 0 var(--sk-color-border);
+  --sk-radius-card: 28px;
+  --sk-shadow-card: 0 20px 28px -18px rgb(80 50 20 / 0.38);
+  --sk-card-ratio: 1.2;
   --sk-app-width: 480px;
+  --sk-stats-gap: 28px;
 
-  --sk-motion-fly: 480ms;      --sk-motion-ease-fly: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --sk-motion-return: 420ms;   --sk-motion-ease-return: cubic-bezier(0.34, 1.9, 0.5, 1);
-  --sk-motion-feedback: 320ms;
-  --sk-tilt-max: 18deg;
+  --sk-motion-fly: 400ms;      --sk-motion-ease-fly: cubic-bezier(0.5, 0, 0.9, 0.5);
+  --sk-motion-return: 460ms;   --sk-motion-ease-return: cubic-bezier(0.34, 1.8, 0.5, 1);
+  --sk-motion-flip: 420ms;     --sk-motion-pulse: 480ms;
+  --sk-tilt-max: 12deg;
 }
-body[data-app="foodsense"] {
-  background-image: radial-gradient(color-mix(in srgb, var(--sk-color-border) 14%, transparent) 2px, transparent 2.5px);
-  background-size: 22px 22px;
-}
-/* card: centred emoji tile, big name, fact chips. Sizes follow the card height (cqh) so it fits any screen. */
-.fs-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3cqh; height: 100%; padding: 3cqh calc(var(--sk-space-unit) * 4); text-align: center; }
-.fs-tile { display: grid; place-items: center; width: clamp(64px, 34cqh, 150px); aspect-ratio: 1; border-radius: 50%; background: var(--sk-color-chip); border: var(--sk-border-width) solid var(--sk-color-border); font-size: clamp(32px, 17cqh, 80px); line-height: 1; }
-.fs-name { margin: 0; font-family: var(--sk-font-display); font-weight: var(--sk-weight-display); font-size: clamp(1.5rem, 9cqh, 2.5rem); line-height: 1.1; }
-.fs-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--sk-space-unit) * 2); margin: 0; padding: 0; list-style: none; }
-.fs-facts li { padding: 4px 14px; border-radius: 999px; background: var(--sk-color-chip); color: var(--sk-color-on-chip); font-weight: 700; font-size: var(--sk-text-sm); }
-/* result: one centred column, ring + stickers + review cards */
-.fs-result { display: grid; gap: calc(var(--sk-space-unit) * 5); justify-items: center; text-align: center; }
-.fs-ring { --pct: 0; display: grid; place-items: center; width: 180px; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(var(--sk-color-good) calc(var(--pct) * 1%), var(--sk-color-track) 0); border: var(--sk-border-width) solid var(--sk-color-border); }
-.fs-ring-in { display: grid; place-items: center; width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--sk-color-surface); color: var(--sk-color-on-surface); font-family: var(--sk-font-display); font-weight: 800; font-size: var(--sk-text-2xl); line-height: 1; text-align: center; }
-.fs-ring-in small { display: block; font-size: var(--sk-text-sm); font-weight: 700; }
-.fs-stickers { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.fs-stickers li { padding: 6px 14px; border-radius: 999px; background: var(--sk-color-good); color: var(--sk-color-on-good); font-weight: 800; }
-.fs-review { display: grid; gap: 12px; width: 100%; margin: 0; padding: 0; list-style: none; text-align: left; }
-.fs-review li { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 14px; border: var(--sk-border-width) solid var(--sk-color-border); border-radius: 24px; background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: 4px 4px 0 var(--sk-color-border); }
-.fs-review .fs-em { grid-row: span 2; font-size: 2.2rem; }
-.fs-review strong { font-family: var(--sk-font-display); }
-.fs-review p { margin: 0; }
+/* what each food looks like (colour roles of the flat illustration) */
+.ill--broccoli { --c1: #2F8F4E; --c2: #9ACB5F; --c3: #5FB36F; }
+.ill--fizzy    { --c1: #D8432C; --c2: #3A2F2A; --c3: #FBE3C4; }
+.ill--apple    { --c1: #D83A32; --c2: #3F9A4A; --c3: #7A4A2A; }
+.ill--fries    { --c1: #D8432C; --c2: #F2B632; --c3: #FFF1D6; }
+.ill--lentils  { --c1: #B4531F; --c2: #E0A33A; --c3: #7A3E14; }
+.ill--donut    { --c1: #EE8DAA; --c2: #D9A066; --c3: #FFF3D1; }
+.ill--yogurt   { --c1: #4F86C6; --c2: #5AAE6B; --c3: #F6F1E6; }
+.ill--spread   { --c1: #5B3424; --c2: #C2410C; --c3: #F4E4C8; }
+
+/* stat row: three plain icons with a number */
+.fs-stat { color: var(--sk-color-text); }
+.fs-stat .sk-ico { width: 24px; height: 24px; color: var(--sk-color-accent); }
+.fs-stat b { font-size: var(--sk-text-lg); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* card: round illustration on a soft wash, big name, one muted line */
+.fs-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 3cqh; height: 100%; padding: 9cqh 6cqw 7cqh; text-align: center; }
+.fs-art { min-height: 0; display: grid; place-items: center; }
+.fs-art svg { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
+.fs-name { margin: 0; font-size: clamp(1.5rem, 7cqh, 2.25rem); font-weight: 800; line-height: 1.1; }
+.fs-facts { margin: 4px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
+
+/* result: one centred column. Big score, one line, a clean list */
+.fs-result { display: grid; justify-items: center; gap: 8px; padding-top: 16px; text-align: center; }
+.fs-eyebrow { margin: 0; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+.fs-score { margin: 0; font-size: var(--sk-text-3xl); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--sk-color-accent); font-variant-numeric: tabular-nums; }
+.fs-score span { color: var(--sk-color-muted); font-size: 0.5em; font-weight: 700; }
+.fs-msg { margin: 4px 0 0; font-size: var(--sk-text-lg); font-weight: 800; }
+.fs-line { margin: 0; max-width: 34ch; color: var(--sk-color-muted); }
+.fs-review-h { align-self: start; margin: 28px 0 0; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+.fs-review { width: 100%; margin: 8px 0 0; padding: 0; list-style: none; text-align: left; }
+.fs-review li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--sk-color-track); }
+.fs-review li:first-child { border-top: 0; }
+.fs-review .ill { grid-row: span 2; width: 44px; height: 44px; }
+.fs-review strong { font-weight: 800; }
+.fs-review p { margin: 2px 0 0; color: var(--sk-color-muted); font-size: var(--sk-text-sm); line-height: 1.35; }

@@ -1,167 +1,218 @@
 # SwiperKit design direction
 
-Status: proof of concept by the Designer. A clickable prototype lives in [`poc/`](poc/README.md). Screens and states are in [`flows.md`](flows.md).
+Status: proof of concept by the Designer, round 3 (visual redesign). A clickable prototype lives in [`poc/`](poc/README.md). Screens and states are in [`flows.md`](flows.md).
 
-**Thesis.** One swipe skeleton (the card stack, drag, tilt, buttons, keys, live announcements, progress, states) with every visual decision read from tokens. FoodSense and TravelTaste differ in six things at once: audience, palette, type, card shape, motion and result layout. In the PoC the whole interaction is one file, `poc/swipe.js`. The apps add only data, default copy and a few render functions.
+**Thesis.** One swipe skeleton (stat row, prompt, card stack, drag, tilt, choice label, quiet buttons, keys, live announcements, progress, states) with every visual decision read from tokens. The look is slick and minimal, in the spirit of card-swiping kingdom games: one card in the centre, a few icons along the top, flat art, a small palette, a lot of calm space. This is the feel only. The art, icons, type and layout here are original.
 
-| | FoodSense | TravelTaste |
+The shared grammar is the skeleton story. FoodSense and TravelTaste differ in palette, typeface, illustration subject, card proportion, motion and result layout. They read as two products and are one `swipe.js` (no domain logic) plus data.
+
+## Visual language
+
+- **No emojis anywhere.** UI, cards, copy, docs and screenshots use none. Every picture is original inline SVG built from basic shapes: flat, geometric, three colour roles plus a background. Stat icons are small flat silhouettes. Each app has a small wordmark mark in SVG. Keys are drawn as small outlined key caps with arrow characters.
+- **Flat.** No gradients, textures, dot patterns, glows or heavy borders. The only shadow is one soft shadow under the card. Hairlines are 1px.
+- **Small palette per theme.** Background, card, ink, one accent, plus a "right" and a "wrong" colour. Secondary text and a track tone are derived.
+- **One type family per app.** Hierarchy comes from size, weight, tracking and small-caps style labels (uppercase, letter-spaced), not from a second font.
+- **Few words.** The prompt is one short line. The how-to is one faint line before the first swipe, then it becomes "n / 8". There is no boxed instruction panel.
+
+### Layout grammar (both apps)
+
+```
+ < Demos        [mark] AppName        [ghost] Haunted off      nav row
+ ───────────────────────────────────────────────────          2px progress line
+              stat row (icons, no boxes)
+                    short prompt
+             one faint line, then "3 / 8"
+          ┌─────────────────────────────┐
+          │ [CHOICE LABEL, top corner]  │  card, centred, generous space
+          │       flat illustration     │
+          │   caption under the picture │
+          └─────────────────────────────┘
+             one quiet feedback line [Why?]
+   <- Left choice                      Right choice ->     text buttons with key hints
+        muted sublabel                    muted sublabel
+```
+
+- **Choice label.** While dragging, a small pill with the action name appears ON the card in the top corner on the side you tilt toward (right drag, top right). It fades in with distance.
+- **Stat row.** FoodSense: score, streak, cards left as three icons with numbers. It never previews the answer. TravelTaste: six trait gauges (below).
+- **Buttons.** Quiet text buttons, left and right, each with a key cap, the action label and one muted line. They stay visible at all times and are at least 44px tall.
+- **Feedback.** One line in a reserved slot between card and buttons, so nothing jumps. "Why?" opens a short explanation over the lower card edge. It never blocks the next card.
+
+### TravelTaste trait gauges and preview
+
+Six flat silhouettes (Adventure peak, Culture temple, Food bowl, Nature leaf, Nightlife moon, Relaxation sun on a horizon). Each fills from the bottom like a gauge: empty (track colour) means 0, full accent means 100%, half means 50% (neutral). A trait no card has touched yet stays empty and its label says "not seen yet". The exact percentage shows on hover and focus (a small tip) and is always in a screen-reader-only label ("Nature: 79 percent. 50 percent is neutral.").
+
+While a card is dragged, a small dot appears above each trait the card will move. Dot size follows the card's weight for that trait (6, 8 or 10px for weight 1, 2, 3). On release the affected icons fill or drain and pulse once. Trait maths is unchanged (engine formula, ADR 0002): every trait starts at 50%, Love it adds `+1 × w` to the profile, Not for me adds `-0.5 × w`, `score = clamp01(0.5 + 0.5 × profile / exposure)`, place match is `sum(w × score) / sum(w)`.
+
+### Motion
+
+| Moment | What happens | Token |
 |---|---|---|
-| Audience | Kids and families learning everyday food choices | Adults discovering how they like to travel |
-| Mode | Classification: right or wrong, explained | Preference: no right answer, traits add up |
-| Mood | Playful, warm, loud, safe | Calm, editorial, a little wistful |
-| Page | Cream paper with a dot pattern, light | Deep ocean blue, dark |
-| Card shape | Portrait sticker: 32px radius, 3px ink outline, hard offset shadow, round emoji tile centred | Postcard: 4px radius, 1px gold hairline, soft deep shadow, art panel on top with an SVG stamp and postmark showing the place's region, caption below |
-| Type | Rounded sans (`ui-rounded`, Arial Rounded), 800 weight, base 17px | Serif display (Iowan/Palatino/Georgia) with a clean sans body, base 15px, small caps labels with letter-spacing |
-| Buttons | Fat pills, 3px outline, pressed-key shadow | Flat rectangles, 1px gold outline |
-| Motion | Springy. Overshoot ease, 480ms fly, 18° tilt, bouncy snap-back | Glide. No overshoot, 520ms fly, 6° tilt, slow bar fills |
-| Feedback | Never blocks. A short "Correct!/Not quite" banner with a **Why?** control that opens the one-line explanation; the next card is already live | Never blocks. A one-line "Your Adventure bar went up" note and a live trait meter |
-| Result layout | Centred single column: score ring, "know well" stickers, "Review these" cards | Left-aligned editorial: big serif traveller type, traits and places in two columns, then a share card |
+| Drag | The card pivots from its bottom edge (`transform-origin: 50% 100%`) and tilts with the pointer. The choice label fades in. | `--sk-tilt-max` |
+| Release past the threshold | The card flies off and keeps tilting. | `--sk-motion-fly`, `--sk-motion-ease-fly` |
+| Release before it | The card springs back. | `--sk-motion-return`, `--sk-motion-ease-return` |
+| Next card | The next card flips in from its back (a Y rotation, backface hidden). The back shows the app mark, or the ghost in Haunted. | `--sk-motion-flip` |
+| Stat change | The affected icons scale up and settle once. TravelTaste gauges also fill or drain. | `--sk-motion-pulse`, `--sk-motion-feedback` |
+
+FoodSense is springy (overshoot on snap-back, 12° tilt, bigger pulse). TravelTaste glides (no overshoot, 6° tilt, slower fills). **Under `prefers-reduced-motion`** there is no tilt, flip, pulse, spring or fill transition. The card fades out instantly and the next card simply appears. Animations never wait on network or storage.
 
 ## FoodSense
 
-- **Palette.** Cream `#FFF6E5` page, ink `#2A1F14`, orange `#C2410C` for primary actions, warm orange `#FFC27A` for Sometimes food, fresh green `#8EE08A` for Everyday food, deeper green `#1E7A3C` / brick `#B3361B` for correct / not quite. Colour is never the only signal: badges carry ✔ / ✖ and words.
-- **Words.** One pair everywhere (buttons, intro, keys, banner, results): **Everyday food** and **Sometimes food**. No Healthy/Occasional.
-- **Voice.** Short, friendly, concrete. "Oops, the cards got scrambled." Numbers explain themselves: "3 right · 2 in a row", and How to play says what score and streak mean.
-- **Why this look.** Kids read shapes first: big round emoji, big word, two big buttons the colour of the labels. The hard shadows and thick outlines read as stickers.
-- **Result.** The ring shows the score as a share of the circle. "You know these well" lists topics where every card was right. "Review these" shows only the misses, each with the one-line reason.
+| | |
+|---|---|
+| Audience and mode | Kids and families. Classification with right and wrong answers, explained. |
+| Palette | Cream page, off-white card, warm ink, one terracotta accent, green and brick for right and wrong. |
+| Type | Friendly rounded sans (`ui-rounded`, Nunito, Arial Rounded), weight 800 for titles. |
+| Card | Portrait 5:6, 28px radius. A round pale wash holds the food, the name is large, one muted line of facts sits below. |
+| Illustration subject | One food per card (broccoli, fizzy drink, apple, chips, lentil soup, donut, yogurt, chocolate spread), built from circles, rounded rectangles and a few paths. |
+| Words | One pair everywhere: **Everyday food** (right) and **Sometimes food** (left). |
+| Feedback | "Correct" or "Not quite", the right group named, and **Why?**. Colour is never the only signal: an icon (check or cross) and words come with it. |
+| Result | Centred. A big score ("6 / 8"), one short line, then **Review these**: a clean list of the missed foods, each with its own small illustration and the one-line reason. |
 
 ## TravelTaste
 
-- **Palette.** Night blue `#0F2230`, warm paper `#F6F0E4` for cards, sand text `#F3EEE2`, gold `#E9B44C` for accents and outlines, coral `#F2836B` for Love it, slate `#2C4455` for Not for me.
-- **Voice.** Calm, adult, no scoring words. "Nothing added. We will look for what you do like."
-- **Why this look.** Travel content is aspirational. A postcard with a stamp and serif title frames each place as something to desire, and the dark page lets art panels glow.
-- **Trait meter (engine formula, ADR 0002).** Every trait starts at 50%, which is neutral. Love it adds `+1 × w` to `profile[t]` for each trait the card carries, Not for me adds `-0.5 × w`. `exposure[t]` is the sum of the card weights for `t` over answered cards, and `score[t] = clamp01(0.5 + 0.5 × profile[t] / exposure[t])`. A trait no answered card carried shows "not seen yet". Loving every card with a trait gives 100%; passing every one gives 25%. Sample run (love 5 of 8): Nature 89, Adventure 88, Culture 79, Relaxation 72, Food 63, Nightlife 25.
-- **Result.** The traveller type is the headline (named after the strongest trait; "The Open Mind" if nothing rose above neutral). Traits are sorted, each with a plain sentence. Places show "% match" = `sum(w × score) / sum(w)` over the place's trait weights, with one sentence saying so. The share card is a preview only (no image export): 4:5, type, top three traits, one recommendation, small brand line.
+| | |
+|---|---|
+| Audience and mode | Adults. Preference: no right answer, traits add up. |
+| Palette | Deep slate page, a slightly lighter card, warm paper ink, one muted gold accent, sage and clay for right and wrong. |
+| Type | One serif family (Iowan Old Style, Palatino, Georgia). Small-caps style labels for kickers and section titles. |
+| Card | Portrait 10:13, 6px radius. A full-width flat scene on top, kicker, serif title and an optional line below. |
+| Illustration subject | One travel scene per card (mountain huts, night market, beach villa, museum, camper van, rooftop city, thermal pools, cooking class). Scenes use a sky or background colour plus three shape colours. |
+| Feedback | One line: "Loved it. Your Nature and Adventure went up." with a small up or down triangle. The gauges carry the detail. |
+| Result | Left-aligned and editorial. The traveller type as a large title, a 3×2 grid of trait gauges with percentages, three places with match percentages, then a flat 4:5 share poster (one scene, type, top three traits, one place, wordmark). The poster is a preview only. |
 
 ## Haunted theme layer
 
-A third token set (`poc/haunted.css`) that sits on top of either app. It changes **colour, glow and decoration only**, so each app keeps its own type, card shape, motion and layout. No component changed.
+`poc/haunted.css` is a palette swap that works on either app and needs no component change. It sets the same tokens and remaps the illustration colour roles, so every picture turns into purples plus the one orange accent. There is **one quiet motif**: a small ghost silhouette. It appears on the back of each card (visible during the flip), on the loading, empty, error and resume screens, and inside the theme switch. No mist, cobwebs, flicker or glow. Type, card shape and motion stay with each app.
 
-- Palette: night purple `#140B22`, ghost white `#F5ECFF`, pumpkin `#FF8A1F`, witch purple `#6B33A3`, slime green `#7CFFB2`.
-- Orange glow on cards and buttons (`--sk-glow`, `--sk-shadow-card`). Postcard art is desaturated and purple-shifted through `--sk-art-filter`.
-- Decoration through pseudo-elements only (hidden from screen readers): drifting mist, a 👻 after the title, a slow candle flicker on the current card, and on screens 900px or wider a cobweb in the empty gutter. Mist and web sit behind the page (`z-index: -1`) and the web never shows on phones, so a decoration cannot cover text or a control.
-- `prefers-reduced-motion` stops the mist and flicker.
-- Switch it with the 🎃 button or `?theme=haunted`. Choice is remembered in `localStorage`.
-- **Light copy swaps.** `poc/haunted-copy.js` is a copy map keyed by app: subtitle, button sublabels, results headline ("Spooky snacks, sorted!", "Phantom traveller"), a section title. The skeleton looks each key up in the theme map first, then the app default. Action labels and what actions do never change. In the real build this is theme config next to the colour tokens.
+- Switch it with the Haunted button or `?theme=haunted`. The choice is remembered in `localStorage`.
+- **Copy map.** `poc/haunted-copy.js` swaps a few wording keys per app: the prompt, the faint line, the button sublabels ("a crypt treat", "monster fuel", "let it haunt someone else", "sign me up"), the results headlines ("Spooky snacks, sorted!", "Phantom traveller") and a section title. Action labels and what actions do never change. In the real build this is theme config next to the colour tokens.
 
 ## Above the fold (phones)
 
-At 390x844 the card and both answer buttons fit without scrolling, in both apps. The header is one row (back link, app title, Haunted switch). Under it one meta row holds "Card x of 8", one info line (FoodSense: score and streak; TravelTaste: "50% is neutral") and a **How to play** toggle, with a thin progress bar. The how-to text shows before the first answer and then collapses; the toggle reopens it. The card is a flex item that takes the height left over, and card contents scale with the card height (container query units). At 320x568 the page may scroll, nothing overflows sideways, and the buttons stay reachable. The keys are printed on the buttons and in How to play.
+At 390×844 the stat row, prompt, card and both buttons fit without scrolling in both apps and both themes (verified in headless Chrome: lowest button edge at 836px, no horizontal scroll). The stage takes the height that is left, the card is sized inside it and the card content scales with the card height (container query units). At 320×568 it still fits (lowest button edge at 560px). Below 360px wide the nav drops the words "Demos" and "Haunted" and keeps the icons (they keep accessible names).
 
 ## Contrast (WCAG AA)
 
-Every text pair was computed with the WCAG 2.x relative-luminance formula. Text needs 4.5:1, outlines and focus rings (UI) need 3:1. The focus ring is drawn outside the element with a 3px offset, so it always sits on the page background (a card is only focused by script, never by Tab, in TravelTaste; in FoodSense it sits on the page too). The art gradients in TravelTaste cards carry no text. Bars: the fill is accent colour on a track; the value is always printed as text next to it, so the bar itself is decorative.
+All ratios use the WCAG 2.x relative-luminance formula, computed with a script from the exact token values. Text needs 4.5:1. Icons, gauges, the focus ring and other UI need 3:1. The soft wash behind a FoodSense illustration and the thin progress line are decoration, so they have no ratio requirement (progress is also printed as "n / 8" and exposed as a progress bar).
 
 **FoodSense**
 
-| Pair | Foreground / background | Ratio | Needs | Result |
+| Pair | Colours | Ratio | Needs | Result |
 |---|---|---|---|---|
-| Body text | #2A1F14 on #FFF6E5 | 15.0:1 | 4.5 | pass |
-| Secondary text | #5E4B3A on #FFF6E5 | 7.7:1 | 4.5 | pass |
-| Card text | #2A1F14 on #FFFFFF | 16.1:1 | 4.5 | pass |
-| Button/accent label | #FFFFFF on #C2410C | 5.2:1 | 4.5 | pass |
-| “Sometimes food / Not for me” label | #3B1F00 on #FFC27A | 9.6:1 | 4.5 | pass |
-| “Everyday food / Love it” label | #0E3A12 on #8EE08A | 8.1:1 | 4.5 | pass |
-| Correct badge | #FFFFFF on #1E7A3C | 5.4:1 | 4.5 | pass |
-| Incorrect badge | #FFFFFF on #B3361B | 6.1:1 | 4.5 | pass |
-| Chip / hint text | #2A1F14 on #FFE3A8 | 12.9:1 | 4.5 | pass |
-| Card & button outline on page (UI) | #2A1F14 on #FFF6E5 | 15.0:1 | 3 | pass |
-| Focus ring on page (UI) | #1D4ED8 on #FFF6E5 | 6.2:1 | 3 | pass |
-| Focus ring on card (UI) | #1D4ED8 on #FFFFFF | 6.7:1 | 3 | pass |
+| Text on page | #2B2118 on #F8EFDF | 13.8:1 | 4.5 | pass |
+| Secondary text on page | #6A5846 on #F8EFDF | 5.9:1 | 4.5 | pass |
+| Text on card | #2B2118 on #FFFDF9 | 15.5:1 | 4.5 | pass |
+| Secondary text on card | #6A5846 on #FFFDF9 | 6.7:1 | 4.5 | pass |
+| Primary button label | #FFFFFF on #C2410C | 5.2:1 | 4.5 | pass |
+| Choice label on card (card colour on ink) | #FFFDF9 on #2B2118 | 15.5:1 | 4.5 | pass |
+| Correct text and icon on page | #1E7A3C on #F8EFDF | 4.7:1 | 4.5 | pass |
+| Correct on card | #1E7A3C on #FFFDF9 | 5.3:1 | 4.5 | pass |
+| Not quite text and icon on page | #B3361B on #F8EFDF | 5.3:1 | 4.5 | pass |
+| Not quite on card | #B3361B on #FFFDF9 | 6.0:1 | 4.5 | pass |
+| Accent icons on page (UI) | #C2410C on #F8EFDF | 4.5:1 | 3 | pass |
+| Focus ring on page (UI) | #1D4ED8 on #F8EFDF | 5.9:1 | 3 | pass |
+| Focus ring on card (UI) | #1D4ED8 on #FFFDF9 | 6.6:1 | 3 | pass |
 
 **TravelTaste**
 
-| Pair | Foreground / background | Ratio | Needs | Result |
+| Pair | Colours | Ratio | Needs | Result |
 |---|---|---|---|---|
-| Body text | #F3EEE2 on #0F2230 | 14.0:1 | 4.5 | pass |
-| Secondary text | #B9C4CC on #0F2230 | 9.2:1 | 4.5 | pass |
-| Card text | #1B2A33 on #F6F0E4 | 13.0:1 | 4.5 | pass |
-| Button/accent label | #1B1405 on #E9B44C | 9.7:1 | 4.5 | pass |
-| “Sometimes food / Not for me” label | #F3EEE2 on #2C4455 | 8.8:1 | 4.5 | pass |
-| “Everyday food / Love it” label | #2A0F08 on #F2836B | 7.0:1 | 4.5 | pass |
-| Correct badge | #06240F on #7FD6A4 | 9.5:1 | 4.5 | pass |
-| Incorrect badge | #2A0F08 on #F2836B | 7.0:1 | 4.5 | pass |
-| Chip / hint text | #1B2A33 on #E3D9C3 | 10.5:1 | 4.5 | pass |
-| Card & button outline on page (UI) | #E9B44C on #0F2230 | 8.6:1 | 3 | pass |
-| Focus ring on page (UI) | #7CC4FF on #0F2230 | 8.7:1 | 3 | pass |
+| Text on page | #ECE6D8 on #141B22 | 14.0:1 | 4.5 | pass |
+| Secondary text on page | #A9B3BB on #141B22 | 8.1:1 | 4.5 | pass |
+| Text on card | #ECE6D8 on #232F3A | 11.0:1 | 4.5 | pass |
+| Secondary text on card | #A9B3BB on #232F3A | 6.4:1 | 4.5 | pass |
+| Primary button label | #1A1405 on #D9A94A | 8.5:1 | 4.5 | pass |
+| Choice label on card (card colour on ink) | #232F3A on #ECE6D8 | 11.0:1 | 4.5 | pass |
+| Correct text and icon on page | #7FC8A0 on #141B22 | 8.8:1 | 4.5 | pass |
+| Correct on card | #7FC8A0 on #232F3A | 6.9:1 | 4.5 | pass |
+| Not quite text and icon on page | #E8917B on #141B22 | 7.2:1 | 4.5 | pass |
+| Not quite on card | #E8917B on #232F3A | 5.7:1 | 4.5 | pass |
+| Gauge fill on page (UI) | #D9A94A on #141B22 | 8.0:1 | 3 | pass |
+| Empty gauge on page (UI) | #5F6E7B on #141B22 | 3.3:1 | 3 | pass |
+| Focus ring on page (UI) | #8EC5FF on #141B22 | 9.6:1 | 3 | pass |
+| Focus ring on card (UI) | #8EC5FF on #232F3A | 7.5:1 | 3 | pass |
 
 **Haunted**
 
-| Pair | Foreground / background | Ratio | Needs | Result |
+| Pair | Colours | Ratio | Needs | Result |
 |---|---|---|---|---|
-| Body text | #F5ECFF on #140B22 | 16.6:1 | 4.5 | pass |
-| Secondary text | #C9B8E0 on #140B22 | 10.4:1 | 4.5 | pass |
-| Card text | #F5ECFF on #231338 | 15.0:1 | 4.5 | pass |
-| Button/accent label | #1A0B00 on #FF8A1F | 8.2:1 | 4.5 | pass |
-| “Sometimes food / Not for me” label | #FFFFFF on #6B33A3 | 8.0:1 | 4.5 | pass |
-| “Everyday food / Love it” label | #1A0B00 on #FF8A1F | 8.2:1 | 4.5 | pass |
-| Correct badge | #06240F on #7CFFB2 | 13.3:1 | 4.5 | pass |
-| Incorrect badge | #2B0000 on #FF7B7B | 7.6:1 | 4.5 | pass |
-| Chip / hint text | #F5ECFF on #3A2459 | 11.6:1 | 4.5 | pass |
-| Card & button outline on page (UI) | #FF8A1F on #140B22 | 8.1:1 | 3 | pass |
-| Focus ring on page (UI) | #7CFFB2 on #140B22 | 15.3:1 | 3 | pass |
-| Focus ring on card (UI) | #7CFFB2 on #231338 | 13.8:1 | 3 | pass |
+| Text on page | #EDE7F6 on #110E18 | 15.8:1 | 4.5 | pass |
+| Secondary text on page | #B5AACB on #110E18 | 8.7:1 | 4.5 | pass |
+| Text on card | #EDE7F6 on #1C1727 | 14.5:1 | 4.5 | pass |
+| Secondary text on card | #B5AACB on #1C1727 | 8.0:1 | 4.5 | pass |
+| Primary button label | #1A0B00 on #FF8A3D | 8.2:1 | 4.5 | pass |
+| Choice label on card (card colour on ink) | #1C1727 on #EDE7F6 | 14.5:1 | 4.5 | pass |
+| Correct text and icon on page | #7EE0A8 on #110E18 | 11.9:1 | 4.5 | pass |
+| Correct on card | #7EE0A8 on #1C1727 | 10.9:1 | 4.5 | pass |
+| Not quite text and icon on page | #FF9393 on #110E18 | 9.0:1 | 4.5 | pass |
+| Not quite on card | #FF9393 on #1C1727 | 8.2:1 | 4.5 | pass |
+| Accent icons and gauge fill on page (UI) | #FF8A3D on #110E18 | 8.1:1 | 3 | pass |
+| Empty gauge on page (UI) | #6F6390 on #110E18 | 3.5:1 | 3 | pass |
+| Focus ring on page (UI) | #9FD0FF on #110E18 | 11.8:1 | 3 | pass |
+| Focus ring on card (UI) | #9FD0FF on #1C1727 | 10.8:1 | 3 | pass |
 
-## Type scale
+The stat tip (hover and focus) is page ink on a page-coloured label, the same pair as "Text on page". Illustration colours carry no text. Meaning never relies on colour alone: choice labels are words, feedback has an icon and words, gauges have a percentage in text.
 
-Sizes are tokens; each app sets its own.
+## Type
+
+One family per app, so hierarchy is size, weight and tracking.
 
 | Token | FoodSense | TravelTaste | Use |
 |---|---|---|---|
-| `--sk-text-sm` | 0.9375rem (15px) | 0.8125rem (13px) | Notes, meter labels, key hints |
-| `--sk-text-base` | 1.0625rem (17px) | 0.9375rem (15px) | Body, card lines |
-| `--sk-text-lg` | 1.375rem | 1.125rem | Tags, section titles |
-| `--sk-text-xl` | 1.875rem | 1.75rem | App title, card title |
-| `--sk-text-2xl` | 2.5rem | 2.5rem | Food name, traveller type, score |
+| `--sk-font` | rounded sans stack | serif stack | Everything |
+| `--sk-weight-title` | 800 | 600 | Titles, prompt, button labels |
+| `--sk-caps` | 0.1em | 0.18em | Letter-spacing for small-caps labels |
+| `--sk-text-xs` | 0.8125rem | 0.75rem | Hint, sublabels, choice label |
+| `--sk-text-sm` | 0.9375rem | 0.8125rem | Feedback line, notes |
+| `--sk-text-base` | 1.0625rem | 0.9375rem | Body, button labels |
+| `--sk-text-lg` | 1.375rem | 1.125rem | Prompt, stat numbers |
+| `--sk-text-xl` | 1.875rem | 1.75rem | Index titles |
+| `--sk-text-2xl` / `-3xl` | 2.5 / 4.5rem | 2.75 / 3.5rem | Traveller type, score |
 
-Minimum text is 13px and only for secondary notes on high-contrast pairs. Touch targets are at least 44×44px (buttons are 64px tall).
+Minimum text is 12px (the small-caps labels and the hint line) on pairs with at least 5.9:1. Touch targets are at least 44×44px.
 
 ## Shared token list for `@swiperkit/ui`
 
-All names are CSS custom properties. Components read only these. The Designer owns the values; `*-app/theme.ts` should export the same names. Values below: FoodSense / TravelTaste. Haunted overrides colour, glow and art filter for either app.
+All names are CSS custom properties. Components read only these. The Designer owns the values; `*-app/theme.ts` should export the same names. A theme is one background, one card, one ink, one accent, plus good and bad.
 
 | Token | FoodSense | TravelTaste | Haunted |
 |---|---|---|---|
-| `--sk-color-bg` | `#FFF6E5` | `#0F2230` | `#140B22` |
-| `--sk-color-text` | `#2A1F14` | `#F3EEE2` | `#F5ECFF` |
-| `--sk-color-muted` | `#5E4B3A` | `#B9C4CC` | `#C9B8E0` |
-| `--sk-color-surface` | `#FFFFFF` | `#F6F0E4` | `#231338` |
-| `--sk-color-on-surface` | `#2A1F14` | `#1B2A33` | `#F5ECFF` |
-| `--sk-color-accent` | `#C2410C` | `#E9B44C` | `#FF8A1F` |
-| `--sk-color-on-accent` | `#FFFFFF` | `#1B1405` | `#1A0B00` |
-| `--sk-color-left` | `#FFC27A` | `#2C4455` | `#6B33A3` |
-| `--sk-color-on-left` | `#3B1F00` | `#F3EEE2` | `#FFFFFF` |
-| `--sk-color-right` | `#8EE08A` | `#F2836B` | `#FF8A1F` |
-| `--sk-color-on-right` | `#0E3A12` | `#2A0F08` | `#1A0B00` |
-| `--sk-color-good` / `-on-good` | `#1E7A3C` / `#FFFFFF` | `#7FD6A4` / `#06240F` | `#7CFFB2` / `#06240F` |
-| `--sk-color-bad` / `-on-bad` | `#B3361B` / `#FFFFFF` | `#F2836B` / `#2A0F08` | `#FF7B7B` / `#2B0000` |
-| `--sk-color-chip` / `-on-chip` | `#FFE3A8` / `#2A1F14` | `#E3D9C3` / `#1B2A33` | `#3A2459` / `#F5ECFF` |
-| `--sk-color-border` | `#2A1F14` | `#E9B44C` | `#FF8A1F` |
-| `--sk-color-focus` | `#1D4ED8` | `#7CC4FF` | `#7CFFB2` |
-| `--sk-color-track` | `#F0DCC0` | `#27465A` | `#3A2459` |
-| `--sk-font-body` | rounded sans stack | clean sans stack | (app) |
-| `--sk-font-display` | rounded sans stack | serif stack | (app) |
-| `--sk-weight-display` | 800 | 500 | (app) |
-| `--sk-letter-display` | 0 | -0.01em | (app) |
+| `--sk-color-bg` | `#F8EFDF` | `#141B22` | `#110E18` |
+| `--sk-color-text` | `#2B2118` | `#ECE6D8` | `#EDE7F6` |
+| `--sk-color-muted` | `#6A5846` | `#A9B3BB` | `#B5AACB` |
+| `--sk-color-surface` (card) | `#FFFDF9` | `#232F3A` | `#1C1727` |
+| `--sk-color-on-surface` | `#2B2118` | `#ECE6D8` | `#EDE7F6` |
+| `--sk-color-surface-muted` | `#6A5846` | `#A9B3BB` | `#B5AACB` |
+| `--sk-color-accent` | `#C2410C` | `#D9A94A` | `#FF8A3D` |
+| `--sk-color-on-accent` | `#FFFFFF` | `#1A1405` | `#1A0B00` |
+| `--sk-color-good` | `#1E7A3C` | `#7FC8A0` | `#7EE0A8` |
+| `--sk-color-bad` | `#B3361B` | `#E8917B` | `#FF9393` |
+| `--sk-color-track` (empty gauge, progress line) | `#E8D8BE` | `#5F6E7B` | `#6F6390` |
+| `--sk-color-wash` (tint behind art) | `#F6E8D2` | `#2B3945` | `#2A2238` |
+| `--sk-color-focus` | `#1D4ED8` | `#8EC5FF` | `#9FD0FF` |
+| `--sk-font` | rounded sans stack | serif stack | (app) |
 | `--sk-leading` | 1.5 | 1.55 | (app) |
-| `--sk-text-sm` / `-base` / `-lg` / `-xl` / `-2xl` | 0.9375 / 1.0625 / 1.375 / 1.875 / 2.5 rem | 0.8125 / 0.9375 / 1.125 / 1.75 / 2.5 rem | (app) |
-| `--sk-space-unit` | 5px | 4px | (app) |
-| `--sk-radius-card` | 32px | 4px | (app) |
-| `--sk-radius-button` | 999px | 2px | (app) |
-| `--sk-border-width` | 3px | 1px | (app) |
-| `--sk-shadow-card` | `6px 6px 0 border` | `0 24px 48px -12px #0008` | glow + border ring |
-| `--sk-shadow-button` | `0 4px 0 border` | none | orange glow |
-| `--sk-app-width` | 480px | 720px | (app) |
-| `--sk-motion-fly` / `-ease-fly` | 480ms / spring overshoot | 520ms / smooth ease-out | (app) |
-| `--sk-motion-return` / `-ease-return` | 420ms / stronger spring | 360ms / smooth | (app) |
-| `--sk-motion-feedback` | 320ms | 400ms | (app) |
-| `--sk-tilt-max` | 18deg | 6deg | (app) |
-| `--sk-glow` | none | none | `0 0 22px #FF8A1F73` |
-| `--sk-art-filter` | none | none | desaturate, darken, hue shift |
-| `--sk-decor-opacity` | 0 | 0 | 1 |
+| `--sk-weight-title` | 800 | 600 | (app) |
+| `--sk-caps` | 0.1em | 0.18em | (app) |
+| `--sk-text-xs` … `-3xl` | see Type | see Type | (app) |
+| `--sk-space-unit` | 4px | 4px | (app) |
+| `--sk-radius-card` | 28px | 6px | (app) |
+| `--sk-shadow-card` (the one shadow) | `0 20px 28px -18px` warm brown | `0 26px 34px -22px` black | `0 22px 30px -20px` black |
+| `--sk-card-ratio` (height / width) | 1.2 | 1.3 | (app) |
+| `--sk-card-max` | 340px | 340px | (app) |
+| `--sk-app-width` | 480px | 560px | (app) |
+| `--sk-stats-gap` | 28px | 12px | (app) |
+| `--sk-motion-fly` / `-ease-fly` | 400ms / ease-in | 520ms / smooth | (app) |
+| `--sk-motion-return` / `-ease-return` | 460ms / spring | 380ms / smooth | (app) |
+| `--sk-motion-flip` | 420ms | 520ms | (app) |
+| `--sk-motion-pulse` | 480ms | 640ms | (app) |
+| `--sk-motion-feedback` | 240ms | 420ms | (app) |
+| `--sk-tilt-max` | 12deg | 6deg | (app) |
+
+Illustration colour roles are not global tokens. Each picture uses `--c0` (scene background) and `--c1` to `--c3` (fills and strokes), set per subject by the app theme (for example `.ill--broccoli`) and remapped as a group by the Haunted layer. Removed since round 2: left, right, chip, border, on-good, on-bad, glow, art filter, decor opacity, display font.
 
 Notes for the UI mate:
 
-- Every `-on-` token is the text colour for the token without the suffix. Never mix across pairs.
-- Card layout is **not** a token: the card body is a slot the app fills (`.fs-card`, `.tt-card` in the PoC). Result layout is the same: a slot. The PoC puts those rules in each app's theme file; in the real build they belong to the app's card and result templates, with tokens inside.
-- Per-card art colours in TravelTaste (`--art-a`, `--art-b`) are content, set from the deck data, not theme.
+- Every `on-` token is the text colour for the token without the suffix. Never mix across pairs.
+- Card art and layout are slots the app fills (`.fs-card`, `.tt-card` in the PoC). Result layout is a slot too.
+- Illustrations are decorative (`aria-hidden`). The card group carries its name from the card data, so no information lives only in a picture.

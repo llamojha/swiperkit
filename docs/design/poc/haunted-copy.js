@@ -4,7 +4,8 @@
    the theme config next to the colour tokens. */
 SwipeKit.copyMaps.haunted = {
   foodsense: {
-    'tagline': 'Sort the spooky snacks: is each one an Everyday food or a Sometimes food?',
+    'prompt': 'A spooky snack. Everyday food or Sometimes food?',
+    'tagline': 'Drag the snack, or use the buttons or arrow keys.',
     'left.sub': 'a crypt treat',
     'right.sub': 'monster fuel',
     'result.high': 'Spooky snacks, sorted!',
@@ -13,7 +14,8 @@ SwipeKit.copyMaps.haunted = {
     'review.title': 'Haunted by these'
   },
   traveltaste: {
-    'tagline': 'Eight haunts, no wrong answers. Find out what kind of phantom traveller you are.',
+    'prompt': 'Would you haunt it?',
+    'tagline': 'Drag right to love it, left to pass. Traits start at neutral.',
     'left.sub': 'let it haunt someone else',
     'right.sub': 'sign me up',
     'result.eyebrow': 'Phantom traveller',
