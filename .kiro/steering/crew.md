@@ -4,24 +4,30 @@ inclusion: always
 
 # Working as part of the crew
 
-Several Kiro Crew mates build this repo in parallel. The full plan is in `docs/crew-plan.md`.
+Ten Kiro Crew mates build this repo, and the work is spec-first. The full plan is in `docs/crew-plan.md`.
 
 ## Ownership
 
 | Paths | Owner |
 |---|---|
-| `.kiro/steering/`, `docs/`, root config files, specs `swiper-schema`, `app-generator` | Lead |
-| `packages/schema/`, `packages/core/`, specs `swiper-core`, `classification-mode`, `preference-mode`, `result-engine` | Engine |
-| `packages/ui/`, spec `swiper-ui` | UI |
-| `foodsense-app/`, spec `foodsense` | FoodSense |
-| `traveltaste-app/`, spec `traveltaste` | TravelTaste |
+| `docs/plan.md`, `docs/crew-plan.md`, `docs/hackathon/`, `.kiro/steering/`, `.kiro/hooks/`, root config files | Producer |
+| `.kiro/specs/**` (requirements, design, task text) | Spec Architect |
+| `docs/design/`, `*-app/theme.ts`, `packages/ui/src/tokens/` | Designer |
+| `*-app/decks/`, `*-app/ATTRIBUTION.md`, `scripts/data/` | Curator |
+| `packages/schema/`, `packages/core/` | Engine |
+| `packages/ui/` (except tokens) | UI |
+| rest of `foodsense-app/`, `traveltaste-app/`, generated apps | App Builder |
 | `e2e/` | QA |
+| `docs/kiro-usage.md`, `docs/launch/` | Storyteller |
+
+Builders tick the task checkboxes in specs for their own tasks. That is the one write any builder makes outside their own paths.
 
 ## Rules
 
+- Only start building from a spec marked `Status: approved` at the top of its `requirements.md`.
 - Write only inside the paths you own. For anything else, ask the owner, and give the exact change you need.
-- The schema and the core's public API are the **contract**. Only the Lead changes them, through the `swiper-schema` and `swiper-core` specs.
-- Work on your own branch `crew/<mate>/<topic>`. Never commit to or push `main`.
-- Root files (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`) go through the Lead. If you need a dependency, ask for it.
-- Before handing off: `pnpm check` passes, spec tasks are ticked, and the PR lists the requirement ids covered.
-- If unsure which mate owns something, it belongs to the Lead.
+- The schema and the core's public API are the **contract**. Changes go through the Spec Architect and need the Producer's approval.
+- Work on your own branch `crew/<mate>/<topic>`. Only the Producer merges into `main`. Never push `main`.
+- Dependencies and root files (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`) go through the Producer.
+- Before handing off: `pnpm check` passes, your tasks are ticked, and the PR lists the requirement ids covered. QA reviews it before the merge.
+- If unsure who owns something, it belongs to the Producer.

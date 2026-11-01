@@ -1,71 +1,119 @@
 # SwiperKit crew plan
 
-How the build is split across Kiro Crew mates. Each mate is a named assistant with its own memory, model, workspace and standing thread. See the Kiro Crew docs page "Mates".
+How the build is split across Kiro Crew mates. Each mate is a named assistant with its own memory, model, workspace and standing thread (Kiro Crew docs: "Mates"). The crew works **spec-first**: nothing gets built until its spec is approved.
 
 Using mates is also write-up evidence: the rules ask how the Kiro surfaces (IDE, CLI, Web, Crew) were used and how they differed. Record that in `docs/kiro-usage.md`.
 
-## The one rule that makes splitting work
+## The rule that makes splitting work
 
-**Freeze the contract before fanning out.** The Lead writes the `swiper-schema` spec and the public API section of the `swiper-core` design first. Every other mate builds against that contract. Changing the contract goes through the Lead. Without a contract, five agents produce five incompatible engines.
+**Freeze the contract before fanning out.** The Spec Architect writes the `swiper-schema` spec and the public API section of `swiper-core/design.md` first. The Producer approves them. Every builder works against that contract, and contract changes go back through the Spec Architect.
 
-## Roster
+## Roster: 10 mates in 4 groups
 
-| Mate | Owns (write access) | Starts | Notes |
+### Plan
+
+| Mate | Role | Owns (write access) | Starts |
 |---|---|---|---|
-| **Lead** | `.kiro/steering/`, `docs/`, root config (`package.json`, `pnpm-*`, `tsconfig*.json`), specs `swiper-schema` + `app-generator`, merges | Now | Can be this session. Integrates and reviews every PR against the specs |
-| **Engine** | `packages/schema/`, `packages/core/`, specs `swiper-core`, `classification-mode`, `preference-mode`, `result-engine` | After contract | Property-based tests for all 7 invariants |
-| **UI** | `packages/ui/`, spec `swiper-ui` | After contract (works against a stub engine) | Gestures, card stack, controls, accessibility, theme tokens |
-| **FoodSense** | `foodsense-app/`, spec `foodsense` | After contract (deck content can start earlier) | Open Food Facts deck, attribution, theme, results screen |
-| **TravelTaste** | `traveltaste-app/`, spec `traveltaste` | After contract (deck content can start earlier) | Wikivoyage deck, trait weights, profile and share card |
-| **QA** | `e2e/` (Playwright), readiness reports | Phase 2 | Separate context on purpose: reviews what others built. Runs the readiness rubric weekly |
-| **Studio** | separate repo `swiperkit-studio` | ~Nov 20, after the API freeze | Kiro Crew app for the bonus prize |
-| **Storyteller** | `docs/kiro-usage.md` drafts, blog, social, video script, Devpost text | ~Nov 24 | Writes from the evidence; the Lead approves |
+| **SwiperKit Producer** | Planner and conductor. Keeps the roadmap, phase gates, deadline and credit budget. Assigns work, approves specs, merges PRs into `main`, runs the weekly readiness score | `docs/plan.md`, `docs/crew-plan.md`, `docs/hackathon/`, `.kiro/steering/`, root config files, `.kiro/hooks/` | Now |
+| **SwiperKit Spec Architect** | Writes every spec (requirements in EARS, design, tasks traced to requirement ids), owns the contract, catches drift between specs and code | `.kiro/specs/**/requirements.md`, `.kiro/specs/**/design.md`, `.kiro/specs/**/tasks.md` (task text only; builders tick the boxes) | Now |
 
-To save credits and host memory, have **at most 3 mates working at the same time**. The FoodSense and TravelTaste mates can be one "Apps" mate if credits get tight.
+### Design
+
+| Mate | Role | Owns | Starts |
+|---|---|---|---|
+| **SwiperKit Designer** | UX and UI design: user flows, screen states, wireframes in Markdown, the visual identity of both apps and the Halloween theme, copy and labels, accessibility requirements. Feeds the UX sections of each spec's `design.md` through the Spec Architect | `docs/design/`, `*-app/theme.ts`, default tokens in `packages/ui/src/tokens/` | Now, alongside the specs |
+| **SwiperKit Curator** | Content and data: picks and transforms Open Food Facts and Wikivoyage data into decks, writes explanations, fact-checks claims, sets trait weights, keeps the licenses and attribution | `*-app/decks/`, `*-app/ATTRIBUTION.md`, `scripts/data/` | Phase 1, once the deck schema is approved |
+
+### Build
+
+| Mate | Role | Owns | Starts |
+|---|---|---|---|
+| **SwiperKit Engine** | `@swiperkit/schema` and `@swiperkit/core`, with property-based tests for all 7 invariants | `packages/schema/`, `packages/core/` | After the contract |
+| **SwiperKit UI** | `@swiperkit/ui`: card stack, gestures, controls, keyboard, theming runtime, reduced motion | `packages/ui/` except `src/tokens/` | After the contract (stub engine) |
+| **SwiperKit App Builder** | Both apps: `app.swiper.yaml`, bootstrap, result screens, static deploys. Then the Kiro-generated third app | `*-app/` except decks, theme and attribution | Phase 2 |
+| **SwiperKit Studio** | The separate `swiperkit-studio` Kiro Crew app repo (bonus prize) | its own repo | ~Nov 20, after the API freeze |
+
+### Quality and launch
+
+| Mate | Role | Owns | Starts |
+|---|---|---|---|
+| **SwiperKit QA** | Independent reviewer: reviews PRs against specs, Playwright keyboard-only smoke tests, accessibility audits. Separate context on purpose | `e2e/` | Phase 1 (PR reviews), Phase 2 (e2e) |
+| **SwiperKit Storyteller** | Devpost text, the "how we used Kiro" write-up, blog, social post, video script, in Alvaro's voice | `docs/kiro-usage.md`, `docs/launch/` | ~Nov 24 (collects evidence from Nov 1) |
+
+**This chat session** stays the setup assistant and fallback. Once the Producer exists, it takes over planning and merging.
+
+## How a feature flows
+
+```text
+Producer           picks the next feature, sets the phase goal
+   ↓
+Spec Architect     requirements.md  ← Designer adds UX requirements, Curator adds data requirements
+   ↓
+Producer           approves requirements
+   ↓
+Spec Architect     design.md        ← Designer adds flows, states, tokens
+   ↓
+Spec Architect     tasks.md, each task tagged with its owner mate
+   ↓
+Producer           approves the spec → status "approved"
+   ↓
+Builders           implement their tasks on their own branch, tick boxes, open PRs
+   ↓
+QA                 reviews the PR against requirements, runs checks
+   ↓
+Producer           merges into main
+```
+
+Each spec records its status in a line at the top of `requirements.md`: `Status: draft | approved | in progress | done`. Builders only start on `approved`.
 
 ## Phases
 
-| Phase | Dates | Active mates | Exit |
+| Phase | Dates | Active mates (max 3–4 at once) | Exit |
 |---|---|---|---|
-| 0. Contract | Nov 1–3 | Lead | `swiper-schema` spec approved; core public API in `swiper-core/design.md` |
-| 1. Foundation | Nov 3–8 | Engine, UI, Lead | A stub app completes a deck with swipe, buttons and keyboard |
-| 2. FoodSense | Nov 6–12 | Engine, FoodSense, QA | FoodSense deployed |
-| 3. TravelTaste | Nov 13–19 | Engine, TravelTaste, QA | TravelTaste deployed, `packages/` diff has no app logic |
-| 4. Prove the skeleton | Nov 20–25 | Lead (third app), Studio, QA | Third app generated with no `packages/` changes; API frozen |
-| 5. Polish | Nov 26–Dec 1 | UI, apps, Storyteller | Readiness score ≥ 90 |
-| 6. Submit | Dec 2–4 | Lead, Storyteller | Video, Devpost form, repo public |
+| 0. Plan and contract | Nov 1–4 | Producer, Spec Architect, Designer | `swiper-schema`, `swiper-core` and `swiper-ui` specs approved; design direction for both apps |
+| 1. Foundation | Nov 4–9 | Engine, UI, QA (reviews) | A stub app completes a deck with swipe, buttons and keyboard |
+| 2. FoodSense | Nov 8–13 | Curator, App Builder, Engine | FoodSense deployed |
+| 3. TravelTaste | Nov 13–19 | Curator, App Builder, Engine | TravelTaste deployed; `packages/` hold no app logic |
+| 4. Prove the skeleton | Nov 20–25 | App Builder (third app), Studio, QA | Third app generated with no `packages/` changes; API frozen |
+| 5. Polish | Nov 26–Dec 1 | Designer, UI, Storyteller | Readiness score ≥ 90 |
+| 6. Submit | Dec 2–4 | Producer, Storyteller | Video, Devpost form, repo public |
+
+The Spec Architect writes each phase's specs **one phase ahead**, so builders never wait.
 
 ## Working rules
 
-- **One branch and worktree per mate:** `crew/<mate>/<topic>`. Mates never commit to `main`.
-- **Write only inside owned paths.** If a change is needed elsewhere, ask the owner (or the Lead for the contract) in their thread. Don't edit it yourself.
-- **Before every PR:** `pnpm check` passes, the spec's `tasks.md` boxes are ticked for the work done, and the PR description lists the requirement ids covered.
-- **Root files** (`package.json`, `pnpm-lock.yaml`, `tsconfig*.json`, `pnpm-workspace.yaml`) change only through the Lead, so lockfile conflicts don't happen.
-- **Handoffs** happen in the mate's thread: what changed, which spec tasks, PR link, open questions.
+- One branch and worktree per building mate: `crew/<mate>/<topic>`. Nobody commits to `main` except the Producer merging.
+- Write only inside your owned paths. For anything else, ask the owner in their thread, with the exact change.
+- Before every PR: `pnpm check` passes, the spec's tasks are ticked, and the PR lists the requirement ids covered.
+- Root files and dependencies change only through the Producer.
+- At most 3–4 mates work at the same time, to protect credits and host memory. Heartbeat stays off except on the Producer.
 
 ## Mate setup
 
-The Lead creates each mate's worktree before the mate starts:
-`/Users/amllamojha/Dev/personal/kiroween2026-crew/<mate>` on branch `crew/<mate>/foundation`. Engine and UI are ready (created 2026-11-01).
+Worktrees: `/Users/amllamojha/Dev/personal/kiroween2026-crew/<mate>` on `crew/<mate>/foundation`, created by this session or the Producer before each building mate starts. **Engine** and **UI** are ready. The Producer, Spec Architect and Designer work on short-lived branches in the main checkout `/Users/amllamojha/Dev/personal/kiroween2026`.
 
-Use the prefix "SwiperKit" in display names. Kiro Crew already has unrelated `storyteller` and `hackathon-captain` mates, and names must be unique. A separate mate also keeps its own memory.
+Every mate is **Built from** `kirocrew`. Kiro Crew already has unrelated `storyteller` and `hackathon-captain` mates, so all names use the "SwiperKit" prefix.
 
-| Display name | Built from | Triggers | Goal (paste into the mate's chat) |
-|---|---|---|---|
-| SwiperKit Engine | `kirocrew` | `swiperkit engine, swiperkit core, swiperkit schema, property-based tests swiperkit` | Build `@swiperkit/schema` and `@swiperkit/core` for the SwiperKit Kiroween 2026 project in `/Users/amllamojha/Dev/personal/kiroween2026-crew/engine` on branch `crew/engine/foundation`. Follow the specs `swiper-schema`, `swiper-core`, `classification-mode`, `preference-mode` and `result-engine` in `.kiro/specs/`, and the steering in `.kiro/steering/`. Write only in `packages/schema/` and `packages/core/`. Cover all seven engine invariants with fast-check property tests. Hand off each finished spec task group as a PR into `main`, with `pnpm check` passing and the requirement ids listed. Don't start a spec until the Lead marks it approved. |
-| SwiperKit UI | `kirocrew` | `swiperkit ui, card stack, swipe gestures, swiperkit accessibility` | Build `@swiperkit/ui` (React card stack, gestures, buttons and keyboard controls, theme tokens, accessibility, reduced motion) for SwiperKit in `/Users/amllamojha/Dev/personal/kiroween2026-crew/ui` on branch `crew/ui/foundation`. Follow the `swiper-ui` spec and `.kiro/steering/design.md`. Write only in `packages/ui/`. Until the engine lands, build against the core public API in `swiper-core/design.md` using a local stub. Hand off as PRs into `main` with `pnpm check` passing. Don't start until the Lead marks `swiper-ui` approved. |
-| SwiperKit FoodSense *(Phase 2)* | `kirocrew` | `foodsense, food deck, open food facts` | Build `foodsense-app/` per the `foodsense` spec and `app-authoring.md`: an Open Food Facts deck of 20–30 cards for kids and families, attribution, a distinct theme, the results screen and a static deploy. No logic in `packages/`. |
-| SwiperKit TravelTaste *(Phase 3)* | `kirocrew` | `traveltaste, travel deck, wikivoyage` | Build `traveltaste-app/` per the `traveltaste` spec: a Wikivoyage deck, trait weights, profile and share card, a distinct theme and a static deploy. No logic in `packages/`. |
-| SwiperKit QA *(Phase 2)* | `kirocrew` | `swiperkit qa, playwright e2e, readiness review` | Own `e2e/`: keyboard-only Playwright smoke tests per app and accessibility checks. Run the `kiroween-readiness` skill weekly and post the score and top 3 fixes to the Lead. Review PRs against their specs. Don't fix code in other mates' paths; report it. |
-| SwiperKit Studio *(~Nov 20)* | `kirocrew` | `swiperkit studio, kiro crew app` | Build the separate `swiperkit-studio` Kiro Crew app repo (App Kit) that generates a validated SwiperKit app from a brief. |
-| SwiperKit Storyteller *(~Nov 24)* | `kirocrew` | `swiperkit blog, devpost write-up, demo script` | Draft the Devpost description, the "how we used Kiro" write-up, the blog post, the social post and the under-3-minute video script from `docs/kiro-usage.md`. Write in Alvaro's own voice; the Lead approves before anything is published. |
+| Display name | Triggers | Goal (paste into the mate's chat) |
+|---|---|---|
+| SwiperKit Producer | `swiperkit plan, swiperkit roadmap, swiperkit status, merge swiperkit` | Run the SwiperKit Kiroween 2026 build in `/Users/amllamojha/Dev/personal/kiroween2026` to a submission scoring ≥ 90 on the `kiroween-readiness` skill by Dec 4, 14:00 PT. Keep `docs/plan.md` as the phase plan and follow `docs/crew-plan.md`. Each phase, set the goal, ask the Spec Architect for the next specs, approve them, assign tasks to mates, review the QA verdict and merge PRs into `main`. Run the readiness review weekly and act on its top 3 fixes. Flag risks to the deadline or credits early. |
+| SwiperKit Spec Architect | `swiperkit spec, requirements, design doc, tasks.md, swiperkit contract` | Write and maintain all SwiperKit specs in `.kiro/specs/` per `.kiro/steering/kiro-workflow.md`: EARS requirements, a design with the public API, and tasks traced to requirement ids and tagged with an owner mate. Start with `swiper-schema`, `swiper-core` and `swiper-ui`. Include the Designer's UX input and the Curator's data input. Stay one phase ahead of the builders. Mark a spec approved only after the Producer confirms. Keep specs in sync with the code. |
+| SwiperKit Designer | `swiperkit design, ux, ui design, theme, wireframe, copy` | Design SwiperKit's user experience per `.kiro/steering/design.md`. Write the flows, screen states and Markdown wireframes for FoodSense (kids and families learning food choices) and TravelTaste (a shareable traveller profile) in `docs/design/`. They must look like different products. Then design the Halloween theme and the default tokens. Give the UX requirements to the Spec Architect for each spec. Write only in `docs/design/`, `*-app/theme.ts` and `packages/ui/src/tokens/`. |
+| SwiperKit Curator | `swiperkit deck, open food facts, wikivoyage, attribution, card content` | Build the SwiperKit decks from public data: 20–30 FoodSense cards from Open Food Facts (ODbL) and 20–30 TravelTaste cards from Wikivoyage/Wikidata (CC BY-SA/CC0). Write explanations and trait weights, fact-check every claim, and keep the source ids and `ATTRIBUTION.md`. Decks must validate against `@swiperkit/schema`. Write only in `*-app/decks/`, `*-app/ATTRIBUTION.md` and `scripts/data/`. |
+| SwiperKit Engine | `swiperkit engine, swiperkit core, swiperkit schema, property-based tests swiperkit` | Build `@swiperkit/schema` and `@swiperkit/core` in `/Users/amllamojha/Dev/personal/kiroween2026-crew/engine` on `crew/engine/foundation`. Follow the approved specs `swiper-schema`, `swiper-core`, `classification-mode`, `preference-mode` and `result-engine`, and the steering. Write only in `packages/schema/` and `packages/core/`. Cover all 7 engine invariants with fast-check. Open a PR into `main` per task group, with `pnpm check` passing and the requirement ids listed. Only start on approved specs. |
+| SwiperKit UI | `swiperkit ui, card stack, swipe gestures, swiperkit accessibility` | Build `@swiperkit/ui` in `/Users/amllamojha/Dev/personal/kiroween2026-crew/ui` on `crew/ui/foundation`. Follow the approved `swiper-ui` spec, `.kiro/steering/design.md` and the Designer's docs: card stack, gestures, buttons, keyboard, theming runtime, reduced motion, accessibility. Write only in `packages/ui/` (tokens belong to the Designer). Use a stub engine until core lands. Open PRs into `main` with `pnpm check` passing. Only start on approved specs. |
+| SwiperKit App Builder *(Phase 2)* | `foodsense app, traveltaste app, swiperkit app, deploy app` | Build `foodsense-app/` and `traveltaste-app/` per their approved specs and `app-authoring.md`: definitions, bootstrap, result screens and static deploys, using the Curator's decks and the Designer's themes. Then generate the third app from the `app-generator` spec with no changes to `packages/`. |
+| SwiperKit QA *(Phase 1)* | `swiperkit qa, review pr, playwright e2e, readiness review` | Review every SwiperKit PR against its spec's requirements and post a pass/fail verdict with the gaps. Own `e2e/`: keyboard-only Playwright smoke tests and accessibility checks per app. Run the `kiroween-readiness` skill when the Producer asks. Never fix code in another mate's paths; report it. |
+| SwiperKit Studio *(~Nov 20)* | `swiperkit studio, kiro crew app` | Build the separate `swiperkit-studio` Kiro Crew app repo with the App Kit: generate a validated SwiperKit app from a brief, using the `app-generator` spec. |
+| SwiperKit Storyteller *(~Nov 24)* | `swiperkit blog, devpost write-up, demo script, social post` | Collect evidence in `docs/kiro-usage.md` at each milestone, then draft the Devpost text, the Kiro write-up, the blog (dev.to/Medium), the social post and the under-3-minute video script in Alvaro's voice. The Producer approves before anything is published. |
 
-Leave check-ins and Heartbeat **off** until the mate has approved specs to work on. Each wake costs credits.
+Create the first three now (**Producer, Spec Architect, Designer**). Create the others when their phase starts. Leave check-ins and Heartbeat off at first. Turn on the Producer's Daily Goal Reminder once Phase 1 begins.
 
 ## TODO
 
-- [ ] Lead: write the `swiper-schema` spec and the core public API (Phase 0)
-- [ ] User: enable **Settings → Developer → Feature Previews → Mates** if it is not on yet
-- [ ] User: create the mates (Engine, UI first) on the Mates page, built from `kirocrew`, with this repo's worktree as their workspace
-- [ ] Set each mate's goal from its roster row above, with check-ins
-- [ ] Decide whether to merge FoodSense and TravelTaste into one "Apps" mate
+- [ ] User: create SwiperKit Producer, Spec Architect and Designer on the Mates page and paste their goals
+- [ ] Spec Architect: write `swiper-schema`, `swiper-core` and `swiper-ui` (Phase 0)
+- [ ] Designer: design direction and flows for both apps in `docs/design/` (Phase 0)
+- [ ] Producer: create `docs/plan.md` from the phase table and approve the Phase 0 specs
+- [ ] User: create Engine and UI when Phase 0 is approved; their worktrees exist already
+- [ ] Producer: create worktrees for Curator and App Builder before Phase 2
