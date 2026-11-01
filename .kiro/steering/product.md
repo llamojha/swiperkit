@@ -29,6 +29,6 @@ Auth, backend, cloud profiles, multiplayer, marketplace, native apps, ML recomme
 
 ## Reference
 
-- PRD: `docs/prd.md` (not added yet)
+- PRD: `docs/prd.md` (v0.2; §0 amendments override the rest)
 - Rules, criteria, prizes: `docs/hackathon/`
 - Readiness rubric: `.kiro/skills/kiroween-readiness/SKILL.md`
