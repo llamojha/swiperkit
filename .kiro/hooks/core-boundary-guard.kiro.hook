@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Core boundary guard",
+  "description": "When a file under packages/ is saved, run the boundary check and fix any domain leak or app import without adding app-specific code to the core.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/**/*.ts", "packages/**/*.tsx"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A SwiperKit core file changed. Run `pnpm check:boundaries`. If it fails, explain each violation and fix it by moving domain-specific logic into the app folder or replacing it with a generic extension point, following .kiro/steering/structure.md. Do not weaken the check script."
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Validate app definitions and accessibility",
+  "description": "When an app definition or deck file changes, validate it against @swiperkit/schema and confirm every action has an accessible button and keyboard equivalent.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["*-app/**/*.swiper.{yaml,yml,json}", "*-app/**/decks/**/*.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "An app definition or deck changed. Validate it with the @swiperkit/schema validator and list any errors with their path. Check that every declared action has a label, a button and a keyboard binding, and that card claims carry a source when they come from a dataset. Fix the content, never the schema, unless the schema is genuinely missing a generic capability."
+  }
+}

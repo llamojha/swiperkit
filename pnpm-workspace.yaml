@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - foodsense-app
+  - traveltaste-app
+
+# esbuild (used by Vite/Vitest) needs its postinstall to fetch its native binary.
+allowBuilds:
+  esbuild: true

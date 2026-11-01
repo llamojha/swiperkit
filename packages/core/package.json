@@ -1,0 +1,12 @@
+{
+  "name": "@swiperkit/core",
+  "version": "0.0.0",
+  "description": "Framework-free SwiperKit engine: deck lifecycle, actions, scoring, preferences, results.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@swiperkit/schema": "workspace:*"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Engine tests on save",
+  "description": "When core or schema source changes, run the typecheck and tests and report failures with the invariant they break.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/core/src/**/*.ts", "packages/schema/src/**/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Run `pnpm typecheck && pnpm test`. If anything fails, report which engine invariant from .kiro/steering/structure.md is affected and propose the smallest fix. If a new engine behaviour has no property-based test, add one with fast-check."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "swiperkit-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Schema-driven foundation for swipe-based applications. Kiroween 2026, Skeleton Crew.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check": "pnpm check:boundaries && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "fast-check": "^4.3.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}

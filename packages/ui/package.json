@@ -1,0 +1,17 @@
+{
+  "name": "@swiperkit/ui",
+  "version": "0.0.0",
+  "description": "SwiperKit React UI: card stack, gestures, animations, controls, accessibility.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@swiperkit/core": "workspace:*",
+    "@swiperkit/schema": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
