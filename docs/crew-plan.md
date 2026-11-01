@@ -43,6 +43,25 @@ To save credits and host memory, have **at most 3 mates working at the same time
 - **Root files** (`package.json`, `pnpm-lock.yaml`, `tsconfig*.json`, `pnpm-workspace.yaml`) change only through the Lead, so lockfile conflicts don't happen.
 - **Handoffs** happen in the mate's thread: what changed, which spec tasks, PR link, open questions.
 
+## Mate setup
+
+The Lead creates each mate's worktree before the mate starts:
+`/Users/amllamojha/Dev/personal/kiroween2026-crew/<mate>` on branch `crew/<mate>/foundation`. Engine and UI are ready (created 2026-11-01).
+
+Use the prefix "SwiperKit" in display names. Kiro Crew already has unrelated `storyteller` and `hackathon-captain` mates, and names must be unique. A separate mate also keeps its own memory.
+
+| Display name | Built from | Triggers | Goal (paste into the mate's chat) |
+|---|---|---|---|
+| SwiperKit Engine | `kirocrew` | `swiperkit engine, swiperkit core, swiperkit schema, property-based tests swiperkit` | Build `@swiperkit/schema` and `@swiperkit/core` for the SwiperKit Kiroween 2026 project in `/Users/amllamojha/Dev/personal/kiroween2026-crew/engine` on branch `crew/engine/foundation`. Follow the specs `swiper-schema`, `swiper-core`, `classification-mode`, `preference-mode` and `result-engine` in `.kiro/specs/`, and the steering in `.kiro/steering/`. Write only in `packages/schema/` and `packages/core/`. Cover all seven engine invariants with fast-check property tests. Hand off each finished spec task group as a PR into `main`, with `pnpm check` passing and the requirement ids listed. Don't start a spec until the Lead marks it approved. |
+| SwiperKit UI | `kirocrew` | `swiperkit ui, card stack, swipe gestures, swiperkit accessibility` | Build `@swiperkit/ui` (React card stack, gestures, buttons and keyboard controls, theme tokens, accessibility, reduced motion) for SwiperKit in `/Users/amllamojha/Dev/personal/kiroween2026-crew/ui` on branch `crew/ui/foundation`. Follow the `swiper-ui` spec and `.kiro/steering/design.md`. Write only in `packages/ui/`. Until the engine lands, build against the core public API in `swiper-core/design.md` using a local stub. Hand off as PRs into `main` with `pnpm check` passing. Don't start until the Lead marks `swiper-ui` approved. |
+| SwiperKit FoodSense *(Phase 2)* | `kirocrew` | `foodsense, food deck, open food facts` | Build `foodsense-app/` per the `foodsense` spec and `app-authoring.md`: an Open Food Facts deck of 20–30 cards for kids and families, attribution, a distinct theme, the results screen and a static deploy. No logic in `packages/`. |
+| SwiperKit TravelTaste *(Phase 3)* | `kirocrew` | `traveltaste, travel deck, wikivoyage` | Build `traveltaste-app/` per the `traveltaste` spec: a Wikivoyage deck, trait weights, profile and share card, a distinct theme and a static deploy. No logic in `packages/`. |
+| SwiperKit QA *(Phase 2)* | `kirocrew` | `swiperkit qa, playwright e2e, readiness review` | Own `e2e/`: keyboard-only Playwright smoke tests per app and accessibility checks. Run the `kiroween-readiness` skill weekly and post the score and top 3 fixes to the Lead. Review PRs against their specs. Don't fix code in other mates' paths; report it. |
+| SwiperKit Studio *(~Nov 20)* | `kirocrew` | `swiperkit studio, kiro crew app` | Build the separate `swiperkit-studio` Kiro Crew app repo (App Kit) that generates a validated SwiperKit app from a brief. |
+| SwiperKit Storyteller *(~Nov 24)* | `kirocrew` | `swiperkit blog, devpost write-up, demo script` | Draft the Devpost description, the "how we used Kiro" write-up, the blog post, the social post and the under-3-minute video script from `docs/kiro-usage.md`. Write in Alvaro's own voice; the Lead approves before anything is published. |
+
+Leave check-ins and Heartbeat **off** until the mate has approved specs to work on. Each wake costs credits.
+
 ## TODO
 
 - [ ] Lead: write the `swiper-schema` spec and the core public API (Phase 0)
