@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Generated app guard",
+  "description": "When an app folder changes, prove packages/ is untouched and the boundary check still passes.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["*-app/**"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "An app folder changed. Run the core-untouched proof: `git status --porcelain -- packages/`, `git diff --stat HEAD -- packages/`, and, when the changed app's GENERATION.md has a real `Base:` commit (not TODO and not 'hand-built'), `git diff --stat <that commit> -- packages/`. Then run `pnpm check:boundaries`. Report any output under packages/ and which app change caused it, and any boundary violation with its file and line. Do not revert or edit files you did not change, and do not touch packages/ yourself. If everything is empty and passes, say so in one line."
+  }
+}

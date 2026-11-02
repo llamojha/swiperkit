@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "New SwiperKit app from a brief",
+  "description": "Generate a SwiperKit app folder from briefs/<name>/BRIEF.md and its sample, with no changes to packages/.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Use the swiperkit-app-generator skill (.kiro/skills/swiperkit-app-generator/SKILL.md). If the user has not named a brief under briefs/, list the folders in briefs/ and ask which one to use; the sample is the sample.* file next to BRIEF.md. Follow the skill's Contract and Stop rules exactly: write only inside <name>-app/, never edit packages/, finish in one of generated, needs-input or core-gap, write <name>-app/GENERATION.md, and end with the core-untouched proof (git diff --stat <base> -- packages/, git status --porcelain -- packages/ and pnpm check:boundaries)."
+  }
+}

@@ -33,19 +33,19 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 9.2_
   - [x] 2.4 `[QA]` Checkpoint: `pnpm check` passes and `e2e/starter.spec.ts` passes.
 
-- [ ] 3. Generator skill and hooks (PR 3)
+- [x] 3. Generator skill and hooks (PR 3)
   - Depends on: groups 1–2. P5 done (`crew.md` ownership).
-  - [ ] 3.1 `[AppBuilder]` `SKILL.md` with front matter (`name`, `description`, `contract-version: 1`), Contract, Procedure steps 1–10, Stop rules and exit states.
+  - [x] 3.1 `[AppBuilder]` `SKILL.md` with front matter (`name`, `description`, `contract-version: 1`), Contract, Procedure steps 1–10, Stop rules and exit states.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, N5_
-  - [ ] 3.2 `[AppBuilder]` Procedure detail in `SKILL.md`: brief sections and `needs-input` rules, mode and action rules, config rules (observed fields only, `meta` for rule inputs, size and balance, no custom function without reason, `parseAppConfig` loop).
+  - [x] 3.2 `[AppBuilder]` Procedure detail in `SKILL.md`: brief sections and `needs-input` rules, mode and action rules, config rules (observed fields only, `meta` for rule inputs, size and balance, no custom function without reason, `parseAppConfig` loop).
     - _Requirements: 4.1, 5.1, 5.2, 5.3, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
-  - [ ] 3.3 `[AppBuilder]` `references/report.md` (reading the report, health criteria, one-change iterations, 5-iteration stop, `deck:check`), `references/brief.md`, `references/checklist.md`; procedure steps for theme, copy, attribution, tests and the proof.
+  - [x] 3.3 `[AppBuilder]` `references/report.md` (reading the report, health criteria, one-change iterations, 5-iteration stop, `deck:check`), `references/brief.md`, `references/checklist.md`; procedure steps for theme, copy, attribution, tests and the proof.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 8.1, 8.2, 8.3, 8.4, 8.5, 9.1, 9.2, 9.3, 10.1, 10.2, 10.3, 10.4, 4.2, 4.3_
-  - [ ] 3.4 `[AppBuilder]` `.kiro/hooks/new-swiperkit-app.kiro.hook` (user-triggered; verify the hook type, fallback per design Q5) and `.kiro/hooks/generated-app-guard.kiro.hook`; send both hook descriptions to the Storyteller for `docs/kiro-usage.md` "Hooks".
+  - [x] 3.4 `[AppBuilder]` `.kiro/hooks/new-swiperkit-app.kiro.hook` (user-triggered; verify the hook type, fallback per design Q5) and `.kiro/hooks/generated-app-guard.kiro.hook`; send both hook descriptions to the Storyteller for `docs/kiro-usage.md` "Hooks".
     - _Requirements: 11.1, 11.2, 11.3_
-  - [ ] 3.5 `[AppBuilder]` Dry run on the template's own placeholder sample into a scratch worktree (not committed) to check the skill reads end to end; fix wording gaps.
+  - [x] 3.5 `[AppBuilder]` Dry run on the template's own placeholder sample into a scratch worktree (not committed) to check the skill reads end to end; fix wording gaps.
     - _Requirements: 3.3, 13.2_
-  - [ ] 3.6 `[AppBuilder]` Checkpoint: `pnpm check` passes.
+  - [x] 3.6 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 - [x] 4. Briefs and samples (PR 4)
   - Depends on: nothing (`briefs/` is the Curator's). Can run in parallel with groups 1–3.
