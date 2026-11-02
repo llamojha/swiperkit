@@ -1,85 +1,45 @@
 /**
- * TEMPORARY MIRROR of the approved contract. Delete when group 4 swaps in the real packages.
+ * The one place the UI imports contract types from (and the only file that imports an
+ * `@swiperkit/*` package).
  *
- * Until `@swiperkit/schema` and `@swiperkit/core` exist, this is the one place that
- * re-declares the types the UI reads. Each type mirrors a signature in
- * `.kiro/specs/swiper-schema/design.md` or `.kiro/specs/swiper-core/design.md`.
- * Only the fields the UI reads are listed for `AppConfig`; the real type has more.
- *
- * Rule: every other module imports contract types from "./contract-stub" (or a relative
- * path to it) and nowhere else. Group 4 replaces this file's body with
- * `export type { ... } from "@swiperkit/schema"` / `"@swiperkit/core"` and nothing else changes.
+ * - Schema types and the two parse functions are REAL: they come from `@swiperkit/schema`.
+ * - `Result` and `EngineError` are REAL: they come from `@swiperkit/core`.
+ * - Everything engine-shaped below (`Engine`, `SessionState`, `Outcome`, `SessionResult`,
+ *   `Registry`, the key-value store) is still a TEMPORARY MIRROR of `.kiro/specs/swiper-core/design.md`.
+ *   Task 4.9 replaces each mirror with `export type { ... } from "@swiperkit/core"` once
+ *   core groups C2 (engine) and C5 (persistence) are merged, and nothing else changes.
  */
 
-// ---- schema: primitives -------------------------------------------------------------
-export type JsonPrimitive = string | number | boolean | null;
-export type JsonValue = JsonPrimitive | JsonValue[] | { [k: string]: JsonValue };
-export type ActionId = string;
-export type TraitId = string;
-export type CardId = string;
-export type Direction = "left" | "right" | "up" | "down";
+// ---- real: schema ------------------------------------------------------------------
+export { parseAppConfig, parseDeck } from "@swiperkit/schema";
+export type {
+  Action,
+  ActionId,
+  AppConfig,
+  Card,
+  CardId,
+  ClassificationConfig,
+  Deck,
+  Direction,
+  Effect,
+  Issue,
+  JsonPrimitive,
+  JsonValue,
+  PreferenceConfig,
+  TraitDef,
+  TraitId,
+  Traits,
+} from "@swiperkit/schema";
 
-// ---- schema: actions, effects, cards, deck -----------------------------------------
-export type Action = {
-  id: ActionId;
-  label: string;
-  direction: Direction;
-  key: string;
-  hint?: string | undefined;
-};
+// ---- real: core result types -------------------------------------------------------
+export type { EngineError, EngineErrorCode, Result } from "@swiperkit/core";
 
-export type Effect =
-  | { score: number }
-  | { streak: "increment" | "reset" }
-  | { tally: string }
-  | { review: true }
-  | { traits: number }
-  | { flag: string }
-  | { custom: string; args?: JsonValue | undefined };
+import type { Action, ActionId, AppConfig, Card, CardId, Deck, JsonValue, TraitId } from "@swiperkit/schema";
+import type { EngineError, Result } from "@swiperkit/core";
 
-export type Card = {
-  id: CardId;
-  title: string;
-  description?: string | undefined;
-  explanation?: string | undefined;
-  image?: { src: string; alt: string } | undefined;
-  glyph?: string | undefined;
-  category?: string | undefined;
-  tags: string[];
-  traits: Record<TraitId, number>;
-  meta: Record<string, JsonPrimitive>;
-  expected?: ActionId | undefined;
-  actions?: ActionId[] | undefined;
-  source: { dataset: string; id: string; url?: string | undefined };
-};
+export type FeedbackTiming = AppConfig["feedback"]["timing"];
 
-export type Deck = { id: string; cards: Card[] };
-
-// ---- schema: app config (subset the UI reads) --------------------------------------
-export type TraitDef = { id: TraitId; label: string; description?: string | undefined };
-export type Traits = { prior: number; items: TraitDef[] };
-export type FeedbackTiming = "pause" | "inline" | "end" | "none";
-
-type ConfigBase = {
-  app: { id: string; name: string; instruction: string; description?: string | undefined };
-  actions: Action[];
-  feedback: { timing: FeedbackTiming };
-  copy?: Record<string, string> | undefined;
-  theme: { id: string; variants?: { id: string; label: string }[] | undefined };
-};
-export type ClassificationConfig = ConfigBase & {
-  mode: "classification";
-  traits?: Traits | undefined;
-  effects: { onCorrect: Effect[]; onWrong: Effect[] };
-};
-export type PreferenceConfig = ConfigBase & {
-  mode: "preference";
-  traits: Traits;
-  effects: Record<ActionId, Effect[]>;
-};
-export type AppConfig = ClassificationConfig | PreferenceConfig;
-
-// ---- schema: session state ---------------------------------------------------------
+// ---- mirror: session state (swiper-schema design "Session snapshot") ---------------
 export type Outcome = {
   cardId: CardId;
   actionId: ActionId;
@@ -115,16 +75,7 @@ export type SessionState = {
   lastOutcome: Outcome | null;
 };
 
-// ---- core: engine API (groups 1-3 use the subset below) ----------------------------
-export type EngineErrorCode =
-  | "deck-config-mismatch" | "unknown-function"
-  | "unknown-action" | "action-not-allowed" | "wrong-phase" | "session-complete" | "invalid-event"
-  | "custom-function-failed" | "invalid-selection"
-  | "invalid-serialized-state" | "stale-session" | "unsupported-schema-version"
-  | "storage-unavailable";
-export type EngineError = { code: EngineErrorCode; message: string; path?: (string | number)[]; details?: JsonValue };
-export type Result<T, E = EngineError> = { ok: true; value: T } | { ok: false; error: E };
-
+// ---- mirror: core engine API (swiper-core design "Public API") ---------------------
 export type SessionEvent =
   | { type: "action"; actionId: string }
   | { type: "advance" }
@@ -141,6 +92,24 @@ export type TraitScore = {
   percent: number;
 };
 
+export type Archetype = { kind: "single" | "blend" | "fallback"; traits: TraitId[]; name: string };
+export type ResultSection =
+  | { kind: "score-summary"; points: number; correct: number; wrong: number; answered: number; total: number; accuracy: number; bestStreak: number }
+  | { kind: "category-breakdown"; by: string; categories: { key: string; correct: number; review: number }[]; strong: string[]; toReview: string[]; reviewCards: CardId[] }
+  | { kind: "trait-profile"; traits: TraitScore[]; archetype: Archetype }
+  | { kind: "recommend"; items: { id: CardId; title: string; match: number; percent: number }[] }
+  | { kind: "custom"; name: string; data: JsonValue | null; error?: EngineError };
+export type SessionResult = { answered: number; total: number; sections: ResultSection[] };
+
+export type CustomEffect = (input: Readonly<{ prev: JsonValue | undefined; card: Card; actionId: ActionId; correct: boolean | null; args: JsonValue | undefined; state: SessionState }>) => JsonValue;
+export type CustomSelector = (input: Readonly<{ queue: readonly Card[]; state: SessionState; seed: number; step: number }>) => CardId;
+export type CustomResult = (input: Readonly<{ state: SessionState; deck: Deck; config: AppConfig; args: JsonValue | undefined }>) => JsonValue;
+export type Registry = {
+  effects?: Readonly<Record<string, CustomEffect>>;
+  selectors?: Readonly<Record<string, CustomSelector>>;
+  results?: Readonly<Record<string, CustomResult>>;
+};
+
 export interface Engine {
   readonly config: AppConfig;
   readonly deck: Deck;
@@ -153,10 +122,26 @@ export interface Engine {
   availableActions(state: SessionState): readonly Action[];
   progress(state: SessionState): Progress;
   traitScores(state: SessionState): readonly TraitScore[];
+  getResult(state: SessionState): SessionResult | null;
+  serialize(state: SessionState): string;
+  restore(raw: string): Result<SessionState>;
 }
 
 export interface EngineInput {
   config: AppConfig;
   deck: Deck;
+  registry?: Registry | undefined;
   onDiagnostic?: ((d: EngineError) => void) | undefined;
 }
+
+// ---- mirror: persistence (swiper-core design "persist.ts") -------------------------
+export interface KeyValueStore {
+  get(key: string): string | null;
+  set(key: string, value: string): void;
+  remove(key: string): void;
+}
+export type StorageLike = {
+  getItem(k: string): string | null;
+  setItem(k: string, v: string): void;
+  removeItem(k: string): void;
+};

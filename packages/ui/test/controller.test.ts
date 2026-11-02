@@ -10,21 +10,22 @@ const afterOne = must(engine.applyAction(fresh, "odd")).state;
 const complete = must(engine.applyAction(afterOne, "even")).state;
 
 const run = (events: UiEvent[], from: UiState = initialUiState): UiState => events.reduce(uiReducer, from);
+const failedLoad = (attempt = 1): UiEvent => ({ type: "load-failed", attempt });
 const loaded = (over: Partial<Extract<UiEvent, { type: "loaded" }>> = {}): UiEvent => ({
-  type: "loaded", attempt: 1, failed: false, cardCount: 2, stored: null, fresh, ...over,
+  type: "loaded", attempt: 1, cardCount: 2, stored: null, fresh, ...over,
 });
 
 describe("load transitions", () => {
   it("mount and Try again go to loading with the next attempt number", () => {
     expect(run([{ type: "load-start" }])).toEqual({ screen: "loading", attempt: 1 });
     expect(run([{ type: "load-start" }, { type: "load-start" }])).toEqual({ screen: "loading", attempt: 2 });
-    const errored = run([{ type: "load-start" }, loaded({ failed: true })]);
+    const errored = run([{ type: "load-start" }, failedLoad()]);
     expect(errored).toEqual({ screen: "error", attempt: 1 });
     expect(uiReducer(errored, { type: "load-start" })).toEqual({ screen: "loading", attempt: 2 });
   });
 
   it("failed to start shows the error screen", () => {
-    expect(run([{ type: "load-start" }, loaded({ failed: true })]).screen).toBe("error");
+    expect(run([{ type: "load-start" }, failedLoad()]).screen).toBe("error");
   });
 
   it("an empty deck shows the empty screen", () => {
@@ -53,14 +54,14 @@ describe("load transitions", () => {
   });
 
   it("ignores a stale loader from an older attempt", () => {
-    const retrying = run([{ type: "load-start" }, loaded({ failed: true }), { type: "load-start" }]);
+    const retrying = run([{ type: "load-start" }, failedLoad(), { type: "load-start" }]);
     expect(uiReducer(retrying, loaded({ attempt: 1 }))).toBe(retrying);
     expect(uiReducer(retrying, loaded({ attempt: 2 })).screen).toBe("playing");
   });
 
   it("ignores a loader result when not loading", () => {
     const playing = run([{ type: "load-start" }, loaded()]);
-    expect(uiReducer(playing, loaded({ failed: true }))).toBe(playing);
+    expect(uiReducer(playing, failedLoad())).toBe(playing);
   });
 });
 
@@ -109,6 +110,24 @@ describe("playing", () => {
     expect(uiReducer(finishing, { type: "exit-done", cardId: "c2" })).toEqual({ screen: "results", state: last.state, fresh: true });
   });
 
+  it("pause timing: a commit that leaves the card in place has no exit and no finishing", () => {
+    const pauseEngine = mustEngine(classificationConfig("pause"), classificationDeck(2));
+    const start = pauseEngine.createSession({ seed: 1 });
+    const answered = must(pauseEngine.applyAction(start, "odd"));
+    const ui0 = run([{ type: "load-start" }, loaded({ fresh: start })]);
+    const ui1 = uiReducer(ui0, { type: "commit", state: answered.state, outcome: answered.outcome, exit: null, before: null });
+    expect(ui1).toMatchObject({ screen: "playing", exit: null, finishing: false, outcome: answered.outcome });
+  });
+
+  it("a completing commit or advance with nothing flying away goes straight to results", () => {
+    const last = must(engine.applyAction(afterOne, "even"));
+    const atLast = run([{ type: "load-start" }, loaded({ fresh: afterOne })]);
+    expect(uiReducer(atLast, { type: "commit", state: last.state, outcome: last.outcome, exit: null, before: null })).toEqual({
+      screen: "results", state: last.state, fresh: true,
+    });
+    expect(uiReducer(atLast, { type: "advance", state: last.state })).toEqual({ screen: "results", state: last.state, fresh: true });
+  });
+
   it("exit-done clears the leaving card on a normal answer", () => {
     const t = must(engine.applyAction(fresh, "odd"));
     const exit = { cardId: "c1", direction: "left" as const };
@@ -132,7 +151,7 @@ describe("playing", () => {
 
   it("commits are ignored outside the playing screen", () => {
     const t = must(engine.applyAction(fresh, "odd"));
-    const error = run([{ type: "load-start" }, loaded({ failed: true })]);
+    const error = run([{ type: "load-start" }, failedLoad()]);
     const exit = { cardId: "c1", direction: "left" as const };
     expect(uiReducer(error, { type: "commit", state: t.state, outcome: t.outcome, exit, before: null })).toBe(error);
     expect(uiReducer(error, { type: "advance", state: t.state })).toBe(error);

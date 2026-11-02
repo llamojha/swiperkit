@@ -23,3 +23,7 @@ export { StatRow } from "./components/StatRow";
 export type { StatIconProps, StatRowProps } from "./components/StatRow";
 export { ThemeVariantToggle } from "./components/ThemeVariantToggle";
 export type { ThemeVariantToggleProps } from "./components/ThemeVariantToggle";
+
+export { SwipeSession } from "./session/SwipeSession";
+export type { SwipeSessionProps } from "./session/SwipeSession";
+export type { ResultsSlotProps, SwipeSlots, SwipeUiEvent } from "./session/types";
