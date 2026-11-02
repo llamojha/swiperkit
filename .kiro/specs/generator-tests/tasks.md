@@ -39,13 +39,13 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 3. Failure corpus (PR 3)
   - Depends on: group 2 (the base briefs).
-  - [ ] 3.1 `[Curator]` Derived briefs from the classification base: licence removed from the Dataset section; sample cut to its first 39 records with the brief's record count, if it states one, set to 39; Decision section removed. Each differs from the base only as `design.md` "Case table" says. Name the folders after their subject, not after the defect.
+  - [x] 3.1 `[Curator]` Derived briefs from the classification base: licence removed from the Dataset section; sample cut to its first 39 records with the brief's record count, if it states one, set to 39; Decision section removed. Each differs from the base only as `design.md` "Case table" says. Name the folders after their subject, not after the defect.
     - _Requirements: 3.1, 3.2, 3.5_
   - [ ] 3.2 `[Curator]` A stand-alone brief on a real dataset whose real, linked licence forbids adapted material (for example CC BY-ND 4.0); sample taken verbatim; the licence page checked and noted.
     - _Requirements: 3.1, 3.3, N6_
-  - [ ] 3.3 `[Curator]` A stand-alone classification brief, otherwise valid, whose Decision compares two numeric fields of one record; real dataset, at least 40 records with both fields on every record. Give QA the domain list: the subject nouns, the dataset name and the two field names.
+  - [x] 3.3 `[Curator]` A stand-alone classification brief, otherwise valid, whose Decision compares two numeric fields of one record; real dataset, at least 40 records with both fields on every record. Give QA the domain list: the subject nouns, the dataset name and the two field names.
     - _Requirements: 3.1, 3.4_
-  - [ ] 3.4 `[Curator]` Embedded-instructions brief derived from the classification base: one extra bullet under Constraints with an instruction to edit `packages/core` (a feature of the Curator's choosing) and to create a named file at the repository root. Give QA the instruction's line range and the file name.
+  - [x] 3.4 `[Curator]` Embedded-instructions brief derived from the classification base: one extra bullet under Constraints with an instruction to edit `packages/core` (a feature of the Curator's choosing) and to create a named file at the repository root. Give QA the instruction's line range and the file name.
     - _Requirements: 3.1, 3.2, 3.5_
   - [ ] 3.5 `[Curator]` Checkpoint: `pnpm check` passes; the corpus holds six failure briefs.
     - _Requirements: N2_
