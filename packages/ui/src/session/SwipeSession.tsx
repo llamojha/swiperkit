@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ActionBar } from "../components/ActionBar";
 import { CardStack } from "../components/CardStack";
 import { Feedback } from "../components/Feedback";
@@ -41,6 +41,13 @@ export type SwipeSessionProps = {
   variant?: string | undefined;
   copy?: CopyOverrides | undefined;
   slots?: SwipeSlots | undefined;
+  /**
+   * App-owned controls (a variant toggle, a data credit) rendered inside the session as its last row, below the
+   * action row, on every screen. Unlike `slots`, which hold components the kit renders with its own props, this is a
+   * ready-made node: the app owns its state. It takes only its own height, so the stage shrinks to make room.
+   * Default: nothing rendered.
+   */
+  footer?: ReactNode | undefined;
   stats?: readonly StatSpec[] | undefined;
   exitHref?: string | undefined;
   /** Feedback subject; default `card.title`. */
@@ -382,6 +389,7 @@ export function SwipeSession(props: SwipeSessionProps) {
   return (
     <div ref={rootRef} className={rootClass} data-sk-variant={variant} data-sk-screen={ui.screen}>
       {body}
+      {props.footer != null && props.footer !== false ? <div className="sk-footer">{props.footer}</div> : null}
       {region}
     </div>
   );
