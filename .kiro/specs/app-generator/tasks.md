@@ -63,7 +63,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 12.2, 4.2, 4.3, 7.5_
   - [x] 5.2 `[AppBuilder]` Confirm the generated app uses three actions (or the logged two-action fallback), `pause` feedback, `shuffle` order, rules over the bin label, explanations from the dataset, no slots, and no network or LLM call at run time.
     - _Requirements: 12.2, 12.3, 12.4, N1_
-  - [ ] 5.3 `[Curator]` Review the Curator-owned generated files (design G1): `recycle-app/ATTRIBUTION.md`, `data/`, `deck.config.ts`, the `expected` block, `boundary-words.json`, `deck.json` and `deck.report.json` against the licence and the sample; request fixes through a re-run, not hand edits, unless the fix is a typo.
+  - [x] 5.3 `[Curator]` Review the Curator-owned generated files (design G1): `recycle-app/ATTRIBUTION.md`, `data/`, `deck.config.ts`, the `expected` block, `boundary-words.json`, `deck.json` and `deck.report.json` against the licence and the sample; request fixes through a re-run, not hand edits, unless the fix is a typo.
     - _Requirements: 8.4, 12.2_
   - [ ] 5.4 `[Designer]` Review `recycle-app/theme.css` (distinct palette, AA in both variants, Haunted block intact) and screenshots at 390×844 and 320×568.
     - _Requirements: 8.1, 8.2, 8.3_

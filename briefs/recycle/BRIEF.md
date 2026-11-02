@@ -29,7 +29,7 @@ Mode: `classification`. The correct answer comes from the record's `category`:
 | `Garbage Bin` | `garbage` |
 | anything else | no answer: the record is not a card (`skip-card`) |
 
-The other categories in the dataset (Household Hazardous Waste, Electronic Waste, Depot, Oversized Item, Yard Waste, Not Accepted, Metal, ...) have no matching action. The sample includes some on purpose, so the deck report shows them as dropped by the filter.
+The other categories in the dataset (Household Hazardous Waste, Electronic Waste, Depot, Oversized Item, Yard Waste, Not Accepted, Metal, ...) have no matching action. The sample includes some on purpose (12 of its 54 records). The filter on `category` removes them before the answer rules run, so the deck report counts them as `filteredOut`, not as `no-rule-matched` drops. Titles are used as published (lowercase); the generator does not change their case.
 
 ## Tone
 
