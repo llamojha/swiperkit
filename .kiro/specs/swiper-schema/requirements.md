@@ -101,7 +101,7 @@ Glossary:
 1. THE SYSTEM SHALL define `DeckConfig` as `{ id, input, map, select, catalog? }`.
 2. THE SYSTEM SHALL require `map.id` (a field path), `map.title` (a value source) and `map.source` (`{ dataset, idField, url? }`), and SHALL accept optional `description`, `explanation`, `image: { src, alt }`, `glyph`, `category`, `tags`, `traits`, `meta` and `expected`.
 3. THE SYSTEM SHALL define a value source as a field path, `{ template: string }` with `{path}` placeholders, or `{ const: JsonPrimitive }`.
-4. THE SYSTEM SHALL define a trait source as `{ field: FieldPath, scale: [min, max] }` with finite `min < max`, or `{ const: number }` in `[0, 1]`.
+4. THE SYSTEM SHALL define a trait source as one of four forms: `{ field: FieldPath, scale: [from, to] }`, `{ fields: [a, b], combine: "difference", scale: [from, to] }`, `{ fields: [a, b, …], combine: "mean", scale: [from, to] }`, or `{ const: number }` in `[0, 1]`. Requirements 7.12 to 7.16 define the first three (amendment 2026-11-02, ADR 0002 stage 1).
 5. IF `map.traits` names a trait not declared in the app config's `traits.items` THEN THE SYSTEM SHALL return an issue at that key.
 6. THE SYSTEM SHALL define `select` as `{ filter?: Rule, balanceBy?: "expected" | FieldPath, size: integer 1..1000, seed: integer 0..2^32-1, dedupeBy?: FieldPath }`, and SHALL document that `filter` paths address the **raw record** while `balanceBy` and `dedupeBy` paths address the **mapped card** (ADR 0002 stage 2; executed by swiper-data).
 7. IF `select.balanceBy` is `"expected"` and the mode is not `classification` THEN THE SYSTEM SHALL return an issue.
@@ -109,6 +109,12 @@ Glossary:
 9. THE SYSTEM SHALL accept `map.image` either as `{ src, alt }` (two value sources) or as a single value source, which is shorthand for `{ src: <source>, alt: { const: "" } }` (decorative, because the card title carries the meaning; matches the ADR 0002 map example).
 10. IF `input.recordsAt` (deck or catalog) is set and that input's `format` is not `json` THEN THE SYSTEM SHALL return an issue with code `records-at-format` at the `recordsAt` path.
 11. IF `catalog.select.balanceBy` is `"expected"` THEN THE SYSTEM SHALL return an issue with code `catalog-balance-by-expected` at `["catalog", "select", "balanceBy"]` (catalog items never carry an expected answer). Both checks belong to `DeckConfigSchema`, so `parseDeckConfig` reports them at these paths and `parseAppConfig` reports them under `["deck", …]`.
+12. THE SYSTEM SHALL accept `scale: [from, to]` with finite `from` and `to` and `from != to`, where `from` maps to weight 0 and `to` maps to weight 1. `from > to` is valid and means the weight falls as the value rises. Every config with `from < to` that parsed before this amendment SHALL parse unchanged and keep its meaning.
+13. IF `scale` has `from == to`, a non-finite bound, or a length other than 2 THEN THE SYSTEM SHALL return an issue with code `bad-scale` at the `scale` path of that trait source (`["…", "traits", <trait>, "scale"]`), whose message states the reason.
+14. THE SYSTEM SHALL accept `{ fields, combine: "difference", scale }` only with exactly two field paths `[a, b]` (value = `a - b`), and `{ fields, combine: "mean", scale }` only with 2 to 8 field paths (value = arithmetic mean). Each entry SHALL satisfy `FieldPathSchema`.
+15. IF `fields` has a length that `combine` does not allow THEN THE SYSTEM SHALL return an issue with code `bad-fields-count` at the `fields` path; IF `combine` is anything other than `"difference"` or `"mean"` THEN THE SYSTEM SHALL return an issue at the `combine` path (code `unknown-combine`).
+16. THE SYSTEM SHALL reject a trait source that mixes keys of different forms (`field` with `fields`, `combine` without `fields`, `const` with anything else, a missing `scale`, or any unknown key) with an issue at the trait source's path. There is no expression language, no operator other than `difference` and `mean`, and no per-field scale.
+17. THE SYSTEM SHALL keep the shape of `Card.traits` (Requirement 8.2) and `deck.json` unchanged: only the config grows, so a deck built with any trait form still parses with the same `DeckSchema`. These rules apply identically to `map.traits` and `catalog.map.traits`.
 
 ### Requirement 8: Cards and deck.json
 

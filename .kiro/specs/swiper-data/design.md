@@ -134,13 +134,23 @@ export function runCli(argv: readonly string[], io: CliIo): Promise<0 | 1 | 2 | 
 | `description`, `explanation`, `glyph`, `category` | text | omitted |
 | `image` | `{ src: text, alt: text }` | `src` missing → omitted; `alt` missing → omitted + warning `image-without-alt` |
 | `tags` | array → string/finite-number elements as trimmed text, first occurrence kept, max 32 (`tags-truncated`); string → `[s]` | `[]` (schema default) |
-| `traits[t]` | `scale`: `round4(clamp01((v − min) / (max − min)))` for finite `v`; `const` as is | trait omitted |
+| `traits[t]` | `resolveTrait` (below): `round4(clamp01((v − from) / (to − from)))` where `v` is the field, `a − b` or the mean; `const` as is | trait omitted |
 | `meta[k]` | Req 7.6 | key omitted |
 | `expected` | text of `map.expected`, only when `config.expected.from === "card"` | see stage 4 below |
 
 `round4(w) = Math.round(w × 10000) / 10000`, then `-0 → 0` (Req 8.4). Rounding keeps `deck.json` short and stable across float formatting; four places are finer than any UI shows.
 
 The mapped object is passed through `CardSchema.safeParse`. A failure drops the record with `invalid-card` and keeps the first issue path in the sample (Req 11.3). The build never truncates or rewrites a value to make it pass (Req 11.4): a 300-character title is a data problem the report shows.
+
+**`resolveTrait(source, record)`** (amendment 2026-11-02, Req 8.1, 8.5–8.8). Total, pure, returns `number | undefined`:
+
+1. `const` form: return it.
+2. Read each named path with `resolvePath`; if any value is not `typeof "number"` with `Number.isFinite`, return `undefined`. Numeric strings do not count.
+3. `v` = the field; `a − b` for `difference`; for `mean`, the sum accumulated in declared order divided by `fields.length` (no sort, no key iteration, so the result is bit-identical across runs).
+4. If `v` is not finite (overflow of the sum or difference), return `undefined`.
+5. `w = clamp01((v − from) / (to − from))`; if `w` is not finite return `undefined`; apply `round4` and normalise `-0`. For `from < to` and one field this is the pre-amendment arithmetic, so the committed decks are byte-identical. For `from > to` the same expression gives the falling weight, and `scale [to, from]` gives `1 − w` before rounding.
+
+No other operator, no per-field scale, no thrown error: every failure path is `undefined` (trait omitted, card kept, no drop count).
 
 Catalog items use `mapCatalogItem` with the same rules for `id`, `title`, `description`, `image`, `traits`, `source`, then `CatalogItemSchema`. An item with no traits is dropped with `no-traits` before schema validation (Req 15.2), so the reason is specific.
 
@@ -333,7 +343,7 @@ All exported functions catch file system and parser exceptions and return `DataE
 | Kind | What |
 |---|---|
 | Unit: readers | JSON root array, `recordsAt`, not-array, invalid JSON, BOM; NDJSON blank lines, CRLF, malformed line counted with line number; CSV quotes, `""`, multi-line field, dotted headers, header conflict, empty cell omitted, number typing table (`"007"`, `"1.50"`, `"1e3"`, `"9007199254740993"`, `"-0"`), unclosed quote |
-| Unit: values | each value source, template with missing placeholder, escaped braces, booleans as missing text, `meta` type keeping, `scale` clamp both ends, `round4`, `-0` |
+| Unit: values | each value source, template with missing placeholder, escaped braces, booleans as missing text, `meta` type keeping, `scale` clamp both ends, reversed scale, `difference` and `mean` (2 and 8 fields; one field missing, a string, `null`, `NaN`/`Infinity`; overflow to `Infinity`), `round4`, `-0` |
 | Unit: drops | one fixture per drop reason asserting reason, count and sample path; ordering when a record has two problems |
 | Unit: select | balance tie and round-robin cut, `shortfall`, record-order output, catalog defaults |
 | Unit: CLI | each exit code via `runCli` with a temp app dir under the test's tmp directory; atomic write leaves files untouched on error; `--check` mismatch → 3 |
