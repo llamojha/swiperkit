@@ -8,9 +8,9 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 1. Decisions and tooling (PR 1)
   - Depends on: none. Can run in parallel with group 2.
-  - [ ] 1.1 `[Producer]` Approve `requirements.md` (set `Status: approved`) after merging this spec. Q1 to Q6 are decided (design "Decisions on the Producer's questions").
+  - [x] 1.1 `[Producer]` Approve `requirements.md` (set `Status: approved`) after merging this spec. Q1 to Q6 are decided (design "Decisions on the Producer's questions").
     - _Requirements: 1.1, 10.1_
-  - [ ] 1.2 `[Producer]` Add the `crew.md` ownership row giving QA `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` (Q5).
+  - [x] 1.2 `[Producer]` Add the `crew.md` ownership row giving QA `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` (Q5).
     - _Requirements: 10.1, 10.3_
   - [ ] 1.3 `[QA]` `e2e/generator/cases.json` schema and loader, shared by the three tools: field table of design "Manifest", defaults by state, unknown fields rejected (exit 2); a loader unit test with one valid and ten invalid entries.
     - _Requirements: 1.1, 1.4_

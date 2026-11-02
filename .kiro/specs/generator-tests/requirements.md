@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: generator-tests
 
