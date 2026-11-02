@@ -141,7 +141,7 @@
 
 /* action buttons: quiet text with a key cap and one muted line */
 .sk-actions { flex: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sk-space-2); }
-.sk-actions[data-count="3"] { grid-template-columns: repeat(3, 1fr); }
+.sk-actions[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .sk-actions[data-count="4"] { grid-template-columns: repeat(2, 1fr); }
 .sk-action { display: grid; align-content: center; justify-items: center; min-height: calc(var(--sk-touch-target) + var(--sk-space-3)); min-width: var(--sk-touch-target); padding: var(--sk-space-1) 2px; background: none; border: 0; color: var(--sk-color-text); font: inherit; line-height: 1.2; cursor: pointer; }
 .sk-action--left { justify-items: start; text-align: left; }
@@ -203,6 +203,10 @@
 @media (max-width: 359px) {
   .sk-stats[data-many] { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: var(--sk-space-2); }
   .sk-hint { min-height: 2.6em; }
+  .sk-actions[data-count="3"] .sk-action-top { gap: var(--sk-space-1); font-size: var(--sk-text-sm); }
+  .sk-actions[data-count="3"] .sk-action-label { white-space: nowrap; }
+  .sk-actions[data-count="3"] .sk-action { padding-inline: 0; }
+  .sk-actions[data-count="3"] .sk-key { min-width: 0; padding: 0 0.25em; }
 }
 @media (min-width: 720px) {
   .sk-session { padding: var(--sk-space-2) var(--sk-space-6) var(--sk-space-6); gap: var(--sk-space-2); }
