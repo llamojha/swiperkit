@@ -54,12 +54,29 @@ function useThemeVariant(id: string | undefined, storageKey: string): [string | 
   return [variant, set];
 }
 
+/**
+ * Test seam: `?seed=<uint32>` fixes the adaptive order; invalid values are ignored. The seed never changes the
+ * first markup (the session starts in its loading state), so reading the URL in the initialiser cannot mismatch.
+ */
+function readSeed(): number | undefined {
+  if (typeof window === "undefined") return undefined;
+  try {
+    const raw = new URLSearchParams(window.location.search).get("seed");
+    if (raw === null || !/^\d{1,10}$/.test(raw)) return undefined;
+    const n = Number(raw);
+    return n <= 0xffffffff ? n : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export default function Game() {
+  const [seed] = useState(readSeed);
   const [variant, setVariant] = useThemeVariant(variantDef?.id, `${config.app.id}:theme`);
 
   const toggle =
     variantDef !== undefined ? (
-      <ThemeVariantToggle label={variantDef.label} pressed={variant === variantDef.id} onPressedChange={setVariant} />
+      <ThemeVariantToggle label={`${variantDef.label} theme`} pressed={variant === variantDef.id} onPressedChange={setVariant} />
     ) : null;
 
   return (
@@ -69,6 +86,7 @@ export default function Game() {
         deck={deck}
         registry={registry}
         variant={variant}
+        seed={seed}
         slots={slots}
         cardSubject={(c) => String(c.meta["short"] ?? c.title)}
         footer={

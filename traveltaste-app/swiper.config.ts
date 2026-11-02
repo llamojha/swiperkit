@@ -45,7 +45,7 @@ const COPY = {
   "stat.trait.sentence": "{label}: {percent} percent. 50 percent is neutral.",
   "stat.trait.unseen.sentence": "{label}: not seen yet",
 
-  "results.announce": "Your travel style is ready.",
+  "results.announce": "Results. Your travel style is {archetype}.",
   "results.restart": "Start again",
   "result.eyebrow": "Your travel style",
   "result.places": "Places you may enjoy",

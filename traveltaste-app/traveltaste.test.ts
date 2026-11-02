@@ -343,6 +343,8 @@ describe("copy (Req 7.5, 11.2, 13.1, 13.2)", () => {
 
   it("uses no engine term in the words the player reads", async () => {
     const ENGINE = /\b(schema|strategy|archetype|effect|trait id|action id|mode|payload|json|config)\b/i;
-    for (const [key, value] of Object.entries((await loadConfig()).copy ?? {})) expect(value, key).not.toMatch(ENGINE);
+    // {placeholders} are variable names filled in at run time ({archetype}); only the words around them are read.
+    for (const [key, value] of Object.entries((await loadConfig()).copy ?? {}))
+      expect(value.replace(/\{[A-Za-z.]+\}/g, ""), key).not.toMatch(ENGINE);
   });
 });
