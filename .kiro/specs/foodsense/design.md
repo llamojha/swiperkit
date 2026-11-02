@@ -40,8 +40,9 @@ app/page.tsx ─► <Game> ("use client") ─► <SwipeSession config deck regis
 | `data/prepare.mjs` | Curator | join raw + overlay → `data/records.json` |
 | `data/records.json` | Curator | build input |
 | `deck.json`, `deck.report.json` | Curator | generated, committed |
-| `theme.css` | Designer | tokens, illustration colour roles, Haunted block, card and result layout classes |
-| `art/index.ts`, `art/*.tsx` | Designer | `FOOD_ART: Record<string, ComponentType>`, `Mark`, `Ghost`, stat and state icons |
+| `theme.css` | Designer | `--sk-*` custom properties only: tokens, illustration colour roles, Haunted block (enforced by `check:tokens` and `app.test.ts`) |
+| `art/layout.css` | Designer | card and result layout classes (`.fs-*`); imported by `app/layout.tsx` after `theme.css` |
+| `art/index.ts`, `art/*.tsx` | Designer | `FOOD_ART`, `STAT_ICONS`, `STATE_ICONS`, `Mark`, `Ghost` (shapes under "Shell and slots") |
 | `slots/CardFace.tsx`, `slots/CardBack.tsx`, `slots/StatIcon.tsx`, `slots/StateIcon.tsx`, `slots/Results.tsx` | App Builder | slot components using `art/` |
 | `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` | App Builder | thin shell |
 | `foodsense.test.ts` | App Builder (data checks reviewed by Curator) | Req 17 |
@@ -221,22 +222,26 @@ export default function Game() {
   const haunted = config.theme.variants?.find((v) => v.id === "haunted");
   const [variant, setVariant] = useThemeVariant("haunted", "foodsense-app.variant");
   return (<>
-    {haunted && <ThemeVariantToggle label={`${haunted.label} theme`} pressed={variant === "haunted"}
-      onPressedChange={(on) => setVariant(on ? "haunted" : undefined)} />}
     <SwipeSession config={config} deck={deck} registry={registry} variant={variant}
       slots={{ cardFace: CardFace, cardBack: CardBack, statIcon: StatIcon, stateIcon: StateIcon, results: Results }}
+      footer={/* data credit (Req 14.4) and, when haunted exists, <ThemeVariantToggle label={`${haunted.label} theme`}
+                 pressed={variant === "haunted"} onPressedChange={(on) => setVariant(on ? "haunted" : undefined)} />;
+                 exact type per swiper-ui "Public API" */}
       exitHref={process.env.NEXT_PUBLIC_DEMOS_URL} />
   </>);
 }
 ```
 
-- `app/layout.tsx` imports `@swiperkit/ui/styles.css` then `../theme.css`, sets `<html lang="en">`, the title "FoodSense" and the footer credit (Req 14.4).
+The toggle and the data credit go through `SwipeSession`'s `footer` extension point (swiper-ui Req 22.6), not a footer row below the session, so the page stays one viewport tall (swiper-ui Req 22.2).
+
+- `app/layout.tsx` imports `@swiperkit/ui/styles.css`, then `../theme.css`, then `../art/layout.css`, then `@swiperkit/ui/haunted.css`, and sets `<html lang="en">` and the title "FoodSense". The data credit (Req 14.4) is passed to `SwipeSession` through `footer` in `app/Game.tsx`.
+- `art/index.ts` exports (verified against `foodsense-app/art/index.ts`): `FOOD_ART: Record<string, ComponentType>` with 18 keys, one per distinct `meta.art` (yogurt and ice-cream each appear on two of the 20 cards); `STAT_ICONS: Record<string, ComponentType>` keyed by the engine stat kinds `points`, `streak`, `remaining` (the spec's Score, Streak and Left are labels, not keys); `STATE_ICONS: Record<"loading" | "empty" | "error" | "resume", ComponentType>`; and `Mark`, `Ghost`.
 - `slots/Results.tsx` reads only `ResultsSlotProps`: `score-summary` for `correct`, `total`, `accuracy`, `bestStreak`; `category-breakdown` for `reviewCards`; looks each review card up in `deck.cards` for title, expected and explanation; picks the headline band (Req 10.2). The band thresholds are presentation and stay in the slot.
 - `slots/CardFace.tsx` renders `FOOD_ART[card.meta.art]` inside `.fs-art`, `card.title` as `h2.fs-name`, `card.description` as `p.fs-facts`.
 
 ## Theme
 
-`theme.css` copies the token values from `docs/design/README.md` (FoodSense and Haunted columns) and the illustration roles from `poc/theme-foodsense.css` and `poc/haunted.css`:
+`theme.css` holds `--sk-*` custom properties only (enforced by `check:tokens` and `app.test.ts`). Card and result layout classes live in `art/layout.css` or in the slot components. `theme.css` copies the token values from `docs/design/README.md` (FoodSense and Haunted columns) and the illustration roles from `poc/theme-foodsense.css` and `poc/haunted.css`:
 
 ```css
 [data-app="foodsense"] { --sk-color-bg: #F8EFDF; --sk-color-text: #2B2118; /* … full FoodSense list … */ --sk-tilt-max: 12deg; }

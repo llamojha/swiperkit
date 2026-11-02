@@ -46,7 +46,7 @@ templates/next-app/
   slots/README.md       which slots exist (cardFace, cardBack, statIcon, stateIcon, results) and when to use them
   app/layout.tsx        html lang="en", imports @swiperkit/ui/styles.css, ../theme.css, then @swiperkit/ui/haunted.css
   app/page.tsx          static server component rendering <Game />
-  app/Game.tsx          "use client"; app root <div data-app data-theme-variant> wrapping SwipeSession and a footer row (data credit, ThemeVariantToggle); useThemeVariant (local hook, swiper-ui U7)
+  app/Game.tsx          "use client"; app root <div data-app data-theme-variant> wrapping SwipeSession, which receives the data credit and ThemeVariantToggle through its `footer` extension point (swiper-ui Req 22.6) so they sit inside the one-viewport layout; useThemeVariant (local hook, swiper-ui U7)
   app.test.ts           generic checks (Req 1.7, 1.9)
   vitest.config.ts      local config: include app.test.ts, node environment, so `pnpm test` here ignores the root config
   ATTRIBUTION.md        template headings (Source, Licence, Retrieved, Files, Changes made, Own work)
