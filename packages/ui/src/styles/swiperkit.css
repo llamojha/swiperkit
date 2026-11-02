@@ -13,7 +13,7 @@
 
 /* focus ring on every control */
 .sk-action:focus-visible, .sk-btn:focus-visible, .sk-why:focus-visible, .sk-toggle:focus-visible,
-.sk-stat:focus-visible, .sk-card:focus-visible, .sk-state h2:focus-visible, .sk-result:focus-visible {
+.sk-stat:focus-visible, .sk-fb-msg:focus-visible, .sk-why-text:focus-visible, .sk-card:focus-visible, .sk-state h2:focus-visible, .sk-result:focus-visible {
   outline: var(--sk-focus-width) solid var(--sk-color-focus);
   outline-offset: var(--sk-focus-offset);
   border-radius: var(--sk-radius-key);
@@ -28,6 +28,8 @@
   background-color: var(--sk-color-bg); color: var(--sk-color-text);
   font-family: var(--sk-font); font-size: var(--sk-text-base); line-height: var(--sk-leading);
 }
+/* play screen: exactly one viewport tall, so the stage and the feedback slot share what is left instead of pushing the page (Req 22.2) */
+.sk-session[data-sk-screen="playing"] { height: 100dvh; }
 .sk-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--sk-space-1); min-width: 0; min-height: 0; }
 
 /* footer: app-owned last row, only its own height; the stage gives up the room. Not a focus trap, no tabindex. */
@@ -121,9 +123,13 @@
 .sk-pill--down { bottom: var(--sk-space-3); left: 50%; translate: -50% 0; }
 
 /* feedback: one quiet line in a reserved slot; it never blocks the next card */
-.sk-feedback { position: relative; flex: none; min-height: calc(var(--sk-text-sm) * 3.4); display: flex; align-items: center; justify-content: center; font-size: var(--sk-text-sm); }
+.sk-feedback { position: relative; flex: 0 1 auto; min-height: calc(var(--sk-text-sm) * 3.4); display: flex; align-items: stretch; justify-content: center; font-size: var(--sk-text-sm); }
 .sk-feedback:has(.sk-fb-row) { animation: sk-rise var(--sk-motion-feedback) ease-out; }
-.sk-fb-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px var(--sk-space-2); text-align: center; line-height: 1.3; }
+/* The line is a message box over a controls row. When the slot is short the message scrolls inside its own box;
+   Why? and Next stay put, so Next is never pushed off screen. */
+.sk-fb-row { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: center; gap: 2px; min-height: 0; max-height: 100%; min-width: 0; text-align: center; line-height: 1.3; }
+.sk-fb-msg { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px var(--sk-space-2); min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sk-fb-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 var(--sk-space-2); }
 .sk-fb-ic { width: 1.2em; height: 1.2em; }
 .sk-fb-subject { font-weight: 700; }
 .sk-fb-subject::after { content: ":"; }
@@ -135,7 +141,7 @@
 .sk-fb--neutral .sk-fb-ic { color: var(--sk-color-accent); }
 .sk-why { display: inline-flex; align-items: center; justify-content: center; min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-4); background: none; border: var(--sk-hairline) solid currentColor; border-radius: var(--sk-radius-pill); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .sk-why[aria-expanded="true"] { color: var(--sk-color-accent); }
-.sk-why-text { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--sk-space-1)); z-index: var(--sk-z-popover); margin: 0; padding: var(--sk-space-3) var(--sk-space-4); border-radius: var(--sk-radius-control); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); line-height: 1.4; text-align: left; }
+.sk-why-text { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--sk-space-1)); z-index: var(--sk-z-popover); margin: 0; padding: var(--sk-space-3) var(--sk-space-4); border-radius: var(--sk-radius-control); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); line-height: 1.4; text-align: left; max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; }
 .sk-why-text[hidden] { display: none; }
 @keyframes sk-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -216,6 +222,10 @@
   .sk-feedback { min-height: calc(var(--sk-text-sm) * 2.4); }
   .sk-stage { margin-top: 0; }
 }
+/* feedback pause (Req 22.2): the card cannot be answered until Next, so the stage floor drops to 30 units and the
+   card shrinks to make room for the answer line. The floor comes back with the next card. Inline feedback keeps the
+   50-unit floor (the next card is answerable) and its line scrolls inside its box instead. */
+.sk-main[data-sk-phase="feedback"] .sk-stage { min-height: calc(var(--sk-space-unit) * 30); }
 @media (min-width: 720px) {
   .sk-session { padding: var(--sk-space-2) var(--sk-space-6) var(--sk-space-6); gap: var(--sk-space-2); }
 }
