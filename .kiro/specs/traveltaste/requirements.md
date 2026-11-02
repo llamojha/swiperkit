@@ -200,7 +200,7 @@ Glossary:
 1. THE SYSTEM SHALL define scripts `data:fetch`, `data:prepare`, `deck:build`, `deck:check`, `build` and `test` as in FoodSense.
 2. THE SYSTEM SHALL commit `deck.json` and `deck.report.json`, and `pnpm deck:check` SHALL exit 0 on a clean clone.
 3. THE SYSTEM SHALL build as a static export with no API routes, server actions, middleware, database or auth, and no network access at build.
-4. THE SYSTEM SHALL deploy as its own Vercel project with Root Directory `traveltaste-app/`, free with no login, URL in the README, reachable until 2027-01-29.
+4. THE SYSTEM SHALL be served from the shared SwiperKit site (one Vercel project `swiperkit`) at the path `/traveltaste/`, free with no login, WHERE `next.config.ts` reads an optional `SWIPERKIT_BASE_PATH` into `basePath` (unset builds at `/`), URL in the README, reachable until 2027-01-29.
 5. THE SYSTEM SHALL provide a README covering audience, purpose, run steps from a clean clone, deck rebuild and deploy.
 
 ### Requirement 16: End-to-end tests

@@ -79,8 +79,8 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 1.4, 15.3_
 
 - [ ] 6. Deploy (PR 6)
-  - Depends on: group 5; fs 6 (same Vercel setup pattern).
-  - [ ] 6.1 `[AppBuilder]` Create the Vercel project (Root Directory `traveltaste-app/`), confirm offline build, put the URL in the README, check logged-out use on a phone, no third-party requests, first card within 2 s on throttled 4G, `deck.json` under 80 KB.
+  - Depends on: group 5; fs 6 (same site-build pattern).
+  - [ ] 6.1 `[AppBuilder]` Add `traveltaste-app` to the app list of `scripts/build-site.mjs` at `/traveltaste/` (no new Vercel project), confirm offline build, check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` under 80 KB), and put the production URL in the README.
     - _Requirements: 15.3, 15.4, 15.5, N2, N5_
   - [ ] 6.2 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 

@@ -30,7 +30,7 @@ swiperkit-app-generator (SKILL.md)
 ```text
 templates/next-app/
   package.json          name "starter-app", private, scripts below
-  next.config.ts        output "export", transpilePackages, images.unoptimized
+  next.config.ts        output "export", transpilePackages, images.unoptimized, basePath from optional SWIPERKIT_BASE_PATH
   tsconfig.json         extends ../../tsconfig.base.json; Next plugin
   deck.config.ts        id "starter"; input data/records.json; generic map; select size 20, balanceBy "expected"
   swiper.config.ts      app.id "starter"; classification; actions left/right; one expected rule over meta.kind
@@ -85,6 +85,10 @@ export default defineAppConfig({
   theme: { id: "starter", variants: [{ id: "haunted", label: "Haunted" }] },
 });
 ```
+
+### Site build and landing page
+
+All apps are served by one Vercel project `swiperkit` at the repo root (ADR 0001 "Hosting: one site, one path per app"). `scripts/build-site.mjs` (App Builder) holds the app list, one entry per app (folder, path; today `foodsense-app` `/foodsense/`, `traveltaste-app` `/traveltaste/`, `recycle-app` `/which-bin/`). For each entry it builds the app with `SWIPERKIT_BASE_PATH=<path>` and copies its `out/` into `dist/site/<path>/`, then copies the landing page from `site/` to `dist/site/`. The template's `next.config.ts` reads `SWIPERKIT_BASE_PATH` so every generated app inherits it. The landing page is static, makes no third-party request and links to each app; the App Builder builds `site/` and the Designer reviews it (task 7.2). Production is public; previews require Vercel Authentication.
 
 ### `create-app.mjs`
 

@@ -79,8 +79,8 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 1.4, 1.5, 15.3_
 
 - [ ] 6. Deploy (PR 6)
-  - Depends on: group 5; ADR 0001 "To verify" (Vercel Node version).
-  - [ ] 6.1 `[AppBuilder]` Create the Vercel project with Root Directory `foodsense-app/`, no env secrets, `NEXT_PUBLIC_DEMOS_URL` optional; confirm the build runs offline from committed `deck.json`.
+  - Depends on: group 5; ADR 0001 "To verify" (Vercel Node version) and "Hosting: one site, one path per app".
+  - [ ] 6.1 `[AppBuilder]` Add `foodsense-app` to the app list of `scripts/build-site.mjs` at `/foodsense/` (no new Vercel project, no env secrets, `NEXT_PUBLIC_DEMOS_URL` optional); confirm the build runs offline from committed `deck.json`; check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` size under 80 KB), and put the production URL in the README.
     - _Requirements: 15.3, 15.4_
   - [ ] 6.2 `[AppBuilder]` Put the public URL in the README with deck rebuild and deploy steps; confirm it works logged out on a phone, makes no third-party request (browser network panel), and shows the first card within 2 s on a throttled 4G profile with `deck.json` under 50 KB.
     - _Requirements: 15.4, 15.5, 15.6, N2, N5_
