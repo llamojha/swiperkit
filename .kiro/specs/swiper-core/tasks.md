@@ -50,7 +50,7 @@ Groups 3, 4 and 5 can be built at the same time by different people; each wires 
     - _Requirements: 17.3, 9.2, 2.3, 15.2_
   - [x] 2.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Order strategies (PR 3)
+- [x] 3. Order strategies (PR 3)
   - [x] 3.1 `[Engine]` Add `src/order.ts` with `baseOrder` / `pick` for `sequential` and `shuffle` (`order.seed ?? state.seed`).
     - _Requirements: 8.1, 8.2_
   - [x] 3.2 `[Engine]` Implement `balanced` (algorithm B) and unit-test the no-adjacent-repeat property on hand-made decks and its tie-breaks.
