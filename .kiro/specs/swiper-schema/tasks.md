@@ -1,0 +1,69 @@
+# Tasks: swiper-schema
+
+Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `main`. Builders tick boxes; only start once `requirements.md` says `Status: approved`.
+
+- [ ] 1. Primitives, versioning and the parse API (PR 1)
+  - [ ] 1.1 `[Engine]` Add `src/version.ts`: keep `SCHEMA_VERSION = "0.1.0"`, add `SchemaVersionSchema` and `isCompatibleVersion` with the table in design "Versioning".
+    - _Requirements: 1.1, 1.3, 1.4_
+  - [ ] 1.2 `[Engine]` Add `src/primitives.ts`: `JsonPrimitiveSchema`, recursive `JsonValueSchema`, `FieldPathSchema` (rejects `__proto__`, `prototype`, `constructor`), id and function-name schemas.
+    - _Requirements: 5.4, 12.1, 14.1_
+  - [ ] 1.3 `[Engine]` Add `src/api.ts` scaffolding: `Issue`, `ParseResult`, `formatPath`, and a `toIssues` mapper from Zod issues to `{ code, path, message }` with `try/catch` for unparseable input.
+    - _Requirements: 2.1, 2.3, 2.4, N5_
+  - [ ] 1.4 `[Engine]` Unit tests: version accept/reject table, field path accept/reject list, `formatPath`.
+    - _Requirements: 1.3, 1.4, 5.4_
+  - [ ] 1.5 `[Engine]` Static test: `src/` contains no `eval(`, `new Function` or `Function(`.
+    - _Requirements: N2_
+  - [ ] 1.6 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
+    - _Requirements: N1_
+
+- [ ] 2. Rule language, actions and effects (PR 2)
+  - [ ] 2.1 `[Engine]` Add `src/rule.ts`: `ConditionSchema` (seven strict variants), recursive `RuleSchema` with `MAX_RULE_DEPTH = 8` and 32-child limit (`rule-too-complex`).
+    - _Requirements: 5.1, 5.2, 5.3, 5.5_
+  - [ ] 2.2 `[Engine]` If `Rule` cannot be inferred, add the hand-written type and a type-level equality test.
+    - _Requirements: 14.1_
+  - [ ] 2.3 `[Engine]` Add `src/action.ts`: `DirectionSchema`, `ActionSchema`, `RESERVED_KEYS`.
+    - _Requirements: 3.2, 3.4, 3.5_
+  - [ ] 2.4 `[Engine]` Add `src/effect.ts`: `EffectSchema` (seven single-key strict variants, `traits` in [-1, 1]), `EFFECT_PRIMITIVES`.
+    - _Requirements: 4.4, 4.5, 4.6, 12.3_
+  - [ ] 2.5 `[Engine]` Unit tests: one valid and one invalid case per operator and per effect primitive, each asserting the issue path.
+    - _Requirements: 4.4, 4.6, 5.1, 5.2_
+  - [ ] 2.6 `[Engine]` Checkpoint: `pnpm check` passes.
+
+- [ ] 3. Deck config, cards and deck.json (PR 3)
+  - [ ] 3.1 `[Engine]` Add `src/deck-config.ts`: `ValueSourceSchema`, `TraitSourceSchema`, `InputSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `DeckConfigSchema`.
+    - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.6, 7.8_
+  - [ ] 3.2 `[Engine]` Add `src/card.ts`: `CardSchema` (defaults for `tags`, `traits`, `meta`), `CatalogItemSchema`, `DeckSchema` with unique-id refinements for cards and catalog.
+    - _Requirements: 1.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
+  - [ ] 3.3 `[Engine]` Add `parseDeckConfig`, `parseDeck`, `stringifyDeck` (sorted keys, 2-space indent, trailing newline).
+    - _Requirements: 2.1, 2.2, 13.1_
+  - [ ] 3.4 `[Engine]` Unit tests: empty deck parses; duplicate card id fails at the second index; trait weight 1.01 fails; `actions: []` fails.
+    - _Requirements: 8.2, 8.3, 8.4, 8.5_
+  - [ ] 3.5 `[Engine]` Checkpoint: `pnpm check` passes.
+
+- [ ] 4. App config, compatibility and function refs (PR 4)
+  - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
+    - _Requirements: 1.2, 3.1, 4.1, 4.2, 4.3, 6.1, 6.4, 10.1, 10.2, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6_
+  - [ ] 4.2 `[Engine]` Implement `crossFieldChecks` with every code in the design table, and `applyModeDefaults` for `feedback.timing`.
+    - _Requirements: 3.3, 3.4, 4.3, 4.5, 6.2, 6.3, 7.5, 7.7, 10.2, 10.3, 10.4, 10.5, 11.1, 11.2, 11.5_
+  - [ ] 4.3 `[Engine]` Add `parseAppConfig`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `defineAppConfig`, `defineDeckConfig`.
+    - _Requirements: 2.1, 2.5, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 12.2, 14.2, 14.3_
+  - [ ] 4.4 `[Engine]` Invalid fixtures in `test/fixtures/invalid/`, one per cross-field code, each asserting exactly that code and path.
+    - _Requirements: 2.3, 9.2, 9.3, 9.4, 9.5, 9.6, 10.3, 10.4, 10.5_
+  - [ ] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules, a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
+    - _Requirements: 2.2, N4_
+  - [ ] 4.6 `[Engine]` Unit tests for `traits.prior`: omitted parses to `1`; `0` and `2.5` are accepted unchanged; `-0.1`, `NaN`, `Infinity`, `-Infinity` and `"1"` each fail with one issue at `["traits", "prior"]`; a classification config without `traits` still parses.
+    - _Requirements: 11.6, 11.7, 2.3_
+  - [ ] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
+
+- [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5)
+  - [ ] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.
+    - _Requirements: 1.2, 15.1, 15.2, 2.1_
+  - [ ] 5.2 `[Engine]` Add `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`), `arbDeckFor`, `arbRule`, `arbRecord`, `arbActionSequence`; add the `./testing` subpath to `packages/schema/package.json` `exports`.
+    - _Requirements: 14.1 (supports swiper-core 17)_
+  - [ ] 5.3 `[Engine]` Property test `generated configs always parse`: every `arbAppConfig()` value and every `arbDeckFor` deck parse, and `checkDeckAgainstConfig` returns `[]`.
+    - _Requirements: 2.2, 9.1_
+  - [ ] 5.4 `[Engine]` Property test `parse never throws`: every `parse*` returns a result for `fc.anything()`.
+    - _Requirements: 2.4, N3_
+  - [ ] 5.5 `[Engine]` Property test `deck stringify is canonical`: deep-equal decks give identical strings, and `parseDeck(JSON.parse(stringifyDeck(d)))` deep-equals `d`.
+    - _Requirements: 13.2, 13.3 (supports invariant 9)_
+  - [ ] 5.6 `[Engine]` Checkpoint: `pnpm check` passes.
