@@ -210,7 +210,7 @@ Glossary:
 
 1. THE SYSTEM SHALL provide `traveltaste-app/e2e/traveltaste.spec.ts` that serves the static export, answers all 24 cards with ArrowLeft / ArrowRight only, and sees the results with a traveller type, six trait values and three places with "% match".
 2. THE SYSTEM SHALL check accessible names for both action buttons, the Haunted toggle, Start again, every trait stat and the share card image, and the card group name "Card {n} of 24: {title}".
-3. THE SYSTEM SHALL check that loving the first card moves each trait it carries from `--` to the value for its weight with `prior: 1` (weight 3 → `75%`, 2 → `70%`, 1 → `63%`), reading the weights from the committed `deck.json` by the card's title, and that the live region names the trait changes.
+3. THE SYSTEM SHALL check that loving a named three-trait card (`Q6014019`, the first card of the session with seed 2; adaptive order picks the first card by a seeded tie-break, so the first card depends on the seed) moves each trait it carries from `--` to the value for its weight with `prior: 1` (weight 3 → `75%`, 2 → `70%`, 1 → `62%`; the scaled weight 1/3 is stored as 0.3333, so the score is 0.62499, not 0.63), reading the weights from the committed `deck.json` by the card's id, and that the live region names the trait changes.
 4. THE SYSTEM SHALL check that passing every card yields "The Open Mind".
 5. THE SYSTEM SHALL check `?theme=haunted` (`data-theme-variant="haunted"` on the app root, `data-sk-variant="haunted"` on the session root, "Would you haunt it?", unchanged labels), resume after reload, and no emoji in visible text.
 

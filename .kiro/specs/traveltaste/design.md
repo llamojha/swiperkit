@@ -196,7 +196,7 @@ Keys starting with `result.` are read by the app's own results slot; the others 
 |---|---|---|
 | Config, deck, catalog, weights, art, archetypes | `traveltaste.test.ts` | Req 17.1–17.3 |
 | Contrast | `traveltaste.test.ts` | Req 17.4 |
-| Worked example | `traveltaste.test.ts` | build an engine from the real config and deck, love the first card, expect 75/70/63% by weight (Req 6.6) |
+| Worked example | `traveltaste.test.ts` | build an engine from the real config and deck, love card `Q6014019` (first card with seed 2; the first card depends on the session seed), expect 75/70/62% by weight (Req 6.6). The weight-1 score is 62, not 63, because `@swiperkit/data` stores scaled weights to 4 decimals (1/3 → 0.3333, `round4` in `packages/data/src/pipeline/values.ts`), giving 0.5 + 0.5·0.3333/1.3333 = 0.62499 |
 | Deck reproducible | `pnpm deck:check` | Req 15.2 |
 | Keyboard play-through and names | `traveltaste-app/e2e/traveltaste.spec.ts` | Req 16 |
 

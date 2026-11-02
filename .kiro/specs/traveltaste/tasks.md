@@ -39,7 +39,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 5.6, 15.2, N1_
   - [x] 3.4 `[Curator]` Complete `ATTRIBUTION.md` "changes made" and per-item source links.
     - _Requirements: 14.2, 14.4_
-  - [ ] 3.5 `[AppBuilder]` Add `traveltaste.test.ts`: config and deck parse, compatibility `[]`, counts, weight values, source URLs, and the worked example (75/70/63%).
+  - [ ] 3.5 `[AppBuilder]` Add `traveltaste.test.ts`: config and deck parse, compatibility `[]`, counts, weight values, source URLs, and the worked example (75/70/62%: 4-decimal scaled weights; love card `Q6014019`, first card with seed 2, named in the test).
     - _Requirements: 6.6, 6.7, 17.1, 17.2_
   - [x] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
@@ -90,7 +90,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 16.1_
   - [ ] 7.2 `[QA]` Accessible names: buttons, toggle, Start again, trait stats, share card image, card group name.
     - _Requirements: 16.2_
-  - [ ] 7.3 `[QA]` First love moves traits to 75/70/63% by weight; live region names the changes; all-pass gives The Open Mind.
+  - [ ] 7.3 `[QA]` Loving card `Q6014019` (first card with seed 2) moves traits to 75/70/62% by weight (4-decimal scaled weights); live region names the changes; all-pass gives The Open Mind.
     - _Requirements: 16.3, 16.4_
   - [ ] 7.4 `[QA]` Haunted via `?theme=haunted`, resume after reload, no emoji.
     - _Requirements: 16.5, N3_
