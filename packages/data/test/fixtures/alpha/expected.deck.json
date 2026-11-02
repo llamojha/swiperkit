@@ -1,0 +1,389 @@
+{
+  "build": {
+    "seed": 2026,
+    "size": 20
+  },
+  "cards": [
+    {
+      "category": "green",
+      "description": "Note 01",
+      "expected": "no",
+      "id": "a01",
+      "meta": {
+        "rank": 7
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a01"
+      },
+      "tags": [
+        "t1",
+        "common"
+      ],
+      "title": "Item 01",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 03",
+      "expected": "yes",
+      "id": "a03",
+      "meta": {
+        "rank": 8
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a03"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 03",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 04",
+      "expected": "no",
+      "id": "a04",
+      "meta": {
+        "rank": 2
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a04"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 04",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 06",
+      "expected": "yes",
+      "id": "a06",
+      "meta": {
+        "rank": 3
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a06"
+      },
+      "tags": [
+        "t2",
+        "common"
+      ],
+      "title": "Item 06",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 07",
+      "expected": "no",
+      "id": "a07",
+      "meta": {
+        "rank": 10
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a07"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 07",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 09",
+      "expected": "yes",
+      "id": "a09",
+      "meta": {
+        "rank": 11
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a09"
+      },
+      "tags": [
+        "t1",
+        "common"
+      ],
+      "title": "Item 09",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 10",
+      "expected": "no",
+      "id": "a10",
+      "meta": {
+        "rank": 5
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a10"
+      },
+      "tags": [
+        "t2",
+        "common"
+      ],
+      "title": "Item 10",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 12",
+      "expected": "yes",
+      "id": "a12",
+      "meta": {
+        "rank": 6
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a12"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 12",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 15",
+      "expected": "yes",
+      "id": "a15",
+      "meta": {
+        "rank": 1
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a15"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 15",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 16",
+      "expected": "no",
+      "id": "a16",
+      "meta": {
+        "rank": 8
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a16"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 16",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 18",
+      "expected": "yes",
+      "id": "a18",
+      "meta": {
+        "rank": 9
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a18"
+      },
+      "tags": [
+        "t2",
+        "common"
+      ],
+      "title": "Item 18",
+      "traits": {}
+    },
+    {
+      "category": "blue",
+      "description": "Note 20",
+      "expected": "no",
+      "id": "a20",
+      "meta": {
+        "rank": 10
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a20"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 20",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 24",
+      "expected": "yes",
+      "id": "a24",
+      "meta": {
+        "rank": 12
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a24"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 24",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 31",
+      "expected": "no",
+      "id": "a31",
+      "meta": {
+        "rank": 9
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a31"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 31",
+      "traits": {}
+    },
+    {
+      "description": "Note 33",
+      "expected": "no",
+      "id": "a33",
+      "meta": {
+        "rank": 10
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a33"
+      },
+      "tags": [
+        "t1",
+        "common"
+      ],
+      "title": "Item 33",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 34",
+      "expected": "no",
+      "id": "a34",
+      "meta": {
+        "rank": 4
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a34"
+      },
+      "tags": [
+        "t2",
+        "common"
+      ],
+      "title": "Item 34",
+      "traits": {}
+    },
+    {
+      "category": "blue",
+      "description": "Note 35",
+      "expected": "no",
+      "id": "a35",
+      "meta": {
+        "rank": 11
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a35"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 35",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 37",
+      "expected": "no",
+      "id": "a37",
+      "meta": {
+        "rank": 12
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a37"
+      },
+      "tags": [
+        "t1",
+        "common"
+      ],
+      "title": "Item 37",
+      "traits": {}
+    },
+    {
+      "category": "red",
+      "description": "Note 39",
+      "expected": "yes",
+      "id": "a39",
+      "meta": {
+        "rank": 0
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a39"
+      },
+      "tags": [
+        "t3",
+        "common"
+      ],
+      "title": "Item 39",
+      "traits": {}
+    },
+    {
+      "category": "green",
+      "description": "Note 40",
+      "expected": "no",
+      "id": "a40",
+      "meta": {
+        "rank": 7
+      },
+      "source": {
+        "dataset": "alpha-set",
+        "id": "a40"
+      },
+      "tags": [
+        "t0",
+        "common"
+      ],
+      "title": "Item 40",
+      "traits": {}
+    }
+  ],
+  "id": "alpha",
+  "schemaVersion": "0.1.0"
+}

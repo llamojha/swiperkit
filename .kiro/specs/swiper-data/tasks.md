@@ -65,7 +65,7 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
     - _Requirements: 2.1, 2.2, 16.1, 16.2, 16.4, 19.1, 19.2_
   - [x] 3.7 `[Engine]` Add `src/pipeline/report.ts`: `BuildReport` per design, expected section, the five warnings, canonical serialisation.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
-  - [ ] 3.8 `[Engine]` Golden test: `test/fixtures/alpha/` (domain-free classification config + 40 JSONL records) builds to the committed `expected.deck.json` and `expected.report.json` byte for byte; a preference fixture with a CSV catalog does the same.
+  - [x] 3.8 `[Engine]` Golden test: `test/fixtures/alpha/` (domain-free classification config + 40 JSONL records) builds to the committed `expected.deck.json` and `expected.report.json` byte for byte; a preference fixture with a CSV catalog does the same.
     - _Requirements: 16.3, 17.2, 15.1_
   - [ ] 3.9 `[Engine]` Property test `deck build is deterministic`, including a config with shuffled object key order.
     - _Requirements: 20.1, 16.3, N4_

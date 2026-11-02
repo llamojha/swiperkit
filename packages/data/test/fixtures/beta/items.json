@@ -1,0 +1,18 @@
+{
+  "data": {
+    "rows": [
+      { "code": "b01", "name": "Sample 01", "kind": "north", "w1": 2, "w2": 9 },
+      { "code": "b02", "name": "Sample 02", "kind": "south", "w1": 7, "w2": 3 },
+      { "code": "b03", "name": "Sample 03", "kind": "north", "w1": 10, "w2": 0 },
+      { "code": "b04", "name": "Sample 04", "kind": "east", "w1": 12, "w2": -4 },
+      { "code": "b05", "name": "Sample 05", "kind": "south", "w1": "n/a", "w2": 5 },
+      { "code": "b06", "kind": "east", "w1": 4, "w2": 4 },
+      { "code": "b07", "name": "Sample 07", "kind": "north", "w1": 0, "w2": 10 },
+      { "code": "b08", "name": "Sample 08", "w1": 5, "w2": 5 },
+      { "code": "b09", "name": "Sample 09", "kind": "south", "w1": 3, "w2": 8 },
+      { "code": "b10", "name": "Sample 10", "kind": "east", "w1": 9, "w2": 1 },
+      { "code": "b11", "name": "Sample 11", "kind": "north", "w1": 6, "w2": 6 },
+      { "code": "b12", "name": "Sample 12", "kind": "south", "w1": 1, "w2": 2 }
+    ]
+  }
+}
