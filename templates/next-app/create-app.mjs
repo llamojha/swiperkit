@@ -19,6 +19,14 @@ const ID_REPLACEMENTS = [
   { file: "swiper.config.ts", from: 'id: "starter"', to: (name) => `id: "${name}"`, count: 2 },
 ];
 
+/**
+ * Not an id replacement (Req 2.2 stays at three files): the template sits two levels below the repository root and a
+ * generated app sits one, so its tsconfig must extend one level up. The template itself keeps `../../`.
+ */
+const PATH_REPLACEMENTS = [
+  { file: "tsconfig.json", from: '"extends": "../../tsconfig.base.json"', to: () => '"extends": "../tsconfig.base.json"', count: 1 },
+];
+
 const templateDir = dirname(fileURLToPath(import.meta.url));
 
 /** Every file under `dir`, as sorted POSIX-style relative paths, skipping excluded names at any depth. */
@@ -47,7 +55,7 @@ export function createApp({ name, root = join(templateDir, "..", ".."), template
 
   // Read and rewrite everything in memory first, so a failure leaves nothing behind.
   const files = listFiles(template).map((path) => ({ path, bytes: readFileSync(join(template, ...path.split("/"))) }));
-  for (const rule of ID_REPLACEMENTS) {
+  for (const rule of [...ID_REPLACEMENTS, ...PATH_REPLACEMENTS]) {
     const file = files.find((f) => f.path === rule.file);
     if (file === undefined) throw new Error(`The template has no ${rule.file}.`);
     const text = file.bytes.toString("utf8");
@@ -77,7 +85,7 @@ export function nextSteps(name) {
   return [
     `Created ${name}-app/ (${name}). Next steps:`,
     "  pnpm install",
-    `  pnpm --filter ${name}-app deck:build`,
+    `  pnpm --filter ${name}-app deck:build   (run this first: deck.json still carries the template id until it is rebuilt)`,
     `  pnpm --filter ${name}-app test`,
   ].join("\n");
 }
