@@ -159,7 +159,7 @@
 .sk-btn--plain { padding: 0 var(--sk-space-4); background: none; border: 0; color: var(--sk-color-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: var(--sk-hairline); }
 
 /* theme variant toggle */
-.sk-toggle { display: inline-flex; align-items: center; gap: var(--sk-space-2); min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-1); background: none; border: 0; color: var(--sk-color-muted); font: inherit; font-size: var(--sk-text-xs); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.sk-toggle { flex: none; display: inline-flex; align-items: center; gap: var(--sk-space-2); min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-1); background: none; border: 0; color: var(--sk-color-muted); font: inherit; font-size: var(--sk-text-xs); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
 .sk-toggle[aria-pressed="true"] { color: var(--sk-color-text); }
 .sk-toggle-dot { width: 0.8em; height: 0.8em; border: 2px solid currentColor; border-radius: var(--sk-radius-pill); }
 .sk-toggle-dot[data-on="true"] { background: var(--sk-color-accent); border-color: var(--sk-color-accent); }
