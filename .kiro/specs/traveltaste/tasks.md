@@ -51,7 +51,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 11.1_
   - [x] 4.3 `[Designer]` Build the scene kit and one scene per selected card, plus one poster scene per lead trait and a fallback; trait silhouettes, mark, ghost, state icons. Original, no text, no emoji.
     - _Requirements: 8.2, 7.4, 10.1, 11.3, N3, N4_
-  - [ ] 4.4 `[AppBuilder]` Add the art-coverage and contrast tests.
+  - [x] 4.4 `[AppBuilder]` Add the art-coverage and contrast tests.
     - _Requirements: 8.5, 12.2, 17.2, 17.4_
   - [x] 4.5 `[Designer]` Check 390×844 and 320×568 (two-row stat row) in both variants with Playwright MCP screenshots.
     - _Requirements: 12.3, N6_
@@ -61,21 +61,21 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
 
 - [ ] 5. Game config, slots, results and share card (PR 5)
   - Depends on: groups 3–4; core 2–5 (effects, adaptive order, trait scores, trait-profile, weighted-mean recommend, persistence); ui 1–5 (gauges, preview, deltas, slots, copy, variants).
-  - [ ] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: `feedback: { timing: "inline" }`, `order: { strategy: "adaptive" }`, trait-profile with archetypes, 15 blends and fallback, recommend `topN: 3`, theme with Haunted.
+  - [x] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: `feedback: { timing: "inline" }`, `order: { strategy: "adaptive" }`, trait-profile with archetypes, 15 blends and fallback, recommend `topN: 3`, theme with Haunted.
     - _Requirements: 6.4, 6.5, 11.1_
-  - [ ] 5.2 `[AppBuilder]` Set the copy table including `variants.haunted.*` and stat sentences; no engine terms, no emoji.
+  - [x] 5.2 `[AppBuilder]` Set the copy table including `variants.haunted.*` and stat sentences; no engine terms, no emoji.
     - _Requirements: 7.5, 11.2, 13.1, 13.2, N3_
-  - [ ] 5.3 `[AppBuilder]` Implement `CardFace`, `CardBack`, `StatIcon` (gauge fill), `StateIcon` with the Designer's art; decorative art hidden.
+  - [x] 5.3 `[AppBuilder]` Implement `CardFace`, `CardBack`, `StatIcon` (gauge fill), `StateIcon` with the Designer's art; decorative art hidden.
     - _Requirements: 7.1, 7.4, 8.1, 8.4_
-  - [ ] 5.4 `[AppBuilder]` Implement `Results`: eyebrow, archetype title, lead sentence or fallback sentence, sorted 3×2 trait grid with notes, three places with match and the match note, weights note.
+  - [x] 5.4 `[AppBuilder]` Implement `Results`: eyebrow, archetype title, lead sentence or fallback sentence, sorted 3×2 trait grid with notes, three places with match and the match note, weights note.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 3.6_
-  - [ ] 5.5 `[AppBuilder]` Implement `SharePoster`: 4:5 flat poster, `role="img"` name, section note; no export, canvas or network.
+  - [x] 5.5 `[AppBuilder]` Implement `SharePoster`: 4:5 flat poster, `role="img"` name, section note; no export, canvas or network.
     - _Requirements: 10.1, 10.2, 10.3, 10.4_
-  - [ ] 5.6 `[AppBuilder]` Wire the drag preview, deltas and feedback subject (`cardSubject={(c) => String(c.meta.short ?? c.title)}`, design U2), the Haunted toggle and `?theme=` (the template's `useThemeVariant`), resume, and the visible data credit.
+  - [x] 5.6 `[AppBuilder]` Wire the drag preview, deltas and feedback subject (`cardSubject={(c) => String(c.meta.short ?? c.title)}`, design U2), the Haunted toggle and `?theme=` (the template's `useThemeVariant`), resume, and the visible data credit.
     - _Requirements: 7.2, 7.3, 11.3, 13.3, 14.3_
-  - [ ] 5.7 `[AppBuilder]` Add the archetype and blend coverage test.
+  - [x] 5.7 `[AppBuilder]` Add the archetype and blend coverage test.
     - _Requirements: 17.3_
-  - [ ] 5.8 `[AppBuilder]` Checkpoint: `pnpm check` passes, `pnpm --filter traveltaste-app build` produces `out/`, `git diff --stat main -- packages/` is empty.
+  - [x] 5.8 `[AppBuilder]` Checkpoint: `pnpm check` passes, `pnpm --filter traveltaste-app build` produces `out/`, `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.4, 15.3_
 
 - [ ] 6. Deploy (PR 6)
