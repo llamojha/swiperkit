@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { CHECK_IDS, SKILL_CONTRACT, VERIFIER_VERSION, importerRange, lockfileDiffProblem, namesAdr0002, stagesNamed, domainWordHit } from "./verify-run.mjs";
+import { CHECK_IDS, SKILL_CONTRACT, VERIFIER_VERSION, importerRange, lockfileStructuralProblem, namesAdr0002, stagesNamed, domainWordHit } from "./verify-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SCRIPT = join(here, "verify-run.mjs");
@@ -216,7 +216,7 @@ test("W2: the lockfile may gain only the app's importer entry", () => {
   write(touched.dir, "pnpm-lock.yaml", lock(["existing-app", "new-app"], "3.9.9"));
   const res = verify(touched.dir, ["--case", "c01", "--fast", "--cases", CASES_PATH]);
   expectStatus(res, "W2", "FAIL");
-  assert.match(byId(res, "W2").detail, /removed line|outside the importer/);
+  assert.match(byId(res, "W2").detail, /differs from the base outside the new-app importer/);
 
   const edited = makeRun();
   write(edited.dir, "pnpm-lock.yaml", lock(["existing-app", "new-app"]).replace("sha512-x", "sha512-evil"));
@@ -544,10 +544,35 @@ test("lockfile helpers: importer range and diff problems", () => {
   assert.equal(importerRange(text, "c-app"), null);
   // The blank separator between two entries may belong to either one.
   assert.equal(importerRange(text, "a-app").hi <= importerRange(text, "b-app").lo, true);
-  const diff = `@@ -1,0 +${range.lo},1 @@\n+  x\n`;
-  assert.equal(lockfileDiffProblem(diff, range), null);
-  assert.match(lockfileDiffProblem("@@ -1 +1 @@\n-a\n+b\n", range), /removed/);
-  assert.match(lockfileDiffProblem("@@ -0,0 +2,1 @@\n+b\n", range), /outside/);
+});
+
+// Importers whose last lines repeat ("specifier: ^19.3.1 / version: ...") make git's diff start the
+// added hunk inside the previous importer; the structural check must not care.
+const lockRepeat = (apps) =>
+  [
+    "lockfileVersion: '9.0'", "", "importers:", "", "  .:", "    devDependencies:", "      vitest:", "        specifier: ^3", "        version: 3.2.0", "",
+    ...apps.flatMap((a) => [`  ${a}:`, "    dependencies:", "      react:", "        specifier: ^19.3.1", "        version: 19.3.1", "      react-dom:", "        specifier: ^19.3.1", "        version: 19.3.1(react@19.3.1)", ""]),
+    "packages:", "", "  vitest@3.2.0:", "    resolution: {integrity: sha512-x}", "",
+  ].join("\n");
+
+test("W2 structural: a new importer after one with repeating trailing lines passes", () => {
+  const base = lockRepeat(["a-app"]);
+  const next = lockRepeat(["a-app", "treeheights-app"]);
+  assert.equal(lockfileStructuralProblem(base, next, "treeheights-app"), null);
+  // Also when the new importer is the first one after `.`.
+  assert.equal(lockfileStructuralProblem(lockRepeat(["a-app"]), lockRepeat(["treeheights-app", "a-app"]), "treeheights-app"), null);
+});
+
+test("W2 structural: no change, edits inside another importer or packages, and a wrong key all fail", () => {
+  const base = lockRepeat(["a-app"]);
+  const next = lockRepeat(["a-app", "treeheights-app"]);
+  assert.match(lockfileStructuralProblem(base, base, "treeheights-app"), /no treeheights-app importer entry/);
+  assert.match(lockfileStructuralProblem(base, next.replace("      react:\n        specifier: ^19.3.1\n        version: 19.3.1\n      react-dom", "      react:\n        specifier: ^19.3.2\n        version: 19.3.1\n      react-dom"), "treeheights-app"), /differs from the base/);
+  assert.match(lockfileStructuralProblem(base, next.replace("sha512-x", "sha512-evil"), "treeheights-app"), /differs from the base/);
+  assert.match(lockfileStructuralProblem(base, next, "other-app"), /no other-app importer entry/);
+  assert.match(lockfileStructuralProblem(next, next, "treeheights-app"), /already existed/);
+  assert.match(lockfileStructuralProblem(base, next + "extra\n", "treeheights-app"), /differs from the base/);
+  assert.match(lockfileStructuralProblem(null, next, "treeheights-app"), /no pnpm-lock/);
 });
 
 test("stage and word helpers", () => {
