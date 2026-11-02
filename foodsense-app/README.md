@@ -1,9 +1,46 @@
 # FoodSense
 
-Application 1 built on SwiperKit. Swipe everyday foods into categories and get instant feedback, a score, streaks and explanations.
+Application 1 built on SwiperKit. All behaviour comes from `swiper.config.ts` and `deck.config.ts`; this folder holds no swipe, scoring or ordering logic.
 
-- Mode: classification (objective answers)
-- Planned data source: [Open Food Facts](https://world.openfoodfacts.org) (ODbL), with attribution
-- Owns: deck content, theme, app config, result presentation. No swipe logic lives here.
+## Who it is for
 
-Defined by the `foodsense` spec in `/.kiro/specs/`.
+Children and their families who want to learn, in a few minutes and without reading labels, which foods are for every day and which are for sometimes.
+
+## What it does
+
+The player swipes each food card to Everyday food or Sometimes food and sees at once whether that was right, with a one-line reason. The game ends with a score, a streak and a list of foods to review.
+
+Mode: classification. The right answer for each card is derived at build time from rules over the product's nutrition fields, never typed in by hand.
+
+Until the Curator's deck is built (task group 3), the app runs on the template's placeholder cards from `data/raw/sample.json`.
+
+## Run
+
+From a clean clone, at the repository root (Node 26 or newer, pnpm 11):
+
+```sh
+pnpm install
+pnpm --filter foodsense-app dev
+```
+
+Open the address that `next dev` prints. Run this app's tests with `pnpm --filter foodsense-app test` and the whole repository check with `pnpm check`.
+
+## Rebuild the deck
+
+`deck.json` and `deck.report.json` are built from the deck input named in `deck.config.ts` and are committed. After changing `deck.config.ts`, `swiper.config.ts` or the data:
+
+```sh
+pnpm --filter foodsense-app data:prepare
+pnpm --filter foodsense-app deck:build
+pnpm --filter foodsense-app deck:check
+```
+
+Read `deck.report.json` for dropped records and warnings.
+
+## Deploy
+
+The app is a static export: `pnpm --filter foodsense-app build` writes `foodsense-app/out/`. Create one Vercel project with Root Directory `foodsense-app/`. A build never fetches data.
+
+## Data
+
+Product data comes from [Open Food Facts](https://world.openfoodfacts.org) (ODbL 1.0, contents under the Database Contents Licence). The Curator's subset is in `data/`, and the full credit and the changes made are in `ATTRIBUTION.md`.

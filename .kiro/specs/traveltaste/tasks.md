@@ -4,13 +4,13 @@ Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` c
 
 Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N of swiper-schema, swiper-core, swiper-data, swiper-ui, app-generator. `fs N` = foodsense group N.
 
-- [ ] 1. App folder from the template (PR 1)
+- [x] 1. App folder from the template (PR 1)
   - Depends on: gen 1. Producer P1 is done (2026-11-02).
-  - [ ] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs traveltaste`; set `package.json`, `next.config.ts` (`output: "export"`, `transpilePackages`).
+  - [x] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs traveltaste`; set `package.json`, `next.config.ts` (`output: "export"`, `transpilePackages`).
     - _Requirements: 1.1, 1.2, 15.1, 15.3_
-  - [ ] 1.2 `[AppBuilder]` Thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` on the template's placeholder deck; README skeleton.
+  - [x] 1.2 `[AppBuilder]` Thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` on the template's placeholder deck; README skeleton.
     - _Requirements: 1.3, 15.5_
-  - [ ] 1.3 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
+  - [x] 1.3 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.4_
 
 - [x] 2. Wikidata subset, class table and overlay (PR 2)
