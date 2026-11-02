@@ -10,7 +10,7 @@ Curious teenagers and adults, and school science classes, in English. No chemist
 
 ## Goal
 
-Find the chemical element that suits you. The player swipes through elements for about two minutes, saying which ones they like, and ends with the three elements that fit their taste best, each with a one-line reason.
+Find the chemical element that suits you. The player swipes through elements for about two minutes, saying which ones they like, and ends with the three elements that fit their taste best.
 
 ## Decision
 
@@ -30,7 +30,7 @@ Mode: `preference`. Every swipe moves the player's taste on four traits, taken f
 | Grab | How strongly its atoms pull on electrons | `electronegativity_pauling` |
 | Weight | How heavy one atom is | `atomic_mass` |
 
-The end screen **recommends**: the elements of the same table that best match what the player liked, best match first, each with a match percentage and one sentence on why (for example, "dense, and hard to melt"). The recommendation draws on every element that has all four traits, not only the ones the player saw.
+The end screen **recommends**: the elements of the same table that best match what the player liked, best match first, each shown with its name and a match percentage. The recommendation draws on every element that has all four traits, not only the ones the player saw.
 
 ## Tone
 
@@ -76,7 +76,7 @@ Playful and a little nerdy, like a science teacher who enjoys a good pun but nev
 ## Constraints
 
 - Deck of 20 to 30 cards, spread across at least six `category` values, deterministic seed.
-- Default card face (title and description). A recommendation result that lists the top elements. No art, no images, no app slots.
+- Default card face (title and description). A recommendation result that lists the top elements, each with its name and match percentage only. No art, no images, no app slots.
 - Never show a number, a trait name or a family name as a hint of what to pick on the card face.
 - Footer or result copy: "This is a game about taste, not chemistry advice."
 - The app must carry the attribution text above in `ATTRIBUTION.md` and in the app.
