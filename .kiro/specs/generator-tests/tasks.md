@@ -64,17 +64,17 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 5. Dispatcher (PR 5)
   - Depends on: group 4 for the manifest; group 1 for the verifier.
-  - [ ] 5.1 `[QA]` `e2e/generator/runs.mjs prepare <case...> --phase <branch>` (`--phase` required, exit 2 without it): run id selection, branch `crew/generator-run/<id>` and worktree under `$KIROCREW_SCRATCH`, cut commit record, sparse hiding list from the manifest, `pnpm install --frozen-lockfile`, ledger entry, filled prompt (exact text of design "Run-mate prompt", exit 2 above 1500 characters). On the first prepare, run `pnpm check` in the sparse worktree; if hiding the existing apps' `GENERATION.md` files breaks it, stop hiding them and record it in design "Visibility".
+  - [x] 5.1 `[QA]` `e2e/generator/runs.mjs prepare <case...> --phase <branch>` (`--phase` required, exit 2 without it): run id selection, branch `crew/generator-run/<id>` and worktree under `$KIROCREW_SCRATCH`, cut commit record, sparse hiding list from the manifest, `pnpm install --frozen-lockfile`, ledger entry, filled prompt (exact text of design "Run-mate prompt", exit 2 above 1500 characters). On the first prepare, run `pnpm check` in the sparse worktree; if hiding the existing apps' `GENERATION.md` files breaks it, stop hiding them and record it in design "Visibility".
     - _Requirements: 1.3, 5.1, 5.2, 5.3, 5.5_
-  - [ ] 5.2 `[QA]` `runs.mjs start`, `finish`, `verify`, `classify`: monotonic timing, dispatcher-checkout guard, 20-minute timeout flag, final-message recording and consistency check, verdict rules (`pass` only on verifier exit 0).
+  - [x] 5.2 `[QA]` `runs.mjs start`, `finish`, `verify`, `classify`: monotonic timing, dispatcher-checkout guard, 20-minute timeout flag, final-message recording and consistency check, verdict rules (`pass` only on verifier exit 0).
     - _Requirements: 5.4, 5.5, 5.7, 10.4_
-  - [ ] 5.3 `[QA]` `runs.mjs seal`, `report`, `status`: evidence copy to `docs/demo/generator-runs/`, scoped commit on the run branch, `git worktree remove` and `prune`, refusal without a verdict, table between markers.
+  - [x] 5.3 `[QA]` `runs.mjs seal`, `report`, `status`: evidence copy to `docs/demo/generator-runs/`, scoped commit on the run branch, `git worktree remove` and `prune`, refusal without a verdict, table between markers.
     - _Requirements: 10.2, 10.3, 13.1, 13.2, 13.3, 13.4, 13.5_
-  - [ ] 5.4 `[QA]` `e2e/generator/runs.test.mjs` on a throwaway repository: prepare two runs in parallel, check hidden paths are `skip-worktree` and not reported by `git status`, branches and worktrees are distinct, seal removes the worktree, `status` is empty afterwards, the prompt is under 1500 characters with long paths.
+  - [x] 5.4 `[QA]` `e2e/generator/runs.test.mjs` on a throwaway repository: prepare two runs in parallel, check hidden paths are `skip-worktree` and not reported by `git status`, branches and worktrees are distinct, seal removes the worktree, `status` is empty afterwards, the prompt is under 1500 characters with long paths.
     - _Requirements: 5.2, 5.6, 13, N4_
-  - [ ] 5.5 `[QA]` Create `docs/demo/generator-tests.md` with the intro, the empty marker block, and the Summary, Defects and Limits headings.
+  - [x] 5.5 `[QA]` Create `docs/demo/generator-tests.md` with the intro, the empty marker block, and the Summary, Defects and Limits headings.
     - _Requirements: 10.1, 10.6_
-  - [ ] 5.6 `[QA]` Checkpoint: `node --test "e2e/generator/*.test.mjs"` passes and `pnpm check` passes.
+  - [x] 5.6 `[QA]` Checkpoint: `node --test "e2e/generator/*.test.mjs"` passes and `pnpm check` passes.
   - [ ] 5.7 `[Producer]` Wire `node --test "e2e/generator/*.test.mjs"` into `pnpm check` (root script), now that the tool tests of groups 1, 4 and 5 exist. Confirm `pnpm check` still passes on a clean checkout.
     - _Requirements: N4_
 
