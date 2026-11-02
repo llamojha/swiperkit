@@ -7,7 +7,7 @@ export type FeedbackView = {
   icon: "check" | "cross" | "up" | "down" | "none";
   /** `cardSubject(card)`, else `card.title` (Req 14.8). */
   subject: string;
-  /** "Correct." / "Not quite." (classification only). */
+  /** "Correct" / "Not quite", no full stop: CSS adds it (classification only). */
   title: string | null;
   text: string;
   /** `outcome.explanation`. */

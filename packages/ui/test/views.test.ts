@@ -180,7 +180,7 @@ describe("feedback and announcements (Req 14, 15)", () => {
     if (!outcome) throw new Error("outcome");
     const view = buildFeedback({ config, outcome, copy, subject: "Number 1", key: 7 });
     expect(view).toEqual({
-      tone: "good", icon: "check", subject: "Number 1", title: "Correct.", text: "It is Odd.", why: "1 is odd.", key: 7,
+      tone: "good", icon: "check", subject: "Number 1", title: "Correct", text: "It is Odd.", why: "1 is odd.", key: 7,
     });
     const text = buildAnnouncement({ config, outcome, copy, subject: "Number 1", key: 7, deltas: [] });
     expect(text).toBe("Number 1: correct. Number 1 is Odd. Score 1. Streak 1 in a row. Press the Why button to hear why.");
@@ -191,7 +191,7 @@ describe("feedback and announcements (Req 14, 15)", () => {
     const { outcome } = must(engine.applyAction(state, "even"));
     if (!outcome) throw new Error("outcome");
     expect(buildFeedback({ config, outcome, copy, subject: "Number 1", key: 1 })).toMatchObject({
-      tone: "bad", icon: "cross", title: "Not quite.", text: "It is Odd.",
+      tone: "bad", icon: "cross", title: "Not quite", text: "It is Odd.",
     });
     expect(buildAnnouncement({ config, outcome, copy, subject: "Number 1", key: 1, deltas: [] })).toBe(
       "Number 1: not quite. Number 1 is Odd. Score 0. Press the Why button to hear why.",
