@@ -2,6 +2,7 @@
 // It proves the template plays end to end. Build first: pnpm --filter starter-app build
 // Run: pnpm exec playwright test -c e2e/playwright.config.ts e2e/starter.spec.ts
 import { expect, test } from "@playwright/test";
+import { freshVisitOnce } from "./support/checks.ts";
 import { assertActionNames, assertCardOnScreen, assertVariantToggle, playThrough, serveApp, VIEWPORTS, waitForPlaying, type ActionSpec } from "./support/play.ts";
 
 // ---- CONFIG: from templates/next-app/swiper.config.ts and deck.json ----------------------------
@@ -25,8 +26,9 @@ test.afterAll(async () => {
   await server.close();
 });
 test.beforeEach(async ({ page }) => {
-  // Each test starts a fresh visit: no saved session, no remembered variant.
-  await page.addInitScript(() => window.localStorage.clear());
+  // Each test starts a fresh visit: no saved session, no remembered variant. Cleared once per tab, so a reload
+  // inside a test (resume) keeps what the test saved.
+  await freshVisitOnce(page);
   await page.goto(server.url);
 });
 

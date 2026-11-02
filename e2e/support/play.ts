@@ -65,14 +65,21 @@ export async function assertCardOnScreen(page: Page, options: { index?: number }
   const describe = (b: { x: number; y: number; width: number; height: number }) =>
     `${b.width}x${b.height} at (${b.x}, ${b.y}) in a ${viewport.width}x${viewport.height} viewport`;
 
-  const box = await card.boundingBox();
-  expect(box, "the card has a bounding box").not.toBeNull();
-  const cardBox = box!;
-  expect(
-    cardBox.width >= minWidth && cardBox.height >= minHeight,
-    `card is too small: ${describe(cardBox)}, needs at least ${minWidth}x${minHeight}`,
-  ).toBe(true);
-  expect(inside(cardBox), `card is outside the viewport: ${describe(cardBox)}`).toBe(true);
+  // The box of a card that is still entering is its animated transform (a tilt or scale in flight can read
+  // 130x535), so wait for the settled box: poll until it passes, and fail with the last reading if it never does.
+  await expect
+    .poll(
+      async () => {
+        const box = await card.boundingBox();
+        if (box === null) return "the card has no bounding box";
+        if (box.width < minWidth || box.height < minHeight)
+          return `card is too small: ${describe(box)}, needs at least ${minWidth}x${minHeight}`;
+        if (!inside(box)) return `card is outside the viewport: ${describe(box)}`;
+        return "ok";
+      },
+      { message: "the card settles on screen at a usable size" },
+    )
+    .toBe("ok");
 
   const buttons = page.locator("button[data-action]");
   const count = await buttons.count();

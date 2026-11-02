@@ -86,17 +86,17 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 15.4, 15.5, 15.6, N2, N5_
   - [ ] 6.3 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
-- [ ] 7. End-to-end tests (PR 7)
+- [x] 7. End-to-end tests (PR 7)
   - Depends on: group 5 (built `out/`); gen 2 (`e2e/support/serve.mjs`, keyboard helpers, `e2e/playwright.config.ts`). `@playwright/test` is a root devDependency.
-  - [ ] 7.1 `[QA]` `foodsense-app/e2e/foodsense.spec.ts`: serve `out/`, play all 20 cards with arrow keys only, see "/ 20" on the results screen.
+  - [x] 7.1 `[QA]` `foodsense-app/e2e/foodsense.spec.ts`: serve `out/`, play all 20 cards with arrow keys only, see "/ 20" on the results screen.
     - _Requirements: 16.1_
-  - [ ] 7.2 `[QA]` Accessible names for both action buttons, Why?, Haunted toggle, Play again, every stat, and the card group name.
+  - [x] 7.2 `[QA]` Accessible names for both action buttons, Why?, Haunted toggle, Play again, every stat, and the card group name.
     - _Requirements: 16.2_
-  - [ ] 7.3 `[QA]` Live region after one answer; `?theme=haunted` sets the variant and Haunted prompt with unchanged labels; resume after reload.
+  - [x] 7.3 `[QA]` Live region after one answer; `?theme=haunted` sets the variant and Haunted prompt with unchanged labels; resume after reload.
     - _Requirements: 16.3, 16.4, 16.5_
-  - [ ] 7.4 `[QA]` No emoji in visible text.
+  - [x] 7.4 `[QA]` No emoji in visible text.
     - _Requirements: 16.6, N3_
-  - [ ] 7.5 `[QA]` Checkpoint: `pnpm check` passes and the e2e suite passes against the built output.
+  - [x] 7.5 `[QA]` Checkpoint: `pnpm check` passes and the e2e suite passes against the built output.
 
 ## Traceability
 
