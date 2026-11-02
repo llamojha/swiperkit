@@ -9,6 +9,9 @@ export type {
 export type { SourceRecord, MalformedLine, ReadItem } from "./records.js";
 export { readRecords } from "./io/read.js";
 export { parseCsv } from "./io/read-csv.js";
+export { buildDeck } from "./build-deck.js";
+export { main, parseArgs, runCli } from "./cli.js";
+export type { CliArgs, CliIo } from "./cli.js";
 export { buildFromRecords, createBuild } from "./pipeline/build.js";
 export type { BuildOutput, BuildResult, BuildSession, CreateBuildResult } from "./pipeline/build.js";
 export type { BuildReport, SectionReport } from "./pipeline/report.js";
