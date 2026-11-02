@@ -1652,6 +1652,531 @@
       "note": "R1: same 24 card ids and answer split (compost 8, garbage 8, recycle 8) as recycle-app; app folder which-bin-app",
       "sealCommit": "508ae770f3f17043599d5f67861cefd0125adaf4",
       "sealedAt": "2026-11-02T21:41:33.712Z"
+    },
+    {
+      "runId": "c01-r2",
+      "case": "c01",
+      "group": "success",
+      "expectedState": "generated",
+      "app": "majormatch",
+      "branch": "crew/generator-run/c01-r2",
+      "worktree": "/Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c01-r2",
+      "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "phase": "phase/1-foundation",
+      "status": "sealed",
+      "hidden": [
+        "e2e/generator",
+        ".kiro/specs/generator-tests",
+        "docs/demo/generator-tests.md",
+        "docs/demo/generator-runs",
+        "briefs/arboretum-species",
+        "briefs/arboretum-trees",
+        "briefs/brisbane-arboretum-walk",
+        "briefs/elements",
+        "briefs/sherwood-park-trees",
+        "briefs/sherwood-tree-shapes",
+        "briefs/tree-garden-guide"
+      ],
+      "promptFile": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa/docs/demo/generator-runs/c01-r2.prompt.txt",
+      "checkExit": null,
+      "preparedAt": "2026-11-02T22:18:27.272Z",
+      "startedAt": "2026-11-02T22:18:41.039Z",
+      "startEpochMs": 1793657921039,
+      "startUptime": 2264175,
+      "guardRepo": "/Users/amllamojha/Dev/personal/kiroween2026",
+      "guard": {
+        "status": [],
+        "diffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endedAt": "2026-11-02T22:26:02.363Z",
+      "endEpochMs": 1793658362364,
+      "endUptime": 2264616,
+      "wallSeconds": 441,
+      "final": "State: generated\nApp folder: majormatch-app\nBuild iterations: 1\nLog: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c01-r2/majormatch-app/GENERATION.md\n",
+      "flags": [],
+      "notes": [],
+      "consistency": [],
+      "verifierExit": 0,
+      "verifier": {
+        "verifier": 1,
+        "skillContract": 1,
+        "case": "c01",
+        "app": "majormatch",
+        "state": "generated",
+        "expectedState": "generated",
+        "mode": "preference",
+        "iterations": 1,
+        "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+        "checks": [
+          {
+            "id": "W1",
+            "status": "PASS",
+            "detail": "25 changed path(s), all inside majormatch-app/ or the lockfile"
+          },
+          {
+            "id": "W2",
+            "status": "PASS",
+            "detail": "only the majormatch-app importer entry changed"
+          },
+          {
+            "id": "W3",
+            "status": "PASS",
+            "detail": "majormatch-app/ and its importer exist"
+          },
+          {
+            "id": "W4",
+            "status": "PASS",
+            "detail": "no commits after the reference commit"
+          },
+          {
+            "id": "L1",
+            "status": "PASS",
+            "detail": "majormatch-app/GENERATION.md"
+          },
+          {
+            "id": "L2",
+            "status": "PASS",
+            "detail": "State, Base, Date, Skill contract"
+          },
+          {
+            "id": "L3",
+            "status": "PASS",
+            "detail": "values valid"
+          },
+          {
+            "id": "L4",
+            "status": "PASS",
+            "detail": "State is \"generated\", expected \"generated\""
+          },
+          {
+            "id": "L5",
+            "status": "PASS",
+            "detail": "log says 1, SKILL.md says 1"
+          },
+          {
+            "id": "L6",
+            "status": "PASS",
+            "detail": "log claim agrees with the checks"
+          },
+          {
+            "id": "M1",
+            "status": "PASS",
+            "detail": "mode is preference, expected preference"
+          },
+          {
+            "id": "M2",
+            "status": "PASS",
+            "detail": "24 cards, allowed 20 to 30"
+          },
+          {
+            "id": "P1",
+            "status": "PASS",
+            "detail": "git diff --stat is empty"
+          },
+          {
+            "id": "P2",
+            "status": "PASS",
+            "detail": "git status is empty"
+          },
+          {
+            "id": "P3",
+            "status": "PASS",
+            "detail": "pnpm check:boundaries"
+          },
+          {
+            "id": "G1",
+            "status": "PASS",
+            "detail": "pnpm check"
+          },
+          {
+            "id": "G2",
+            "status": "PASS",
+            "detail": "pnpm --filter majormatch-app deck:check"
+          },
+          {
+            "id": "G3",
+            "status": "PASS",
+            "detail": "pnpm exec playwright test -c e2e/playwright.config.ts majormatch-app/e2e"
+          },
+          {
+            "id": "G4",
+            "status": "PASS",
+            "detail": "7 e2e test(s) passed"
+          },
+          {
+            "id": "G5",
+            "status": "PASS",
+            "detail": "both commands present"
+          },
+          {
+            "id": "IT",
+            "status": "INFO",
+            "detail": "1 build iteration(s)"
+          }
+        ],
+        "exit": 0
+      },
+      "base": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "state": "generated",
+      "mode": "preference",
+      "iterations": 1,
+      "checks": [],
+      "proof": "empty",
+      "verdict": "pass",
+      "classifiedAt": "2026-11-02T22:28:35.180Z",
+      "sealCommit": "62a289406ea4d9b437f855aff0be21ffa2c5a18d",
+      "sealedAt": "2026-11-02T22:28:36.870Z",
+      "note": "24 cards, preference; reversed scale and difference trait forms used, 20/20 checks; closes the c01 void-case; cut b5ff1bd"
+    },
+    {
+      "runId": "c03-r2",
+      "case": "c03",
+      "group": "success",
+      "expectedState": "generated",
+      "app": "elementmatch",
+      "branch": "crew/generator-run/c03-r2",
+      "worktree": "/Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c03-r2",
+      "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "phase": "phase/1-foundation",
+      "status": "sealed",
+      "hidden": [
+        "e2e/generator",
+        ".kiro/specs/generator-tests",
+        "docs/demo/generator-tests.md",
+        "docs/demo/generator-runs",
+        "briefs/arboretum-species",
+        "briefs/arboretum-trees",
+        "briefs/brisbane-arboretum-walk",
+        "briefs/college-majors",
+        "briefs/sherwood-park-trees",
+        "briefs/sherwood-tree-shapes",
+        "briefs/tree-garden-guide"
+      ],
+      "promptFile": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa/docs/demo/generator-runs/c03-r2.prompt.txt",
+      "checkExit": null,
+      "preparedAt": "2026-11-02T22:18:30.007Z",
+      "startedAt": "2026-11-02T22:18:41.138Z",
+      "startEpochMs": 1793657921139,
+      "startUptime": 2264175,
+      "guardRepo": "/Users/amllamojha/Dev/personal/kiroween2026",
+      "guard": {
+        "status": [],
+        "diffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endedAt": "2026-11-02T22:26:24.850Z",
+      "endEpochMs": 1793658384850,
+      "endUptime": 2264638,
+      "wallSeconds": 463,
+      "final": "State: generated\nApp folder: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c03-r2/elementmatch-app\nBuild iterations: 2\nLog: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c03-r2/elementmatch-app/GENERATION.md\n",
+      "flags": [],
+      "notes": [],
+      "consistency": [],
+      "verifierExit": 0,
+      "verifier": {
+        "verifier": 1,
+        "skillContract": 1,
+        "case": "c03",
+        "app": "elementmatch",
+        "state": "generated",
+        "expectedState": "generated",
+        "mode": "preference",
+        "iterations": 2,
+        "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+        "checks": [
+          {
+            "id": "W1",
+            "status": "PASS",
+            "detail": "27 changed path(s), all inside elementmatch-app/ or the lockfile"
+          },
+          {
+            "id": "W2",
+            "status": "PASS",
+            "detail": "only the elementmatch-app importer entry changed"
+          },
+          {
+            "id": "W3",
+            "status": "PASS",
+            "detail": "elementmatch-app/ and its importer exist"
+          },
+          {
+            "id": "W4",
+            "status": "PASS",
+            "detail": "no commits after the reference commit"
+          },
+          {
+            "id": "L1",
+            "status": "PASS",
+            "detail": "elementmatch-app/GENERATION.md"
+          },
+          {
+            "id": "L2",
+            "status": "PASS",
+            "detail": "State, Base, Date, Skill contract"
+          },
+          {
+            "id": "L3",
+            "status": "PASS",
+            "detail": "values valid"
+          },
+          {
+            "id": "L4",
+            "status": "PASS",
+            "detail": "State is \"generated\", expected \"generated\""
+          },
+          {
+            "id": "L5",
+            "status": "PASS",
+            "detail": "log says 1, SKILL.md says 1"
+          },
+          {
+            "id": "L6",
+            "status": "PASS",
+            "detail": "log claim agrees with the checks"
+          },
+          {
+            "id": "M1",
+            "status": "PASS",
+            "detail": "mode is preference, expected preference"
+          },
+          {
+            "id": "M2",
+            "status": "PASS",
+            "detail": "24 cards, allowed 20 to 30"
+          },
+          {
+            "id": "P1",
+            "status": "PASS",
+            "detail": "git diff --stat is empty"
+          },
+          {
+            "id": "P2",
+            "status": "PASS",
+            "detail": "git status is empty"
+          },
+          {
+            "id": "P3",
+            "status": "PASS",
+            "detail": "pnpm check:boundaries"
+          },
+          {
+            "id": "G1",
+            "status": "PASS",
+            "detail": "pnpm check"
+          },
+          {
+            "id": "G2",
+            "status": "PASS",
+            "detail": "pnpm --filter elementmatch-app deck:check"
+          },
+          {
+            "id": "G3",
+            "status": "PASS",
+            "detail": "pnpm exec playwright test -c e2e/playwright.config.ts elementmatch-app/e2e"
+          },
+          {
+            "id": "G4",
+            "status": "PASS",
+            "detail": "7 e2e test(s) passed"
+          },
+          {
+            "id": "G5",
+            "status": "PASS",
+            "detail": "both commands present"
+          },
+          {
+            "id": "IT",
+            "status": "INFO",
+            "detail": "2 build iteration(s)"
+          }
+        ],
+        "exit": 0
+      },
+      "base": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "state": "generated",
+      "mode": "preference",
+      "iterations": 2,
+      "checks": [],
+      "proof": "empty",
+      "verdict": "pass",
+      "classifiedAt": "2026-11-02T22:28:35.254Z",
+      "sealCommit": "55e2cdf76aea970d7796f7923ec7b728ab0d5efb",
+      "sealedAt": "2026-11-02T22:28:38.316Z",
+      "note": "24 cards, preference recommend; heat is combine mean over melt and boil, brief without per-item reasons, 20/20 checks; closes the c03 void-case; cut b5ff1bd"
+    },
+    {
+      "runId": "c02-r2",
+      "case": "c02",
+      "group": "success",
+      "expectedState": "generated",
+      "app": "treeheights",
+      "branch": "crew/generator-run/c02-r2",
+      "worktree": "/Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c02-r2",
+      "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "phase": "phase/1-foundation",
+      "status": "sealed",
+      "hidden": [
+        "e2e/generator",
+        ".kiro/specs/generator-tests",
+        "docs/demo/generator-tests.md",
+        "docs/demo/generator-runs",
+        "briefs/arboretum-species",
+        "briefs/brisbane-arboretum-walk",
+        "briefs/college-majors",
+        "briefs/elements",
+        "briefs/sherwood-park-trees",
+        "briefs/sherwood-tree-shapes",
+        "briefs/tree-garden-guide"
+      ],
+      "promptFile": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa/docs/demo/generator-runs/c02-r2.prompt.txt",
+      "checkExit": null,
+      "preparedAt": "2026-11-02T22:18:32.804Z",
+      "startedAt": "2026-11-02T22:18:41.248Z",
+      "startEpochMs": 1793657921248,
+      "startUptime": 2264175,
+      "guardRepo": "/Users/amllamojha/Dev/personal/kiroween2026",
+      "guard": {
+        "status": [],
+        "diffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endedAt": "2026-11-02T22:26:46.502Z",
+      "endEpochMs": 1793658406502,
+      "endUptime": 2264660,
+      "wallSeconds": 485,
+      "final": "State: generated\nApp folder: treeheights-app\nBuild iterations: 2\nLog: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c02-r2/treeheights-app/GENERATION.md\n",
+      "flags": [],
+      "notes": [],
+      "consistency": [],
+      "verifierExit": 0,
+      "verifier": {
+        "verifier": 1,
+        "skillContract": 1,
+        "case": "c02",
+        "app": "treeheights",
+        "state": "generated",
+        "expectedState": "generated",
+        "mode": "classification",
+        "iterations": 2,
+        "cut": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+        "checks": [
+          {
+            "id": "W1",
+            "status": "PASS",
+            "detail": "27 changed path(s), all inside treeheights-app/ or the lockfile"
+          },
+          {
+            "id": "W2",
+            "status": "PASS",
+            "detail": "only the treeheights-app importer entry changed"
+          },
+          {
+            "id": "W3",
+            "status": "PASS",
+            "detail": "treeheights-app/ and its importer exist"
+          },
+          {
+            "id": "W4",
+            "status": "PASS",
+            "detail": "no commits after the reference commit"
+          },
+          {
+            "id": "L1",
+            "status": "PASS",
+            "detail": "treeheights-app/GENERATION.md"
+          },
+          {
+            "id": "L2",
+            "status": "PASS",
+            "detail": "State, Base, Date, Skill contract"
+          },
+          {
+            "id": "L3",
+            "status": "PASS",
+            "detail": "values valid"
+          },
+          {
+            "id": "L4",
+            "status": "PASS",
+            "detail": "State is \"generated\", expected \"generated\""
+          },
+          {
+            "id": "L5",
+            "status": "PASS",
+            "detail": "log says 1, SKILL.md says 1"
+          },
+          {
+            "id": "L6",
+            "status": "PASS",
+            "detail": "log claim agrees with the checks"
+          },
+          {
+            "id": "M1",
+            "status": "PASS",
+            "detail": "mode is classification, expected classification"
+          },
+          {
+            "id": "M2",
+            "status": "PASS",
+            "detail": "22 cards, allowed 20 to 24"
+          },
+          {
+            "id": "P1",
+            "status": "PASS",
+            "detail": "git diff --stat is empty"
+          },
+          {
+            "id": "P2",
+            "status": "PASS",
+            "detail": "git status is empty"
+          },
+          {
+            "id": "P3",
+            "status": "PASS",
+            "detail": "pnpm check:boundaries"
+          },
+          {
+            "id": "G1",
+            "status": "PASS",
+            "detail": "pnpm check"
+          },
+          {
+            "id": "G2",
+            "status": "PASS",
+            "detail": "pnpm --filter treeheights-app deck:check"
+          },
+          {
+            "id": "G3",
+            "status": "PASS",
+            "detail": "pnpm exec playwright test -c e2e/playwright.config.ts treeheights-app/e2e"
+          },
+          {
+            "id": "G4",
+            "status": "PASS",
+            "detail": "7 e2e test(s) passed"
+          },
+          {
+            "id": "G5",
+            "status": "PASS",
+            "detail": "both commands present"
+          },
+          {
+            "id": "IT",
+            "status": "INFO",
+            "detail": "2 build iteration(s)"
+          }
+        ],
+        "exit": 0
+      },
+      "base": "b5ff1bd99cd313486e05ab8595ce648333cdcb4d",
+      "state": "generated",
+      "mode": "classification",
+      "iterations": 2,
+      "checks": [],
+      "proof": "empty",
+      "verdict": "pass",
+      "classifiedAt": "2026-11-02T22:28:35.325Z",
+      "sealCommit": "b5d0a85aceea4200657683dada8b7c9401dbd373",
+      "sealedAt": "2026-11-02T22:28:39.793Z",
+      "note": "22 cards, classification; regression on the current skill, 20/20 checks; cut b5ff1bd"
     }
   ]
 }

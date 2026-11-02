@@ -97,13 +97,13 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
   - Depends on: group 6. Skipped for any case whose first run passed.
   - [x] 7.1 `[QA]` For each `fail`, classify the cause (skill, case, environment) from the log, record the class, and send the App Builder the request of design "Defect loop" (run id, check ids with output, the skill passage, the behaviour the run should have shown).
     - _Requirements: 11.1, 11.2_
-  - [ ] 7.2 `[AppBuilder]` Fix `.kiro/skills/swiperkit-app-generator/` with a general rule (no case id, brief or domain word in the skill); bump `contract-version` only if the Contract table changes, and in that case update the verifier's expectations and the Studio-facing text in the same PR. Tick the box and name the commit in the QA request.
+  - [x] 7.2 `[AppBuilder]` Fix `.kiro/skills/swiperkit-app-generator/` with a general rule (no case id, brief or domain word in the skill); bump `contract-version` only if the Contract table changes, and in that case update the verifier's expectations and the Studio-facing text in the same PR. Tick the box and name the commit in the QA request.
     - _Requirements: 11.3, 14.5_
-  - [ ] 7.3 `[Producer]` Merge the skill fix into the phase branch.
+  - [x] 7.3 `[Producer]` Merge the skill fix into the phase branch.
     - _Requirements: 11.3_
-  - [ ] 7.4 `[Producer]` Dispatch the rerun of the failed case: `prepare` and `start`, then a new fresh mate on `crew/generator-run/<case>-r<n>` from the updated phase tip, and `finish`. After any skill change, dispatch each success case that had passed once more (regression wave). After a contract bump, dispatch the whole corpus. QA then runs `verify`, `classify` and `seal`; both rows stay in the table.
+  - [x] 7.4 `[Producer]` Dispatch the rerun of the failed case: `prepare` and `start`, then a new fresh mate on `crew/generator-run/<case>-r<n>` from the updated phase tip, and `finish`. After any skill change, dispatch each success case that had passed once more (regression wave). After a contract bump, dispatch the whole corpus. QA then runs `verify`, `classify` and `seal`; both rows stay in the table.
     - _Requirements: 11.4, 11.5_
-  - [ ] 7.5 `[Curator]` or `[QA]` For a case defect, fix the brief (Curator) or the manifest (QA) and mark the earlier row `void-case`; the Producer dispatches the rerun as in 7.4.
+  - [x] 7.5 `[Curator]` or `[QA]` For a case defect, fix the brief (Curator) or the manifest (QA) and mark the earlier row `void-case`; the Producer dispatches the rerun as in 7.4.
     - _Requirements: 11.7_
   - [ ] 7.6 `[QA]` After three reruns of one case without a pass, stop the loop for it and give the Producer the evidence.
     - _Requirements: 11.6_
