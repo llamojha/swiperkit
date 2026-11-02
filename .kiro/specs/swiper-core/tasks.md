@@ -63,24 +63,24 @@ Groups 3, 4 and 5 can be built at the same time by different people; each wires 
     - _Requirements: 8.6_
   - [ ] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. Trait scores and result strategies (PR 4)
-  - [ ] 4.1 `[Engine]` Add `src/scores.ts`: `traitScores` with the ADR 0002 normalisation over `exposure + config.traits.prior`, the `seen` flag (unseen → `score 0.5`, no division), plus archetype selection (fallback, blend, single).
+- [x] 4. Trait scores and result strategies (PR 4)
+  - [x] 4.1 `[Engine]` Add `src/scores.ts`: `traitScores` with the ADR 0002 normalisation over `exposure + config.traits.prior`, the `seen` flag (unseen → `score 0.5`, no division), plus archetype selection (fallback, blend, single).
     - _Requirements: 10.1, 10.2, 10.4, 10.6, 11.4_
-  - [ ] 4.2 `[Engine]` Add `src/results.ts`: `score-summary`, `category-breakdown`, `trait-profile`, `recommend` (weighted mean `Σ w·score / Σ w`, `0` when `Σ w = 0`, ties by id), `custom` (JSON-validated, never throws); `getResult` returns `null` before completion.
+  - [x] 4.2 `[Engine]` Add `src/results.ts`: `score-summary`, `category-breakdown`, `trait-profile`, `recommend` (weighted mean `Σ w·score / Σ w`, `0` when `Σ w = 0`, ties by id), `custom` (JSON-validated, never throws); `getResult` returns `null` before completion.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
-  - [ ] 4.3 `[Engine]` Unit tests reproducing both worked examples from design (domain-free card names), asserting every number in their tables, including the `prior: 0` column and its single-archetype result, and the recommend table (74 / 64 / 59, `match` 0.738 / 0.641 / 0.585).
+  - [x] 4.3 `[Engine]` Unit tests reproducing both worked examples from design (domain-free card names), asserting every number in their tables, including the `prior: 0` column and its single-archetype result, and the recommend table (74 / 64 / 59, `match` 0.738 / 0.641 / 0.585).
     - _Requirements: 10.1, 10.6, 11.2, 11.3, 11.4, 11.5, N5_
-  - [ ] 4.4 `[Engine]` Unit tests for the prior: one loved weight-1 card with prior 1 → `0.75` / 75; five in a row → `11/12` / 92; a declared trait never carried → `seen: false`, `score: 0.5`, with prior 1 and with prior 0 (no `NaN`); prior 0 after one loved weight-1 card → `1.0`.
+  - [x] 4.4 `[Engine]` Unit tests for the prior: one loved weight-1 card with prior 1 → `0.75` / 75; five in a row → `11/12` / 92; a declared trait never carried → `seen: false`, `score: 0.5`, with prior 1 and with prior 0 (no `NaN`); prior 0 after one loved weight-1 card → `1.0`.
     - _Requirements: 10.4, 10.5, 10.6_
-  - [ ] 4.5 `[Engine]` Property test `a completed deck always produces a result`, including empty decks.
+  - [x] 4.5 `[Engine]` Property test `a completed deck always produces a result`, including empty decks.
     - _Requirements: 17.4, 11.7_
-  - [ ] 4.6 `[Engine]` Property test `preference scores stay inside their declared range`, over `prior` in `{0} ∪ (0, 10]`.
+  - [x] 4.6 `[Engine]` Property test `preference scores stay inside their declared range`, over `prior` in `{0} ∪ (0, 10]`.
     - _Requirements: 17.5, 10.3, 10.7_
-  - [ ] 4.7 `[Engine]` Property test `trait scores move toward the answer and never reach 1 with a prior`: after every step each trait's new score lies between its old score and `0.5 + 0.5·c`; score is non-decreasing in `profile` at fixed exposure and prior; `seen` iff `exposure > 0`; with `prior > 0` seen scores stay strictly below 1 and above 0, including a run of 1000 full-weight loves; with `prior = 0` the score equals the raw formula.
+  - [x] 4.7 `[Engine]` Property test `trait scores move toward the answer and never reach 1 with a prior`: after every step each trait's new score lies between its old score and `0.5 + 0.5·c`; score is non-decreasing in `profile` at fixed exposure and prior; `seen` iff `exposure > 0`; with `prior > 0` seen scores stay strictly below 1 and above 0, including a run of 1000 full-weight loves; with `prior = 0` the score equals the raw formula.
     - _Requirements: 10.4, 10.6, 10.7, 10.8, 10.9_
-  - [ ] 4.8 `[Engine]` Property test `recommendation match is a bounded weighted mean`: `match` in `[0, 1]`; an item with one positive-weight trait has `match = score[t]`; equal weights give the arithmetic mean; an all-zero-weight item has `match = 0`; shuffling the catalog gives the same ranked list, ties by id.
+  - [x] 4.8 `[Engine]` Property test `recommendation match is a bounded weighted mean`: `match` in `[0, 1]`; an item with one positive-weight trait has `match = score[t]`; equal weights give the arithmetic mean; an all-zero-weight item has `match = 0`; shuffling the catalog gives the same ranked list, ties by id.
     - _Requirements: 11.5, 11.8, 11.9_
-  - [ ] 4.9 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 4.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Serialization, persistence and determinism (PR 5)
   - [ ] 5.1 `[Engine]` Add `deckFingerprint` (FNV-1a 32 over `stringifyDeck`), `engine.serialize` (sorted keys) and `engine.restore` (parse, version, fingerprint, ids, partition and phase checks).
