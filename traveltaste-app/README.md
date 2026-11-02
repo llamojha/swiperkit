@@ -12,7 +12,7 @@ The player swipes trip moments left or right. Each swipe moves a weighted travel
 
 Mode: preference. There is no correct answer; each card carries trait weights set by the Curator, and the sign of the swipe decides the direction.
 
-Until the Curator's deck is built (task group 3), the app runs on the template's placeholder cards from `data/raw/sample.json`.
+The deck is 24 real places and experiences from Wikidata, 4 for each lead trait, plus a 16-item destination catalog from Wikivoyage that the result page recommends from. Card text and trait weights are written in `data/records.json` and `data/destinations.json`.
 
 ## Run
 
@@ -35,7 +35,7 @@ pnpm --filter traveltaste-app deck:build
 pnpm --filter traveltaste-app deck:check
 ```
 
-Read `deck.report.json` for dropped records and warnings.
+`deck:build` rewrites the two files and `deck:check` rebuilds in memory and fails if the committed files differ, so run `deck:check` before you commit. Read `deck.report.json` for dropped records and warnings; the committed report has none.
 
 ## Deploy
 
