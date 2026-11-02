@@ -1,0 +1,254 @@
+{
+  "build": {
+    "seed": 7,
+    "size": 24
+  },
+  "cards": [
+    {
+      "category": "north",
+      "id": "b01",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b01"
+      },
+      "tags": [],
+      "title": "Sample 01 (b01)",
+      "traits": {
+        "cool": 0.9,
+        "steady": 0.5,
+        "warm": 0.2
+      }
+    },
+    {
+      "category": "south",
+      "id": "b02",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b02"
+      },
+      "tags": [],
+      "title": "Sample 02 (b02)",
+      "traits": {
+        "cool": 0.3,
+        "steady": 0.5,
+        "warm": 0.7
+      }
+    },
+    {
+      "category": "north",
+      "id": "b03",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b03"
+      },
+      "tags": [],
+      "title": "Sample 03 (b03)",
+      "traits": {
+        "cool": 0,
+        "steady": 0.5,
+        "warm": 1
+      }
+    },
+    {
+      "category": "east",
+      "id": "b04",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b04"
+      },
+      "tags": [],
+      "title": "Sample 04 (b04)",
+      "traits": {
+        "cool": 0,
+        "steady": 0.5,
+        "warm": 1
+      }
+    },
+    {
+      "category": "south",
+      "id": "b05",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b05"
+      },
+      "tags": [],
+      "title": "Sample 05 (b05)",
+      "traits": {
+        "cool": 0.5,
+        "steady": 0.5
+      }
+    },
+    {
+      "category": "north",
+      "id": "b07",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b07"
+      },
+      "tags": [],
+      "title": "Sample 07 (b07)",
+      "traits": {
+        "cool": 1,
+        "steady": 0.5,
+        "warm": 0
+      }
+    },
+    {
+      "id": "b08",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b08"
+      },
+      "tags": [],
+      "title": "Sample 08 (b08)",
+      "traits": {
+        "cool": 0.5,
+        "steady": 0.5,
+        "warm": 0.5
+      }
+    },
+    {
+      "category": "south",
+      "id": "b09",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b09"
+      },
+      "tags": [],
+      "title": "Sample 09 (b09)",
+      "traits": {
+        "cool": 0.8,
+        "steady": 0.5,
+        "warm": 0.3
+      }
+    },
+    {
+      "category": "east",
+      "id": "b10",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b10"
+      },
+      "tags": [],
+      "title": "Sample 10 (b10)",
+      "traits": {
+        "cool": 0.1,
+        "steady": 0.5,
+        "warm": 0.9
+      }
+    },
+    {
+      "category": "north",
+      "id": "b11",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b11"
+      },
+      "tags": [],
+      "title": "Sample 11 (b11)",
+      "traits": {
+        "cool": 0.6,
+        "steady": 0.5,
+        "warm": 0.6
+      }
+    },
+    {
+      "category": "south",
+      "id": "b12",
+      "meta": {},
+      "source": {
+        "dataset": "beta-set",
+        "id": "b12"
+      },
+      "tags": [],
+      "title": "Sample 12 (b12)",
+      "traits": {
+        "cool": 0.2,
+        "steady": 0.5,
+        "warm": 0.1
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "description": "A note with \"quotes\" inside",
+      "id": "c02",
+      "source": {
+        "dataset": "beta-set",
+        "id": "c02"
+      },
+      "title": "Option 02, extended",
+      "traits": {
+        "cool": 0.9,
+        "warm": 0.3
+      }
+    },
+    {
+      "description": "Two lines\nin one cell",
+      "id": "c03",
+      "source": {
+        "dataset": "beta-set",
+        "id": "c03"
+      },
+      "title": "Option 03",
+      "traits": {
+        "cool": 0,
+        "warm": 1
+      }
+    },
+    {
+      "description": "Balanced",
+      "id": "c05",
+      "image": {
+        "alt": "Picture of option 05",
+        "src": "https://example.test/c05.png"
+      },
+      "source": {
+        "dataset": "beta-set",
+        "id": "c05"
+      },
+      "title": "Option 05",
+      "traits": {
+        "cool": 0.5,
+        "warm": 0.5
+      }
+    },
+    {
+      "description": "Cool leaning",
+      "id": "c06",
+      "source": {
+        "dataset": "beta-set",
+        "id": "c06"
+      },
+      "title": "Option 06",
+      "traits": {
+        "cool": 0.7,
+        "warm": 0.1
+      }
+    },
+    {
+      "description": "Only one trait",
+      "id": "c08",
+      "source": {
+        "dataset": "beta-set",
+        "id": "c08"
+      },
+      "title": "Option 08",
+      "traits": {
+        "warm": 0.6
+      }
+    }
+  ],
+  "id": "beta",
+  "schemaVersion": "0.1.0"
+}

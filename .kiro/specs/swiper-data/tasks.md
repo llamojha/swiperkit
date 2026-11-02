@@ -51,33 +51,33 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
   - [x] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Stage 2: expected answers, dedupe, sampling, catalog, assembly and report (PR 3)
-  - [ ] 3.1 `[Engine]` Collector step 4: `resolveExpected` for `expected.rules` with per-rule hit counts (`no-rule-matched`), `from: "card"` checks (`missing-expected`, `unknown-expected`); preference sets no `expected`.
+  - [x] 3.1 `[Engine]` Collector step 4: `resolveExpected` for `expected.rules` with per-rule hit counts (`no-rule-matched`), `from: "card"` checks (`missing-expected`, `unknown-expected`); preference sets no `expected`.
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5_
-  - [ ] 3.2 `[Engine]` Collector step 5: `duplicate-id`, `dedupeBy` over the mapped card with canonical-JSON equality, missing value never dedupes, first kept wins.
+  - [x] 3.2 `[Engine]` Collector step 5: `duplicate-id`, `dedupeBy` over the mapped card with canonical-JSON equality, missing value never dedupes, first kept wins.
     - _Requirements: 13.1, 13.2, 13.3, 13.4_
-  - [ ] 3.3 `[Engine]` Add `src/pipeline/select.ts`: unbalanced seeded sample and the balanced round-robin over key-sorted groups with one `createRng(seed)`; output in record order; `shortfall`.
+  - [x] 3.3 `[Engine]` Add `src/pipeline/select.ts`: unbalanced seeded sample and the balanced round-robin over key-sorted groups with one `createRng(seed)`; output in record order; `shortfall`.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
-  - [ ] 3.4 `[Engine]` Catalog section: own input, `catalog.select` defaults (size 1000, deck seed); a test that catalog `balanceBy: "expected"` and `recordsAt` with a non-JSON format come back as `invalid-config` with `details.code` `catalog-balance-by-expected` / `records-at-format` from `parseAppConfig`, before any input is read.
+  - [x] 3.4 `[Engine]` Catalog section: own input, `catalog.select` defaults (size 1000, deck seed); a test that catalog `balanceBy: "expected"` and `recordsAt` with a non-JSON format come back as `invalid-config` with `details.code` `catalog-balance-by-expected` / `records-at-format` from `parseAppConfig`, before any input is read.
     - _Requirements: 2.4, 4.4, 15.1, 15.3, 15.4_
-  - [ ] 3.5 `[Engine]` Use `stringifyCanonical` from `@swiperkit/schema` (schema task 3.5, D2) for `deck.report.json` and for `dedupeBy` equality keys; no local canonicaliser. Static test: no `JSON.stringify(` under `src/pipeline/`.
+  - [x] 3.5 `[Engine]` Use `stringifyCanonical` from `@swiperkit/schema` (schema task 3.5, D2) for `deck.report.json` and for `dedupeBy` equality keys; no local canonicaliser. Static test: no `JSON.stringify(` under `src/pipeline/`.
     - _Requirements: 1.3, 13.2, 17.1, 16.3_
-  - [ ] 3.6 `[Engine]` Add `src/pipeline/build.ts` `buildFromRecords`: `parseAppConfig` (`invalid-config` with formatted paths and `details.code`), template precompile, both sections, assembly, `parseDeck` + `checkDeckAgainstConfig` (`invalid-deck`), `stringifyDeck` of the parsed deck.
+  - [x] 3.6 `[Engine]` Add `src/pipeline/build.ts` `buildFromRecords`: `parseAppConfig` (`invalid-config` with formatted paths and `details.code`), template precompile, both sections, assembly, `parseDeck` + `checkDeckAgainstConfig` (`invalid-deck`), `stringifyDeck` of the parsed deck.
     - _Requirements: 2.1, 2.2, 16.1, 16.2, 16.4, 19.1, 19.2_
-  - [ ] 3.7 `[Engine]` Add `src/pipeline/report.ts`: `BuildReport` per design, expected section, the five warnings, canonical serialisation.
+  - [x] 3.7 `[Engine]` Add `src/pipeline/report.ts`: `BuildReport` per design, expected section, the five warnings, canonical serialisation.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
-  - [ ] 3.8 `[Engine]` Golden test: `test/fixtures/alpha/` (domain-free classification config + 40 JSONL records) builds to the committed `expected.deck.json` and `expected.report.json` byte for byte; a preference fixture with a CSV catalog does the same.
+  - [x] 3.8 `[Engine]` Golden test: `test/fixtures/alpha/` (domain-free classification config + 40 JSONL records) builds to the committed `expected.deck.json` and `expected.report.json` byte for byte; a preference fixture with a CSV catalog does the same.
     - _Requirements: 16.3, 17.2, 15.1_
-  - [ ] 3.9 `[Engine]` Property test `deck build is deterministic`, including a config with shuffled object key order.
+  - [x] 3.9 `[Engine]` Property test `deck build is deterministic`, including a config with shuffled object key order.
     - _Requirements: 20.1, 16.3, N4_
-  - [ ] 3.10 `[Engine]` Property test `balanced selection differs by at most one per group`.
+  - [x] 3.10 `[Engine]` Property test `balanced selection differs by at most one per group`.
     - _Requirements: 20.2, 14.4_
-  - [ ] 3.11 `[Engine]` Property test `cards no rule decides are dropped`.
+  - [x] 3.11 `[Engine]` Property test `cards no rule decides are dropped`.
     - _Requirements: 20.5, 12.1, 12.2_
-  - [ ] 3.12 `[Engine]` Property test `no record invents fields` (records from `arbRecordFor(config)`; moved from group 2 because it needs schema group 5).
+  - [x] 3.12 `[Engine]` Property test `no record invents fields` (records from `arbRecordFor(config)`; moved from group 2 because it needs schema group 5).
     - _Requirements: 20.3, 11.1, 11.4_
-  - [ ] 3.13 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`; `arbRecordFor` records mixed with `fc.anything()`).
+  - [x] 3.13 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`; `arbRecordFor` records mixed with `fc.anything()`).
     - _Requirements: 20.4, 10.4, 1.3_
-  - [ ] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. File build, `deck:build` CLI and performance (PR 4)
   - [ ] 4.1 `[Engine]` Add `src/build-deck.ts` `buildDeck({ config, appDir })`: streams both inputs through the collectors, returns `BuildResult`, never throws.

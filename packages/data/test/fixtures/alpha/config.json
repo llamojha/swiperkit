@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "0.1.0",
+  "app": { "id": "alpha-app", "name": "Alpha App", "instruction": "Pick the matching answer." },
+  "mode": "classification",
+  "deck": {
+    "id": "alpha",
+    "input": { "path": "items.jsonl", "format": "jsonl" },
+    "map": {
+      "id": "code",
+      "title": "name",
+      "description": "note",
+      "category": "kind",
+      "tags": "labels",
+      "meta": { "rank": "rank" },
+      "source": { "dataset": "alpha-set", "idField": "code" }
+    },
+    "select": {
+      "filter": { "field": "active", "eq": true },
+      "balanceBy": "expected",
+      "dedupeBy": "title",
+      "size": 20,
+      "seed": 2026
+    }
+  },
+  "actions": [
+    { "id": "yes", "label": "Yes", "direction": "right", "key": "ArrowRight" },
+    { "id": "no", "label": "No", "direction": "left", "key": "ArrowLeft" }
+  ],
+  "expected": {
+    "rules": [
+      { "when": { "field": "category", "eq": "red" }, "action": "yes" },
+      { "when": { "field": "category", "eq": "green" }, "action": "no" },
+      { "when": { "field": "meta.rank", "gt": 8 }, "action": "no" }
+    ],
+    "otherwise": "skip-card"
+  },
+  "effects": { "onCorrect": [{ "score": 1 }, { "streak": "increment" }], "onWrong": [{ "streak": "reset" }] },
+  "order": { "strategy": "sequential" },
+  "result": [{ "strategy": "score-summary" }],
+  "theme": { "id": "alpha-theme" }
+}

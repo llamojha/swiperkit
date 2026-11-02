@@ -1,5 +1,6 @@
-import { evaluateRule } from "@swiperkit/core";
-import type { Rule } from "@swiperkit/schema";
+import { evaluateRule, resolvePath } from "@swiperkit/core";
+import { stringifyCanonical } from "@swiperkit/schema";
+import type { JsonValue, Rule } from "@swiperkit/schema";
 import type { DropReason, WarningCode } from "../errors.js";
 import type { MalformedLine, SourceRecord } from "../records.js";
 import type { MapOutcome } from "./map.js";
@@ -26,17 +27,30 @@ export type CollectorResult<T> = {
   warnings: Partial<Record<WarningCode, number>>;
 };
 
+/** An item the collector can de-duplicate: it has an id and a source id (cards and catalog items do). */
+export type Collectable = { id: string; source: { id: string } };
+
+/** Outcome of the optional expected-answer step (step 4). */
+export type DecideOutcome<T> = { ok: true; item: T } | { ok: false; reason: DropReason };
+
 export type Collector<T> = {
   /** Feeds one record or malformed line, in file order. Never throws. */
   push(item: SourceRecord | MalformedLine): void;
   finish(): CollectorResult<T>;
 };
 
-export type CollectorOptions<T> = {
+export type CollectorOptions<T extends Collectable> = {
   /** `select.filter`, evaluated over the RAW record before mapping (Req 10.1-10.3). */
   filter?: Rule | undefined;
   /** Maps a raw object record to an item or a drop reason. */
   map: (record: Record<string, unknown>) => MapOutcome<T>;
+  /**
+   * Step 4, classification decks only: decide the mapped card's expected answer, or drop it
+   * (`no-rule-matched`, `missing-expected`, `unknown-expected`; Req 12). Returns the item to keep.
+   */
+  decide?: ((item: T) => DecideOutcome<T>) | undefined;
+  /** `select.dedupeBy`: a path read on the MAPPED item; a missing value never dedupes (Req 13.2, 13.3). */
+  dedupeBy?: string | undefined;
 };
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -48,12 +62,14 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
  * outcome: dropped `not-an-object` / `malformed-line`, filtered out, dropped by the mapper, or a
  * candidate (Req 9.5, 10.4). Holds candidates and counters only, never the raw records.
  */
-export function createCollector<T>(options: CollectorOptions<T>): Collector<T> {
+export function createCollector<T extends Collectable>(options: CollectorOptions<T>): Collector<T> {
   const candidates: Candidate<T>[] = [];
   const counts: Counts = { read: 0, filteredOut: 0, dropped: 0, candidates: 0 };
   const drops: Partial<Record<DropReason, number>> = {};
   const samples: Partial<Record<DropReason, Sample[]>> = {};
   const warnings: Partial<Record<WarningCode, number>> = {};
+  const seenIds = new Set<string>();
+  const seenValues = new Set<string>();
 
   function dropRecord(reason: DropReason, sample: Sample): void {
     counts.dropped += 1;
@@ -88,9 +104,35 @@ export function createCollector<T>(options: CollectorOptions<T>): Collector<T> {
         });
         return;
       }
+      let mapped = outcome.item;
+      if (options.decide !== undefined) {
+        const decided = options.decide(mapped);
+        if (!decided.ok) {
+          dropRecord(decided.reason, { ...where, sourceId: mapped.source.id });
+          return;
+        }
+        mapped = decided.item;
+      }
+      if (seenIds.has(mapped.id)) {
+        dropRecord("duplicate-id", { ...where, sourceId: mapped.source.id });
+        return;
+      }
+      let valueKey: string | undefined;
+      if (options.dedupeBy !== undefined) {
+        const value = resolvePath(mapped, options.dedupeBy);
+        if (value !== undefined) {
+          valueKey = stringifyCanonical(value as JsonValue);
+          if (seenValues.has(valueKey)) {
+            dropRecord("duplicate", { ...where, sourceId: mapped.source.id, path: options.dedupeBy });
+            return;
+          }
+        }
+      }
+      seenIds.add(mapped.id);
+      if (valueKey !== undefined) seenValues.add(valueKey);
       counts.candidates += 1;
       for (const code of outcome.warnings) warnings[code] = (warnings[code] ?? 0) + 1;
-      candidates.push({ ...where, item: outcome.item });
+      candidates.push({ ...where, item: mapped });
     },
     finish() {
       return { candidates, counts, drops, samples, warnings };
