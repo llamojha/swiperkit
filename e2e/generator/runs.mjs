@@ -605,6 +605,17 @@ function cmdClassify(ctx, id) {
 
 // ------------------------------------------------------------------------------------------------ seal, discard
 
+/** Paths `git status` still reports (untracked files individually, ignored files excluded). */
+function worktreeLeftovers(worktree) {
+  return git(worktree, ["status", "--porcelain=v1", "-z", "--untracked-files=all"]).stdout.split("\0").filter(Boolean).map((l) => l.slice(3));
+}
+
+/** Top-level `*-app` directories holding paths that are not in the cut (untracked or added). */
+function newAppFolders(worktree) {
+  const tops = worktreeLeftovers(worktree).map((p) => p.split("/")[0]);
+  return [...new Set(tops)].filter((d) => d.endsWith("-app") && existsSync(join(worktree, d))).sort();
+}
+
 function cmdSeal(ctx, id) {
   const ledger = ledgerPath(ctx);
   const entry = findRun(readLedger(ledger), id);
@@ -614,19 +625,31 @@ function cmdSeal(ctx, id) {
   const app = `${entry.app}-app`;
   const evidence = join(ctx.repo, EVIDENCE_DIR);
   mkdirSync(evidence, { recursive: true });
-  const src = join(entry.worktree, app, "GENERATION.md");
+  // App folders: the expected one, the one the mate's reply names, and any new top-level `*-app/` dir.
+  const newApps = newAppFolders(entry.worktree);
+  const named = /^App folder:\s*`?([^\s`/]+-app)\/?`?\s*$/m.exec(entry.final ?? "")?.[1];
+  const expectedPresent = existsSync(join(entry.worktree, app));
+  const others = newApps.filter((d) => d !== app);
+  const mismatch = !expectedPresent && others.length > 0 ? { expected: app, found: others, named: named ?? null } : null;
+  if (mismatch) console.log(`WARN ${id}: expected ${app}/ is absent but ${others.map((d) => `${d}/`).join(", ")} exist${others.length === 1 ? "s" : ""}${named ? ` (reply names ${named}/)` : ""}; committing ${others.length === 1 ? "it" : "them"} too`);
+  const folders = [...new Set([expectedPresent ? app : null, ...(mismatch ? others : [])].filter(Boolean))];
+  const logFolder = expectedPresent ? app : folders.find((d) => existsSync(join(entry.worktree, d, "GENERATION.md"))) ?? app;
+  const src = join(entry.worktree, logFolder, "GENERATION.md");
   if (existsSync(src)) copyFileSync(src, join(evidence, `${id}.md`));
   else console.log(`WARNING ${app}/GENERATION.md is absent; no log copied`);
   writeFileSync(join(evidence, `${id}.final.txt`), entry.final ?? "");
-  const paths = [existsSync(join(entry.worktree, app)) ? app : null, "pnpm-lock.yaml"].filter(Boolean);
-  git(entry.worktree, ["add", "-A", "--", ...paths]);
+  git(entry.worktree, ["add", "-A", "--", ...folders, "pnpm-lock.yaml"]);
   git(entry.worktree, ["commit", "-q", "--allow-empty", "-m", `test(generator-run): seal ${id} (${entry.case})`]);
   const sealCommit = gitOut(entry.worktree, ["rev-parse", "HEAD"]);
-  const scopeFailed = (entry.verifier?.checks ?? []).some((x) => x.id === "W1" && x.status === "FAIL");
-  let removal = git(ctx.repo, ["worktree", "remove", entry.worktree], { allowFail: true });
-  if (removal.status !== 0 && scopeFailed) removal = git(ctx.repo, ["worktree", "remove", "--force", entry.worktree], { allowFail: true });
+  if (mismatch) withLedger(ledger, (data) => Object.assign(findRun(data, id), { appFolderMismatch: mismatch }));
+  // Never force: whatever the commit left behind (untracked or modified) is only reachable in this worktree.
+  const left = worktreeLeftovers(entry.worktree);
+  if (left.length) {
+    throw new Refusal(`${id}: sealed as ${sealCommit.slice(0, 9)} on ${entry.branch}, but the worktree ${entry.worktree} was kept: it holds paths that were not committed:\n${left.map((p) => `  ${p}`).join("\n")}\n  move or delete them (or commit them by hand), then run seal again`);
+  }
+  const removal = git(ctx.repo, ["worktree", "remove", entry.worktree], { allowFail: true });
   if (removal.status !== 0) {
-    throw new ToolingError(`${id}: sealed as ${sealCommit.slice(0, 9)} but the worktree was not removed (${tail(removal.stderr, 3)}); it holds changes outside the app folder that the verifier did not list`);
+    throw new ToolingError(`${id}: sealed as ${sealCommit.slice(0, 9)} but the worktree was not removed (${tail(removal.stderr, 3)})`);
   }
   git(ctx.repo, ["worktree", "prune"]);
   withLedger(ledger, (data) => Object.assign(findRun(data, id), { status: "sealed", sealCommit, sealedAt: new Date().toISOString() }));

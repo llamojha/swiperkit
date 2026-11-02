@@ -504,27 +504,48 @@ describe("verify, classify and seal", () => {
     assert.equal(e.run(["seal", run.runId]).status, 2, "already sealed");
   });
 
-  test("a failed run with files outside the app folder is sealed on the run branch and its worktree removed with --force", () => {
+  test("an untracked stray file blocks removal: the app is committed, the worktree and the file are kept, exit 1 lists it", () => {
     const e = makeEnv();
     const run = ranStop(e, { extra: (r) => write(r.worktree, "stray.txt", "x\n") });
     e.run(["verify", run.runId, "--fast"]);
     e.run(["classify", run.runId, "--verdict", "fail", "--reason", "outside scope"]);
     const s = e.run(["seal", run.runId]);
-    assert.equal(s.status, 0, s.stderr + s.stdout);
-    assert.ok(!existsSync(run.worktree));
+    assert.equal(s.status, 1, s.stderr + s.stdout);
+    assert.match(s.stderr, /stray\.txt/);
+    assert.ok(existsSync(join(run.worktree, "stray.txt")));
     assert.equal(git(e.repo, "show", "--name-only", "--format=", run.branch), "stopper-app/GENERATION.md", "stray.txt is not committed");
+    assert.equal(e.ledger().runs[0].status, "verified");
   });
 
-  test("seal refuses to delete a worktree with unlisted changes (exit 3) and keeps the verdict", () => {
+  test("seal refuses to delete a worktree with unlisted changes (exit 1) and keeps the verdict", () => {
     const e = makeEnv();
     const run = ranStop(e);
     e.run(["verify", run.runId, "--fast"]);
     e.run(["classify", run.runId, "--verdict", "pass"]);
     write(run.worktree, "late.txt", "written after the verifier\n");
     const s = e.run(["seal", run.runId]);
-    assert.equal(s.status, 3);
+    assert.equal(s.status, 1);
     assert.ok(existsSync(join(run.worktree, "late.txt")));
     assert.equal(e.ledger().runs[0].status, "verified");
+  });
+
+  test("a misnamed app folder is committed to the run branch, recorded as appFolderMismatch and warned about", () => {
+    const e = makeEnv();
+    const [run] = prepared(e, "c04");
+    assert.equal(e.run(["start", run.runId]).status, 0);
+    write(run.worktree, "stopper--app/GENERATION.md", logText(git(run.worktree, "rev-parse", "HEAD")));
+    write(run.worktree, "stopper--app/src/index.ts", "export {};\n");
+    assert.equal(e.run(["finish", run.runId, "--final", finalFile(e, REPLY("needs-input", "stopper--app"))]).status, 0);
+    e.run(["verify", run.runId, "--fast"]);
+    e.run(["classify", run.runId, "--verdict", "fail", "--reason", "wrong folder"]);
+    const s = e.run(["seal", run.runId]);
+    assert.equal(s.status, 0, s.stderr + s.stdout);
+    assert.match(s.stdout, /WARN .*stopper-app\/ is absent.*stopper--app\//);
+    assert.ok(!existsSync(run.worktree));
+    assert.deepEqual(git(e.repo, "show", "--name-only", "--format=", run.branch).split("\n").sort(), ["stopper--app/GENERATION.md", "stopper--app/src/index.ts"]);
+    const entry = e.ledger().runs[0];
+    assert.deepEqual(entry.appFolderMismatch, { expected: "stopper-app", found: ["stopper--app"], named: "stopper--app" });
+    assert.equal(readFileSync(join(e.repo, "docs/demo/generator-runs", `${run.runId}.md`), "utf8"), logText(entry.cut));
   });
 
   test("status lists a started run and --strict exits 1", () => {
