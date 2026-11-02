@@ -75,7 +75,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
   - [x] 5.5 `[QA]` Create `docs/demo/generator-tests.md` with the intro, the empty marker block, and the Summary, Defects and Limits headings.
     - _Requirements: 10.1, 10.6_
   - [x] 5.6 `[QA]` Checkpoint: `node --test "e2e/generator/*.test.mjs"` passes and `pnpm check` passes.
-  - [ ] 5.7 `[Producer]` Wire `node --test "e2e/generator/*.test.mjs"` into `pnpm check` (root script), now that the tool tests of groups 1, 4 and 5 exist. Confirm `pnpm check` still passes on a clean checkout.
+  - [x] 5.7 `[Producer]` Wire `node --test "e2e/generator/*.test.mjs"` into `pnpm check` (root script), now that the tool tests of groups 1, 4 and 5 exist. Confirm `pnpm check` still passes on a clean checkout.
     - _Requirements: N4_
 
 - [ ] 6. First pass: ten cases (PR 6)
