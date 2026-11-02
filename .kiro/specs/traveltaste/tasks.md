@@ -45,19 +45,19 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
 
 - [ ] 4. Theme, Haunted variant, scene kit and icons (PR 4)
   - Depends on: group 3 (selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`). Can run in parallel with fs 4.
-  - [ ] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles, gauge and poster layout.
+  - [x] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles, gauge and poster layout.
     - _Requirements: 12.1, 12.4, 8.3_
-  - [ ] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="traveltaste"]`: the scene remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
+  - [x] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="traveltaste"]`: the scene remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.1_
-  - [ ] 4.3 `[Designer]` Build the scene kit and one scene per selected card, plus one poster scene per lead trait and a fallback; trait silhouettes, mark, ghost, state icons. Original, no text, no emoji.
+  - [x] 4.3 `[Designer]` Build the scene kit and one scene per selected card, plus one poster scene per lead trait and a fallback; trait silhouettes, mark, ghost, state icons. Original, no text, no emoji.
     - _Requirements: 8.2, 7.4, 10.1, 11.3, N3, N4_
   - [ ] 4.4 `[AppBuilder]` Add the art-coverage and contrast tests.
     - _Requirements: 8.5, 12.2, 17.2, 17.4_
-  - [ ] 4.5 `[Designer]` Check 390×844 and 320×568 (two-row stat row) in both variants with Playwright MCP screenshots.
+  - [x] 4.5 `[Designer]` Check 390×844 and 320×568 (two-row stat row) in both variants with Playwright MCP screenshots.
     - _Requirements: 12.3, N6_
-  - [ ] 4.6 `[Designer]` Update `docs/design/README.md` "TravelTaste trait gauges" so its formula includes the prior (`prior: 1`, swiper-core Req 10), matching flows.md and the 75% worked example (design Q5).
+  - [x] 4.6 `[Designer]` Update `docs/design/README.md` "TravelTaste trait gauges" so its formula includes the prior (`prior: 1`, swiper-core Req 10), matching flows.md and the 75% worked example (design Q5).
     - _Requirements: 6.6_
-  - [ ] 4.7 `[Designer]` Checkpoint: `pnpm check` passes.
+  - [x] 4.7 `[Designer]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Game config, slots, results and share card (PR 5)
   - Depends on: groups 3–4; core 2–5 (effects, adaptive order, trait scores, trait-profile, weighted-mean recommend, persistence); ui 1–5 (gauges, preview, deltas, slots, copy, variants).
