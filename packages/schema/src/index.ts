@@ -24,6 +24,7 @@ export {
   parseAppConfig,
   parseDeckConfig,
   parseDeck,
+  parseSessionSnapshot,
   stringifyDeck,
   checkDeckAgainstConfig,
   collectFunctionRefs,
@@ -86,3 +87,9 @@ export type {
   ClassificationConfig,
   PreferenceConfig,
 } from "./app-config.js";
+export {
+  OutcomeSchema,
+  SessionStateSchema,
+  SessionSnapshotSchema,
+} from "./session.js";
+export type { Outcome, SessionState, SessionSnapshot } from "./session.js";
