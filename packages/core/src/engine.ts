@@ -1,5 +1,20 @@
-import { checkDeckAgainstConfig, collectFunctionRefs } from "@swiperkit/schema";
-import type { Action, ActionId, AppConfig, Card, Deck, Outcome, SessionState } from "@swiperkit/schema";
+import {
+  SCHEMA_VERSION,
+  checkDeckAgainstConfig,
+  collectFunctionRefs,
+  parseSessionSnapshot,
+  stringifyCanonical,
+} from "@swiperkit/schema";
+import type {
+  Action,
+  ActionId,
+  AppConfig,
+  Card,
+  Deck,
+  JsonValue,
+  Outcome,
+  SessionState,
+} from "@swiperkit/schema";
 import { applyEffects } from "./effects.js";
 import { readOwn } from "./own.js";
 import { createOrder } from "./order.js";
@@ -43,6 +58,10 @@ export interface Engine {
   traitScores(state: SessionState): readonly TraitScore[];
   /** `null` until the session is complete (Req 11.1). */
   getResult(state: SessionState): SessionResult | null;
+  /** Snapshot JSON with sorted keys and the deck fingerprint (Req 12.1). */
+  serialize(state: SessionState): string;
+  /** Validates untrusted text and returns the state it holds (Req 12.2-12.4). */
+  restore(raw: string): Result<SessionState>;
 }
 
 type Kind = "effect" | "selector" | "result";
@@ -233,6 +252,69 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     }
   };
 
+  const serialize = (state: SessionState): string =>
+    stringifyCanonical({
+      kind: "swiperkit-session",
+      schemaVersion: SCHEMA_VERSION,
+      fingerprint,
+      state,
+    } as unknown as JsonValue);
+
+  /** Structural checks on a schema-valid state: ids, partition, phase and current (Req 2.3, 12.2). */
+  const checkState = (state: SessionState): string | null => {
+    const answered = state.answers.map((a) => a.cardId);
+    const pending = state.phase === "answering" && state.current !== null ? [state.current] : [];
+    const placed = [...answered, ...pending, ...state.queue];
+    const unknown = [...placed, ...state.review, ...Object.values(state.flags).flat()].find(
+      (id) => !cardById.has(id),
+    );
+    if (unknown !== undefined) return `The snapshot names card "${unknown}", which is not in this deck.`;
+    if (new Set(placed).size !== placed.length || placed.length !== cardById.size) {
+      return "The snapshot's answers, current card and queue do not cover each deck card exactly once.";
+    }
+    const badAction = state.answers.find((a) => !declaredSet.has(a.actionId));
+    if (badAction !== undefined) return `The snapshot answers with undeclared action "${badAction.actionId}".`;
+    if (state.phase === "complete" && (state.current !== null || state.queue.length > 0)) {
+      return "A complete snapshot must have no current card and an empty queue.";
+    }
+    if (state.phase === "answering" && state.current === null) return "An answering snapshot needs a current card.";
+    if (state.phase === "feedback") {
+      if (config.feedback.timing !== "pause") return "A feedback snapshot needs pause feedback timing.";
+      if (state.current === null || state.current !== state.answers.at(-1)?.cardId) {
+        return "A feedback snapshot's current card must be the last answered card.";
+      }
+    }
+    const sameKeys = (record: Readonly<Record<string, number>>): boolean =>
+      Object.keys(record).length === traitIds.length && traitIds.every((t) => Object.hasOwn(record, t));
+    if (!sameKeys(state.profile) || !sameKeys(state.exposure)) {
+      return "The snapshot's trait profile does not match the declared traits.";
+    }
+    return null;
+  };
+
+  const restore = (raw: string): Result<SessionState> => {
+    let json: unknown;
+    try {
+      json = JSON.parse(raw);
+    } catch {
+      return fail("invalid-serialized-state", "The saved session is not valid JSON.");
+    }
+    const parsed = parseSessionSnapshot(json);
+    if (!parsed.ok) {
+      const version = parsed.issues.find((i) => i.code === "unsupported-schema-version");
+      return version !== undefined
+        ? fail("unsupported-schema-version", version.message)
+        : fail("invalid-serialized-state", parsed.issues[0]?.message ?? "The saved session is invalid.");
+    }
+    const { fingerprint: saved, state } = parsed.value;
+    if (saved !== fingerprint) return fail("stale-session", "The saved session was made for another deck build.");
+    if (state.appId !== config.app.id || state.deckId !== deck.id) {
+      return fail("stale-session", "The saved session belongs to another app or deck.");
+    }
+    const problem = checkState(state);
+    return problem === null ? ok(state) : fail("invalid-serialized-state", problem);
+  };
+
   const engine: Engine = {
     config,
     deck,
@@ -246,6 +328,8 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     progress,
     traitScores,
     getResult,
+    serialize,
+    restore,
   };
   return ok(engine);
 }
