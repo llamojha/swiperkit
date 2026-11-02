@@ -33,7 +33,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
   - Depends on: groups 1–2; schema 1–4; core 1; data 1–4 (CLI, catalog, report, `--check`).
   - [ ] 3.1 `[Curator]` Write `deck.config.ts`: map with scaled traits and `meta`, select balanced by `meta.lead`, size 24, seed, dedupe; catalog map.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 4.2_
-  - [ ] 3.2 `[AppBuilder]` Write the `swiper.config.ts` base: `app`, `mode: "preference"`, `traits` with `prior: 1`, actions, effects; import the deck config.
+  - [x] 3.2 `[AppBuilder]` Write the `swiper.config.ts` base: `app`, `mode: "preference"`, `traits` with `prior: 1`, actions, effects; import the deck config.
     - _Requirements: 6.1, 6.2, 6.3_
   - [ ] 3.3 `[Curator]` Run `pnpm deck:build`, iterate until 24 cards, 4 per lead trait, catalog 12–18, no shortfall; commit `deck.json` and `deck.report.json`.
     - _Requirements: 5.6, 15.2, N1_

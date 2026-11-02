@@ -33,7 +33,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - Depends on: groups 1–2; schema 1–4; core 1–2 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
   - [ ] 3.1 `[Curator]` Write `deck.config.ts` per design (map with `meta`, `category`, `source`; select with filter, `balanceBy: "expected"`, `size: 20`, seed, `dedupeBy`).
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
-  - [ ] 3.2 `[AppBuilder]` Replace the template config in `swiper.config.ts` with the FoodSense mode, actions and `app` block; import the deck config.
+  - [x] 3.2 `[AppBuilder]` Replace the template config in `swiper.config.ts` with the FoodSense mode, actions and `app` block; import the deck config.
     - _Requirements: 7.1, 7.6_
   - [ ] 3.3 `[Curator]` Write the `expected` block (ordered rules, `otherwise: "skip-card"`) in `swiper.config.ts` (see design Q3); record thresholds and their source in `design.md` if they change.
     - _Requirements: 5.1, 5.2, 5.3, 5.5_

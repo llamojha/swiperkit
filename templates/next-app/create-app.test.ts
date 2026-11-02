@@ -39,7 +39,7 @@ describe("create-app", () => {
     expect(snapshot(join(b, "sample-app"))).toEqual(snapshot(join(a, "sample-app")));
   });
 
-  it("replaces the placeholder id in exactly three files", () => {
+  it("replaces the placeholder id in exactly three files and only the tsconfig path elsewhere", () => {
     const root = tempRoot();
     createApp({ name: "sample-two", root });
     const copy = snapshot(join(root, "sample-two-app"));
@@ -52,7 +52,17 @@ describe("create-app", () => {
       const original = readFileSync(join(here, path)).toString("base64");
       return original !== copy[path];
     });
-    expect(changed.sort()).toEqual(["deck.config.ts", "package.json", "swiper.config.ts"]);
+    // The id lives in three files; tsconfig.json changes only its relative path (see the next test).
+    expect(changed.sort()).toEqual(["deck.config.ts", "package.json", "swiper.config.ts", "tsconfig.json"]);
+  });
+
+  it("points the generated tsconfig at the base one level up while the template keeps two", () => {
+    const root = tempRoot();
+    createApp({ name: "sample-three", root });
+    const generated = readFileSync(join(root, "sample-three-app", "tsconfig.json"), "utf8");
+    expect(JSON.parse(generated).extends).toBe("../tsconfig.base.json");
+    expect(JSON.parse(readFileSync(join(here, "tsconfig.json"), "utf8")).extends).toBe("../../tsconfig.base.json");
+    expect(existsSync(join(here, "..", "..", "tsconfig.base.json"))).toBe(true);
   });
 
   it("leaves out node_modules, .next, out and the script itself", () => {
@@ -65,8 +75,9 @@ describe("create-app", () => {
     writeFileSync(join(template, "package.json"), '{ "name": "starter-app" }\n');
     writeFileSync(join(template, "deck.config.ts"), 'export default { id: "starter" };\n');
     writeFileSync(join(template, "swiper.config.ts"), 'a = { id: "starter" }; b = { id: "starter" };\n');
+    writeFileSync(join(template, "tsconfig.json"), '{ "extends": "../../tsconfig.base.json" }\n');
     const { files } = createApp({ name: "lean", root: fake, template });
-    expect(files).toEqual(["app/page.tsx", "deck.config.ts", "package.json", "swiper.config.ts"]);
+    expect(files).toEqual(["app/page.tsx", "deck.config.ts", "package.json", "swiper.config.ts", "tsconfig.json"]);
     expect(existsSync(join(fake, "lean-app", "node_modules"))).toBe(false);
   });
 
@@ -101,6 +112,8 @@ describe("create-app", () => {
     expect(text).toContain("pnpm install");
     expect(text).toContain("pnpm --filter sample-app deck:build");
     expect(text).toContain("pnpm --filter sample-app test");
+    expect(text.indexOf("deck:build")).toBeLessThan(text.indexOf("sample-app test"));
+    expect(text).toContain("run this first");
   });
 
   it("exits non-zero from the command line without a name", () => {

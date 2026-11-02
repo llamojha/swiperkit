@@ -1,21 +1,22 @@
 {
   "appId": "traveltaste",
-  "deck": {
-    "balance": {
-      "by": "expected",
-      "groups": [
-        {
-          "available": 10,
-          "key": "left-choice",
-          "selected": 10
-        },
-        {
-          "available": 10,
-          "key": "right-choice",
-          "selected": 10
-        }
-      ]
+  "catalog": {
+    "counts": {
+      "candidates": 20,
+      "dropped": 0,
+      "filteredOut": 0,
+      "read": 20,
+      "requested": 1000,
+      "selected": 20
     },
+    "drops": {},
+    "input": {
+      "format": "json",
+      "path": "data/raw/sample.json"
+    },
+    "samples": {}
+  },
+  "deck": {
     "counts": {
       "candidates": 20,
       "dropped": 0,
@@ -32,26 +33,7 @@
     "samples": {}
   },
   "deckId": "traveltaste",
-  "expected": {
-    "rules": [
-      {
-        "action": "left-choice",
-        "index": 0,
-        "matched": 10
-      },
-      {
-        "action": "right-choice",
-        "index": 1,
-        "matched": 10
-      }
-    ],
-    "selectedByAction": {
-      "left-choice": 10,
-      "right-choice": 10
-    },
-    "undecided": 0
-  },
-  "mode": "classification",
+  "mode": "preference",
   "reportVersion": 1,
   "schemaVersion": "0.1.0",
   "seed": 2026,

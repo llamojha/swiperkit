@@ -6,12 +6,12 @@
       "groups": [
         {
           "available": 10,
-          "key": "left-choice",
+          "key": "everyday",
           "selected": 10
         },
         {
           "available": 10,
-          "key": "right-choice",
+          "key": "sometimes",
           "selected": 10
         }
       ]
@@ -35,19 +35,19 @@
   "expected": {
     "rules": [
       {
-        "action": "left-choice",
+        "action": "sometimes",
         "index": 0,
         "matched": 10
       },
       {
-        "action": "right-choice",
+        "action": "everyday",
         "index": 1,
         "matched": 10
       }
     ],
     "selectedByAction": {
-      "left-choice": 10,
-      "right-choice": 10
+      "everyday": 10,
+      "sometimes": 10
     },
     "undecided": 0
   },
