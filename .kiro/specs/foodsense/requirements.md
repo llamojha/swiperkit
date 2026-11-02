@@ -143,9 +143,9 @@ Glossary:
 
 1. WHEN the round is complete THE SYSTEM SHALL render the results through the `results` slot: the eyebrow "Your score", the score as "{correct} / {total}" in the accent colour, one headline, the line "Foods sorted into the right group. Longest streak: {bestStreak} in a row." and a review list.
 2. THE SYSTEM SHALL choose the headline from copy by accuracy: `result.high` WHEN accuracy is at least 0.85, `result.mid` WHEN at least 0.6, otherwise `result.low`.
-3. THE SYSTEM SHALL list each card in `reviewCards`, in review order, with its small illustration, "{title} is a {expected label}" and its explanation; WHEN `reviewCards` is empty THE SYSTEM SHALL show "Nothing to review. Perfect round!".
+3. THE SYSTEM SHALL list each card in `reviewCards`, in review order, with its small illustration, "{title}: {expected label}" (the `results.review.item` copy `{card}: {answer}`; "{title} is a {label}" read wrongly for plural titles such as "Carrots is a Everyday food") and its explanation; WHEN `reviewCards` is empty THE SYSTEM SHALL show "Nothing to review. Perfect round!".
 4. THE SYSTEM SHALL take every number from the engine's `SessionResult` and SHALL NOT recompute score, accuracy or streak in the app.
-5. THE SYSTEM SHALL keep the swiper-ui results heading, Play again button, exit link, focus placement and results announcement ("Results. You sorted {correct} of {total} foods right.").
+5. THE SYSTEM SHALL keep the swiper-ui results heading, Play again button, exit link, focus placement and results announcement, and SHALL set `results.announce` to "Results. You sorted {correct} of {total} foods right." using the placeholders swiper-ui Requirement 15.4 provides.
 
 ### Requirement 11: Haunted theme variant
 

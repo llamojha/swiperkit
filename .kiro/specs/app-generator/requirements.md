@@ -23,7 +23,7 @@ Glossary:
 | Sample | `briefs/<name>/sample.*`: a slice of the dataset (JSON, JSONL or CSV), at least 40 records |
 | Generator | The skill `swiperkit-app-generator` run by Kiro |
 | Generation log | `<name>-app/GENERATION.md`: the generator's decisions, build-report iterations and the core-untouched proof |
-| Base | The commit the generation branch started from (`git merge-base HEAD main`) |
+| Base | The commit the run starts from: `git rev-parse HEAD` at the start of the run, written as the `Base:` line of `GENERATION.md`. Not `git merge-base HEAD main`, whose diff on a phase branch includes the whole phase |
 | Core-untouched proof | `git diff --stat <base> -- packages/` and `git status --porcelain -- packages/` both empty |
 
 ## Requirements

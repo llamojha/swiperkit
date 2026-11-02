@@ -69,7 +69,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 8.1, 8.2, 8.3_
   - [x] 5.5 `[AppBuilder]` Confirm the generator wrote `recycle-app/boundary-words.json` (no generic code word such as `bin`) and pasted the core-untouched proof and `pnpm check:boundaries` output into `GENERATION.md`; confirm state `generated`.
     - _Requirements: 10.1, 10.2, 12.6_
-  - [x] 5.6 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat $(git merge-base HEAD main) -- packages/` is empty.
+  - [x] 5.6 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat <base> -- packages/` is empty, where `<base>` is the commit recorded as the `Base:` line of the run's `GENERATION.md` (`git rev-parse HEAD` at the start of the run).
     - _Requirements: 10.1, 10.4, N1_
 
 - [ ] 6. Third-app e2e and demo rehearsal (PR 6)

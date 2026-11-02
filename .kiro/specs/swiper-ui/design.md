@@ -328,7 +328,7 @@ Placeholders in braces. Defaults are domain-free; apps override in `config.copy`
 | `stat.trait.sentence` | `{label}: {percent} percent. 50 percent is neutral.` | label, percent |
 | `stat.trait.unseen.sentence` | `{label}: not seen yet.` | label |
 | `preview.up` / `preview.down` | `{action}: {traits} go up` / `{action}: {traits} go down` | action, traits |
-| `feedback.correct` / `feedback.wrong` | `Correct.` / `Not quite.` | |
+| `feedback.correct` / `feedback.wrong` | `Correct` / `Not quite` | |
 | `feedback.answer` | `It is {answer}.` | answer |
 | `feedback.up` / `feedback.down` / `feedback.none` | `{traits} went up.` / `{traits} went down a little.` / `Nothing changed.` | traits |
 | `feedback.why` / `feedback.next` | `Why?` / `Next` | |
@@ -339,7 +339,7 @@ Placeholders in braces. Defaults are domain-free; apps override in `config.copy`
 | `announce.change.up` / `.down` / `.none` | `{trait} up {delta}` / `{trait} down {delta}` / `{trait} unchanged` | trait, delta |
 | `announce.next` / `announce.last` | `Next: {card}.` / `That was the last card.` | card |
 | `results.title` | `Results` | |
-| `results.announce` | `Results are ready.` | |
+| `results.announce` | `Results are ready.` | answered, total; correct, points (with a `score-summary` section); archetype (with a `trait-profile` section) |
 | `results.restart` / `results.exit` | `Play again` / `All games` | |
 | `results.score.title` | `Your score` | |
 | `results.score.value` | `{correct} / {answered}` | correct, answered |
@@ -361,6 +361,8 @@ Placeholders in braces. Defaults are domain-free; apps override in `config.copy`
 | `state.resume.title` / `.body` | `Welcome back` / `You have answered {answered} of {total} cards.` | answered, total |
 | `state.resume.continue` / `.restart` | `Keep going` / `Start over` | |
 | `action.<id>.sub` | (none; falls back to `action.hint`) | |
+
+`feedback.correct` and `feedback.wrong` carry no full stop: the view adds it after the title (`.sk-fb-title::after`, Req 14.2), so an app override must not end with one either. `results.announce` placeholders are filled by `resultsAnnounceVars(result)` in `views/results.ts`: `answered` and `total` always; `correct` and `points` from the first `score-summary` section; `archetype` from the first `trait-profile` section's `archetype.name`. A variable whose section is absent is left out and `formatCopy` renders it as empty text (Req 15.4).
 
 Resolution (Req 21.2): `props.copy[k] ?? config.copy["variants.<variant>." + k] ?? config.copy[k] ?? defaultCopy[k]`. The Haunted copy map of the PoC becomes `config.copy["variants.haunted.prompt"]` and so on, with no schema change.
 

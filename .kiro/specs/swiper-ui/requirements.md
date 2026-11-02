@@ -219,7 +219,7 @@ Glossary:
 1. THE SYSTEM SHALL render one visually hidden `aria-live="polite"` `aria-atomic="true"` region per session and route every announcement through it; the visible feedback line SHALL NOT be a live region.
 2. WHEN an answer succeeds THE SYSTEM SHALL announce, from copy: in classification the card, correct or not quite, the expected label, the points and the streak, plus the Why hint when an explanation exists; in preference the card, the action label and each changed trait with its percent change ("Nature up 12", "Culture unchanged").
 3. WHEN the next card is shown THE SYSTEM SHALL append the next-card copy with its title to the same announcement, or the last-card copy after the final answer.
-4. WHEN the results screen opens after play THE SYSTEM SHALL announce the results copy.
+4. WHEN the results screen opens after play THE SYSTEM SHALL announce the `results.announce` copy, filling these placeholders from the `SessionResult`: `{answered}` and `{total}` always; `{correct}` and `{points}` WHEN a `score-summary` section exists; `{archetype}` (the archetype's name) WHEN a `trait-profile` section exists. A placeholder whose section is absent SHALL render as empty text. The default copy uses none of them, so an app can say "You sorted {correct} of {total} foods right" or name the player's type without a slot.
 5. WHEN the same text must be announced twice in a row THE SYSTEM SHALL clear the region and set the text again on the next frame so it is spoken again.
 6. WHEN `feedback.timing` is `end` or `none` THE SYSTEM SHALL announce only the next-card or last-card copy after each answer.
 

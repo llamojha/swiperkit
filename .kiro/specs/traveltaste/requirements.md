@@ -136,6 +136,7 @@ Glossary:
 4. THE SYSTEM SHALL list the three recommended destinations with rank, title, "{percent}% match" and the `why` line, under the note "Match is the average of your scores for the traits a place is known for."
 5. THE SYSTEM SHALL take the archetype, scores and matches from the engine's `SessionResult` and `traitScores`, and SHALL NOT recompute them in the app.
 6. THE SYSTEM SHALL note under the traits that the trait weights of each place are the project's own judgement (Requirement 3.6), in at most one short sentence.
+7. THE SYSTEM SHALL set `results.announce` to "Results. Your travel style is {archetype}.", where `{archetype}` is the type name from the `trait-profile` section (swiper-ui Requirement 15.4), and SHALL keep swiper-ui's `h2` "Results" in the page, visually hidden, as the screen-reader and e2e landmark (the eyebrow "Your travel style" is the visible heading).
 
 ### Requirement 10: Share card preview
 
