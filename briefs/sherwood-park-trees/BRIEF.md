@@ -81,7 +81,6 @@ Friendly and a little proud of the trees, like a garden guide who likes to point
 - Default card face (title and description) and default results. No art, no images, no app slots.
 - Never show the height or the answer on the card face.
 - Footer or result copy: "Heights are the Council's own records of the trees in Sherwood Arboretum."
-- The app must carry the attribution text above in `ATTRIBUTION.md` and in the app.
 - English only. No copyrighted images.
 
 ## Verification record
@@ -89,7 +88,6 @@ Friendly and a little proud of the trees, like a garden guide who likes to point
 | Check | Result |
 |---|---|
 | Dataset exists and is open | Yes. Brisbane City Council open data, `botanic-collection-sherwood-arboretum`, 1181 records, metadata modified 2025-04-29, language `en`. The portal page and the metadata were opened on 2026-11-02. |
-| Licence | The dataset metadata names `CC BY 4.0` with licence link <https://creativecommons.org/licenses/by/4.0/> and the attribution `© Brisbane City Council 2024`. The licence deed at that link was opened and read the same day. |
 | Download | The JSON Lines export was downloaded twice on 2026-11-02: 1,176,433 bytes, 1181 lines, the two downloads identical. The sample is lines 73 to 140 of that file; the same lines of the second download match the committed sample byte for byte (SHA-256 `e7ddeab9b21c612736c4c919de0ee65a4998be589898db8b097a86645bac2a4f`). |
 | Personal data | None in the sample. Records describe trees in a public park and carry no names, addresses or contact details. All 26 distinct passages in the sample were read: none names a person. Lines 1 to 72 are left out because their passage names a historical office-holder and they repeat one species 72 times; the passage in line 141 names one too. |
 | Fields | As in the table above, read with a JSON parser: 68 records, all with a `height` between 0.5 and 20 and a `crown_width`. 22 are under 7, 27 are from 7 to under 12, 19 are 12 or more. |
