@@ -239,6 +239,22 @@
     "url": "https://world.openfoodfacts.org/product/5000108022152"
   },
   {
+    "art": "baked-beans",
+    "code": "5000157145413",
+    "explanation": "Baked beans sit between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Saucy · Beans in tomato sauce",
+    "name": "Baked beans",
+    "nutriments": {
+      "fiber_100g": 4.8,
+      "salt_100g": 0.6,
+      "saturated-fat_100g": 0.1,
+      "sugars_100g": 4.3
+    },
+    "nutriscore_grade": "c",
+    "topic": "Ready meals",
+    "url": "https://world.openfoodfacts.org/product/5000157145413"
+  },
+  {
     "art": "biscuit",
     "code": "5000168198491",
     "explanation": "These biscuits have lots of rich fat and quite a lot of sugar, so they are a sometimes food.",
@@ -253,6 +269,22 @@
     "nutriscore_grade": "e",
     "topic": "Snacks",
     "url": "https://world.openfoodfacts.org/product/5000168198491"
+  },
+  {
+    "art": "tomato-soup",
+    "code": "5000169661420",
+    "explanation": "Tomato soup sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Warm · Tomatoes and cream",
+    "name": "Tomato soup",
+    "nutriments": {
+      "fiber_100g": 0.7,
+      "salt_100g": 0.5,
+      "saturated-fat_100g": 1.1,
+      "sugars_100g": 4.6
+    },
+    "nutriscore_grade": "c",
+    "topic": "Ready meals",
+    "url": "https://world.openfoodfacts.org/product/5000169661420"
   },
   {
     "art": "chickpeas",
@@ -332,6 +364,22 @@
     "nutriscore_grade": "a",
     "topic": "Beans and nuts",
     "url": "https://world.openfoodfacts.org/product/5018095011271"
+  },
+  {
+    "art": "orange-juice",
+    "code": "5022313729824",
+    "explanation": "Orange juice sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Sweet · Squeezed oranges",
+    "name": "Orange juice",
+    "nutriments": {
+      "fiber_100g": 0,
+      "salt_100g": 0,
+      "saturated-fat_100g": 0,
+      "sugars_100g": 8.6
+    },
+    "nutriscore_grade": "c",
+    "topic": "Drinks",
+    "url": "https://world.openfoodfacts.org/product/5022313729824"
   },
   {
     "art": "tomato",
