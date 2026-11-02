@@ -23,15 +23,15 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [x] 1.8 `[AppBuilder]` Checkpoint: `pnpm check` passes (template builds its deck, tests pass, `next build` exports) and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.2, N3, N4_
 
-- [ ] 2. End-to-end support and smoke template (PR 2)
+- [x] 2. End-to-end support and smoke template (PR 2)
   - Depends on: group 1 (template `out/`). P4 done (`@playwright/test`).
-  - [ ] 2.1 `[QA]` `e2e/support/serve.mjs`: static server for an app's `out/` on 127.0.0.1, Node built-ins only; `e2e/playwright.config.ts` with `testDir` at the repo root matching `e2e/*.spec.ts` and `*-app/e2e/**/*.spec.ts`.
+  - [x] 2.1 `[QA]` `e2e/support/serve.mjs`: static server for an app's `out/` on 127.0.0.1, Node built-ins only; `e2e/playwright.config.ts` with `testDir` at the repo root matching `e2e/*.spec.ts` and `*-app/e2e/**/*.spec.ts`.
     - _Requirements: 9.2_
-  - [ ] 2.2 `[QA]` `e2e/support/play.ts`: keyboard-only play-through (reads action keys from the app's config, presses Enter on a Next control when feedback pauses), accessible-name assertions for actions and the variant toggle.
+  - [x] 2.2 `[QA]` `e2e/support/play.ts`: keyboard-only play-through (reads action keys from the app's config, presses Enter on a Next control when feedback pauses), accessible-name assertions for actions and the variant toggle.
     - _Requirements: 9.2_
-  - [ ] 2.3 `[QA]` `e2e/templates/app-smoke.spec.ts` with placeholders for app name, card count and keys; `e2e/starter.spec.ts` instantiated for the template as its own proof.
+  - [x] 2.3 `[QA]` `e2e/templates/app-smoke.spec.ts` with placeholders for app name, card count and keys; `e2e/starter.spec.ts` instantiated for the template as its own proof.
     - _Requirements: 9.2_
-  - [ ] 2.4 `[QA]` Checkpoint: `pnpm check` passes and `e2e/starter.spec.ts` passes.
+  - [x] 2.4 `[QA]` Checkpoint: `pnpm check` passes and `e2e/starter.spec.ts` passes.
 
 - [ ] 3. Generator skill and hooks (PR 3)
   - Depends on: groups 1–2. P5 done (`crew.md` ownership).
