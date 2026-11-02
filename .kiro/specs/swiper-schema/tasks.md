@@ -52,20 +52,20 @@ Amendment 2026-11-02 (requirements.md note, design "Amendment 2026-11-02"): new 
     - _Requirements: 7.8, 7.10, 7.11, 13.4_
   - [x] 3.8 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. App config, compatibility and function refs (PR 4). Depends on: groups 1–3.
-  - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
+- [x] 4. App config, compatibility and function refs (PR 4). Depends on: groups 1–3.
+  - [x] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
     - _Requirements: 1.2, 3.1, 4.1, 4.2, 4.3, 6.1, 6.4, 10.1, 10.2, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6_
-  - [ ] 4.2 `[Engine]` Implement `crossFieldChecks` with every code in the design table, and `applyModeDefaults` for `feedback.timing`.
+  - [x] 4.2 `[Engine]` Implement `crossFieldChecks` with every code in the design table, and `applyModeDefaults` for `feedback.timing`.
     - _Requirements: 3.3, 3.4, 4.3, 4.5, 6.2, 6.3, 7.5, 7.7, 10.2, 10.3, 10.4, 10.5, 11.1, 11.2, 11.5_
-  - [ ] 4.3 `[Engine]` Add `parseAppConfig`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `defineAppConfig`, `defineDeckConfig`.
+  - [x] 4.3 `[Engine]` Add `parseAppConfig`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `defineAppConfig`, `defineDeckConfig`.
     - _Requirements: 2.1, 2.5, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 12.2, 14.2, 14.3_
-  - [ ] 4.4 `[Engine]` Invalid fixtures in `test/fixtures/invalid/`, one per cross-field code, each asserting exactly that code and path.
+  - [x] 4.4 `[Engine]` Invalid fixtures in `test/fixtures/invalid/`, one per cross-field code, each asserting exactly that code and path.
     - _Requirements: 2.3, 9.2, 9.3, 9.4, 9.5, 9.6, 10.3, 10.4, 10.5_
-  - [ ] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules over `meta.<key>` and `pause` feedback (the quiz shape), a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
+  - [x] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules over `meta.<key>` and `pause` feedback (the quiz shape), a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
     - _Requirements: 2.2, 4.1, 4.5, N4_
-  - [ ] 4.6 `[Engine]` Unit tests for `traits.prior`: omitted parses to `1`; `0` and `2.5` are accepted unchanged; `-0.1`, `NaN`, `Infinity`, `-Infinity` and `"1"` each fail with one issue at `["traits", "prior"]`; a classification config without `traits` still parses.
+  - [x] 4.6 `[Engine]` Unit tests for `traits.prior`: omitted parses to `1`; `0` and `2.5` are accepted unchanged; `-0.1`, `NaN`, `Infinity`, `-Infinity` and `"1"` each fail with one issue at `["traits", "prior"]`; a classification config without `traits` still parses.
     - _Requirements: 11.6, 11.7, 2.3_
-  - [ ] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5). Depends on: groups 1–4.
   - [ ] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.

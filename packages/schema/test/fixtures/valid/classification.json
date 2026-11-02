@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "0.1.0",
+  "app": { "id": "alpha-sort", "name": "Alpha Sort", "instruction": "Sort each card into the right group." },
+  "mode": "classification",
+  "deck": {
+    "id": "alpha-deck",
+    "input": { "path": "data/raw/items.json", "format": "json", "recordsAt": "items" },
+    "map": {
+      "id": "code",
+      "title": "name",
+      "category": "group",
+      "meta": { "level": "level" },
+      "source": { "dataset": "alpha", "idField": "code" }
+    },
+    "select": { "size": 20, "seed": 7, "balanceBy": "expected" }
+  },
+  "actions": [
+    { "id": "yes", "label": "Yes", "direction": "right", "key": "ArrowRight" },
+    { "id": "no", "label": "No", "direction": "left", "key": "ArrowLeft" }
+  ],
+  "feedback": { "timing": "pause" },
+  "order": { "strategy": "shuffle" },
+  "expected": {
+    "rules": [
+      { "when": { "field": "meta.level", "in": ["a", "b"] }, "action": "yes" },
+      { "when": { "field": "meta.level", "eq": "c" }, "action": "no" }
+    ],
+    "otherwise": "skip-card"
+  },
+  "effects": {
+    "onCorrect": [{ "score": 1 }, { "streak": "increment" }, { "tally": "category" }],
+    "onWrong": [{ "streak": "reset" }, { "review": true }, { "tally": "category" }]
+  },
+  "result": [{ "strategy": "score-summary" }, { "strategy": "category-breakdown" }],
+  "theme": { "id": "alpha-theme", "variants": [{ "id": "light", "label": "Light" }, { "id": "dark", "label": "Dark" }] }
+}
