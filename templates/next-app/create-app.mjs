@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, renameSync, mkdirSync, rmSync, w
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const NAME_PATTERN = /^[a-z][a-z0-9-]{1,30}$/;
+export const NAME_PATTERN = /^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$/;
 export const EXCLUDED = new Set(["node_modules", ".next", "out", "create-app.mjs", "create-app.test.ts"]);
 
 /**
@@ -48,7 +48,7 @@ function listFiles(dir, prefix = "") {
  */
 export function createApp({ name, root = join(templateDir, "..", ".."), template = templateDir }) {
   if (typeof name !== "string" || !NAME_PATTERN.test(name)) {
-    throw new Error(`Invalid name "${name}". Use ${NAME_PATTERN}: lowercase letters, digits and hyphens, starting with a letter, 2 to 31 characters.`);
+    throw new Error(`Invalid name "${name}". Use ${NAME_PATTERN}: lowercase letters, digits and single hyphens between them, starting with a letter and ending with a letter or digit, 2 to 31 characters.`);
   }
   const target = join(root, `${name}-app`);
   if (existsSync(target)) throw new Error(`${relative(root, target) || target} already exists. Choose another name or remove the folder.`);
