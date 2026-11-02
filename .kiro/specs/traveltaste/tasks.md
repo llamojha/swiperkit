@@ -29,7 +29,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 14.1, 3.6_
   - [x] 2.7 `[Curator]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Deck config, catalog and deck build (PR 3)
+- [x] 3. Deck config, catalog and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1; data 1–4 (CLI, catalog, report, `--check`).
   - [x] 3.1 `[Curator]` Write `deck.config.ts`: map with scaled traits and `meta`, select balanced by `meta.lead`, size 24, seed, dedupe; catalog map.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 4.2_
@@ -43,7 +43,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 6.6, 6.7, 17.1, 17.2_
   - [x] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. Theme, Haunted variant, scene kit and icons (PR 4)
+- [x] 4. Theme, Haunted variant, scene kit and icons (PR 4)
   - Depends on: group 3 (selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`). Can run in parallel with fs 4.
   - [x] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles. `theme.css` holds `--sk-*` custom properties only (`check:tokens`, `app.test.ts`); the card, gauge, result and poster layout classes go in the group 5 slot components (or an `art/layout.css` imported by `app/layout.tsx` after `theme.css`).
     - _Requirements: 12.1, 12.4, 8.3_
@@ -59,7 +59,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 6.6_
   - [x] 4.7 `[Designer]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Game config, slots, results and share card (PR 5)
+- [x] 5. Game config, slots, results and share card (PR 5)
   - Depends on: groups 3–4; core 2–5 (effects, adaptive order, trait scores, trait-profile, weighted-mean recommend, persistence); ui 1–5 (gauges, preview, deltas, slots, copy, variants).
   - [x] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: `feedback: { timing: "inline" }`, `order: { strategy: "adaptive" }`, trait-profile with archetypes, 15 blends and fallback, recommend `topN: 3`, theme with Haunted.
     - _Requirements: 6.4, 6.5, 11.1_

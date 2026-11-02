@@ -57,7 +57,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 13.1_
   - [x] 4.4 `[Curator]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Generate the third app (PR 5)
+- [x] 5. Generate the third app (PR 5)
   - Depends on: groups 1–4; ui 2–5 (default card face and results, three actions, pause with Next; design U1–U3); data 1 (CSV reader, if the CSV distribution is used). P3 done (any `*-app` with its `boundary-words.json`).
   - [x] 5.1 `[AppBuilder]` Run the generator via the "New SwiperKit app" hook on `briefs/recycle/BRIEF.md`; commit `recycle-app/` exactly as generated, including `GENERATION.md` with every build iteration.
     - _Requirements: 12.2, 4.2, 4.3, 7.5_

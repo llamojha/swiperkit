@@ -29,7 +29,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 14.1, 14.3_
   - [x] 2.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Deck config, expected rules and deck build (PR 3)
+- [x] 3. Deck config, expected rules and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1–2 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
   - [x] 3.1 `[Curator]` Write `deck.config.ts` per design (map with `meta`, `category`, `source`; select with filter, `balanceBy: "expected"`, `size: 20`, seed, `dedupeBy`).
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
@@ -47,7 +47,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 7.7, 17.1, 17.2, 17.3, 17.4, 3.2, 6.2_
   - [x] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
 
-- [ ] 4. Theme, Haunted variant and art (PR 4)
+- [x] 4. Theme, Haunted variant and art (PR 4)
   - Depends on: group 3 (the 20 selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`); design README tokens.
   - [x] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key. `theme.css` holds `--sk-*` custom properties only (`check:tokens`, `app.test.ts`); the card and result layout classes go in `art/layout.css` (imported by `app/layout.tsx` after `theme.css`) or in the group 5 slot components.
     - _Requirements: 12.1, 12.4, 8.3_

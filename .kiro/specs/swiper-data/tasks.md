@@ -50,7 +50,7 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
     - _Requirements: 7.2, 7.4, 8.1, 9.2, 9.5, 11.3_
   - [x] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Stage 2: expected answers, dedupe, sampling, catalog, assembly and report (PR 3)
+- [x] 3. Stage 2: expected answers, dedupe, sampling, catalog, assembly and report (PR 3)
   - [x] 3.1 `[Engine]` Collector step 4: `resolveExpected` for `expected.rules` with per-rule hit counts (`no-rule-matched`), `from: "card"` checks (`missing-expected`, `unknown-expected`); preference sets no `expected`.
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5_
   - [x] 3.2 `[Engine]` Collector step 5: `duplicate-id`, `dedupeBy` over the mapped card with canonical-JSON equality, missing value never dedupes, first kept wins.
