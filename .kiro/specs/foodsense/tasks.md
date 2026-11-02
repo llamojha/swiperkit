@@ -43,7 +43,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 6.2, 6.3_
   - [x] 3.6 `[Curator]` Complete `ATTRIBUTION.md` "changes made": fields kept, overlay fields, rules and thresholds, selection size and seed, no OFF images.
     - _Requirements: 14.2, 5.5_
-  - [ ] 3.7 `[AppBuilder]` Add `foodsense.test.ts`: config parses, deck parses, `checkDeckAgainstConfig` is `[]`, 20 cards with 10 per action, explanations consistent, `source.url` present, no blocklisted brand term.
+  - [x] 3.7 `[AppBuilder]` Add `foodsense.test.ts`: config parses, deck parses, `checkDeckAgainstConfig` is `[]`, 20 cards with 10 per action, explanations consistent, `source.url` present, no blocklisted brand term.
     - _Requirements: 7.7, 17.1, 17.2, 17.3, 17.4, 3.2, 6.2_
   - [x] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
 

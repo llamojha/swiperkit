@@ -12,7 +12,7 @@ The player swipes each food card to Everyday food or Sometimes food and sees at 
 
 Mode: classification. The right answer for each card is derived at build time from rules over the product's nutrition fields, never typed in by hand.
 
-Until the Curator's deck is built (task group 3), the app runs on the template's placeholder cards from `data/raw/sample.json`.
+The deck is 20 real foods from Open Food Facts: 10 `sometimes` and 10 `everyday`, across 10 topics. Titles, one-line facts and explanations are written in `data/overlay.json`; the right answer comes from the rules in `swiper.config.ts`.
 
 ## Run
 
@@ -35,7 +35,7 @@ pnpm --filter foodsense-app deck:build
 pnpm --filter foodsense-app deck:check
 ```
 
-Read `deck.report.json` for dropped records and warnings.
+`deck:build` rewrites the two files and `deck:check` rebuilds in memory and fails if the committed files differ, so run `deck:check` before you commit. Read `deck.report.json` for dropped records and warnings; the committed report has none.
 
 ## Deploy
 
