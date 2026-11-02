@@ -8,7 +8,7 @@ FoodSense uses product data from [Open Food Facts](https://world.openfoodfacts.o
 - Contents licence: [Database Contents Licence (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/)
 - Retrieved: 2026-11-02
 - Request template: `GET https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,lang,categories_tags,pnns_groups_1,nutriscore_grade,nutriments.sugars_100g,nutriments.saturated-fat_100g,nutriments.salt_100g,nutriments.fiber_100g`
-- Pinned product codes: `data/sources.json` (32 products)
+- Pinned product codes: `data/sources.json` (35 products, 3 of them deliberately included to be dropped, see Selection)
 - Fetch script and notes: `data/fetch.mjs`, `data/raw/SOURCE.md`
 
 Each card links to its Open Food Facts product page (`https://world.openfoodfacts.org/product/{code}`) in its `source.url`.
@@ -30,7 +30,7 @@ Each card links to its Open Food Facts product page (`https://world.openfoodfact
   2. Everyday food: grade `a` or `b` and sugars not above 12.5 g per 100 g.
   3. Anything else is dropped from the deck and never shown with a guessed answer.
   - The "high" thresholds (22.5 g sugars, 5 g saturated fat, 1.5 g salt per 100 g) and the 5 g "medium" sugars band come from the UK Department of Health and Social Care front-of-pack nutrition labelling guidance (2016). The 12.5 g everyday ceiling is this project's own choice. Nutri-Score grades come from Open Food Facts as published.
-- **Selection:** 20 cards, 10 per answer, chosen from the 32 products at build time with seed `2026`. Products are de-duplicated by card title and the deck is balanced by expected answer (`deck.report.json` lists the counts and has no warnings). The 20 cards cover 10 topics.
+- **Selection:** 20 cards, 10 per answer, chosen from the 32 decidable products at build time with seed `2026`. Products are de-duplicated by card title and the deck is balanced by expected answer (`deck.report.json` lists the counts and has no warnings). The 20 cards cover 10 topics. Three more products (grade `c` with moderate sugars, saturated fat and salt: baked beans, tomato soup and orange juice) are included on purpose because no rule decides them. The build drops them as `no-rule-matched` (see `deck.report.json`) rather than guess an answer. Retrieval date for all 35 products: 2026-11-02.
 - **Images:** no Open Food Facts image is downloaded or shown. All illustrations are original.
 
 ## Licence of this project's own work

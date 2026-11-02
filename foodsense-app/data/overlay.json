@@ -222,5 +222,26 @@
     "facts": "Cold · Chocolatey",
     "name": "Chocolate ice cream",
     "topic": "Sweets"
+  },
+  "5000157145413": {
+    "art": "baked-beans",
+    "explanation": "Baked beans sit between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Saucy · Beans in tomato sauce",
+    "name": "Baked beans",
+    "topic": "Ready meals"
+  },
+  "5000169661420": {
+    "art": "tomato-soup",
+    "explanation": "Tomato soup sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Warm · Tomatoes and cream",
+    "name": "Tomato soup",
+    "topic": "Ready meals"
+  },
+  "5022313729824": {
+    "art": "orange-juice",
+    "explanation": "Orange juice sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Sweet · Squeezed oranges",
+    "name": "Orange juice",
+    "topic": "Drinks"
   }
 }

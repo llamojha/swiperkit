@@ -18,18 +18,35 @@
     },
     "counts": {
       "candidates": 32,
-      "dropped": 0,
+      "dropped": 3,
       "filteredOut": 0,
-      "read": 32,
+      "read": 35,
       "requested": 20,
       "selected": 20
     },
-    "drops": {},
+    "drops": {
+      "no-rule-matched": 3
+    },
     "input": {
       "format": "json",
       "path": "data/records.json"
     },
-    "samples": {}
+    "samples": {
+      "no-rule-matched": [
+        {
+          "index": 15,
+          "sourceId": "5000157145413"
+        },
+        {
+          "index": 17,
+          "sourceId": "5000169661420"
+        },
+        {
+          "index": 23,
+          "sourceId": "5022313729824"
+        }
+      ]
+    }
   },
   "deckId": "foodsense",
   "expected": {
@@ -49,7 +66,7 @@
       "everyday": 10,
       "sometimes": 10
     },
-    "undecided": 0
+    "undecided": 3
   },
   "mode": "classification",
   "reportVersion": 1,

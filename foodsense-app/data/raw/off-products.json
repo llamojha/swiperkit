@@ -398,6 +398,34 @@
       "product_name": "PORRIDGE OATS"
     },
     {
+      "brands": "Heinz",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:legumes",
+        "en:seeds",
+        "en:legume-seeds",
+        "en:pulses",
+        "en:common-beans",
+        "en:prepared-vegetables",
+        "en:baked-beans-in-tomato-sauce",
+        "en:black-beans",
+        "en:canned-black-beans"
+      ],
+      "code": "5000157145413",
+      "lang": "lv",
+      "nutriments": {
+        "fiber_100g": 4.8,
+        "salt_100g": 0.6,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 4.3
+      },
+      "nutriscore_grade": "c",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Heinz Beanz"
+    },
+    {
       "brands": "McVitie's, United Biscuits",
       "categories_tags": [
         "en:snacks",
@@ -419,6 +447,29 @@
       "nutriscore_grade": "e",
       "pnns_groups_1": "Sugary snacks",
       "product_name": "Sablés Anglais L'Original"
+    },
+    {
+      "brands": "Waitrose",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:meals",
+        "en:soups",
+        "en:vegetable-soups",
+        "en:tomato-soups"
+      ],
+      "code": "5000169661420",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0.7,
+        "salt_100g": 0.5,
+        "saturated-fat_100g": 1.1,
+        "sugars_100g": 4.6
+      },
+      "nutriscore_grade": "c",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "Tomato Soup"
     },
     {
       "brands": "Napolina",
@@ -541,6 +592,32 @@
       "nutriscore_grade": "a",
       "pnns_groups_1": "Composite foods",
       "product_name": "Puy Lentils & French green lentils"
+    },
+    {
+      "brands": "Tropicana",
+      "categories_tags": [
+        "en:beverages-and-beverages-preparations",
+        "en:plant-based-foods-and-beverages",
+        "en:beverages",
+        "en:plant-based-beverages",
+        "en:fruit-based-beverages",
+        "en:juices-and-nectars",
+        "en:fruit-juices",
+        "en:orange-juices",
+        "en:squeezed-fruit-juices",
+        "en:squeezed-orange-juices"
+      ],
+      "code": "5022313729824",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0,
+        "saturated-fat_100g": 0,
+        "sugars_100g": 8.6
+      },
+      "nutriscore_grade": "c",
+      "pnns_groups_1": "Beverages",
+      "product_name": "Smooth Orange Juice"
     },
     {
       "brands": "TESCO",
