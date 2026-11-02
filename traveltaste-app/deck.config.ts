@@ -8,8 +8,20 @@ export default defineDeckConfig({
     id: "id",
     title: "name",
     description: "note",
+    traits: { adventure: { const: 1 } },
     meta: { kind: "kind" },
     source: { dataset: "placeholder-sample", idField: "id" },
   },
-  select: { balanceBy: "expected", size: 20, seed: 2026 },
+  select: { size: 20, seed: 2026 },
+  // PLACEHOLDER (Curator, tasks 3.1 and 3.3): preference mode needs a catalog for `recommend`.
+  catalog: {
+    input: { path: "data/raw/sample.json", format: "json" },
+    map: {
+      id: "id",
+      title: "name",
+      description: "note",
+      traits: { adventure: { const: 1 } },
+      source: { dataset: "placeholder-sample", idField: "id" },
+    },
+  },
 });
