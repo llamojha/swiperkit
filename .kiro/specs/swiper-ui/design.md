@@ -271,7 +271,7 @@ Motion (`gesture/motion.ts`), each with a no-`animate` fallback that applies the
 |---|---|---|---|
 | Fly-off | from current transform to `translate(dir × 1.3 × size) rotate(dir × 1.6 × tilt)`, opacity 1 → 0 | `--sk-motion-fly`, `--sk-motion-ease-fly` | opacity 1 → 0 over 160ms |
 | Spring-back | current → `none` | `--sk-motion-return`, `--sk-motion-ease-return` | instant |
-| Flip-in | `perspective(900px) rotateY(180deg)` → `rotateY(0)` | `--sk-motion-flip` | none |
+| Flip-in | `perspective(3200px) rotateY(180deg)` → `rotateY(0)` (3200px, not 900px: the near edge of a close perspective grew over the hint line during the flip; the stage top margin below adds the rest of the clearance) | `--sk-motion-flip` | none |
 | Pulse | scale 1 → 1.15 → 1 on the stat icon (CSS class) | `--sk-motion-pulse` | none |
 | Feedback fade | opacity → 0 | 160ms (design) | 160ms fade kept (not motion) |
 
@@ -407,14 +407,14 @@ Fixed structural sizes that are not theme decisions stay literal in CSS: 1px hai
 ## Layout
 
 ```text
-.sk-session   max-width var(--sk-app-width); min-height 100dvh; grid rows:
+.sk-session   max-width var(--sk-app-width); min-height 100dvh (playing: height 100dvh); grid rows:
   auto  .sk-progress   2px line
   auto  .sk-stats      flex row, gap var(--sk-stats-gap); wraps to rows of 3 below 360px when > 4 stats
   auto  .sk-prompt     one line, --sk-text-lg, --sk-weight-title
   auto  .sk-hint       one line, --sk-text-xs, muted (first-run / position / live preview)
-  1fr   .sk-stage      container-type: size; card width = min(--sk-card-max, 100cqw, 100cqh / --sk-card-ratio)
-  auto  .sk-feedback   reserved height: 2 lines of --sk-text-sm
-  auto  .sk-actions    two (or up to four) columns, buttons min 44 × 44
+  1fr   .sk-stage      container-type: size; top margin --sk-space-2; floor 50 units (30 in the feedback pause); card width = min(--sk-card-max, 100cqw, 100cqh / --sk-card-ratio)
+  auto  .sk-feedback   min-height 3.4 lines of --sk-text-sm (2.4 below 640px height); shrinks when the stage needs room
+  auto  .sk-actions    two (or up to four) columns, buttons min 44 × 44; three actions: repeat(3, minmax(0, 1fr))
   auto  .sk-footer     only when `footer` is set; last row on every screen, its own height (Req 22.6)
 ```
 
@@ -423,6 +423,22 @@ The stage taking the remaining height is what keeps everything above the fold at
 **Card sizing.** The card is sized from the stage's percentage height, not `cqh`: `height: min(100%, calc(100cqw * var(--sk-card-ratio)), calc(var(--sk-card-max) * var(--sk-card-ratio)))` with `aspect-ratio: 1 / var(--sk-card-ratio)`, so the width follows from the ratio. `cqh` must not size the card because in Chromium a `container-type: size` box whose height comes only from flex growth gives `cqh = 0` to its children, which rendered the card at 0 × 0 in every app (fixed in `d6807e2`, `packages/ui/src/styles/swiperkit.css`). `cqw` is safe because the stage width is definite. Card content still uses `cqh` units to scale with the card, because `.sk-front` is its own size container with a definite height from the card. `.sk-stat` takes an equal share of the stat row (`flex: 1 1 0; min-width: 0`).
 
 **Footer.** When `footer` is set, `.sk-footer` is the last child of `.sk-session` on every screen (loading, error, empty, resume, playing, results). It takes only its own height, so the stage gives up that height and the page stays one viewport tall. It follows `.sk-actions` in the DOM, so the action buttons keep their tab order and the footer's controls come after them. When `footer` is unset nothing is rendered, not even an empty element. App shells use it for the variant toggle and the data credit.
+
+**One viewport tall.** While `data-sk-screen="playing"`, `.sk-session` is `height: 100dvh` (other screens keep `min-height`). The stage and the feedback slot share what the chrome leaves instead of growing the page. Fixes: feedback with a long answer line or Why? text pushed Next below the fold and the page scrolled (`421cc39`, `d51e2c0`).
+
+**Stage floor.** `.sk-stage` has `min-height: 50 × --sk-space-unit` (the card stays at half its largest size, 160 × 200 at 320 wide). During the pause feedback the card cannot be answered, so `.sk-main` carries `data-sk-phase="feedback"` (set from `state.phase`) and the floor drops to 30 units, giving the answer line room; it returns with the next card. Inline feedback keeps 50, because the next card is already answerable. Fix: at the 50 floor a pause answer overflowed the viewport on short screens.
+
+**Short-viewport compaction.** Below 640px height: `.sk-footer` `line-height: 1.2`, `.sk-stat-visual` top padding `--sk-space-1`, `.sk-feedback` min-height 2.4 lines of `--sk-text-sm`, `.sk-stage` margin-top 0. The stage floor stays at 50, so the chrome gives up height and the card does not shrink. Fix: the page scrolled vertically on short viewports (`d51e2c0`).
+
+**Feedback box.** `.sk-fb-row` is a message box over a controls row.
+
+- `.sk-fb-msg` (icon, subject, title, answer text) has `max-height: 100%` and `overflow-y: auto` with `overscroll-behavior: contain`. `Feedback.tsx` measures it with a `ResizeObserver` and gives it `tabIndex=0` only while `scrollHeight > clientHeight`, so a keyboard user can scroll it and a short line adds no tab stop.
+- `.sk-fb-controls` (Why? and Next) is outside the scrolling box on its own row, so Next is never pushed off screen.
+- `.sk-why-text` is `max-height: 40dvh` with `overflow-y: auto`; it takes a tab stop only while open and overflowing.
+- The announcement is unchanged. The live region (`useAnnouncer`, `aria-live="polite"`) carries the full text whatever the box shows.
+- `.sk-why` is an outlined pill (`--sk-hairline` border, `--sk-radius-pill`, `--sk-touch-target` min height and width). Fix: a bare text button did not read as a control (`de1495b`).
+
+**Footer toggle and three actions.** `.sk-toggle` is `flex: none`, so a long data credit in the footer cannot squeeze it to 46px and push its dot off the page (`820f3aa`). `.sk-actions[data-count="3"]` uses `repeat(3, minmax(0, 1fr))`; below 360px width the label drops to `--sk-text-sm` with `nowrap`, a smaller gap and key cap padding, and the button side padding goes to 0, so a label like "Recycling" fits its column at 320px (`c31ffd5`).
 
 ## Error model
 

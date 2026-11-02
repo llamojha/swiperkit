@@ -201,7 +201,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL reserve a fixed-height feedback slot between the card and the buttons so the layout does not move when feedback appears.
+1. THE SYSTEM SHALL reserve a feedback slot of at least a fixed minimum height between the card and the buttons so the layout does not move when feedback appears, and SHALL keep the page within one viewport when the slot's content is longer (Requirement 22.2).
 2. WHEN `feedback.timing` is `inline` or `pause` and an action succeeds THE SYSTEM SHALL show one line that starts with the answered card's subject (Requirement 14.8), then: in classification a check or cross icon with the correct or wrong copy and the answer copy naming the expected action's label; in preference an up or down triangle with the traits that went up or down (from `outcome.traitDeltas`) or the no-change copy.
 3. WHEN the outcome has an `explanation` THE SYSTEM SHALL show a Why? button with `aria-expanded` and `aria-controls` that toggles the explanation text below the line, without blocking the next card.
 4. WHEN the player starts dragging the next card more than 6px THE SYSTEM SHALL fade the feedback line out over 160ms; WHEN a newer answer arrives THE SYSTEM SHALL replace the line and close Why?.
@@ -209,6 +209,7 @@ Glossary:
 6. WHEN `feedback.timing` is `end` or `none` THE SYSTEM SHALL show no feedback line; the results screen carries the review.
 7. THE SYSTEM SHALL never signal right or wrong by colour alone: an icon and words SHALL accompany the colour.
 8. THE SYSTEM SHALL take the subject of the feedback line and of its announcement from the optional `cardSubject(card)` prop, and SHALL use `card.title` WHEN the prop is absent or returns an empty string.
+9. WHEN the feedback answer line is taller than its box THE SYSTEM SHALL scroll it inside its own box, SHALL make that box a tab stop only while it overflows, and SHALL keep the Why? and Next buttons outside the scrolling box; WHEN the Why? text is open THE SYSTEM SHALL cap it at 40% of the viewport height and scroll it inside; THE SYSTEM SHALL keep the full feedback text in the live region.
 
 ### Requirement 15: Live announcements
 
@@ -305,7 +306,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL lay out, top to bottom: progress line, stat row, prompt, faint line, card stage, feedback slot, action buttons, centred within `--sk-app-width`.
-2. WHEN the viewport is 390 × 844 or 320 × 568 CSS pixels THE SYSTEM SHALL show the stat row, prompt, card and every action button without vertical or horizontal scrolling (verified by the apps' Playwright tests, `testing.md`).
+2. THE SYSTEM SHALL make the play screen exactly one viewport tall (`100dvh`) so the card stage and the feedback slot share the remaining height; WHEN the viewport is 390 × 844 or 320 × 568 CSS pixels, or less than 640px tall, THE SYSTEM SHALL show the stat row, prompt, card, feedback line, Next and every action button without vertical or horizontal scrolling, in every feedback state (verified by the apps' Playwright tests, `testing.md`); WHILE the feedback pause makes the card unanswerable THE SYSTEM SHALL allow the stage a smaller minimum height than while a card is answerable.
 3. THE SYSTEM SHALL let the card stage take the remaining height and size the card inside it from `--sk-card-ratio` and `--sk-card-max`.
 4. WHEN the viewport is narrower than 360px and the stat row has more than 4 stats THE SYSTEM SHALL wrap it into rows of at most 3.
 5. THE SYSTEM SHALL work from 320px wide up to desktop with no fixed-width element wider than the viewport.
