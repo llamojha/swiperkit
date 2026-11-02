@@ -1,0 +1,11 @@
+// @swiperkit/data -- Node-only deck build (stages 1-2 of ADR 0002). No React, no application domains.
+// Behaviour is defined by the `swiper-data` spec in .kiro/specs/. Public re-exports only.
+export type {
+  DataError,
+  DataErrorCode,
+  DropReason,
+  WarningCode,
+} from "./errors.js";
+export type { SourceRecord, MalformedLine, ReadItem } from "./records.js";
+export { readRecords } from "./io/read.js";
+export { parseCsv } from "./io/read-csv.js";
