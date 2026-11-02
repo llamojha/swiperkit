@@ -82,19 +82,19 @@ Groups 3, 4 and 5 can be built at the same time by different people; each wires 
     - _Requirements: 11.5, 11.8, 11.9_
   - [x] 4.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Serialization, persistence and determinism (PR 5)
-  - [ ] 5.1 `[Engine]` Add `deckFingerprint` (FNV-1a 32 over `stringifyDeck`), `engine.serialize` (sorted keys) and `engine.restore` (parse, version, fingerprint, ids, partition and phase checks).
+- [x] 5. Serialization, persistence and determinism (PR 5)
+  - [x] 5.1 `[Engine]` Add `deckFingerprint` (FNV-1a 32 over `stringifyDeck`), `engine.serialize` (sorted keys) and `engine.restore` (parse, version, fingerprint, ids, partition and phase checks).
     - _Requirements: 12.1, 12.2, 12.4, 12.5_
-  - [ ] 5.2 `[Engine]` Add `src/persist.ts`: `KeyValueStore`, `createMemoryStore`, `createWebStore(storage)`, `sessionKey`, `saveSession`, `loadSession` (discard stale/invalid with a diagnostic), `clearSession`, `recordCompleted` (cap 20), `listCompleted` (drop malformed entries).
+  - [x] 5.2 `[Engine]` Add `src/persist.ts`: `KeyValueStore`, `createMemoryStore`, `createWebStore(storage)`, `sessionKey`, `saveSession`, `loadSession` (discard stale/invalid with a diagnostic), `clearSession`, `recordCompleted` (cap 20), `listCompleted` (drop malformed entries).
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, N3_
-  - [ ] 5.3 `[Engine]` Unit tests: a throwing store yields `storage-unavailable`; a snapshot for another deck is discarded; corrupted JSON is discarded.
+  - [x] 5.3 `[Engine]` Unit tests: a throwing store yields `storage-unavailable`; a snapshot for another deck is discarded; corrupted JSON is discarded.
     - _Requirements: 12.4, 13.3, 13.4_
-  - [ ] 5.4 `[Engine]` Property test `serialize then restore is lossless` over states reached by arbitrary sequences.
+  - [x] 5.4 `[Engine]` Property test `serialize then restore is lossless` over states reached by arbitrary sequences.
     - _Requirements: 17.7, 12.3_
-  - [ ] 5.5 `[Engine]` Property test `the same input sequence produces the same result` (two engines, same config, deck, seed and events, all order strategies).
+  - [x] 5.5 `[Engine]` Property test `the same input sequence produces the same result` (two engines, same config, deck, seed and events, all order strategies).
     - _Requirements: 17.6, N1_
-  - [ ] 5.6 `[Engine]` Property test `deck build primitives are deterministic` (`createRng`, `shuffle`, `evaluateRule`, `resolveExpected`, `stringifyDeck` run twice give identical output; `shuffle` is a permutation).
+  - [x] 5.6 `[Engine]` Property test `deck build primitives are deterministic` (`createRng`, `shuffle`, `evaluateRule`, `resolveExpected`, `stringifyDeck` run twice give identical output; `shuffle` is a permutation).
     - _Requirements: 17.9, 16.1, 16.2_
-  - [ ] 5.7 `[Engine]` Timing test: `dispatch` on a generated 1000-card deck stays under 5 ms per call.
+  - [x] 5.7 `[Engine]` Timing test: `dispatch` on a generated 1000-card deck stays under 5 ms per call.
     - _Requirements: N6_
-  - [ ] 5.8 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 5.8 `[Engine]` Checkpoint: `pnpm check` passes.
