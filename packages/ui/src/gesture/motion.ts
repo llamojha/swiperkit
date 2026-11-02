@@ -85,7 +85,7 @@ export function flipIn(el: HTMLElement, opts: { reduced: boolean }): Promise<voi
   if (opts.reduced) return Promise.resolve();
   return run(
     el,
-    [{ transform: "perspective(900px) rotateY(180deg)" }, { transform: "perspective(900px) rotateY(0deg)" }],
+    [{ transform: "perspective(3200px) rotateY(180deg)" }, { transform: "perspective(3200px) rotateY(0deg)" }],
     { duration: readDurationMs(el, "--sk-motion-flip"), easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
   );
 }

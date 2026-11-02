@@ -80,7 +80,7 @@
    The card's height comes from the stage's percentage height (definite for an absolutely positioned child) and its
    width follows from aspect-ratio. It must not use cqh: a size container whose height is only set by flex growth
    gives cqh = 0 to its children in Chromium, so a cqh width collapsed the card to 0x0. cqw is safe (width is definite). */
-.sk-stage { position: relative; flex: 1 1 auto; min-height: calc(var(--sk-space-unit) * 50); container-type: size; }
+.sk-stage { position: relative; flex: 1 1 auto; margin-top: var(--sk-space-2); min-height: calc(var(--sk-space-unit) * 50); container-type: size; }
 .sk-card {
   position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: var(--sk-z-card);
   width: auto; height: min(100%, calc(100cqw * var(--sk-card-ratio)), calc(var(--sk-card-max) * var(--sk-card-ratio)));
@@ -133,7 +133,7 @@
 .sk-fb--good .sk-fb-ic, .sk-fb--good .sk-fb-title { color: var(--sk-color-good); }
 .sk-fb--bad .sk-fb-ic, .sk-fb--bad .sk-fb-title { color: var(--sk-color-bad); }
 .sk-fb--neutral .sk-fb-ic { color: var(--sk-color-accent); }
-.sk-why { min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-2); background: none; border: 0; border-bottom: var(--sk-hairline) solid currentColor; border-radius: 0; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.sk-why { display: inline-flex; align-items: center; justify-content: center; min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-4); background: none; border: var(--sk-hairline) solid currentColor; border-radius: var(--sk-radius-pill); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .sk-why[aria-expanded="true"] { color: var(--sk-color-accent); }
 .sk-why-text { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--sk-space-1)); z-index: var(--sk-z-popover); margin: 0; padding: var(--sk-space-3) var(--sk-space-4); border-radius: var(--sk-radius-control); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); line-height: 1.4; text-align: left; }
 .sk-why-text[hidden] { display: none; }
