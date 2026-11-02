@@ -1,7 +1,5 @@
 # Attribution
 
-> Draft from task 2.5. Task 3.6 completes "Changes made" once the deck is built (final selection, seed, report numbers).
-
 ## Data source
 
 FoodSense uses product data from [Open Food Facts](https://world.openfoodfacts.org), a collaborative, open food database.
@@ -21,7 +19,7 @@ Each card links to its Open Food Facts product page (`https://world.openfoodfact
 |---|---|
 | `data/raw/off-products.json` | The fetched subset, as returned by the API (selected fields only) |
 | `data/records.json` | Subset records joined with the overlay; grade and nutrition values only, no product names or brands |
-| `deck.json` | The 20 selected cards with their mapped nutrition fields (added with task 3.4) |
+| `deck.json` | The 20 selected cards with their mapped nutrition fields |
 
 ## Changes made
 
@@ -32,7 +30,7 @@ Each card links to its Open Food Facts product page (`https://world.openfoodfact
   2. Everyday food: grade `a` or `b` and sugars not above 12.5 g per 100 g.
   3. Anything else is dropped from the deck and never shown with a guessed answer.
   - The "high" thresholds (22.5 g sugars, 5 g saturated fat, 1.5 g salt per 100 g) and the 5 g "medium" sugars band come from the UK Department of Health and Social Care front-of-pack nutrition labelling guidance (2016). The 12.5 g everyday ceiling is this project's own choice. Nutri-Score grades come from Open Food Facts as published.
-- **Selection:** 20 cards, 10 per answer, chosen at build time with a fixed seed. Size, seed and report numbers are filled in by task 3.6.
+- **Selection:** 20 cards, 10 per answer, chosen from the 32 products at build time with seed `2026`. Products are de-duplicated by card title and the deck is balanced by expected answer (`deck.report.json` lists the counts and has no warnings). The 20 cards cover 10 topics.
 - **Images:** no Open Food Facts image is downloaded or shown. All illustrations are original.
 
 ## Licence of this project's own work

@@ -31,21 +31,21 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
 
 - [ ] 3. Deck config, expected rules and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1–2 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
-  - [ ] 3.1 `[Curator]` Write `deck.config.ts` per design (map with `meta`, `category`, `source`; select with filter, `balanceBy: "expected"`, `size: 20`, seed, `dedupeBy`).
+  - [x] 3.1 `[Curator]` Write `deck.config.ts` per design (map with `meta`, `category`, `source`; select with filter, `balanceBy: "expected"`, `size: 20`, seed, `dedupeBy`).
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
   - [x] 3.2 `[AppBuilder]` Replace the template config in `swiper.config.ts` with the FoodSense mode, actions and `app` block; import the deck config.
     - _Requirements: 7.1, 7.6_
-  - [ ] 3.3 `[Curator]` Write the `expected` block (ordered rules, `otherwise: "skip-card"`) in `swiper.config.ts` (see design Q3); record thresholds and their source in `design.md` if they change.
+  - [x] 3.3 `[Curator]` Write the `expected` block (ordered rules, `otherwise: "skip-card"`) in `swiper.config.ts` (see design Q3); record thresholds and their source in `design.md` if they change.
     - _Requirements: 5.1, 5.2, 5.3, 5.5_
-  - [ ] 3.4 `[Curator]` Run `pnpm deck:build`, read `deck.report.json`, and iterate on overlay and rules until 20 cards, 10 per action, no shortfall or balance warnings, ≥ 6 topics. Commit `deck.json` and `deck.report.json`.
+  - [x] 3.4 `[Curator]` Run `pnpm deck:build`, read `deck.report.json`, and iterate on overlay and rules until 20 cards, 10 per action, no shortfall or balance warnings, ≥ 6 topics. Commit `deck.json` and `deck.report.json`.
     - _Requirements: 4.6, 5.4, 15.2, N1_
-  - [ ] 3.5 `[Curator]` Check each explanation against its raw record and expected group; fix the overlay where a claim does not match.
+  - [x] 3.5 `[Curator]` Check each explanation against its raw record and expected group; fix the overlay where a claim does not match.
     - _Requirements: 6.2, 6.3_
-  - [ ] 3.6 `[Curator]` Complete `ATTRIBUTION.md` "changes made": fields kept, overlay fields, rules and thresholds, selection size and seed, no OFF images.
+  - [x] 3.6 `[Curator]` Complete `ATTRIBUTION.md` "changes made": fields kept, overlay fields, rules and thresholds, selection size and seed, no OFF images.
     - _Requirements: 14.2, 5.5_
   - [ ] 3.7 `[AppBuilder]` Add `foodsense.test.ts`: config parses, deck parses, `checkDeckAgainstConfig` is `[]`, 20 cards with 10 per action, explanations consistent, `source.url` present, no blocklisted brand term.
     - _Requirements: 7.7, 17.1, 17.2, 17.3, 17.4, 3.2, 6.2_
-  - [ ] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
+  - [x] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
 
 - [ ] 4. Theme, Haunted variant and art (PR 4)
   - Depends on: group 3 (the 20 selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`); design README tokens.
