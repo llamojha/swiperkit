@@ -14,9 +14,10 @@ Studio is a thin shell around the existing generator skill. Language models do t
  backend.hooks.routes)             brief-writer  generator  reviewer
    │ argv-only subprocess              │ shell + file tools, cwd = worktree
    ▼                                   ▼
- clone ──git worktree──► <studio-dir>/runs/<run-id>/   branch studio/<name>
-                          ├─ briefs/<name>/BRIEF.md + sample
-                          └─ <name>-app/  (GENERATION.md, deck.report.json, deck.json, out/)
+ clone ──git worktree──► <studio-dir>/runs/<run-id>/   branch studio/<name>, cut = base SHA
+                          ├─ <name>-app/  (GENERATION.md, deck.report.json, deck.json, out/)
+                          └─ briefs/<name>/  written by export only, after verification
+ <studio-dir>/inputs/<run-id>/   approved BRIEF.md + sample (outside the worktree)
 ```
 
 Everything marked **[unverified]** is confirmed or replaced in task 1.1. The fallback when the Ops module is not available is in "Risks".
@@ -61,7 +62,7 @@ Keys follow `docs/app-kit/manifest-reference.md`; values are a plan, not a teste
 }
 ```
 
-Open points for 1.1: the license value (the Producer picks; MIT or Apache-2.0), `permissions.spawn` semantics for a page, whether `network: false` blocks `git push` and `gh` run by the Ops module (the docs say permissions are advisory), and the exact `backend.hooks` route registration signature.
+Open points for 1.1: `permissions.spawn` semantics for a page, whether `network: false` blocks `git push` and `gh` run by the Ops module (the docs say permissions are advisory), and the exact `backend.hooks` route registration signature.
 
 ## Why an Ops module
 
@@ -73,12 +74,12 @@ A page cannot run `git` and a model should not be trusted with `git push`. The O
 | `GET /catalogue` | Return entries without samples' full content | 5 |
 | `POST /dataset/inspect` | Parse a chosen file, count records, field fill share, 3 examples per field | 5 |
 | `POST /brief/validate` | Check sections, `App id`, actions | 7.6, 8 |
-| `POST /runs` | Re-check contract, create worktree and branch, place brief and sample | 4, 8, 9 |
+| `POST /runs` | Re-check contract, create worktree and branch at the cut, write brief and sample to the Inputs folder | 4, 8, 9 |
 | `GET /runs/<id>/progress` | Parse the progress sources | 11 |
 | `POST /runs/<id>/finish` | Read exit state from `GENERATION.md`, set run state | 9.6, 9.7, 12 |
 | `POST /runs/<id>/preview` | Build export, start 127.0.0.1 server | 13 |
-| `POST /runs/<id>/verify` | Run the Verifier | 14.1 |
-| `POST /runs/<id>/export` | Commit, push `studio/<name>`, `gh pr create` (needs `confirm` token) | 14 |
+| `POST /runs/<id>/verify` | Run the Verifier with the arguments in "Export", map its exit code | 14.1, 14.2 |
+| `POST /runs/<id>/export` | Write `briefs/<name>/`, commit, push `studio/<name>`, `gh pr create` (needs `confirm` token) | 14 |
 | `DELETE /runs/<id>` | Stop preview, remove worktree, maybe delete branch | 15 |
 
 ## Agent roster
@@ -87,7 +88,7 @@ Agent JSON uses the documented fields (`name`, `model`, `description`, `prompt`,
 
 | Agent | Input | Output | Tools it needs | Must not |
 |---|---|---|---|---|
-| `brief-writer` | Description in a data block, dataset metadata, field list with 3 examples each, `references/brief.md` text | `BRIEF.md` in the run folder | read sample and format reference; write one file | invent per-record values (R7.4); read outside the run folder |
+| `brief-writer` | Description in a data block, dataset metadata, field list with 3 examples each, `references/brief.md` text | `BRIEF.md` in the run's Inputs folder | read sample and format reference; write one file | invent per-record values (R7.4); read outside the Inputs folder |
 | `generator` | Skill path in the clone, `brief` path, `sample` path, `name` | `<name>-app/` and `GENERATION.md` in the worktree | file read/write and shell, cwd = worktree | commit, push, write outside `<name>-app/` and the lockfile importer entry (skill contract) |
 | `reviewer` | `deck.report.json`, `GENERATION.md` Gaps, `deck.json`, sample | `findings.json` outside the worktree, in the run's Studio folder | read only | edit any file in the worktree |
 
@@ -123,10 +124,10 @@ Text from datasets and agents is rendered through text nodes only (R16.5). State
 Studio folder: app-scoped storage directory (location **[unverified]**), never inside the clone.
 
 1. `POST /runs` checks the contract again, validates the name, resolves the base SHA with `git rev-parse`, and runs `git -C <clone> worktree add -b studio/<name> <studio-dir>/runs/<run-id> <base-sha>`. The clone's checked-out branch and working tree stay as they were.
-2. The Ops module writes `briefs/<name>/BRIEF.md` (the approved text, hash checked) and copies the sample to `briefs/<name>/`. The skill expects the sample next to the brief.
+2. The Ops module records the base SHA as the run's cut and writes the approved `BRIEF.md` (hash checked) and the sample to `<studio-dir>/inputs/<run-id>/`, outside the worktree. The Generator gets those absolute paths as `brief` and `sample`. The worktree gets no `briefs/` files at this point: the Verifier's check W1 fails any path outside `<name>-app/` (the lockfile importer aside), and the skill never writes `briefs/`. Whether the skill accepts a `brief` path outside the repo tree is **[unverified]**; task 6.3 tests it, and if it does not, Studio stops and the Producer decides (no hidden copy into the worktree).
 3. `pnpm install` is run by the skill (its step 2) inside the worktree. A cold install can be slow; the 30-minute limit includes it. Whether to pre-warm with a shared store is an open question.
 4. Generator and Reviewer run with cwd in the worktree.
-5. Export commits in the worktree, pushes the branch, and opens the PR.
+5. Export writes `briefs/<name>/` into the worktree, commits, pushes the branch, and opens the PR.
 6. Discard: stop the preview, `git worktree remove <path>` without `--force`, then `git branch -d studio/<name>` (not `-D`) unless the user confirms deletion of an unmerged, unpushed branch.
 7. Reruns create `studio/<name>-2` and so on from the same base SHA. Earlier worktrees stay until discarded. At most 5 per lineage, at most 1 active.
 8. On page open, `git worktree list --porcelain` is compared with run records; differences are shown as orphans and never deleted automatically.
@@ -155,12 +156,31 @@ Heading names in `GENERATION.md` come from the template and the skill (step 10).
 
 ## Export
 
-1. `POST /runs/<id>/verify` runs `node e2e/generator/verify-run.mjs` from the worktree **[unverified]**: arguments, exit codes and output come from the generator-tests spec. The page shows output as plain text.
-2. If it passes, `git status --porcelain` is compared with the allowed set: paths under `<name>-app/`, `briefs/<name>/` (if the PR is meant to include the brief, the Producer decides; default yes, since the brief is the record of intent), and the `pnpm-lock.yaml` importer entry. `packages/` or anything else blocks export (R14.4).
-3. The confirm step is a request carrying a one-time token that the Ops module issued in the summary response. The token names the run and branch. Without it the export route refuses.
-4. `git add` with explicit paths, `git commit -m "feat(<name>-app): generate <name> deck from <dataset>"`, `git push <remote> studio/<name>` (explicit refspec, no force), `gh pr create --base <base> --head studio/<name> --title ... --body-file <file>`.
-5. The PR body is written from run facts and includes the attribution line. It is written to a file and passed with `--body-file`, so no user text goes through a shell string.
-6. The PR URL from `gh` is shown. A push or `gh` failure keeps the commit and branch and enables retry (R14.8).
+The Verifier is `e2e/generator/verify-run.mjs` from the generator-tests spec, run from the copy committed at the cut, so it always matches that tree's skill contract. Studio does not vendor it (the generator-tests design suggests vendoring; running the committed copy removes the version drift that vendoring has to manage, and the Producer can overrule). Studio never edits it (R3.6).
+
+1. `POST /runs/<id>/verify` runs, with cwd = worktree, argument list, no shell:
+
+   ```text
+   node e2e/generator/verify-run.mjs --worktree <worktree> --app <name> --expect-state generated --cut <cut> --json
+   ```
+
+   This is the manifest-free form of the generator-tests "Reuse by SwiperKit Studio" call. `--expect-state generated` (rather than `any`) because export is offered only for `generated` (R12.6); L4 then checks the log's state. `--cut` is the base SHA recorded at worktree creation, so L3 requires the log's `Base:` to equal it. No `--fast`, so the G group (`pnpm check`, `deck:check`, the app e2e) really runs. Timeouts inside the Verifier add up to about 23 minutes in the worst case (G1 600 s, G2 120 s, G3 600 s, P3 60 s); the route has its own 30-minute limit and the page shows the `verifying` state with elapsed time.
+2. Exit codes, as defined by generator-tests:
+
+   | Exit | Meaning there | Studio does |
+   |---|---|---|
+   | 0 | Every check passed | Continue to step 3 |
+   | 1 | A check failed, or a command timed out | Block. List each `FAIL` check id and detail (for example `W1`, `G3`, `L5`). Offer "Edit brief and rerun" (R14.2) |
+   | 2 | Usage or input error (worktree not a git worktree, `--cut` unreachable) | Block. "Verification could not run". Studio's own fault; offer retry |
+   | 3 | `git` or `pnpm` cannot start, or a file cannot be read | Block. Same as 2, naming the tool |
+   | other, or no parseable JSON, or `verifier` not in `[1]` | n/a | Treated as 3 |
+
+   Studio reads the JSON object (`verifier`, `skillContract`, `state`, `mode`, `iterations`, `cut`, `checks[]`, `exit`) and requires `exit` to equal the process exit code. Check ids are the stable contract: W1 to W4, L1 to L6, M1, M2, P1 to P3, G1 to G5. `INFO` rows (`IT`) are shown but never block. Output is shown as plain text.
+3. After a pass, the Ops module writes `briefs/<name>/BRIEF.md` (SHA-256 checked against the approval) and the sample from the Inputs folder into the worktree. The generator skill reads `briefs/` and never writes it, so this is Studio's export step and not the Generator's. The Verifier is not run again afterwards: W1 would flag these files. The Ops module then compares `git status --porcelain` with the allowed set: paths under `<name>-app/`, paths under `briefs/<name>/`, and the `pnpm-lock.yaml` importer entry (already judged by W2). `packages/` or anything else blocks export (R14.4). It also requires the worktree's `HEAD` to equal the cut (R14.12).
+4. The confirm step is a request carrying a one-time token that the Ops module issued in the summary response. The token names the run and branch. Without it the export route refuses.
+5. `git add` with explicit paths (`<name>-app/`, `briefs/<name>/`, `pnpm-lock.yaml`), then `git commit -m "feat(<name>-app): generate <name> deck from <dataset>"`, then a push of `studio/<name>` to the chosen remote with an explicit refspec and no force, then `gh pr create --base <base> --head studio/<name> --title ... --body-file <file>`.
+6. The PR body is written from run facts and includes the attribution line and the Verifier result. It is written to a file and passed with `--body-file`, so no user text goes through a shell string.
+7. The PR URL from `gh` is shown. A push or `gh` failure keeps the commit and branch and enables retry (R14.8).
 
 ## Failure handling
 
@@ -175,7 +195,8 @@ Heading names in `GENERATION.md` come from the template and the skill (step 10).
 | `needs-input`, `core-gap` | `State:` line | Named piece shown, rerun path |
 | Reviewer failure | agent error or timeout | "review not completed" |
 | Build or preview failure | non-zero exit | Last 50 lines, no export |
-| Verifier failure | non-zero exit | Block export |
+| Verifier check failed | exit 1 | Block export, list failing check ids, offer rerun |
+| Verifier could not run | exit 2 or 3, other exit, unparseable output, unsupported `verifier` | Block export, "verification could not run", retry |
 | Push or PR failure | non-zero exit | Keep commit, retry |
 | Gateway restart mid-run | run record state `running`, no process | Mark `failed (interrupted)`, keep worktree |
 
@@ -192,7 +213,9 @@ Heading names in `GENERATION.md` come from the template and the skill (step 10).
 
 ## Catalogue
 
-`catalogue/catalogue.json` holds up to 8 entries with the fields in R5.1. A test fails if an entry lacks a licence, has fewer than 40 sample records, or its sample file is missing. Which datasets go in is an open question for the Producer. Selection criteria: licence permits reuse with attribution (CC BY, CC0, ODbL with care), at least one field a swipe can be decided from, short clean text for explanations, no images, no brands. Candidates already known in the SwiperKit repo are the datasets behind `briefs/recycle` and `briefs/rehearsal`; reuse them first.
+`catalogue/catalogue.json` holds up to 8 entries with the fields in R5.1. A test fails if an entry lacks a licence, a source URL or a retrieval date, has fewer than 40 sample records, or its sample file is missing.
+
+Contents (decided by the Producer, R5.8): the dataset behind `briefs/recycle` (Toronto Waste Wizard, OGL Toronto), the dataset behind `briefs/rehearsal` (Wikidata, CC0), and the datasets the Curator picks for the generator-tests success cases c01 to c03. That is five entries, below the cap of 8. Studio copies licence name, licence link, URL and retrieval date from each brief's Dataset section, where the Curator recorded them after opening the URL and reading the licence page (generator-tests Requirement 2.5). Studio does not re-verify them and does not restate that requirement. Samples are the unmodified samples committed in the SwiperKit repo under `briefs/<name>/`, copied into `catalogue/<dataset-id>/`. The c01 to c03 entries cannot be written until the Curator has chosen them; until then `catalogue.json` holds the two existing entries.
 
 ## Testing approach
 
@@ -201,6 +224,7 @@ Heading names in `GENERATION.md` come from the template and the skill (step 10).
 - **Export test**: a local bare repo as remote and a fake `gh` on PATH; checks the exact argv and that no push happens without the token.
 - **UI tests**: state machine transitions; text rendering of hostile strings (`<img onerror>`).
 - **Contract test**: against a real `SKILL.md` from the clone, version 1 passes; a copy with version 2 is refused.
+- **Verifier mapping test**: a stub `verify-run.mjs` returns each exit code (0, 1, 2, 3, 7), malformed JSON and `verifier: 2`; the export route allows only exit 0 with a matching JSON object. A later test runs the real Verifier once generator-tests has landed.
 - **One real end-to-end run** recorded for the demo and the README.
 
 ## Risks
@@ -208,7 +232,8 @@ Heading names in `GENERATION.md` come from the template and the skill (step 10).
 | Risk | Mitigation |
 |---|---|
 | `backend.hooks` or `spawn` from a page not usable as assumed | Task 1.1 decides before build. Fallback: the page asks a single "studio-runner" agent to run the Ops operations as scripts, the same code behind a CLI. Slower, same safety rules |
-| Verifier is not ready | Studio depends on generator-tests; export is the last task and can be built against a stub with the same exit-code contract |
+| Verifier is not ready | Studio depends on generator-tests; export is the last task and can be built against a stub script with the same arguments, exit codes and `--json` shape as the generator-tests design |
+| Skill rejects a `brief` path outside the repo tree | Task 6.3 tests it first. If it does, the Producer decides; Studio does not copy `briefs/` into the worktree during generation because W1 would fail |
 | `pnpm install` per worktree is slow and disk-heavy | Show the step; measure in task 6; consider a shared store |
 | Generator run takes long or loops | Wall-clock limit, skill's own 5-iteration cap |
 | Skill output headings change | Contract version guard and fixture test |

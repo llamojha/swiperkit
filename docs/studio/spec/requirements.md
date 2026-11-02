@@ -16,9 +16,9 @@ One page, five stages:
 4. The Reviewer reads the report and explanations and flags weak cards.
 5. Preview the static export, then export (verifier gate, confirmation, push, PR).
 
-Sources: `.kiro/skills/swiperkit-app-generator/SKILL.md` and `references/brief.md`, `references/report.md`; `.kiro/specs/app-generator/`; `.kiro/specs/generator-tests/` (in progress, defines `e2e/generator/verify-run.mjs`); `docs/hackathon/rules.md`, `bonus-strategy.md`; Kiro Crew App Kit docs (`docs/app-kit/` in the KiroCrew repo).
+Sources: `.kiro/skills/swiperkit-app-generator/SKILL.md` and `references/brief.md`, `references/report.md`; `.kiro/specs/app-generator/`; `.kiro/specs/generator-tests/` (branch `crew/spec-architect/generator-tests`; its `design.md` defines `e2e/generator/verify-run.mjs`: arguments, exit codes, check ids, and "Reuse by SwiperKit Studio"); `docs/hackathon/rules.md`, `bonus-strategy.md`; Kiro Crew App Kit docs (`docs/app-kit/` in the KiroCrew repo).
 
-App Kit details not yet confirmed are marked **[unverified]** and are checked in task 1.1 before any build. They are: exact manifest keys, whether `permissions` is enforced (the docs say it is advisory today), whether a page can embed `127.0.0.1` content, per-agent tool restriction, and `ctx.spawn` behaviour from a page.
+App Kit details not yet confirmed are marked **[unverified]** and are checked in task 1.1 before any build. They are: exact manifest keys, whether `permissions` is enforced (the docs say it is advisory today), whether a page can embed `127.0.0.1` content, per-agent tool restriction, and `ctx.spawn` behaviour from a page. One further item is about the skill, not the App Kit: whether it accepts a `brief` path outside the repo tree (R9.2, task 6.3).
 
 ## Glossary
 
@@ -27,13 +27,15 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 | Studio | This app: the `swiperkit-studio` Kiro Crew app |
 | Clone | The user's local checkout of SwiperKit that holds the skill, `templates/` and `packages/` |
 | Skill | `swiperkit-app-generator`, run by the Generator agent |
-| Contract version | `contract-version` in the skill's front matter. Studio supports the versions in its `SUPPORTED_CONTRACTS` list (initially `1`) |
+| Contract version | `contract-version` in the skill's front matter. Studio supports version `1` only (code constant `SUPPORTED_CONTRACTS = [1]`); changing it is a code change with a new parser, never a setting |
 | Run | One pass from approved brief to an exit state, identified by a run id |
 | Worktree | A `git worktree` of the clone created by Studio for one run, on branch `studio/<name>` |
 | Catalogue | The small built-in list of licensed open datasets shipped with Studio |
+| Inputs folder | `<studio-dir>/inputs/<run-id>/`, outside the clone and the worktree, holding the approved `BRIEF.md` and the sample for one run |
+| Cut | The base SHA a run's worktree is created from. Studio records it at worktree creation and passes it to the Verifier as `--cut` |
 | Brief | `BRIEF.md` in the format of `references/brief.md` |
 | Exit state | `generated`, `needs-input` or `core-gap`, as written in `GENERATION.md` |
-| Verifier | `e2e/generator/verify-run.mjs` from the generator-tests spec |
+| Verifier | `e2e/generator/verify-run.mjs` from the generator-tests spec, run from the worktree (the copy committed at the cut). Its own version is the `verifier` field of its `--json` output; Studio supports `SUPPORTED_VERIFIERS = [1]` |
 | Progress sources | `GENERATION.md`, `deck.report.json` and files on disk in the worktree |
 | Ops module | The small in-gateway Python module that runs deterministic operations (git, build, verify, serve); see design |
 
@@ -45,7 +47,7 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL live in the public GitHub repo `swiperkit-studio` under the same account as SwiperKit, created in the hackathon period, with an open source licence detectable in the repo's About section and a root `/.kiro` directory that is not gitignored.
+1. THE SYSTEM SHALL live in the public GitHub repo `swiperkit-studio` under the same account as SwiperKit, created in the hackathon period, licensed under the MIT licence (the same as the main SwiperKit repo) with a `LICENSE` file detectable in the repo's About section and a root `/.kiro` directory that is not gitignored.
 2. THE SYSTEM SHALL ship as an App Kit app directory with an `app.json` manifest, one dashboard page, the agents of Requirements 7, 9 and 10 and the skills and files they need.
 3. THE SYSTEM SHALL contain only code written in the hackathon period; third-party code SHALL be limited to declared dependencies and the Catalogue's data, each with its licence recorded.
 4. THE SYSTEM SHALL NOT be imported, referenced or required by any file in the SwiperKit repo, and the SwiperKit repo's checks SHALL pass with Studio absent.
@@ -71,10 +73,10 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 1. WHEN the user binds a clone, THE SYSTEM SHALL read `contract-version` from `.kiro/skills/swiperkit-app-generator/SKILL.md` in the clone.
 2. IF the file is missing, unreadable or has no `contract-version`, THEN THE SYSTEM SHALL refuse to run and name the problem.
-3. IF the version is not in `SUPPORTED_CONTRACTS`, THEN THE SYSTEM SHALL refuse to run, show the found and supported versions, and offer no override.
+3. IF the version is anything other than `1` (a member of `SUPPORTED_CONTRACTS`), THEN THE SYSTEM SHALL refuse to run, show the found and supported versions, and offer no override.
 4. THE SYSTEM SHALL re-check the version immediately before each run and before export, and IF it changed, THEN THE SYSTEM SHALL stop and require a new check.
 5. THE SYSTEM SHALL pass the skill exactly the contract inputs (`brief` path, `sample` path, optional `name`) and SHALL NOT pass options the contract does not define.
-6. THE SYSTEM SHALL NOT edit, copy or patch `SKILL.md`, its references, `templates/`, `packages/` or any `.kiro/` file in the clone or a worktree.
+6. THE SYSTEM SHALL NOT edit, copy or patch `SKILL.md`, its references, `templates/`, `packages/`, `e2e/` (the Verifier included) or any `.kiro/` file in the clone or a worktree.
 
 ### Requirement 4: Clone binding and worktree preconditions
 
@@ -83,9 +85,9 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL ask for the clone path once and store it in app-scoped storage. **[unverified]** `permissions.storage`.
-2. WHEN a path is given, THE SYSTEM SHALL resolve it to an absolute real path and accept it only if it is a git repository root that contains `.kiro/skills/swiperkit-app-generator/SKILL.md`, `templates/next-app/create-app.mjs` and `packages/`.
+2. WHEN a path is given, THE SYSTEM SHALL resolve it to an absolute real path and accept it only if it is a git repository root that contains `.kiro/skills/swiperkit-app-generator/SKILL.md`, `templates/next-app/create-app.mjs`, `e2e/generator/verify-run.mjs` and `packages/`.
 3. WHEN a run is requested, THE SYSTEM SHALL require a base ref (default: the clone's current `HEAD` commit) and SHALL record its SHA as the run's base.
-4. IF the run's chosen name collides with an existing branch `studio/<name>`, an existing `<name>-app/` in the base tree, or an existing Studio worktree, THEN THE SYSTEM SHALL refuse and ask for another name; it SHALL NOT delete or overwrite anything.
+4. IF the run's chosen name collides with an existing branch `studio/<name>`, an existing `<name>-app/` or `briefs/<name>/` in the base tree, or an existing Studio worktree, THEN THE SYSTEM SHALL refuse and ask for another name; it SHALL NOT delete or overwrite anything.
 5. THE SYSTEM SHALL NOT modify the clone's working tree, index or checked-out branch; all writes happen in the run's worktree.
 
 ### Requirement 5: Dataset choice and licence
@@ -94,13 +96,14 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL ship a Catalogue of at most 8 licensed open datasets, each entry holding: name, source URL, licence name and link, retrieval date, attribution line, a bundled sample of at least 40 records in JSON, JSONL or CSV, and the sample's field list.
+1. THE SYSTEM SHALL ship a Catalogue of at most 8 licensed open datasets, each entry holding: name, source URL, licence name and link, retrieval date (all three verified, see 5.8), attribution line, a bundled sample of at least 40 records in JSON, JSONL or CSV, and the sample's field list.
 2. THE SYSTEM SHALL show for each Catalogue entry its licence and attribution line before selection.
 3. WHERE the user points at a local file, THE SYSTEM SHALL require the user to state the dataset name, source URL, licence name, licence link, retrieval date and attribution line before the file can be used.
 4. IF the licence is empty, or the user marks it as not permitting reuse with attribution, THEN THE SYSTEM SHALL block the run at this stage and name the missing or failing item (the skill would stop with `needs-input`).
 5. WHEN a file is chosen, THE SYSTEM SHALL check that it is JSON, JSONL or CSV, parses, and has at least 40 records, and SHALL show the record count and the share of non-empty values per field.
 6. THE SYSTEM SHALL copy the chosen sample into the worktree under its own file name; it SHALL NOT modify the source file.
 7. THE SYSTEM SHALL NOT fetch a dataset from the network at run time; Catalogue samples are bundled.
+8. THE Catalogue SHALL consist of: the datasets of the two existing briefs (`briefs/recycle`: Toronto Waste Wizard, OGL Toronto; `briefs/rehearsal`: Wikidata, CC0) and the datasets the Curator picks for the success cases c01 to c03 of `.kiro/specs/generator-tests/`. Each entry's licence, URL and retrieval date SHALL be the values verified under generator-tests Requirement 2.5 (the Curator opened the URL and read the licence page), taken from that brief's Dataset section and not re-derived by Studio; Studio does not restate that requirement.
 
 ### Requirement 6: Deck description and name
 
@@ -124,7 +127,7 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 4. THE Brief writer SHALL NOT write card titles, descriptions, explanations or any per-record value; those come from the dataset through the generator (generator stop rule 3). It MAY write audience, goal, tone, the swipe decision, action ids and labels, the rule from sample field to action, and constraints.
 5. IF the sample has no field from which a swipe can be decided, THEN THE Brief writer SHALL say so in the draft's open points and SHALL NOT invent a rule.
 6. THE SYSTEM SHALL validate the draft before showing it as ready: required sections present, `App id` valid, action ids matching `^[a-z][a-z0-9-]{0,31}$`, 2 to 4 actions.
-7. THE Brief writer SHALL have read access to the sample and the brief format reference and write access only to the run's brief file.
+7. THE Brief writer SHALL have read access to the sample and the brief format reference and write access only to the run's brief file in the Inputs folder.
 
 ### Requirement 8: Brief review and approval
 
@@ -144,8 +147,8 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 #### Acceptance Criteria
 
-1. WHEN a run starts, THE SYSTEM SHALL create a worktree of the clone at the base SHA on a new branch `studio/<name>`, in a Studio-owned directory outside the clone's tree.
-2. THE SYSTEM SHALL place `briefs/<name>/BRIEF.md` and the sample in the worktree before the skill starts, so the skill's read-only inputs exist.
+1. WHEN a run starts, THE SYSTEM SHALL create a worktree of the clone at the base SHA (the Cut, recorded in the run record) on a new branch `studio/<name>`, in a Studio-owned directory outside the clone's tree.
+2. THE SYSTEM SHALL keep the approved `BRIEF.md` and the sample in the run's Inputs folder, outside the worktree, and SHALL pass their absolute paths to the skill as the `brief` and `sample` inputs. The Verifier's write-scope check (W1) counts any path outside `<name>-app/` as a violation, so the worktree holds no `briefs/` files while the Generator runs. **[unverified]** that the skill accepts a `brief` path outside the repo tree (task 6.3 checks this; if it does not, Studio stops and reports it to the Producer, with no workaround inside the worktree).
 3. THE SYSTEM SHALL start the Generator agent with the skill, the brief path, the sample path and the name, working directory set to the worktree, and no other writable location.
 4. THE SYSTEM SHALL NOT instruct the Generator to commit, and SHALL NOT commit on its behalf before export (skill stop rule 8).
 5. THE SYSTEM SHALL create worktrees and branches itself with argument-list commands, not through the Generator agent.
@@ -214,16 +217,18 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 #### Acceptance Criteria
 
-1. WHEN the user chooses Export, THE SYSTEM SHALL run the Verifier against the worktree and show its result, output and exit code. **[unverified]** the Verifier's arguments and exit-code contract come from `.kiro/specs/generator-tests/`.
-2. IF the Verifier fails, THEN THE SYSTEM SHALL block the push and the pull request, show the failing checks, and offer "Edit brief and rerun".
-3. WHEN the Verifier passes, THE SYSTEM SHALL show a summary containing the branch name, base SHA, the list of changed paths (from `git status` in the worktree), and a statement whether `packages/` changed.
-4. IF any path outside `<name>-app/` and the allowed `pnpm-lock.yaml` importer entry changed, THEN THE SYSTEM SHALL block export and show the paths.
+1. WHEN the user chooses Export, THE SYSTEM SHALL run the Verifier from the worktree as `node e2e/generator/verify-run.mjs --worktree <worktree> --app <name> --expect-state generated --cut <cut> --json` (working directory: the worktree), SHALL NOT pass `--fast`, and SHALL show the per-check lines (`PASS|FAIL|INFO <id> <detail>`) and the exit code.
+2. THE SYSTEM SHALL read the Verifier's exit code as follows: `0` every check passed, export may continue; `1` at least one check failed, so THE SYSTEM SHALL block the push and the pull request, list each failing check id with its detail, and offer "Edit brief and rerun"; `2` (usage or input error) or `3` (tooling error), so THE SYSTEM SHALL block export, show the message as "verification could not run" (a Studio or environment problem, not a verdict on the deck), and offer retry. Any other exit code, output that does not parse as the Verifier's `--json` object, or a `verifier` field not in `SUPPORTED_VERIFIERS`, SHALL be treated as `3`.
+3. WHEN the Verifier passes, THE SYSTEM SHALL show a summary containing the branch name, the Cut, the list of changed paths (from `git status` in the worktree, after the files of 14.11 are written), and a statement whether `packages/` changed.
+4. IF any path outside `<name>-app/`, `briefs/<name>/` and the allowed `pnpm-lock.yaml` importer entry changed, THEN THE SYSTEM SHALL block export and show the paths. The importer entry itself is judged by the Verifier's check W2.
 5. THE SYSTEM SHALL require an explicit confirmation action naming the branch before it commits, and SHALL NOT commit, push or open a pull request without it.
 6. WHEN confirmed, THE SYSTEM SHALL commit with a conventional message, push only `studio/<name>` to the remote the user selected (default `origin`), and open a pull request with `gh` against the base branch the user selected.
 7. THE SYSTEM SHALL NOT push `main`, `master` or any branch not starting with `studio/`, and SHALL NOT force-push.
 8. IF push or `gh` fails, THEN THE SYSTEM SHALL show the error, keep the commit and branch, and offer retry.
 9. WHEN the pull request is opened, THE SYSTEM SHALL show its full URL as a link.
 10. THE SYSTEM SHALL write the pull-request body from the run's facts (name, dataset and licence, exit state, counts, Reviewer findings count, Verifier result), with the dataset attribution line included.
+11. THE pull request SHALL include `briefs/<name>/BRIEF.md` and the sample as the record of intent. The generator skill never writes `briefs/` (it reads it only), so THE SYSTEM's export step, not the skill and not the Generator agent, SHALL write them into the worktree after the Verifier has passed: the approved brief (its SHA-256 re-checked against the approval, R8.3) and the sample copied from the Inputs folder. THE SYSTEM SHALL NOT run the Verifier again after writing them, because W1 would count them as outside the app folder.
+12. THE SYSTEM SHALL refuse to commit if the worktree's `HEAD` is no longer the Cut (the Verifier's check W4 covers commits made during generation).
 
 ### Requirement 15: Worktree lifecycle and cleanup
 
@@ -263,7 +268,7 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 3. THE SYSTEM SHALL have no authentication, no accounts, no hosting or deployment of generated apps and no cloud storage.
 4. THE SYSTEM SHALL NOT add an LLM call, network call or `fetch` to any generated app (skill stop rule 6).
 5. THE SYSTEM SHALL NOT edit a generated app by hand or through its own code; every change to an app comes from a skill run.
-6. THE SYSTEM SHALL NOT include theme-designer, deck-author, fact-checker or schema-validator agents. The four-agent sketch in `bonus-strategy.md` is superseded: the skill already validates against the schema, and the Reviewer covers fact checks.
+6. THE SYSTEM SHALL NOT include theme-designer, deck-author, fact-checker or schema-validator agents. The four-agent sketch in `bonus-strategy.md` is superseded: the skill already validates against the schema, and the Reviewer covers fact checks. The Producer updates `bonus-strategy.md` to match.
 
 ### Requirement 18: Hackathon deliverables
 

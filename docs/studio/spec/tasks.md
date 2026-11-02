@@ -2,12 +2,12 @@ Status: draft
 
 # Tasks: swiperkit-studio
 
-Build starts only after `requirements.md` says `Status: approved`, the repo `swiperkit-studio` exists, and the Producer records the SwiperKit schema freeze (~Nov 20). Each numbered group is one reviewable PR in the `swiperkit-studio` repo and ends in a passing check. Tick boxes as work completes. Dependencies on the SwiperKit repo: the generator skill at contract version 1 (`app-generator`, done) and `e2e/generator/verify-run.mjs` (`generator-tests`, in progress; group 8 depends on it).
+Build starts only after `requirements.md` says `Status: approved`, the repo `swiperkit-studio` exists, and the Producer records the SwiperKit schema freeze (~Nov 20). Each numbered group is one reviewable PR in the `swiperkit-studio` repo and ends in a passing check. Tick boxes as work completes. Dependencies on the SwiperKit repo: the generator skill at contract version 1 (`app-generator`, done); `e2e/generator/verify-run.mjs` (`generator-tests`, in progress; group 8 depends on it); the Curator's success briefs c01 to c03 (`generator-tests`, for the last Catalogue entries).
 
 - [ ] 1. Verify the platform and scaffold the repo
   - [ ] 1.1 Verify App Kit manifest reference: read `docs/app-kit/` in the KiroCrew repo against the installed Kiro Crew version and write `docs/app-kit-findings.md` answering each **[unverified]** item: manifest keys used in design; `dependencies.commands`; `backend.hooks.routes` signature and whether it can run subprocesses; `permissions.spawn` and `ctx.spawn` from a page; per-agent tool restriction; app-scoped storage location; whether a page can frame `127.0.0.1`; whether file changes can be pushed as events; `kirocrew app init/dev/install` commands. Update `design.md` and `requirements.md` where an answer changes them.
     - _Requirements: 2.1, 2.2, 4.1, 13.3, 16.7, 17.2_
-  - [ ] 1.2 Create the public repo `swiperkit-studio` under the SwiperKit account with an OSS licence, move this spec to `.kiro/specs/swiperkit-studio/`, copy the steering files that apply (workflow, EARS), and check `/.kiro` is not gitignored.
+  - [ ] 1.2 Create the public repo `swiperkit-studio` under the SwiperKit account with the MIT licence (same text as the main repo), move this spec to `.kiro/specs/swiperkit-studio/`, copy the steering files that apply (workflow, EARS), and check `/.kiro` is not gitignored.
     - _Requirements: 1.1, 1.3, 18.2_
   - [ ] 1.3 Scaffold with `kirocrew app init`, write `app.json` from the design sketch, build an empty page, and install it locally with `kirocrew app install <path>`; record the dev loop (`kirocrew app dev`) in the README.
     - _Requirements: 1.2, 2.1, 2.5_
@@ -33,8 +33,8 @@ Build starts only after `requirements.md` says `Status: approved`, the repo `swi
     - _Requirements: 3.4_
 
 - [ ] 4. Catalogue and dataset input
-  - [ ] 4.1 `catalogue.json` schema and the catalogue test (licence present, 40+ records, sample file exists, attribution line present). Producer chooses datasets (open question 1).
-    - _Requirements: 5.1, 5.7_
+  - [ ] 4.1 `catalogue.json` schema and the catalogue test (licence, URL and retrieval date present, 40+ records, sample file exists, attribution line present). Entries: the `briefs/recycle` and `briefs/rehearsal` datasets first; then the Curator's c01 to c03 datasets once chosen, with licence, URL and retrieval date copied from each brief's Dataset section.
+    - _Requirements: 5.1, 5.7, 5.8_
   - [ ] 4.2 Catalogue cards in the page showing licence and attribution; `ATTRIBUTION.md` generated from the catalogue.
     - _Requirements: 5.2, 18.4_
   - [ ] 4.3 `POST /dataset/inspect` for JSON, JSONL, CSV: record count, field fill share, 3 examples; tests with truncated and malformed files.
@@ -61,8 +61,8 @@ Build starts only after `requirements.md` says `Status: approved`, the repo `swi
     - _Requirements: 4.3, 4.4, 4.5, 9.1, 9.5_
   - [ ] 6.2 `runs.py`: run records in app storage, one active run, rerun suffix and cap of 5.
     - _Requirements: 9.8, 12.3, 12.5, 15.1_
-  - [ ] 6.3 Place brief and sample in the worktree; hash check before start.
-    - _Requirements: 5.6, 9.2_
+  - [ ] 6.3 Write the approved brief and the sample to the Inputs folder (outside the worktree); hash check before start. First test that the skill accepts a `brief` path outside the repo tree; if not, stop and report to the Producer.
+    - _Requirements: 5.6, 8.3, 9.2_
   - [ ] 6.4 Agent `generator`: minimal prompt naming skill and inputs, cwd in worktree, no-commit instruction; start through the SDK; wall-clock watchdog and Cancel.
     - _Requirements: 3.5, 3.6, 9.3, 9.4, 9.9_
   - [ ] 6.5 `progress.py`: parse `GENERATION.md`, `deck.report.json`, files; fixtures from a real run in the clone; fuzzed truncations never raise.
@@ -89,10 +89,10 @@ Build starts only after `requirements.md` says `Status: approved`, the repo `swi
     - _Requirements: 13.1, 13.2, 13.4, 13.6_
   - [ ] 8.2 Preview display per the 1.1 findings (iframe, Browser panel or link); stop on discard, cancel, export, shutdown.
     - _Requirements: 13.3, 13.5_
-  - [ ] 8.3 `verify.py`: run the Verifier; show output and exit code; stub with the same exit-code contract until generator-tests lands.
+  - [ ] 8.3 `verify.py`: run `node e2e/generator/verify-run.mjs --worktree <w> --app <name> --expect-state generated --cut <cut> --json` from the worktree; map exit 0 / 1 / 2 / 3 and any other result as in the design table; require `verifier` in `[1]` and `exit` equal to the process code; show check lines and exit code. Tests use a stub script with the same arguments, exit codes and JSON shape until generator-tests lands, then one run against the real Verifier.
     - _Requirements: 14.1, 14.2_
-  - [ ] 8.4 Export summary and allowed-paths check; block on `packages/` or other paths.
-    - _Requirements: 14.3, 14.4_
+  - [ ] 8.4 Export step writes `briefs/<name>/BRIEF.md` (hash checked) and the sample into the worktree after a passing Verifier; export summary and allowed-paths check (`<name>-app/`, `briefs/<name>/`, lockfile importer); block on `packages/` or other paths; refuse when `HEAD` is not the cut.
+    - _Requirements: 14.3, 14.4, 14.11, 14.12_
   - [ ] 8.5 `export.py`: one-time confirm token, explicit paths, conventional commit, push of `studio/<name>` only, `gh pr create --body-file`; tests with a bare remote and a fake `gh`, including the refusal of `main`, force, and a missing token.
     - _Requirements: 14.5, 14.6, 14.7, 14.9, 14.10_
   - [ ] 8.6 Failure paths for push and `gh`: keep commit, retry.
