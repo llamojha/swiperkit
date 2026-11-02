@@ -71,4 +71,11 @@ describe("data source is deterministic, offline and contract-bound (Req 1.2, 1.4
       expect(/["']node:/.test(text), `${name} imports a node: module`).toBe(false);
     }
   });
+
+  it("has exactly one dynamic import(), the config load in cli.ts (Req 1.4, 18.3)", () => {
+    const found = sources.flatMap(({ name, text }) =>
+      [...text.matchAll(/(?<![.\w])import\s*\(/g)].map(() => name),
+    );
+    expect(found).toEqual(["cli.ts"]);
+  });
 });
