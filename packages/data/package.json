@@ -1,0 +1,20 @@
+{
+  "name": "@swiperkit/data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Node-only SwiperKit deck build: readers, mapping and selection from a raw dataset to deck.json.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "swiperkit-deck": "./bin/swiperkit-deck.ts"
+  },
+  "dependencies": {
+    "@swiperkit/core": "workspace:*",
+    "@swiperkit/schema": "workspace:*"
+  }
+}

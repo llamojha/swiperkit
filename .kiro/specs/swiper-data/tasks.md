@@ -13,26 +13,26 @@ Dependencies on the contract specs:
 
 Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CLI (D1), `stringifyCanonical` and `arbRecordFor` come from swiper-schema (D2, D6). The Producer adds the root `tsconfig.json` reference to `packages/data` when group 1 lands.
 
-- [ ] 1. Package scaffold, error model and readers (PR 1)
-  - [ ] 1.1 `[Engine]` Create `packages/data/` with `package.json` (`@swiperkit/data`, dependencies `@swiperkit/schema` and `@swiperkit/core` only, `bin` → `bin/swiperkit-deck.ts`), `tsconfig.json` referencing schema and core, and `src/index.ts`. Ask the Producer to add the root `tsconfig.json` reference.
+- [x] 1. Package scaffold, error model and readers (PR 1)
+  - [x] 1.1 `[Engine]` Create `packages/data/` with `package.json` (`@swiperkit/data`, dependencies `@swiperkit/schema` and `@swiperkit/core` only, `bin` → `bin/swiperkit-deck.ts`), `tsconfig.json` referencing schema and core, and `src/index.ts`. Ask the Producer to add the root `tsconfig.json` reference.
     - _Requirements: 1.1, N1_
-  - [ ] 1.2 `[Engine]` Add `src/errors.ts`: `DataError`, `DataErrorCode`, `DropReason`, `WarningCode` exactly as in design "Public API".
+  - [x] 1.2 `[Engine]` Add `src/errors.ts`: `DataError`, `DataErrorCode`, `DropReason`, `WarningCode` exactly as in design "Public API".
     - _Requirements: 19.1, 19.3_
-  - [ ] 1.3 `[Engine]` Add `src/io/paths.ts`: resolve input paths against the app folder, realpath containment (`input-outside-app`), configured-path messages.
+  - [x] 1.3 `[Engine]` Add `src/io/paths.ts`: resolve input paths against the app folder, realpath containment (`input-outside-app`), configured-path messages.
     - _Requirements: 3.1, 3.2, 3.3, 19.3_
-  - [ ] 1.4 `[Engine]` Add `src/io/read-json.ts`: root array or `recordsAt` via `resolvePath`, `invalid-json`, `records-not-array`, 512 MiB limit, BOM strip.
+  - [x] 1.4 `[Engine]` Add `src/io/read-json.ts`: root array or `recordsAt` via `resolvePath`, `invalid-json`, `records-not-array`, 512 MiB limit, BOM strip.
     - _Requirements: 3.4, 3.5, 3.6, 4.1, 4.2, 4.3_
-  - [ ] 1.5 `[Engine]` Add `src/io/read-ndjson.ts`: streaming line reader, LF/CRLF, blank lines skipped, `malformed-line` drops with line numbers.
+  - [x] 1.5 `[Engine]` Add `src/io/read-ndjson.ts`: streaming line reader, LF/CRLF, blank lines skipped, `malformed-line` drops with line numbers.
     - _Requirements: 3.5, 3.6, 5.1, 5.2, 5.3, 5.4_
-  - [ ] 1.6 `[Engine]` Add `src/io/read-csv.ts` and export `parseCsv`: RFC 4180 parser, dotted headers to nested objects, `csv-header-conflict`, empty cell omitted, number typing rule, `csv-parse-error` with line.
+  - [x] 1.6 `[Engine]` Add `src/io/read-csv.ts` and export `parseCsv`: RFC 4180 parser, dotted headers to nested objects, `csv-header-conflict`, empty cell omitted, number typing rule, `csv-parse-error` with line.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6_
-  - [ ] 1.7 `[Engine]` Add `src/io/read.ts`: `readRecords(input, appDir)` dispatching by format, yielding `SourceRecord`s or an error, never throwing.
+  - [x] 1.7 `[Engine]` Add `src/io/read.ts`: `readRecords(input, appDir)` dispatching by format, yielding `SourceRecord`s or an error, never throwing.
     - _Requirements: 3.6, 19.2_
-  - [ ] 1.8 `[Engine]` Unit tests: the reader rows of design "Testing strategy", including the CSV number typing table and an input symlinked outside the app folder.
+  - [x] 1.8 `[Engine]` Unit tests: the reader rows of design "Testing strategy", including the CSV number typing table and an input symlinked outside the app folder.
     - _Requirements: 3.2, 4.3, 5.3, 6.1, 6.3, 6.5, 6.6_
-  - [ ] 1.9 `[Engine]` Static test over `packages/data/src`: no `eval(`, `new Function`, `Math.random`, `Date`, `setTimeout`, `fetch(`, no React/Next import, no deep `@swiperkit/*/src` import; no `node:` import under `src/pipeline/`.
+  - [x] 1.9 `[Engine]` Static test over `packages/data/src`: no `eval(`, `new Function`, `Math.random`, `Date`, `setTimeout`, `fetch(`, no React/Next import, no deep `@swiperkit/*/src` import; no `node:` import under `src/pipeline/`.
     - _Requirements: 1.2, 1.4, N3_
-  - [ ] 1.10 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
+  - [x] 1.10 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: 1.2, 1.5_
 
 - [ ] 2. Stage 1: value sources, mapping, required fields and filter (PR 2)
