@@ -16,7 +16,8 @@
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "check": "pnpm check:boundaries && pnpm check:tokens && pnpm typecheck && pnpm typecheck:tests && pnpm test && pnpm -r --if-present deck:check",
     "check:tokens": "node packages/ui/src/tokens/check-tokens.mjs",
-    "typecheck:tests": "tsc -p tsconfig.tests.json"
+    "typecheck:tests": "tsc -p tsconfig.tests.json",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

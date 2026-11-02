@@ -49,7 +49,8 @@ export async function playThrough(page: Page, options: { cardCount: number; keys
     await expect(page.locator(`button[aria-keyshortcuts="${key}"]`)).toBeEnabled();
     await page.keyboard.press(key);
 
-    let step: Step = "waiting";
+    // Widened on purpose: the poll callback assigns it, which TypeScript's narrowing cannot see.
+    let step = "waiting" as Step;
     await expect
       .poll(async () => (step = await readStep(page, answeredBefore)), { message: `card ${i + 1}: no feedback, next card or results after ${key}` })
       .not.toBe("waiting");
