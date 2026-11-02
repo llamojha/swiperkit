@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SOURCES = "data/sources.json";
 const OUT = join(HERE, "raw", "wikidata.json");
-const USER_AGENT = "SwiperKit-TravelTaste/0.1 (+https://github.com/llamojha/kiroween2026)";
+const USER_AGENT = "SwiperKit-TravelTaste/0.1 (+https://github.com/llamojha/swiperkit)";
 const DELAY_MS = 1500;
 const LABEL_BATCH = 50;
 

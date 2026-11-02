@@ -47,7 +47,7 @@ app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► Vercel 
 
 ```text
 GET https://www.wikidata.org/wiki/Special:EntityData/{QID}.json
-User-Agent: SwiperKit-TravelTaste/0.1 (+https://github.com/llamojha/kiroween2026)
+User-Agent: SwiperKit-TravelTaste/0.1 (+https://github.com/llamojha/swiperkit)
 ```
 
 `data/fetch.mjs` keeps `labels.en`, `descriptions.en`, `claims.P31[*]` ids, `claims.P17[0]`, `claims.P625[0]`, `sitelinks.enwikivoyage.title`. P31 and P17 labels are resolved in one batched `wbgetentities` call (`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=…&props=labels&languages=en&format=json`, at most 50 ids per call). Output sorted by QID, canonical JSON, with `source: { endpoint, licence: "CC0-1.0", retrieved, pinned }`. Wikivoyage URLs are built as `https://en.wikivoyage.org/wiki/{title with spaces as _}`; no Wikivoyage text is fetched.

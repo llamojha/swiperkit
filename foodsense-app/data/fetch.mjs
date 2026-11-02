@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SOURCES = "data/sources.json";
 const OUT = join(HERE, "raw", "off-products.json");
-const USER_AGENT = "SwiperKit-FoodSense/0.1 (+https://github.com/llamojha/kiroween2026)";
+const USER_AGENT = "SwiperKit-FoodSense/0.1 (+https://github.com/llamojha/swiperkit)";
 const DELAY_MS = 1500;
 const GRADES = new Set(["a", "b", "c", "d", "e"]);
 // Fields the expected rules read. A product without all of them cannot be classified honestly.

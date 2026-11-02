@@ -8,7 +8,7 @@ import config from "../swiper.config";
 
 /** Visible data credit under the game. It links to ATTRIBUTION.md, which names the sources, licences and changes. */
 const DATA_CREDIT = "Places from Wikidata (CC0) and Wikivoyage (CC BY-SA)";
-const ATTRIBUTION_URL = "https://github.com/llamojha/kiroween2026/blob/main/traveltaste-app/ATTRIBUTION.md";
+const ATTRIBUTION_URL = "https://github.com/llamojha/swiperkit/blob/main/traveltaste-app/ATTRIBUTION.md";
 
 type VariantRef = { id: string; label: string };
 const themeRef: { id: string; variants?: readonly VariantRef[] } = config.theme;

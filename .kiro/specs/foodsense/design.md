@@ -60,7 +60,7 @@ app/page.tsx ─► <Game> ("use client") ─► <SwipeSession config deck regis
 GET https://world.openfoodfacts.org/api/v2/product/{code}.json
     ?fields=code,product_name,brands,lang,categories_tags,pnns_groups_1,nutriscore_grade,
             nutriments.sugars_100g,nutriments.saturated-fat_100g,nutriments.salt_100g,nutriments.fiber_100g
-User-Agent: SwiperKit-FoodSense/0.1 (+https://github.com/llamojha/kiroween2026)
+User-Agent: SwiperKit-FoodSense/0.1 (+https://github.com/llamojha/swiperkit)
 ```
 
 - Sequential, ≥ 1 s apart. Status `0` or a missing `nutriscore_grade` keeps the product out and prints why.
