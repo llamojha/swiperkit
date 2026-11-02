@@ -6,7 +6,7 @@
   "cards": [
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-01",
       "meta": {
         "kind": "a"
@@ -21,7 +21,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-02",
       "meta": {
         "kind": "b"
@@ -36,7 +36,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-03",
       "meta": {
         "kind": "a"
@@ -51,7 +51,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-04",
       "meta": {
         "kind": "b"
@@ -66,7 +66,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-05",
       "meta": {
         "kind": "a"
@@ -81,7 +81,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-06",
       "meta": {
         "kind": "b"
@@ -96,7 +96,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-07",
       "meta": {
         "kind": "a"
@@ -111,7 +111,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-08",
       "meta": {
         "kind": "b"
@@ -126,7 +126,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-09",
       "meta": {
         "kind": "a"
@@ -141,7 +141,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-10",
       "meta": {
         "kind": "b"
@@ -156,7 +156,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-11",
       "meta": {
         "kind": "a"
@@ -171,7 +171,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-12",
       "meta": {
         "kind": "b"
@@ -186,7 +186,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-13",
       "meta": {
         "kind": "a"
@@ -201,7 +201,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-14",
       "meta": {
         "kind": "b"
@@ -216,7 +216,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-15",
       "meta": {
         "kind": "a"
@@ -231,7 +231,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-16",
       "meta": {
         "kind": "b"
@@ -246,7 +246,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-17",
       "meta": {
         "kind": "a"
@@ -261,7 +261,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-18",
       "meta": {
         "kind": "b"
@@ -276,7 +276,7 @@
     },
     {
       "description": "A placeholder record that belongs on the left.",
-      "expected": "left-choice",
+      "expected": "sometimes",
       "id": "item-19",
       "meta": {
         "kind": "a"
@@ -291,7 +291,7 @@
     },
     {
       "description": "A placeholder record that belongs on the right.",
-      "expected": "right-choice",
+      "expected": "everyday",
       "id": "item-20",
       "meta": {
         "kind": "b"
