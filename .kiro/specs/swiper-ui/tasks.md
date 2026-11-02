@@ -21,61 +21,61 @@ Dependencies on the contract specs:
 | 4. `<SwipeSession>` wiring | swiper-core 2 (engine), 5 (persistence) for the swap | **typed stub**: `test/stub-engine.ts` plus a stub of the persist functions; swap to real core in 4.9 |
 | 5. Results and full play-through | swiper-core 4 (results), 5 | none: needs the real engine |
 
-- [ ] 1. Package setup, copy and pure view logic (PR 1)
-  - [ ] 1.1 `[UI]` Update `packages/ui/package.json` (`exports` for `.`, `./styles.css`, `./tokens.css`; peers `react`/`react-dom` ^19) and add `packages/ui/tsconfig.json` (`jsx: react-jsx`, references schema and core). Add `"use client"` to `src/index.ts`.
+- [x] 1. Package setup, copy and pure view logic (PR 1)
+  - [x] 1.1 `[UI]` Update `packages/ui/package.json` (`exports` for `.`, `./styles.css`, `./tokens.css`; peers `react`/`react-dom` ^19) and add `packages/ui/tsconfig.json` (`jsx: react-jsx`, references schema and core). Add `"use client"` to `src/index.ts`.
     - _Requirements: 1.1, 1.3, 20.3_
-  - [ ] 1.2 `[UI]` Add `test/stub-engine.ts`: a typed implementation of the swiper-core `Engine` interface (sequential order, both modes, `pause`/`inline`/`end`/`none` timing, `traitScores` with the prior), and `test/fixtures.ts` with domain-free configs and decks.
+  - [x] 1.2 `[UI]` Add `test/stub-engine.ts`: a typed implementation of the swiper-core `Engine` interface (sequential order, both modes, `pause`/`inline`/`end`/`none` timing, `traitScores` with the prior), and `test/fixtures.ts` with domain-free configs and decks.
     - _Requirements: 23.1, 23.6_
-  - [ ] 1.3 `[UI]` Add `src/copy/defaults.ts` (`defaultCopy`, every key in design "Copy keys") and `src/copy/copy.ts` (`resolveCopy` precedence, `formatCopy`, `joinList`).
+  - [x] 1.3 `[UI]` Add `src/copy/defaults.ts` (`defaultCopy`, every key in design "Copy keys") and `src/copy/copy.ts` (`resolveCopy` precedence, `formatCopy`, `joinList`).
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5_
-  - [ ] 1.4 `[UI]` Add `src/gesture/math.ts`: `dragFrame`, `clampToViewport`, `isTap`, `releaseOutcome` per design "Gesture model".
+  - [x] 1.4 `[UI]` Add `src/gesture/math.ts`: `dragFrame`, `clampToViewport`, `isTap`, `releaseOutcome` per design "Gesture model".
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7.2, 7.3_
-  - [ ] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, the feedback subject (`cardSubject` or title), and announcement text.
+  - [x] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, the feedback subject (`cardSubject` or title), and announcement text.
     - _Requirements: 11.2, 11.3, 11.4, 11.7, 12.1, 12.2, 12.3, 12.6, 12.7, 13.1, 13.3, 14.2, 14.6, 14.8, 15.2, 15.3, 15.6_
-  - [ ] 1.6 `[UI]` Add `src/session/controller.ts`: the pure `UiState` reducer with every row of design "Session controller".
+  - [x] 1.6 `[UI]` Add `src/session/controller.ts`: the pure `UiState` reducer with every row of design "Session controller".
     - _Requirements: 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.4_
-  - [ ] 1.7 `[UI]` Unit tests for 1.3–1.6 (tables in design "Testing strategy").
+  - [x] 1.7 `[UI]` Unit tests for 1.3–1.6 (tables in design "Testing strategy").
     - _Requirements: 23.1, 6.4, 12.2, 13.1, 21.2_
-  - [ ] 1.8 `[UI]` Static test: no `next` import, no deep `@swiperkit/*/src` import, no emoji code points, `"use client"` first in every `.tsx` and `src/index.ts`, no domain words; `package.json` lists only the allowed dependencies and peers.
+  - [x] 1.8 `[UI]` Static test: no `next` import, no deep `@swiperkit/*/src` import, no emoji code points, `"use client"` first in every `.tsx` and `src/index.ts`, no domain words; `package.json` lists only the allowed dependencies and peers.
     - _Requirements: 1.1, 1.2, 1.3, 1.5, 1.6, N4_
-  - [ ] 1.9 `[UI]` Checkpoint: `pnpm check` passes (includes the boundary check).
+  - [x] 1.9 `[UI]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: 1.2_
 
-- [ ] 2. Presentational components and accessible names (PR 2)
-  - [ ] 2.1 `[UI]` Add `Card.tsx`: group role, roledescription, label; default face (image alt, decorative glyph, title, description); `face` slot; `back` face; choice pills (aria-hidden) placed on the inner edge.
+- [x] 2. Presentational components and accessible names (PR 2)
+  - [x] 2.1 `[UI]` Add `Card.tsx`: group role, roledescription, label; default face (image alt, decorative glyph, title, description); `face` slot; `back` face; choice pills (aria-hidden) placed on the inner edge.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.6, 7.1, 7.4_
-  - [ ] 2.2 `[UI]` Add `ActionBar.tsx` and `KeyCap.tsx`: one button per action in direction order, label as name, `aria-keyshortcuts`, key cap text, sublabel with `aria-describedby`, disabled rules, 44px minimum.
+  - [x] 2.2 `[UI]` Add `ActionBar.tsx` and `KeyCap.tsx`: one button per action in direction order, label as name, `aria-keyshortcuts`, key cap text, sublabel with `aria-describedby`, disabled rules, 44px minimum.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6_
-  - [ ] 2.3 `[UI]` Add `StatRow.tsx`: icon + value + label always visible, sentence for assistive technology, visible parts hidden, focusable stats, named list, `statIcon` slot with a neutral fallback icon, preview arrows and underline, dimming, delta slot, pulse key.
+  - [x] 2.3 `[UI]` Add `StatRow.tsx`: icon + value + label always visible, sentence for assistive technology, visible parts hidden, focusable stats, named list, `statIcon` slot with a neutral fallback icon, preview arrows and underline, dimming, delta slot, pulse key.
     - _Requirements: 11.1, 11.3, 11.4, 11.5, 11.6, 11.8, 12.1, 12.2, 12.8, 13.1_
-  - [ ] 2.4 `[UI]` Add `Feedback.tsx`: reserved slot, subject + icon + words, Why? (`aria-expanded`, `aria-controls`), fade class, pause Next button.
+  - [x] 2.4 `[UI]` Add `Feedback.tsx`: reserved slot, subject + icon + words, Why? (`aria-expanded`, `aria-controls`), fade class, pause Next button.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.7_
-  - [ ] 2.5 `[UI]` Add `Progress.tsx` (progressbar semantics) and the prompt / faint-line element (first-run, position, live preview).
+  - [x] 2.5 `[UI]` Add `Progress.tsx` (progressbar semantics) and the prompt / faint-line element (first-run, position, live preview).
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 12.3_
-  - [ ] 2.6 `[UI]` Add `StateScreen.tsx` (loading/error/empty/resume with roles, heading focus, `stateIcon` slot) and `ThemeVariantToggle.tsx` (`aria-pressed`, name).
+  - [x] 2.6 `[UI]` Add `StateScreen.tsx` (loading/error/empty/resume with roles, heading focus, `stateIcon` slot) and `ThemeVariantToggle.tsx` (`aria-pressed`, name).
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 20.6_
-  - [ ] 2.7 `[UI]` Component tests: names and roles of every component above; Why? toggling; state headings focused; stat sentences present and visible parts hidden.
+  - [x] 2.7 `[UI]` Component tests: names and roles of every component above; Why? toggling; state headings focused; stat sentences present and visible parts hidden.
     - _Requirements: 23.2, 23.3, 3.6, 9.2, 11.4, 14.3, 16.1_
-  - [ ] 2.8 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 2.8 `[UI]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Gestures, motion, reduced motion and stylesheet (PR 3)
-  - [ ] 3.1 `[UI]` Add `src/gesture/usePointerDrag.ts`: primary-pointer start and capture, rAF-throttled frames, release and cancel handling, tap ignored, `touch-action` by declared directions.
+- [x] 3. Gestures, motion, reduced motion and stylesheet (PR 3)
+  - [x] 3.1 `[UI]` Add `src/gesture/usePointerDrag.ts`: primary-pointer start and capture, rAF-throttled frames, release and cancel handling, tap ignored, `touch-action` by declared directions.
     - _Requirements: 6.1, 6.2, 6.4, 6.5, 6.6, 6.7_
-  - [ ] 3.2 `[UI]` Viewport clamp of the visible pill (up to three passes) using `clampToViewport`; commit uses the raw distance.
+  - [x] 3.2 `[UI]` Viewport clamp of the visible pill (up to three passes) using `clampToViewport`; commit uses the raw distance.
     - _Requirements: 7.2, 7.3_
-  - [ ] 3.3 `[UI]` Add `src/gesture/motion.ts`: fly-off, spring-back, flip-in with token durations and a no-`animate` fallback.
+  - [x] 3.3 `[UI]` Add `src/gesture/motion.ts`: fly-off, spring-back, flip-in with token durations and a no-`animate` fallback.
     - _Requirements: 6.5, 8.2, 8.3, 8.5_
-  - [ ] 3.4 `[UI]` Add `CardStack.tsx`: one interactive card, inert leaving layer removed on animation end, flip-in of the new current card, last-card handling via `exit` and `onExitDone`.
+  - [x] 3.4 `[UI]` Add `CardStack.tsx`: one interactive card, inert leaving layer removed on animation end, flip-in of the new current card, last-card handling via `exit` and `onExitDone`.
     - _Requirements: 5.5, 8.2, 8.3, 8.4_
-  - [ ] 3.5 `[UI]` Add `src/session/useReducedMotion.ts` (matchMedia after mount, live) and apply reduced behaviour to drag, fly-off, flip, spring, pulse, fill and deltas.
+  - [x] 3.5 `[UI]` Add `src/session/useReducedMotion.ts` (matchMedia after mount, live) and apply reduced behaviour to drag, fly-off, flip, spring, pulse, fill and deltas.
     - _Requirements: 19.1, 19.2, 19.3, 19.4_
-  - [ ] 3.6 `[UI]` Add `src/styles/swiperkit.css`: `sk-` classes, layout grammar and stage sizing with container queries, stat row wrap below 360px, focus ring, colour pairs per design usage map, reduced-motion media block, delta fade with `DELTA_HOLD_MS`; import `../tokens/tokens.css`.
+  - [x] 3.6 `[UI]` Add `src/styles/swiperkit.css`: `sk-` classes, layout grammar and stage sizing with container queries, stat row wrap below 360px, focus ring, colour pairs per design usage map, reduced-motion media block, delta fade with `DELTA_HOLD_MS`; import `../tokens/tokens.css`.
     - _Requirements: 5.6, 13.2, 13.4, 18.1, 19.5, 20.1, 20.3, 20.4, 22.1, 22.3, 22.4, 22.5_
-  - [ ] 3.7 `[UI]` Static test: no colour literals in `src/` outside `src/tokens/`; every `var(--sk-…)` used is in the design token list.
+  - [x] 3.7 `[UI]` Static test: no colour literals in `src/` outside `src/tokens/`; every `var(--sk-…)` used is in the design token list.
     - _Requirements: 20.1, 20.2_
-  - [ ] 3.8 `[UI]` Component tests: pointer drag commits past the threshold, springs back below it, ignores taps and secondary buttons, toward an undeclared direction always springs back; pill opacity follows distance.
+  - [x] 3.8 `[UI]` Component tests: pointer drag commits past the threshold, springs back below it, ignores taps and secondary buttons, toward an undeclared direction always springs back; pill opacity follows distance.
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6, 7.2_
-  - [ ] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
   - [ ] 4.1 `[UI]` Add `src/session/useSessionController.ts`: parse config and deck, deck loader with attempt numbers, `createEngine` with `onDiagnostic`, store selection (`local` with memory fallback, `none`, injected), seed per new session, `loadSession` routing to screens.
