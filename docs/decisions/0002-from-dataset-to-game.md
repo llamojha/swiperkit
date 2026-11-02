@@ -1,6 +1,6 @@
 # ADR 0002: From any dataset to a playable deck
 
-**Status:** proposed (2026-11-01). The `swiper-schema`, `swiper-core` and `app-generator` specs implement it.
+**Status:** accepted (2026-11-02; proposed 2026-11-01). The `swiper-schema`, `swiper-core` and `app-generator` specs implement it.
 
 ## The problem
 
