@@ -1,7 +1,7 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { resolveExpected, resolvePath } from "@swiperkit/core";
-import type { AppConfig, Card, Rule, ValueSource } from "@swiperkit/schema";
+import type { AppConfig, Card, ValueSource } from "@swiperkit/schema";
 import { arbAppConfig, arbRecord, arbRecordFor, arbRule } from "@swiperkit/schema/testing";
 import { buildFromRecords } from "../src/index.js";
 import type { BuildOutput, BuildResult, MalformedLine, SourceRecord } from "../src/index.js";
@@ -16,16 +16,12 @@ const MAX_RECORDS = 300;
 
 const toItems = (values: readonly unknown[]): SourceRecord[] => values.map((value, index) => ({ index, value }));
 
-/**
- * A config with 0-300 deck records and, when it has a catalog, 0-300 catalog records. With `live`,
- * deck records get a unique id and a usable title when the generator left them blank: otherwise
- * about 90% of generated records lack one of the two and a deck stays near empty.
- */
-const arbCase = (configs: fc.Arbitrary<AppConfig> = arbAppConfig(), options: { live?: boolean } = {}) =>
+/** A config with 0-300 deck records and, when it has a catalog, 0-300 catalog records. */
+const arbCase = (configs: fc.Arbitrary<AppConfig> = arbAppConfig()) =>
   configs.chain((config) =>
     fc.record({
       config: fc.constant(config),
-      records: arbRecordList(arbRecordFor(config), options.live === true ? (r, i) => makeLive(config, r, i) : undefined),
+      records: arbRecordList(arbRecordFor(config)),
       catalogRecords:
         config.deck.catalog === undefined
           ? fc.constant<Json[] | undefined>(undefined)
@@ -34,12 +30,11 @@ const arbCase = (configs: fc.Arbitrary<AppConfig> = arbAppConfig(), options: { l
   );
 
 /** 0-300 records, short lists as often as long ones. */
-function arbRecordList(record: fc.Arbitrary<Json>, live?: (record: Json, index: number) => Json): fc.Arbitrary<Json[]> {
-  const list = fc.oneof(
+function arbRecordList(record: fc.Arbitrary<Json>): fc.Arbitrary<Json[]> {
+  return fc.oneof(
     fc.array(record, { maxLength: MAX_RECORDS }),
     fc.array(record, { minLength: 40, maxLength: MAX_RECORDS, size: "max" }),
   );
-  return live === undefined ? list : list.map((records) => records.map(live));
 }
 
 function build(config: unknown, records: readonly unknown[], catalogRecords?: readonly unknown[]): BuildResult {
@@ -67,72 +62,10 @@ function reverseKeys(value: unknown): unknown {
   return value;
 }
 
-// ---------------------------------------------------------------------------------------------
-// Generators that leave most records alive
-// ---------------------------------------------------------------------------------------------
-// `arbAppConfig` filters on the shared rule pool (a, b, c ...) and writes classification rules over
-// a raw `answer` field. Records from `arbRecordFor` carry neither, so most decks come out empty.
-// These variants keep the structure the properties need and let records through.
-
-// Rules read the MAPPED card (ADR 0002), so they name card fields. `arbAppConfig` writes rules over
-// a raw `answer` field, which no card has, so every card would be undecided; generate real ones.
-const CARD_FIELDS = ["title", "category", "glyph", "description", "tags.0", "meta.m1"] as const;
-const arbCardCondition: fc.Arbitrary<Rule> = fc.oneof(
-  fc.record({ field: fc.constantFrom(...CARD_FIELDS), exists: fc.boolean() }),
-  fc.record({
-    field: fc.constantFrom("title", "category", "description", "tags.0"),
-    eq: fc.constantFrom("alpha", "beta", "x", "Some words"),
-  }),
-  fc.record({
-    field: fc.constantFrom("title", "category", "glyph"),
-    in: fc.array(fc.constantFrom("alpha", "beta", "x", "Some words", "Beta two"), { minLength: 1, maxLength: 3 }),
-  }),
-);
-const arbCardRule: fc.Arbitrary<Rule> = fc.oneof(
-  { weight: 3, arbitrary: arbCardCondition },
-  { weight: 1, arbitrary: arbCardCondition.map((not): Rule => ({ not })) },
-  { weight: 1, arbitrary: fc.array(arbCardCondition, { minLength: 1, maxLength: 2 }).map((any): Rule => ({ any })) },
-  { weight: 1, arbitrary: fc.array(arbCardCondition, { minLength: 1, maxLength: 2 }).map((all): Rule => ({ all })) },
-);
-
-const arbRules = (config: AppConfig) =>
-  fc.array(fc.record({ when: arbCardRule, action: fc.constantFrom(...config.actions.map((a) => a.id)) }), {
-    minLength: 1,
-    maxLength: 4,
-  });
-
-/** No filter and no dedupe (titles repeat across a few words, so dedupe leaves a handful of cards); catalog traits are constants so a catalog item only needs an id and a title. */
-function withoutFilters(config: AppConfig): AppConfig {
-  const copy = structuredClone(config);
-  delete copy.deck.select.filter;
-  delete copy.deck.select.dedupeBy;
-  if (copy.deck.catalog !== undefined) {
-    if (copy.deck.catalog.select !== undefined) {
-      delete copy.deck.catalog.select.filter;
-      delete copy.deck.catalog.select.dedupeBy;
-    }
-    copy.deck.catalog.map.traits = Object.fromEntries(
-      Object.keys(copy.deck.catalog.map.traits).map((id) => [id, { const: 0.5 }]),
-    );
-  }
-  return copy;
-}
-
-/** Classification: rules over card fields, plus (with `catchAll`) a last rule that decides every card. */
-const arbBuildable = (catchAll: boolean): fc.Arbitrary<AppConfig> =>
-  arbAppConfig().chain((config): fc.Arbitrary<AppConfig> => {
-    const open = withoutFilters(config);
-    if (open.mode !== "classification") return fc.constant(open);
-    return arbRules(open).chain((rules) =>
-      fc.constantFrom(...open.actions.map((a) => a.id)).map((action) => ({
-        ...open,
-        expected: {
-          rules: catchAll ? [...rules, { when: { field: "title", exists: true } as Rule, action }] : rules,
-          otherwise: "skip-card" as const,
-        },
-      })),
-    );
-  });
+// Configs whose decks are mostly non-empty: no select filter, since the shared rule pool rarely
+// matches a record's own fields. `arbAppConfig` already writes classification rules over fields its
+// map writes (about half end in a catch-all) and `arbRecordFor` makes about half the records usable.
+const arbBuildable: fc.Arbitrary<AppConfig> = arbAppConfig({ filterShare: 0 });
 
 // ---------------------------------------------------------------------------------------------
 // 3.9 deck build is deterministic (Req 20.1, 16.3, N4)
@@ -142,7 +75,7 @@ describe("deck build is deterministic", () => {
   it("gives identical deckJson and reportJson for equal input, also with shuffled object key order", () => {
     const stats = { runs: 0, ok: 0 };
     fc.assert(
-      fc.property(arbCase(fc.oneof(arbAppConfig(), arbBuildable(true))), ({ config, records, catalogRecords }) => {
+      fc.property(arbCase(fc.oneof(arbAppConfig(), arbBuildable)), ({ config, records, catalogRecords }) => {
         const first = build(config, records, catalogRecords);
         const second = build(config, records, catalogRecords);
         const reordered = build(reverseKeys(config), records.map(reverseKeys), catalogRecords?.map(reverseKeys));
@@ -168,7 +101,7 @@ describe("deck build is deterministic", () => {
 // ---------------------------------------------------------------------------------------------
 
 /** The same config with `balanceBy` and `size` set. */
-const arbBalancedConfig = arbBuildable(true).chain((config) =>
+const arbBalancedConfig = arbBuildable.chain((config) =>
   fc
     .record({
       balanceBy: fc.constantFrom(...(config.mode === "classification" ? ["expected", "category"] : ["category"])),
@@ -185,7 +118,7 @@ describe("balanced selection differs by at most one per group", () => {
   it("keeps non-exhausted groups within one of each other and selects min(size, candidates)", () => {
     const stats = { runs: 0, ok: 0, multi: 0 };
     fc.assert(
-      fc.property(arbCase(arbBalancedConfig, { live: true }), ({ config, records, catalogRecords }) => {
+      fc.property(arbCase(arbBalancedConfig), ({ config, records, catalogRecords }) => {
         stats.runs += 1;
         const out = mustOk(build(config, records, catalogRecords));
         if (out === undefined) return;
@@ -233,7 +166,7 @@ describe("cards no rule decides are dropped", () => {
   it("emits only cards whose expected equals resolveExpected, never null, and counts the undecided", () => {
     const stats = { runs: 0, ok: 0, cards: 0, undecided: 0 };
     fc.assert(
-      fc.property(arbCase(arbBuildable(false).filter((c) => c.mode === "classification"), { live: true }), ({ config, records, catalogRecords }) => {
+      fc.property(arbCase(arbBuildable.filter((c) => c.mode === "classification" && "rules" in c.expected)), ({ config, records, catalogRecords }) => {
         stats.runs += 1;
         const out = mustOk(build(config, records, catalogRecords));
         if (out === undefined || config.mode !== "classification") return;
@@ -319,57 +252,18 @@ function deriveTags(path: string | undefined, record: unknown): string[] {
   return tags;
 }
 
-const LIVE_WORDS = ["alpha", "beta", "x", "Some words"] as const;
-
-function setSimple(record: Json, path: string, value: unknown): void {
-  if (path.includes(".")) return; // generated id and title fields are top-level; dotted ones are left alone
-  record[path] = value;
-}
-
-/** Paths a value source reads. */
-function sourcePaths(source: ValueSource): string[] {
-  if (typeof source === "string") return [source];
-  if ("template" in source) return [...source.template.matchAll(/(?<!\{)\{([^{}]+)\}/g)].map((m) => m[1] as string);
-  return [];
-}
-
-/**
- * Every usable id becomes unique, so a card maps back to exactly one record. Half the records also
- * get an id when the generator left none and, where the title reads a field that holds no text, a
- * word; they mostly become cards. The other half keep what was drawn.
- */
-function makeLive(config: AppConfig, record: Json, index: number): Json {
-  const copy = structuredClone(record);
-  const map = config.deck.map;
-  const live = index % 2 === 1;
-  for (const path of new Set([map.id, map.source.idField])) {
-    if (live || text(copy[path]) !== undefined) setSimple(copy, path, `r${index}`);
-  }
-  if (live) {
-    for (const path of sourcePaths(map.title)) {
-      if (text(copy[path]) === undefined) setSimple(copy, path, LIVE_WORDS[index % LIVE_WORDS.length]);
-    }
-  }
-  return copy;
-}
-
 describe("no record invents fields", () => {
   it("builds each card only from fields the map declares, each equal to the re-derived value", () => {
     const stats = { runs: 0, ok: 0, cards: 0 };
     fc.assert(
-      fc.property(arbCase(arbBuildable(true), { live: true }), ({ config, records }) => {
+      fc.property(arbCase(arbBuildable), ({ config, records }) => {
         stats.runs += 1;
         const result = mustOk(build(config, records, config.deck.catalog === undefined ? undefined : [{ code: "k", name: "K" }]));
         if (result === undefined) return;
         stats.ok += 1;
         const map = config.deck.map;
 
-        for (const card of result.deck.cards) {
-          stats.cards += 1;
-          const match = /^r(\d+)$/.exec(card.source.id);
-          expect(match, `card ${card.id} does not map back to a record`).not.toBeNull();
-          const record = records[Number((match as RegExpExecArray)[1])];
-
+        const verify = (card: Card, record: unknown): void => {
           const allowed = new Set(["id", "title", "source", "tags", "traits", "meta"]);
           const optional = {
             description: deriveText(map.description, record),
@@ -421,6 +315,21 @@ describe("no record invents fields", () => {
             else expect(config.actions.map((a) => a.id)).toContain(card.expected);
           } else {
             expect(card.expected).toBeUndefined();
+          }
+        };
+
+        for (const card of result.deck.cards) {
+          stats.cards += 1;
+          // Ids repeat across records (drawn values collide), and a record with the same id and title can
+          // be dropped for another reason first. The card must equal the re-derivation of some record
+          // that carries its id and title; report the last mismatch when none does.
+          const candidates = records.filter(
+            (r) => deriveText(map.source.idField, r) === card.source.id && deriveText(map.title, r) === card.title,
+          );
+          expect(candidates.length, `card ${card.id} does not map back to a record`).toBeGreaterThan(0);
+          let mismatch: unknown;
+          if (!candidates.some((r) => { try { verify(card, r); return true; } catch (error) { mismatch = error; return false; } })) {
+            throw mismatch;
           }
         }
       }),

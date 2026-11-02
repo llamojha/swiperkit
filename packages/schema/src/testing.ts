@@ -147,7 +147,7 @@ function arbTraitSources(ids: readonly string[], nonEmpty: boolean) {
     );
 }
 
-function arbDeckConfigInput(mode: Mode, traitIds: readonly string[], withCatalog: boolean) {
+function arbDeckConfigInput(mode: Mode, traitIds: readonly string[], withCatalog: boolean, filterShare?: number) {
   const source = opt(fc.constant("link")).chain((url) =>
     fc.constant(compact({ dataset: "alpha", idField: "code", url })),
   );
@@ -180,7 +180,10 @@ function arbDeckConfigInput(mode: Mode, traitIds: readonly string[], withCatalog
       expected: mode === "classification" ? m.expected : undefined,
     }))
     .map((m) => compact(m as Json));
-  const filter = opt(arbRule({ maxDepth: 2 }));
+  const filter =
+    filterShare === undefined
+      ? opt(arbRule({ maxDepth: 2 }))
+      : arbRoll.chain((roll) => (roll < filterShare ? arbRule({ maxDepth: 2 }) : fc.constant(undefined)));
   const select = fc.record(
     {
       filter,
@@ -201,9 +204,13 @@ function arbDeckConfigInput(mode: Mode, traitIds: readonly string[], withCatalog
     })),
     select: opt(
       fc.record(
-        { filter: arbRule({ maxDepth: 2 }), size: fc.integer({ min: 1, max: 50 }), seed: fc.nat() },
+        {
+          filter: filterShare === undefined ? arbRule({ maxDepth: 2 }) : filter,
+          size: fc.integer({ min: 1, max: 50 }),
+          seed: fc.nat(),
+        },
         { requiredKeys: [] },
-      ),
+      ).map((select) => compact(select as Json)),
     ),
   });
   return fc
@@ -283,11 +290,71 @@ const arbPrior = fc.oneof(
   fc.double({ min: 0.001, max: 10, noNaN: true }).filter((n) => n > 0 && n <= 10),
 );
 
+export interface AppConfigOptions {
+  mode?: Mode;
+  /**
+   * Classification configs that declare `expected.rules`: the share (0-1) that end with a catch-all
+   * rule deciding every card. The rest keep narrow rules, so some cards stay undecided and are
+   * dropped as `no-rule-matched`. Default 0.5.
+   */
+  catchAllShare?: number;
+  /**
+   * Share (0-1) of configs with a `deck.select.filter` (and, with a catalog, a catalog filter).
+   * Unset keeps the original draw, where about five in six configs have one.
+   */
+  filterShare?: number;
+}
+
+const DEFAULT_CATCH_ALL_SHARE = 0.5;
+
+/** Uniform in [0, 1): `noBias`, so a `roll < share` test hits `share` and not fast-check's edge values. */
+const arbRoll = fc.noBias(fc.integer({ min: 0, max: 999 })).map((n) => n / 1000);
+
+/** Card fields a `deck.map` writes, as paths a rule can read (rules run on the mapped card, ADR 0002). */
+function writtenCardFields(map: Json): { scalar: string[]; meta: string[] } {
+  const scalar = ["title"];
+  for (const key of ["category", "glyph", "description"]) if (map[key] !== undefined) scalar.push(key);
+  if (map["tags"] !== undefined) scalar.push("tags.0");
+  const meta = Object.keys((map["meta"] as Json | undefined) ?? {}).map((k) => `meta.${k}`);
+  return { scalar, meta };
+}
+
+/** `expected: { rules }` over fields the map writes; with probability `catchAllShare` a last rule decides every card. */
+function arbExpectedRules(deck: { map: Json }, actionIds: readonly string[], catchAllShare: number) {
+  const { scalar, meta } = writtenCardFields(deck.map);
+  const fields = [...scalar, ...meta];
+  const condition: fc.Arbitrary<Json> = fc.oneof(
+    fc.record({ field: fc.constantFrom(...fields), exists: fc.boolean() }),
+    fc.record({ field: fc.constantFrom(...fields), eq: arbWord }),
+    fc.record({ field: fc.constantFrom(...fields), in: fc.array(arbWord, { minLength: 1, maxLength: 3 }) }),
+    fc.record({ field: fc.constantFrom(...fields), contains: fc.constantFrom("a", "x", "e") }),
+  );
+  const rule: fc.Arbitrary<Json> = fc.oneof(
+    { weight: 4, arbitrary: condition },
+    { weight: 1, arbitrary: condition.map((not) => ({ not })) },
+    { weight: 1, arbitrary: fc.array(condition, { minLength: 1, maxLength: 2 }).map((any) => ({ any })) },
+    { weight: 1, arbitrary: fc.array(condition, { minLength: 1, maxLength: 2 }).map((all) => ({ all })) },
+  );
+  const action = fc.constantFrom(...actionIds);
+  return fc
+    .tuple(
+      fc.array(fc.record({ when: rule, action }), { minLength: 1, maxLength: 4 }),
+      arbRoll,
+      action,
+    )
+    .map(([rules, roll, last]) => ({
+      // A card always has a title, so `title exists` decides every card.
+      rules: roll < catchAllShare ? [...rules, { when: { field: "title", exists: true }, action: last }] : rules,
+      otherwise: "skip-card" as const,
+    }));
+}
+
 /**
  * Raw (authored-shape) app config input: defaults such as `traits.prior` are left out some of the
  * time. Every value passes `parseAppConfig`. Use `arbAppConfig` for parsed configs.
  */
-export function arbAppConfigInput(options: { mode?: Mode } = {}): fc.Arbitrary<AppConfigInput> {
+export function arbAppConfigInput(options: AppConfigOptions = {}): fc.Arbitrary<AppConfigInput> {
+  const catchAllShare = Math.min(Math.max(options.catchAllShare ?? DEFAULT_CATCH_ALL_SHARE, 0), 1);
   const modes: Mode[] = options.mode === undefined ? ["classification", "preference"] : [options.mode];
   return fc
     .constantFrom(...modes)
@@ -307,7 +374,7 @@ export function arbAppConfigInput(options: { mode?: Mode } = {}): fc.Arbitrary<A
           const traitIds = mode === "preference" || withTraits ? traits : [];
           const actionIds = actions.map((a) => a.id);
           const withCatalog = mode === "preference" && wantRecommend;
-          const deck = arbDeckConfigInput(mode, traitIds, withCatalog);
+          const deck = arbDeckConfigInput(mode, traitIds, withCatalog, options.filterShare);
           const common = fc.record(
             {
               schemaVersion: fc.constant(SCHEMA_VERSION),
@@ -326,15 +393,17 @@ export function arbAppConfigInput(options: { mode?: Mode } = {}): fc.Arbitrary<A
             items: traitIds.map((id) => ({ id, label: `Trait ${id}` })),
           };
           if (mode === "classification") {
-            const expected = useRules
-              ? fc.constantFrom(...actionIds).map((action) => ({
-                  rules: [{ when: { field: "answer", eq: "x" }, action }],
-                  otherwise: "skip-card" as const,
-                }))
-              : fc.constant({ from: "card" as const });
             return fc
-              .tuple(common, expected, arbClassificationEffects)
-              .map(([c, exp, effects]) => {
+              .tuple(
+                common.chain((c) =>
+                  (useRules
+                    ? arbExpectedRules(c.deck as unknown as { map: Json }, actionIds, catchAllShare)
+                    : fc.constant({ from: "card" as const })
+                  ).map((exp) => [c, exp] as const),
+                ),
+                arbClassificationEffects,
+              )
+              .map(([[c, exp], effects]) => {
                 const tallied = wantBreakdown
                   ? { onCorrect: [...effects.onCorrect, { tally: "category" }], onWrong: effects.onWrong }
                   : effects;
@@ -362,7 +431,7 @@ export function arbAppConfigInput(options: { mode?: Mode } = {}): fc.Arbitrary<A
 }
 
 /** A parsed (defaults applied) app config. Both modes unless `mode` is given. */
-export function arbAppConfig(options: { mode?: Mode } = {}): fc.Arbitrary<AppConfig> {
+export function arbAppConfig(options: AppConfigOptions = {}): fc.Arbitrary<AppConfig> {
   return arbAppConfigInput(options).map((input) => AppConfigSchema.parse(input));
 }
 
@@ -571,19 +640,73 @@ const arbRawValue: fc.Arbitrary<unknown> = fc.oneof(
  * Raw input records over the field paths `config` reads in `section` (default `"deck"`).
  * Each path is independently present or absent; present values are blank or non-empty strings,
  * finite numbers, booleans, `null` or string arrays. Result objects are plain JSON.
+ *
+ * `usableShare` (0-1, default 0.5) is the share of records that also carry a usable id (a
+ * non-blank string, the same on `map.id` and `source.idField`) and every field the title reads, so
+ * most of them survive mapping. Ids are drawn from 10^6 values and titles from a word plus a number,
+ * so collisions are rare. Those records also get a number 0-10 in each trait source field and, when
+ * the config reads `expected` from the card, a declared action id there. `usableShare: 0` leaves
+ * records as drawn.
  */
 export function arbRecordFor(
   config: AppConfig,
-  options: { section?: "deck" | "catalog" } = {},
+  options: { section?: "deck" | "catalog"; usableShare?: number } = {},
 ): fc.Arbitrary<Record<string, unknown>> {
-  const paths = recordReadPaths(config, options.section ?? "deck");
+  const section = options.section ?? "deck";
+  const share = Math.min(Math.max(options.usableShare ?? DEFAULT_USABLE_SHARE, 0), 1);
+  const paths = recordReadPaths(config, section);
   if (paths.length === 0) return fc.constant({});
-  return fc.tuple(...paths.map(() => opt(arbRawValue))).map((values) => {
-    const record: Json = {};
-    paths.forEach((path, i) => {
-      const v = values[i];
-      if (v !== undefined) setPath(record, path, v);
+  const map: CardMap | CatalogMap | undefined = section === "deck" ? config.deck.map : config.deck.catalog?.map;
+  const idPaths = map === undefined ? [] : [...new Set([map.id, map.source.idField])];
+  const titlePaths = new Set<string>();
+  if (map !== undefined) sourcePaths(map.title, titlePaths);
+  const traitPaths = Object.values(map?.traits ?? {}).flatMap((t) => ("field" in t ? [t.field] : []));
+  // `expected: { from: "card" }` reads the answer straight from the record, so it must be an action id.
+  const expectedPath =
+    section === "deck" && config.mode === "classification" && "from" in config.expected
+      ? (config.deck.map as Partial<CardMap>).expected
+      : undefined;
+  const actionIds = config.actions.map((a) => a.id);
+  return fc
+    .tuple(
+      fc.tuple(...paths.map(() => opt(arbRawValue))),
+      arbRoll,
+      fc.nat({ max: 999_999 }),
+      arbWord,
+      fc.nat({ max: 999 }),
+      fc.nat({ max: 10 }),
+    )
+    .map(([values, roll, idNumber, word, titleNumber, level]) => {
+      const record: Json = {};
+      paths.forEach((path, i) => {
+        const v = values[i];
+        if (v !== undefined) setPath(record, path, v);
+      });
+      if (roll < share) {
+        for (const path of titlePaths) forcePath(record, path, `${word} ${titleNumber}`);
+        for (const path of traitPaths) forcePath(record, path, level);
+        if (typeof expectedPath === "string") forcePath(record, expectedPath, actionIds[titleNumber % actionIds.length]);
+        for (const path of idPaths) forcePath(record, path, `r${idNumber}`); // last: a title may read the id field
+      }
+      return record;
     });
-    return record;
-  });
+}
+
+const DEFAULT_USABLE_SHARE = 0.5;
+
+/** Overwrite a top-level path; dotted paths are set only where no scalar blocks them, then forced. */
+function forcePath(target: Json, path: string, value: unknown): void {
+  const parts = path.split(".");
+  let node = target;
+  for (const part of parts.slice(0, -1)) {
+    const next = node[part];
+    if (typeof next === "object" && next !== null && !Array.isArray(next)) {
+      node = next as Json;
+    } else {
+      const created: Json = {};
+      node[part] = created;
+      node = created;
+    }
+  }
+  node[parts[parts.length - 1] as string] = value;
 }

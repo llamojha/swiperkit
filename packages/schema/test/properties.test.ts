@@ -272,6 +272,71 @@ describe("config-aware records cover the read paths (Req 16.1, 16.2)", () => {
     expect(values.some((v) => Array.isArray(v))).toBe(true);
   });
 
+  it("generated expected rules read only card fields the map writes, and catchAllShare steers the catch-all", () => {
+    const writes = (config: AppConfig): Set<string> => {
+      const map = config.deck.map as Record<string, unknown>;
+      const fields = new Set(["title"]);
+      for (const key of ["category", "glyph", "description"]) if (map[key] !== undefined) fields.add(key);
+      if (map["tags"] !== undefined) fields.add("tags.0");
+      for (const key of Object.keys((map["meta"] as object | undefined) ?? {})) fields.add(`meta.${key}`);
+      return fields;
+    };
+    const fieldsOf = (rule: unknown, into: string[] = []): string[] => {
+      const r = rule as Record<string, unknown>;
+      if (typeof r["field"] === "string") into.push(r["field"]);
+      for (const key of ["all", "any"]) if (Array.isArray(r[key])) (r[key] as unknown[]).forEach((c) => fieldsOf(c, into));
+      if (r["not"] !== undefined) fieldsOf(r["not"], into);
+      return into;
+    };
+    const isCatchAll = (config: AppConfig): boolean => {
+      if (config.mode !== "classification" || !("rules" in config.expected)) return false;
+      return JSON.stringify(config.expected.rules.at(-1)?.when) === '{"field":"title","exists":true}';
+    };
+    const sample = (catchAllShare?: number) =>
+      fc
+        .sample(arbAppConfig({ mode: "classification", ...(catchAllShare === undefined ? {} : { catchAllShare }) }), { numRuns: 300, seed: 21 })
+        .filter((c) => "rules" in (c as { expected: object }).expected);
+    const byDefault = sample();
+    expect(byDefault.length).toBeGreaterThan(50);
+    for (const config of byDefault) {
+      if (config.mode !== "classification" || !("rules" in config.expected)) continue;
+      const allowed = writes(config);
+      for (const { when } of config.expected.rules) {
+        for (const field of fieldsOf(when)) expect(allowed.has(field), `${field} is not written by the map`).toBe(true);
+      }
+    }
+    const share = byDefault.filter(isCatchAll).length / byDefault.length;
+    expect(share).toBeGreaterThan(0.3); // default 0.5
+    expect(share).toBeLessThan(0.7);
+    const none = sample(0); // a drawn rule can equal the catch-all by chance, rarely
+    expect(none.filter(isCatchAll).length / none.length).toBeLessThan(0.05);
+    expect(sample(1).every(isCatchAll)).toBe(true);
+  });
+
+  it("usableShare steers the share of records with a usable id and title", () => {
+    const text = (v: unknown) => typeof v === "string" && v.trim() !== "";
+    const usableRate = (usableShare?: number): number => {
+      let usable = 0;
+      let total = 0;
+      for (const config of configs) {
+        const map = config.deck.map;
+        if (typeof map.title !== "string") continue; // a const or template title has its own rules
+        const records = fc.sample(arbRecordFor(config, usableShare === undefined ? {} : { usableShare }), { numRuns: 200, seed: 5 });
+        for (const r of records) {
+          total += 1;
+          if (text(read(r, map.id)) && text(read(r, map.source.idField)) && text(read(r, map.title))) usable += 1;
+        }
+      }
+      expect(total).toBeGreaterThan(0);
+      return usable / total;
+    };
+    expect(usableRate(1)).toBe(1);
+    expect(usableRate(0)).toBeLessThan(0.3);
+    const byDefault = usableRate();
+    expect(byDefault).toBeGreaterThan(0.4);
+    expect(byDefault).toBeLessThan(0.75);
+  });
+
   it("lists the paths of every value-source kind a config reads", () => {
     const parsed = parseAppConfig({
       schemaVersion: "0.1.0",
