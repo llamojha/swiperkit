@@ -17,7 +17,7 @@ Ten Kiro Crew mates build this repo, and the work is spec-first. The full plan i
 | `packages/schema/`, `packages/core/`, `packages/data/` | Engine |
 | `packages/ui/` (except tokens) | UI |
 | `templates/next-app/`, rest of `*-app/` (including generated apps), `.kiro/skills/swiperkit-app-generator/`, the generator's own hooks in `.kiro/hooks/` | App Builder |
-| `e2e/`, `*-app/e2e/` | QA |
+| `e2e/`, `*-app/e2e/`, `docs/demo/generator-tests.md`, `docs/demo/generator-runs/` | QA |
 | `docs/kiro-usage.md`, `docs/launch/` | Storyteller |
 
 Builders tick the task checkboxes in specs for their own tasks. That is the one write any builder makes outside their own paths.
