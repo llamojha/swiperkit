@@ -146,11 +146,24 @@ export const ValueSourceSchema = z.union([
   z.strictObject({ template: z.string().min(1).max(500) }), // "{brands} · {quantity}"; any missing placeholder => value missing
   z.strictObject({ const: JsonPrimitiveSchema }),
 ]);
+// Amendment 2026-11-02 (ADR 0002 stage 1): reversed scale, difference and mean. Names are not new
+// keys except `fields` and `combine`; the shape was approved by the Producer.
+const ScaleSchema = z.tuple([Num, Num])
+  .refine(([from, to]) => from !== to, { message: "scale bounds must differ", params: { code: "bad-scale" } });
 export const TraitSourceSchema = z.union([
-  z.strictObject({ field: FieldPathSchema, scale: z.tuple([Num, Num]).refine(([a, b]) => a < b) }),
+  z.strictObject({ field: FieldPathSchema, scale: ScaleSchema }),
+  z.strictObject({ fields: z.tuple([FieldPathSchema, FieldPathSchema]), combine: z.literal("difference"), scale: ScaleSchema }),
+  z.strictObject({ fields: z.array(FieldPathSchema).min(2).max(8), combine: z.literal("mean"), scale: ScaleSchema }),
   z.strictObject({ const: z.number().min(0).max(1) }),
 ]);
-// scale: w = clamp01((v - min) / (max - min)); non-numeric v => trait omitted
+// value v = field | a - b | mean(fields); w = clamp01((v - from) / (to - from)).
+// from > to is valid (falling weight); from == to is the `bad-scale` issue. Any field that is
+// missing or not a finite number, or a non-finite v, => trait omitted (evaluated by swiper-data).
+// Schema issue codes at the trait source: `bad-scale` (scale path), `bad-fields-count` (fields path),
+// `unknown-combine` (combine path). Zod's union error is mapped by `formatIssues` to the closest branch
+// chosen by the discriminating key (`field`, `fields`/`combine`, `const`), so the path is the one the
+// curator wrote, not a union-wide message.
+// `parseDeckConfig` and `parseAppConfig` also accept all four forms in `catalog.map.traits`.
 
 export const InputSchema = z.strictObject({
   path: z.string().min(1),                               // relative to the app folder, e.g. "data/raw/items.json"
@@ -345,6 +358,7 @@ export type ThemeRef = z.output<typeof ThemeRefSchema>;
 | `unknown-action` | `expected.rules[].action` is declared | 6.2 |
 | `missing-expected-map` | `expected.from === "card"` requires `deck.map.expected` | 6.3 |
 | `unknown-trait` | `deck.map.traits` / `deck.catalog.map.traits` keys are declared trait ids | 7.5 |
+| `bad-scale` / `bad-fields-count` / `unknown-combine` | trait source forms of Requirement 7.12–7.16 (raised by `TraitSourceSchema`, reported at the paths named there, under `deck.map.traits` and `deck.catalog.map.traits`) | 7.12–7.16 |
 | `balance-by-expected` | `select.balanceBy === "expected"` only in classification | 7.7 |
 | `duplicate-trait` | unique ids in `traits.items` | 11.5 |
 | `duplicate-strategy` | each non-`custom` result strategy at most once | 10.2 |
@@ -463,3 +477,17 @@ Raised by the swiper-data draft (its D2, D4, D5, D6), approved by the Producer o
 | D5 | Requirement 7.8 names `catalog.input` (its own `Input`) and the optional `size` / `seed` of `catalog.select`, matching this design | 7.8 | 3.1 |
 | D6 | `arbRecordFor(config, { section? })` in `@swiperkit/schema/testing`: records over the config's own read paths | 16.1, 16.2 | 5.6, 5.7 |
 
+
+## Amendment 2026-11-03: generic trait sources (ADR 0002 stage 1)
+
+Evidence: two preference briefs stopped with `core-gap` (`docs/demo/generator-tests.md`, `generator-runs/c01.md`, `c03.md`) because a trait could read one field and only rise with it. Shape approved by the Producer.
+
+| # | Change | Requirement | Task |
+|---|---|---|---|
+| T1 | `scale: [from, to]` with `from > to` allowed; `from == to` is `bad-scale` | 7.12, 7.13 | 6.1, 6.2 |
+| T2 | `{ fields: [a, b], combine: "difference", scale }` | 7.14, 7.15 | 6.1, 6.2 |
+| T3 | `{ fields: [a, …], combine: "mean", scale }`, 2 to 8 fields | 7.14, 7.15 | 6.1, 6.2 |
+| T4 | Form mixing and unknown keys rejected; `Card`/`Deck` shapes unchanged | 7.16, 7.17 | 6.2, 6.3 |
+| T5 | `arbAppConfig` draws the new forms; `arbRecordFor` covers every path in `fields` | 16.1, 16.2 | 6.4 |
+
+Additive for configs: every config that parsed before still parses with the same meaning. `SCHEMA_VERSION` stays `0.1.0` (nothing is released; Producer to confirm). Rejected: an expression language, more operators (`sum`, `min`, `max`, `ratio`), per-field scales, and a `weights` list on `mean`; each can be a later amendment with its own evidence.

@@ -109,10 +109,14 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. WHEN a trait source is `{ field, scale: [min, max] }` and the value is a finite number THE SYSTEM SHALL set `w = clamp01((v - min) / (max - min))`.
+1. WHEN a trait source is `{ field, scale: [from, to] }` and the value is a finite number THE SYSTEM SHALL set `w = clamp01((v - from) / (to - from))`; `from > to` is valid and yields a weight that falls as `v` rises, and for `from < to` the result is exactly what it was before the amendment.
 2. WHEN the value is missing or not a finite number THE SYSTEM SHALL omit the trait from the card and SHALL NOT drop the card.
 3. WHEN a trait source is `{ const }` THE SYSTEM SHALL use the constant.
 4. THE SYSTEM SHALL round every weight to 4 decimal places (`Math.round(w × 10000) / 10000`) and normalise `-0` to `0`.
+5. WHEN a trait source is `{ fields: [a, b], combine: "difference", scale }` and both fields are finite numbers on the record THE SYSTEM SHALL take `v = a - b` and scale it as in 8.1.
+6. WHEN a trait source is `{ fields, combine: "mean", scale }` (2 to 8 fields) and every field is a finite number on the record THE SYSTEM SHALL take `v` as the sum of the values in declared order divided by the field count, and scale it as in 8.1.
+7. IF any field of a combined source is missing, not a number, or not finite, or `v` itself is not finite (overflow), THEN THE SYSTEM SHALL omit the trait from that card, exactly as for a missing single field (8.2), and SHALL NOT drop the card, count a drop, or throw. A field present as a numeric string is not a finite number (as in 8.2).
+8. THE SYSTEM SHALL evaluate every trait form with the same function for deck and catalog maps, SHALL keep every emitted weight in `[0, 1]` (supports swiper-core invariant 5), and SHALL read no value other than the named fields (supports invariant 9: same config and records give the same bytes; no clock, no randomness, no iteration over object keys).
 
 ### Requirement 9: Required fields and drop reasons
 
@@ -257,6 +261,9 @@ Each property runs over `buildFromRecords` with configs from `arbAppConfig` and 
 3. WHEN a card is built from a record THE SYSTEM SHALL produce only fields the map declares, each equal to the value re-derived from that record by the map, and `source.id` equal to the record's `idField` value. PBT: `no record invents fields`.
 4. WHEN any filter rule is applied to any record set THE SYSTEM SHALL not throw and SHALL satisfy `read = filteredOut + dropped + candidates`. PBT: `filter is total and every record is accounted for`.
 5. WHEN mode is `classification` with `expected.rules` THE SYSTEM SHALL emit only cards whose `expected` equals `resolveExpected` on that card and never a card for which it is `null`. PBT: `cards no rule decides are dropped`.
+6. WHEN any trait source of any form is evaluated over any record (arbitrary JSON: missing fields, strings, `null`, arrays, huge numbers) THE SYSTEM SHALL not throw and SHALL return a weight in `[0, 1]` or "omitted". PBT: `trait weight is in range or omitted, never throws`.
+7. WHEN a source with `scale: [from, to]` and its twin with `scale: [to, from]` are evaluated over the same record THE SYSTEM SHALL omit both or return `w` and `w'` with `w' = 1 - w` before rounding (within 0.0001 after rounding). PBT: `reversed scale is the complement`.
+8. WHEN a trait source is evaluated twice over the same record THE SYSTEM SHALL return identical results (also through `buildFromRecords`, Requirement 20.1). PBT: `trait evaluation is deterministic`.
 
 ## Non-functional requirements
 
