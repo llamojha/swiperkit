@@ -41,22 +41,22 @@ Dependencies on the contract specs:
   - [x] 1.9 `[UI]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: 1.2_
 
-- [ ] 2. Presentational components and accessible names (PR 2)
-  - [ ] 2.1 `[UI]` Add `Card.tsx`: group role, roledescription, label; default face (image alt, decorative glyph, title, description); `face` slot; `back` face; choice pills (aria-hidden) placed on the inner edge.
+- [x] 2. Presentational components and accessible names (PR 2)
+  - [x] 2.1 `[UI]` Add `Card.tsx`: group role, roledescription, label; default face (image alt, decorative glyph, title, description); `face` slot; `back` face; choice pills (aria-hidden) placed on the inner edge.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.6, 7.1, 7.4_
-  - [ ] 2.2 `[UI]` Add `ActionBar.tsx` and `KeyCap.tsx`: one button per action in direction order, label as name, `aria-keyshortcuts`, key cap text, sublabel with `aria-describedby`, disabled rules, 44px minimum.
+  - [x] 2.2 `[UI]` Add `ActionBar.tsx` and `KeyCap.tsx`: one button per action in direction order, label as name, `aria-keyshortcuts`, key cap text, sublabel with `aria-describedby`, disabled rules, 44px minimum.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6_
-  - [ ] 2.3 `[UI]` Add `StatRow.tsx`: icon + value + label always visible, sentence for assistive technology, visible parts hidden, focusable stats, named list, `statIcon` slot with a neutral fallback icon, preview arrows and underline, dimming, delta slot, pulse key.
+  - [x] 2.3 `[UI]` Add `StatRow.tsx`: icon + value + label always visible, sentence for assistive technology, visible parts hidden, focusable stats, named list, `statIcon` slot with a neutral fallback icon, preview arrows and underline, dimming, delta slot, pulse key.
     - _Requirements: 11.1, 11.3, 11.4, 11.5, 11.6, 11.8, 12.1, 12.2, 12.8, 13.1_
-  - [ ] 2.4 `[UI]` Add `Feedback.tsx`: reserved slot, subject + icon + words, Why? (`aria-expanded`, `aria-controls`), fade class, pause Next button.
+  - [x] 2.4 `[UI]` Add `Feedback.tsx`: reserved slot, subject + icon + words, Why? (`aria-expanded`, `aria-controls`), fade class, pause Next button.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.7_
-  - [ ] 2.5 `[UI]` Add `Progress.tsx` (progressbar semantics) and the prompt / faint-line element (first-run, position, live preview).
+  - [x] 2.5 `[UI]` Add `Progress.tsx` (progressbar semantics) and the prompt / faint-line element (first-run, position, live preview).
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 12.3_
-  - [ ] 2.6 `[UI]` Add `StateScreen.tsx` (loading/error/empty/resume with roles, heading focus, `stateIcon` slot) and `ThemeVariantToggle.tsx` (`aria-pressed`, name).
+  - [x] 2.6 `[UI]` Add `StateScreen.tsx` (loading/error/empty/resume with roles, heading focus, `stateIcon` slot) and `ThemeVariantToggle.tsx` (`aria-pressed`, name).
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.6, 3.7, 20.6_
-  - [ ] 2.7 `[UI]` Component tests: names and roles of every component above; Why? toggling; state headings focused; stat sentences present and visible parts hidden.
+  - [x] 2.7 `[UI]` Component tests: names and roles of every component above; Why? toggling; state headings focused; stat sentences present and visible parts hidden.
     - _Requirements: 23.2, 23.3, 3.6, 9.2, 11.4, 14.3, 16.1_
-  - [ ] 2.8 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 2.8 `[UI]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Gestures, motion, reduced motion and stylesheet (PR 3)
   - [ ] 3.1 `[UI]` Add `src/gesture/usePointerDrag.ts`: primary-pointer start and capture, rAF-throttled frames, release and cancel handling, tap ignored, `touch-action` by declared directions.

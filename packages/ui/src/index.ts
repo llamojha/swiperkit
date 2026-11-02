@@ -8,3 +8,16 @@ export { DELTA_HOLD_MS } from "./views/deltas";
 export type { StatSpec, StatView } from "./views/stats";
 export type { FeedbackView } from "./views/feedback";
 export type { Direction } from "./contract-stub";
+
+export { ActionBar } from "./components/ActionBar";
+export type { ActionBarProps } from "./components/ActionBar";
+export { Card } from "./components/Card";
+export type { CardFaceProps, CardProps } from "./components/Card";
+export { Feedback } from "./components/Feedback";
+export type { FeedbackProps } from "./components/Feedback";
+export { Progress } from "./components/Progress";
+export type { ProgressProps } from "./components/Progress";
+export { StatRow } from "./components/StatRow";
+export type { StatIconProps, StatRowProps } from "./components/StatRow";
+export { ThemeVariantToggle } from "./components/ThemeVariantToggle";
+export type { ThemeVariantToggleProps } from "./components/ThemeVariantToggle";
