@@ -114,11 +114,7 @@ for (const viewport of VIEWPORTS) {
       await assertNoScroll(page, "second card");
     });
 
-    // KNOWN BUG, reported to the App Builder: at 320x568 the feedback state (answer shown, Next visible) is
-    // 12 to 30 px taller than the viewport in about 4 of 10 cards, because the session footer (data credit plus
-    // the Haunted toggle) wraps and is pushed below the fold. Remove the fixme when it is fixed.
     test(`${APP_NAME}: the page does not scroll in the feedback state`, async ({ page }) => {
-      test.fixme(viewport.width === 320, "swiper-ui 22.2: feedback state overflows by 12 to 30 px at 320x568 (recycle footer)");
       await waitForPlaying(page, CARD_COUNT);
       for (let i = 0; i < 10; i++) {
         await expect(page.locator(`button[aria-keyshortcuts="${KEYS[i % 3]}"]`)).toBeEnabled();
