@@ -160,7 +160,10 @@ export const CardMapSchema = z.strictObject({
   title: ValueSourceSchema,                              // required
   description: ValueSourceSchema.optional(),
   explanation: ValueSourceSchema.optional(),
-  image: z.strictObject({ src: ValueSourceSchema, alt: ValueSourceSchema }).optional(),
+  image: z.union([
+    ValueSourceSchema,                                   // shorthand: { src: <source>, alt: { const: "" } } (Req 7.9)
+    z.strictObject({ src: ValueSourceSchema, alt: ValueSourceSchema }),
+  ]).optional(),
   glyph: ValueSourceSchema.optional(),
   category: ValueSourceSchema.optional(),
   tags: FieldPathSchema.optional(),                      // array of strings, or a single string => [string]
@@ -174,7 +177,7 @@ export const CatalogMapSchema = CardMapSchema
   .extend({ traits: z.record(TraitIdSchema, TraitSourceSchema).refine(r => Object.keys(r).length > 0) });
 
 export const SelectSchema = z.strictObject({
-  filter: RuleSchema.optional(),                         // evaluated over the RAW record (see Open questions Q1)
+  filter: RuleSchema.optional(),                         // evaluated over the RAW record (ADR 0002, Resolved Q1)
   balanceBy: z.union([z.literal("expected"), FieldPathSchema]).optional(), // over the mapped card
   size: z.number().int().min(1).max(1000),
   seed: z.number().int().min(0).max(0xffffffff),
@@ -411,17 +414,28 @@ export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T;
 
 `@swiperkit/schema/testing` exports `arbAppConfig({ mode? })`, `arbDeckFor(config, { min: 1, max: 50 })`, `arbRule({ maxDepth })`, `arbRecord()`, `arbActionSequence(config, deck)` (includes unknown ids and actions after completion). Core property tests reuse them (testing.md: 1–50 cards, 2–4 actions, both modes). This needs a `"./testing"` entry in `packages/schema/package.json` `exports` (Engine-owned file); `fast-check` is already a root devDependency.
 
-## Open questions
+## Resolved decisions
 
-| # | Question | Proposed answer |
+All decided on 2026-11-02 and recorded in ADR 0002 (commit 2f2e9f1) unless noted.
+
+| # | Question | Decision | Date |
+|---|---|---|---|
+| Q1 | What does `select.filter` see? | The raw record; `balanceBy` and `dedupeBy` see the mapped card (Req 7.6) | 2026-11-02 |
+| Q2 | Expected rule on `nutriscore`, which is not a card field | Rules run over the mapped card; extra values go through `map.meta` and are read as `meta.<key>` (ADR example uses `meta.nutriscore`) | 2026-11-02 |
+| Q3 | Where do expected rules live? | `swiper.config.ts`; `deck:build` loads the composed app config, which nests the deck config as `deck` | 2026-11-02 |
+| Q4 | Cards need a category | Optional `map.category` / `card.category` (in the ADR map example) | 2026-11-02 |
+| Q5 | Separate `quiz` mode? | No. Quiz is `classification` with `feedback.timing: "pause"` (Req 4.1) | 2026-11-02 |
+| Q6 | Source of `recommend` items | `deck.catalog`, built from `deckConfig.catalog` (Req 7.8) | 2026-11-02 |
+| Q7 | Unbounded `traits` coefficient | Each coefficient and each per-list sum in `[-1, 1]`; the value is a coefficient, not a sign (Req 4.5) | 2026-11-02 |
+| Q10 | Shape of `traits` given `traits.prior` | `{ prior, items }`, prior default 1 (Req 11.5–11.7) | 2026-11-02 |
+| Q11 | Effect keys vs actions (ADR example had `skip`) | Keys equal the declared action ids exactly (Req 4.3); the ADR example no longer has `skip` | 2026-11-02 |
+| Q12 | ADR map example writes `image: "image_small_url"`, the schema had only `{ src, alt }` | Accept both; the string form means `alt: ""` (Req 7.9). Spec Architect alignment with the ADR example, additive | 2026-11-02 |
+
+## Open questions (non-blocking)
+
+Both are open in ADR 0002 itself. The contract already supports every answer, so neither blocks implementation.
+
+| # | Question | Default in the contract |
 |---|---|---|
-| Q1 | ADR 0002 shows `select.filter` on raw fields (`lang`, `image_small_url`) but places select after map. What does a filter see? | `select.filter` is evaluated over the **raw record**; `balanceBy` and `dedupeBy` over the **mapped card**. That keeps the ADR examples valid and lets a filter use fields the card never shows. |
-| Q2 | The ADR's expected rule uses `field: "nutriscore"`, which is not a card field. | Expected rules are evaluated over the mapped card; non-canonical values go through `map.meta`, so the rule reads `meta.nutriscore`. The ADR example should change accordingly. |
-| Q3 | Where do expected rules live: `swiper.config.ts` (ADR) or `deck.config.ts`? `balanceBy: "expected"` needs them at build time. | Keep them in `swiper.config.ts` (game semantics). `deck:build` loads the composed app config, which nests the deck config as `deck`. |
-| Q4 | Cards need a `category` for `tally: "category"`, balanced order and the category breakdown, but the ADR map has none. | Add optional `map.category` / `card.category` (additive). |
-| Q5 | PRD FR-04 lists a `quiz` mode separately. | No separate mode. Quiz is `classification` with `feedback.timing: "pause"` and explanations. Two modes keep the engine smaller. |
-| Q6 | Where does the `recommend` catalog come from? The deck cards are what you swipe, not what you are recommended. | `deck.catalog`, built by the same pipeline from `deckConfig.catalog` (its own input, map, select). |
-| Q7 | ADR allows `{ traits: +1 }` with no bound; a coefficient above 1 breaks `score ∈ [0,1]` without clamping. | Restrict each coefficient, and the sum per effect list, to `[-1, 1]` in the schema (Req 4.5, core design C2). |
-| Q8 | Is `up` / `down` (3–4 actions) in the MVP? (ADR open question) | Schema allows 2–4; the apps use 2. Same as ADR. |
-| Q9 | Images: hotlink or self-host? (ADR open question) | `image.src` is any string, so both work; the curator decides per licence. `glyph` covers the emoji fallback. |
-| Q10 | ADR 0002 names the prior `traits.prior`, but the config declared `traits` as an array, which cannot carry it. | `traits` becomes `{ prior, items }` (Req 11.5–11.7). Alternative considered: a top-level `traitPrior` keeps the array but diverges from the ADR name. No code exists yet, so the reshape costs only spec edits. |
+| Q8 | Third or fourth action direction in the MVP? | Schema allows 2–4 actions; the apps use 2 |
+| Q9 | Hotlink or self-host images? | `image.src` is any string, so both work; the curator decides per licence; `glyph` covers the emoji fallback |

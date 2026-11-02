@@ -2,7 +2,9 @@
 
 Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `main`. Builders tick boxes; only start once `requirements.md` says `Status: approved`.
 
-- [ ] 1. Primitives, versioning and the parse API (PR 1)
+Dependency order: 1 → 2 → 3 → 4 → 5. Each group adds its own files under `packages/schema/src/` and only imports from earlier groups. swiper-core group 1 can start as soon as group 2 is merged (see swiper-core tasks).
+
+- [ ] 1. Primitives, versioning and the parse API (PR 1). Depends on: nothing.
   - [ ] 1.1 `[Engine]` Add `src/version.ts`: keep `SCHEMA_VERSION = "0.1.0"`, add `SchemaVersionSchema` and `isCompatibleVersion` with the table in design "Versioning".
     - _Requirements: 1.1, 1.3, 1.4_
   - [ ] 1.2 `[Engine]` Add `src/primitives.ts`: `JsonPrimitiveSchema`, recursive `JsonValueSchema`, `FieldPathSchema` (rejects `__proto__`, `prototype`, `constructor`), id and function-name schemas.
@@ -16,7 +18,7 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
   - [ ] 1.6 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: N1_
 
-- [ ] 2. Rule language, actions and effects (PR 2)
+- [ ] 2. Rule language, actions and effects (PR 2). Depends on: group 1.
   - [ ] 2.1 `[Engine]` Add `src/rule.ts`: `ConditionSchema` (seven strict variants), recursive `RuleSchema` with `MAX_RULE_DEPTH = 8` and 32-child limit (`rule-too-complex`).
     - _Requirements: 5.1, 5.2, 5.3, 5.5_
   - [ ] 2.2 `[Engine]` If `Rule` cannot be inferred, add the hand-written type and a type-level equality test.
@@ -27,20 +29,22 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
     - _Requirements: 4.4, 4.5, 4.6, 12.3_
   - [ ] 2.5 `[Engine]` Unit tests: one valid and one invalid case per operator and per effect primitive, each asserting the issue path.
     - _Requirements: 4.4, 4.6, 5.1, 5.2_
-  - [ ] 2.6 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [ ] 2.6 `[Engine]` Start `src/testing.ts` with `arbRule({ maxDepth })` and `arbRecord()`, and add the `./testing` subpath to `packages/schema/package.json` `exports`, so swiper-core group 1 can property-test the evaluator before groups 3–5 land.
+    - _Requirements: 5.1, 5.2, 5.3 (supports swiper-core 17.8)_
+  - [ ] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Deck config, cards and deck.json (PR 3)
+- [ ] 3. Deck config, cards and deck.json (PR 3). Depends on: groups 1–2.
   - [ ] 3.1 `[Engine]` Add `src/deck-config.ts`: `ValueSourceSchema`, `TraitSourceSchema`, `InputSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `DeckConfigSchema`.
-    - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.6, 7.8_
+    - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.6, 7.8, 7.9_
   - [ ] 3.2 `[Engine]` Add `src/card.ts`: `CardSchema` (defaults for `tags`, `traits`, `meta`), `CatalogItemSchema`, `DeckSchema` with unique-id refinements for cards and catalog.
     - _Requirements: 1.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
   - [ ] 3.3 `[Engine]` Add `parseDeckConfig`, `parseDeck`, `stringifyDeck` (sorted keys, 2-space indent, trailing newline).
     - _Requirements: 2.1, 2.2, 13.1_
-  - [ ] 3.4 `[Engine]` Unit tests: empty deck parses; duplicate card id fails at the second index; trait weight 1.01 fails; `actions: []` fails.
-    - _Requirements: 8.2, 8.3, 8.4, 8.5_
+  - [ ] 3.4 `[Engine]` Unit tests: empty deck parses; duplicate card id fails at the second index; trait weight 1.01 fails; `actions: []` fails; `map.image` accepts both a field path and `{ src, alt }`; a card `image` without `alt` fails.
+    - _Requirements: 7.9, 8.2, 8.3, 8.4, 8.5, 8.7_
   - [ ] 3.5 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. App config, compatibility and function refs (PR 4)
+- [ ] 4. App config, compatibility and function refs (PR 4). Depends on: groups 1–3.
   - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
     - _Requirements: 1.2, 3.1, 4.1, 4.2, 4.3, 6.1, 6.4, 10.1, 10.2, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6_
   - [ ] 4.2 `[Engine]` Implement `crossFieldChecks` with every code in the design table, and `applyModeDefaults` for `feedback.timing`.
@@ -49,16 +53,16 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
     - _Requirements: 2.1, 2.5, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 12.2, 14.2, 14.3_
   - [ ] 4.4 `[Engine]` Invalid fixtures in `test/fixtures/invalid/`, one per cross-field code, each asserting exactly that code and path.
     - _Requirements: 2.3, 9.2, 9.3, 9.4, 9.5, 9.6, 10.3, 10.4, 10.5_
-  - [ ] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules, a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
-    - _Requirements: 2.2, N4_
+  - [ ] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules over `meta.<key>` and `pause` feedback (the quiz shape), a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
+    - _Requirements: 2.2, 4.1, 4.5, N4_
   - [ ] 4.6 `[Engine]` Unit tests for `traits.prior`: omitted parses to `1`; `0` and `2.5` are accepted unchanged; `-0.1`, `NaN`, `Infinity`, `-Infinity` and `"1"` each fail with one issue at `["traits", "prior"]`; a classification config without `traits` still parses.
     - _Requirements: 11.6, 11.7, 2.3_
   - [ ] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5)
+- [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5). Depends on: groups 1–4.
   - [ ] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.
     - _Requirements: 1.2, 15.1, 15.2, 2.1_
-  - [ ] 5.2 `[Engine]` Add `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`), `arbDeckFor`, `arbRule`, `arbRecord`, `arbActionSequence`; add the `./testing` subpath to `packages/schema/package.json` `exports`.
+  - [ ] 5.2 `[Engine]` Extend `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`; preference effects draw coefficients so each list sums inside `[-1, 1]`), `arbDeckFor` (catalog items included when `recommend` is configured) and `arbActionSequence`.
     - _Requirements: 14.1 (supports swiper-core 17)_
   - [ ] 5.3 `[Engine]` Property test `generated configs always parse`: every `arbAppConfig()` value and every `arbDeckFor` deck parse, and `checkDeckAgainstConfig` returns `[]`.
     - _Requirements: 2.2, 9.1_

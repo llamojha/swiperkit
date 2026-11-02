@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: swiper-core
 
@@ -17,6 +17,7 @@ Glossary:
 | Profile / exposure | Per-trait raw sum of applied trait effects / per-trait sum of card weights over answered cards |
 | Prior | `config.traits.prior`: a neutral pseudo-exposure added to the score denominator so one card cannot decide a trait (default 1) |
 | Seen | A trait with `exposure[t] > 0`; an unseen trait is shown as "not seen yet", not as a percentage |
+| Match | How well a catalog item fits the player: the weighted mean of the player's trait scores, weighted by the item's trait weights |
 | Registry | The app's named functions: custom effects, selectors and results |
 
 ## Requirements
@@ -151,9 +152,11 @@ Glossary:
 2. WHEN `score-summary` is configured THE SYSTEM SHALL return `points`, `correct`, `wrong`, `answered`, `total`, `accuracy = answered ? correct / answered : 0` and `bestStreak`.
 3. WHEN `category-breakdown` is configured THE SYSTEM SHALL return per-category `correct` (from `tallies[by]`) and `review` (review cards in that category), `strong` = categories with `correct > 0` and `review = 0`, `toReview` = categories with `review > 0`, and `reviewCards` in review order; categories in deck first-appearance order.
 4. WHEN `trait-profile` is configured THE SYSTEM SHALL return the trait scores and an archetype: `fallback` if the top score is `<= 0.5`; else a blend if `top − second < blendGap` and `blends["a+b"]` exists; else `archetypes[top]`; ties on score broken by trait declaration order.
-5. WHEN `recommend` is configured THE SYSTEM SHALL rank `deck.catalog` by cosine similarity between the trait-score vector and each item's trait vector (0 when either norm is 0), descending, ties by item id ascending, and return the top `topN` with `match` in `[0, 1]` and `percent = round(100 × match)`.
+5. WHEN `recommend` is configured THE SYSTEM SHALL compute for each item of `deck.catalog` `match = Σ w[t]·score[t] / Σ w[t]` over the declared traits `t` the item carries, where `w[t]` is the item's weight and `score[t]` comes from `traitScores` (an unseen trait counts as 0.5), with `match = 0` when `Σ w[t] = 0`; rank items by `match` descending, ties by item id ascending (code-point order); and return the top `topN` with `match` and `percent = round(100 × match)`. The contract has no cosine option.
 6. WHEN `custom` is configured THE SYSTEM SHALL call the registered result; IF it throws or returns non-JSON THEN THE SYSTEM SHALL return the section with `data: null` and an `error`, and SHALL NOT throw.
 7. WHEN phase is `complete` THE SYSTEM SHALL always return a non-null result, including for an empty deck (invariant 4).
+8. THE SYSTEM SHALL keep every recommendation `match` in `[0, 1]`; WHEN an item carries exactly one trait with a positive weight THE SYSTEM SHALL report `match` equal to that trait's score; WHEN all of an item's weights are equal and positive THE SYSTEM SHALL report the arithmetic mean of those traits' scores.
+9. WHEN the same state and the same catalog items are given in any catalog order THE SYSTEM SHALL return the same ranked list (the ranking is deterministic and independent of input order).
 
 ### Requirement 12: Serialize and restore
 

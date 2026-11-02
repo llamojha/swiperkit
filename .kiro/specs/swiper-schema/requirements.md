@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: swiper-schema
 
@@ -60,11 +60,11 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL require `mode` to be `classification` or `preference` and SHALL discriminate the app config on it.
+1. THE SYSTEM SHALL require `mode` to be `classification` or `preference` and SHALL discriminate the app config on it; there is no `quiz` mode (a quiz is `classification` with `feedback.timing: "pause"`, ADR 0002).
 2. WHEN `mode` is `classification` THE SYSTEM SHALL require `expected` and `effects: { onCorrect, onWrong }`.
 3. WHEN `mode` is `preference` THE SYSTEM SHALL require a `traits` declaration with a non-empty `traits.items` list and `effects` as a record whose keys are exactly the declared action ids; IF a declared action has no entry or an entry names an undeclared action THEN THE SYSTEM SHALL return an issue.
 4. THE SYSTEM SHALL accept as effects only these single-key objects: `{ score: number }`, `{ streak: "increment" | "reset" }`, `{ tally: FieldPath }`, `{ review: true }`, `{ traits: number }`, `{ flag: string }`, `{ custom: FunctionName, args?: JsonValue }`.
-5. IF a `traits` coefficient is outside `[-1, 1]`, or the sum of `traits` coefficients within one effect list is outside `[-1, 1]`, THEN THE SYSTEM SHALL return an issue (code `traits-sum-out-of-range` for the sum; keeps the ADR 0002 normalisation inside 0..1; see swiper-core design C2).
+5. IF a `traits` coefficient is outside `[-1, 1]`, or the sum of `traits` coefficients within one effect list is outside `[-1, 1]`, THEN THE SYSTEM SHALL return an issue (code `traits-sum-out-of-range` for the sum). The value is a coefficient, not a sign: `{ traits: -0.5 }` is valid. The bound keeps the ADR 0002 normalisation inside 0..1 (swiper-core design, Range).
 6. IF an effect object has zero keys, more than one primitive key, or an unknown key THEN THE SYSTEM SHALL return an issue.
 
 ### Requirement 5: Rule language
@@ -101,9 +101,10 @@ Glossary:
 3. THE SYSTEM SHALL define a value source as a field path, `{ template: string }` with `{path}` placeholders, or `{ const: JsonPrimitive }`.
 4. THE SYSTEM SHALL define a trait source as `{ field: FieldPath, scale: [min, max] }` with finite `min < max`, or `{ const: number }` in `[0, 1]`.
 5. IF `map.traits` names a trait not declared in the app config's `traits.items` THEN THE SYSTEM SHALL return an issue at that key.
-6. THE SYSTEM SHALL define `select` as `{ filter?: Rule, balanceBy?: "expected" | FieldPath, size: integer 1..1000, seed: integer 0..2^32-1, dedupeBy?: FieldPath }`.
+6. THE SYSTEM SHALL define `select` as `{ filter?: Rule, balanceBy?: "expected" | FieldPath, size: integer 1..1000, seed: integer 0..2^32-1, dedupeBy?: FieldPath }`, and SHALL document that `filter` paths address the **raw record** while `balanceBy` and `dedupeBy` paths address the **mapped card** (ADR 0002 stage 2; executed by swiper-data).
 7. IF `select.balanceBy` is `"expected"` and the mode is not `classification` THEN THE SYSTEM SHALL return an issue.
-8. THE SYSTEM SHALL accept an optional `catalog: { map: CatalogMap, select?: Select }` for recommendation items, where `CatalogMap` requires `id`, `title`, `source` and a non-empty `traits`.
+8. THE SYSTEM SHALL accept an optional `catalog: { input, map: CatalogMap, select?: Select }` for recommendation items, where `CatalogMap` requires `id`, `title`, `source` and a non-empty `traits`; the build writes the result to `deck.catalog`, which the `recommend` result reads.
+9. THE SYSTEM SHALL accept `map.image` either as `{ src, alt }` (two value sources) or as a single value source, which is shorthand for `{ src: <source>, alt: { const: "" } }` (decorative, because the card title carries the meaning; matches the ADR 0002 map example).
 
 ### Requirement 8: Cards and deck.json
 

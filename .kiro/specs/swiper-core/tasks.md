@@ -1,23 +1,37 @@
 # Tasks: swiper-core
 
-Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `main`. Depends on swiper-schema groups 1–4 being merged (group 5 of swiper-schema provides the arbitraries used from core group 2 on). Only start once `requirements.md` says `Status: approved`.
+Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `main`. Only start once `requirements.md` says `Status: approved`.
+
+Dependencies (schema groups are swiper-schema tasks):
+
+| Group | Needs merged | Files |
+|---|---|---|
+| 1 | schema 1–2 | `result.ts`, `random.ts`, `rules.ts` (evaluator only) |
+| 2 | core 1, schema 1–5 | `registry.ts`, `engine.ts`, `effects.ts`, `resolveExpected` in `rules.ts` |
+| 3 | core 2 | `order.ts` |
+| 4 | core 2 | `scores.ts`, `results.ts` |
+| 5 | core 2 (5.5 also needs core 3) | `persist.ts`, serialize/restore in `engine.ts` |
+
+Groups 3, 4 and 5 can be built at the same time by different people; each wires one entry point into `engine.ts`, so expect a small merge there.
 
 - [ ] 1. Results, determinism primitives and the rule evaluator (PR 1)
   - [ ] 1.1 `[Engine]` Add `src/result.ts`: `Result`, `EngineError`, `EngineErrorCode` (full list from design), `ok`, `err`.
     - _Requirements: 15.1, 15.3_
   - [ ] 1.2 `[Engine]` Add `src/random.ts`: `createRng` (mulberry32) and `shuffle` (Fisher–Yates, new array). Unit test pins the first 5 values for seeds 0, 1 and 2026 so the algorithm never drifts.
     - _Requirements: 16.1, 16.2_
-  - [ ] 1.3 `[Engine]` Add `src/rules.ts`: `resolvePath` (own properties, array indices, `try/catch`), `evaluateRule` (structural dispatch, depth cap, `try/catch`), `resolveExpected`.
-    - _Requirements: 6.1, 6.2, 6.3, 6.4, 7.1, 7.2, 7.3_
-  - [ ] 1.4 `[Engine]` Unit tests: each operator's truth table from swiper-schema design, `not` over a missing field, `all: []` / `any: []`, `__proto__` paths, first-match-wins for expected rules.
-    - _Requirements: 6.1, 6.3, 7.2_
-  - [ ] 1.5 `[Engine]` Property test `rule evaluation is total`: `arbRule` and `fc.anything()` subjects (plus malformed rules) always return a boolean; a missing field never matches a non-`exists` condition.
+  - [ ] 1.3 `[Engine]` Add `src/rules.ts`: `resolvePath` (own properties, array indices, `try/catch`) and `evaluateRule` (structural dispatch, depth cap, `try/catch`).
+    - _Requirements: 6.1, 6.2, 6.3, 6.4_
+  - [ ] 1.4 `[Engine]` Unit tests: each operator's truth table from swiper-schema design, `not` over a missing field, `all: []` / `any: []`, `__proto__` paths.
+    - _Requirements: 6.1, 6.2, 6.3_
+  - [ ] 1.5 `[Engine]` Property test `rule evaluation is total`: `arbRule` (swiper-schema task 2.6) and `fc.anything()` subjects (plus malformed rules) always return a boolean; a missing field never matches a non-`exists` condition.
     - _Requirements: 17.8, 6.4, N4_
   - [ ] 1.6 `[Engine]` Static test: `packages/core/src` has no `eval(`, `new Function`, `Function(`, `Math.random`, `Date`, `crypto`, `setTimeout`.
     - _Requirements: N2, 16.3_
   - [ ] 1.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 2. Engine, session lifecycle and effects (PR 2)
+  - [ ] 2.0 `[Engine]` Add `resolveExpected` to `src/rules.ts`, with unit tests for first-match-wins, no match → `null`, and `{ from: "card" }`.
+    - _Requirements: 7.1, 7.2, 7.3_
   - [ ] 2.1 `[Engine]` Add `src/registry.ts`: `Registry`, `CustomEffect`, `CustomSelector`, `CustomResult`, `defineRegistry`.
     - _Requirements: 14.1, 14.2_
   - [ ] 2.2 `[Engine]` Add `createEngine` in `src/engine.ts`: run `checkDeckAgainstConfig`, check `collectFunctionRefs` against the registry, compute `fingerprint`, return `Result<Engine, EngineError[]>`.
@@ -52,9 +66,9 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
 - [ ] 4. Trait scores and result strategies (PR 4)
   - [ ] 4.1 `[Engine]` Add `src/scores.ts`: `traitScores` with the ADR 0002 normalisation over `exposure + config.traits.prior`, the `seen` flag (unseen → `score 0.5`, no division), plus archetype selection (fallback, blend, single).
     - _Requirements: 10.1, 10.2, 10.4, 10.6, 11.4_
-  - [ ] 4.2 `[Engine]` Add `src/results.ts`: `score-summary`, `category-breakdown`, `trait-profile`, `recommend` (cosine, ties by id), `custom` (JSON-validated, never throws); `getResult` returns `null` before completion.
-    - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7_
-  - [ ] 4.3 `[Engine]` Unit tests reproducing both worked examples from design (domain-free card names), asserting every number in their tables, including the `prior: 0` column and its single-archetype result.
+  - [ ] 4.2 `[Engine]` Add `src/results.ts`: `score-summary`, `category-breakdown`, `trait-profile`, `recommend` (weighted mean `Σ w·score / Σ w`, `0` when `Σ w = 0`, ties by id), `custom` (JSON-validated, never throws); `getResult` returns `null` before completion.
+    - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8_
+  - [ ] 4.3 `[Engine]` Unit tests reproducing both worked examples from design (domain-free card names), asserting every number in their tables, including the `prior: 0` column and its single-archetype result, and the recommend table (74 / 64 / 59, `match` 0.738 / 0.641 / 0.585).
     - _Requirements: 10.1, 10.6, 11.2, 11.3, 11.4, 11.5, N5_
   - [ ] 4.4 `[Engine]` Unit tests for the prior: one loved weight-1 card with prior 1 → `0.75` / 75; five in a row → `11/12` / 92; a declared trait never carried → `seen: false`, `score: 0.5`, with prior 1 and with prior 0 (no `NaN`); prior 0 after one loved weight-1 card → `1.0`.
     - _Requirements: 10.4, 10.5, 10.6_
@@ -64,7 +78,9 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
     - _Requirements: 17.5, 10.3, 10.7_
   - [ ] 4.7 `[Engine]` Property test `trait scores move toward the answer and never reach 1 with a prior`: after every step each trait's new score lies between its old score and `0.5 + 0.5·c`; score is non-decreasing in `profile` at fixed exposure and prior; `seen` iff `exposure > 0`; with `prior > 0` seen scores stay strictly below 1 and above 0, including a run of 1000 full-weight loves; with `prior = 0` the score equals the raw formula.
     - _Requirements: 10.4, 10.6, 10.7, 10.8, 10.9_
-  - [ ] 4.8 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [ ] 4.8 `[Engine]` Property test `recommendation match is a bounded weighted mean`: `match` in `[0, 1]`; an item with one positive-weight trait has `match = score[t]`; equal weights give the arithmetic mean; an all-zero-weight item has `match = 0`; shuffling the catalog gives the same ranked list, ties by id.
+    - _Requirements: 11.5, 11.8, 11.9_
+  - [ ] 4.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Serialization, persistence and determinism (PR 5)
   - [ ] 5.1 `[Engine]` Add `deckFingerprint` (FNV-1a 32 over `stringifyDeck`), `engine.serialize` (sorted keys) and `engine.restore` (parse, version, fingerprint, ids, partition and phase checks).

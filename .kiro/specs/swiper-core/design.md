@@ -260,7 +260,7 @@ percent[t] = round(100 × score[t])
 
 `traits` is the declared list `config.traits.items`; "declaration order" means its order.
 
-**Range (invariant 5).** Card weights are in `[0, 1]` and the per-list sum of `traits` coefficients is in `[-1, 1]` (Open questions C2), so each answer changes `profile[t]` by at most the weight it adds to `exposure[t]`, and by induction `|profile[t]| <= exposure[t]`.
+**Range (invariant 5).** Card weights are in `[0, 1]` and the per-list sum of `traits` coefficients is in `[-1, 1]` (swiper-schema Req 4.5, Resolved C2), so each answer changes `profile[t]` by at most the weight it adds to `exposure[t]`, and by induction `|profile[t]| <= exposure[t]`.
 - `prior > 0`: `|profile[t]| <= exposure[t] < exposure[t] + prior`, so `|ratio| < 1` and `score` is strictly inside `(0, 1)` without the clamp (Req 10.7).
 - `prior = 0`, seen: `|ratio| <= 1`, so `score` is in `[0, 1]`; 100% means every answered card carrying `t` received the full positive coefficient (Req 10.6).
 - Unseen: the division is skipped, so `prior = 0` never divides by zero (Req 10.4).
@@ -285,8 +285,14 @@ Archetype (Req 11.4): sort traits by `score` desc, ties by declaration order →
 | `score-summary` | `correct`, `wrong` counted from `answers`; `accuracy = answered ? correct / answered : 0`; `points`, `bestStreak` from state |
 | `category-breakdown` | keys = values at `by` over deck cards, first-appearance order, kept if `tallies[by][key]` exists or a review card has that key; `correct = tallies[by][key].correct ?? 0`; `review` = review cards with that key; `strong`: `correct > 0 && review == 0`; `toReview`: `review > 0` |
 | `trait-profile` | `traitScores(state)` + archetype |
-| `recommend` | `u[t] = score[t]` over declared traits; `w_i[t] = item.traits[t] ?? 0`; `match = (u·w_i) / (‖u‖ ‖w_i‖)`, `0` if a norm is 0; sort `match` desc, id asc; first `topN`; `percent = round(100 × match)` |
+| `recommend` | for each item `i` in `deck.catalog`: `T_i` = declared traits with `item.traits[t]` defined; `W = Σ_{t∈T_i} w[t]`; `match = W > 0 ? clamp01(Σ_{t∈T_i} w[t]·score[t] / W) : 0` with `score` from `traitScores` (unseen = 0.5); sums in trait declaration order (N1); sort `match` desc, then id asc by code point; first `topN`; `percent = round(100 × match)` |
 | `custom` | `registry.results[name]({ state, deck, config, args })`, validated as JSON; failure → `data: null, error` |
+
+**Why `match` stays in `[0, 1]` (Req 11.8).** `match` is a convex combination of trait scores, each in `[0, 1]`, so it lies between the item's lowest and highest trait score. With one positive-weight trait it equals that score; with equal weights it is the plain average. The UI explains it in one sentence: "the average of your scores for what this item is known for, weighted by how much it is known for each". The clamp only guards float rounding.
+
+**Why the ranking is deterministic (Req 11.9).** `match` depends only on the state and the item; sorting by `(−match, id)` is a total order because catalog ids are unique (swiper-schema Req 8.5), so any input order gives the same list.
+
+Cosine similarity was the earlier proposal. It is not in the contract; it may be added later as an optional `similarity` field on the `recommend` strategy without breaking existing configs.
 
 ## Serialization and persistence
 
@@ -323,7 +329,7 @@ No public function throws for typed input (Req 15.2). Programmer errors that typ
 // deck.config.ts (excerpt)
 map: { id: "code", title: "product_name", category: "group",
        traits: { sugar: { field: "nutriments.sugars_100g", scale: [0, 50] } },
-       meta: { grade: "nutrition_grade" }, explanation: "why",
+       meta: { nutriscore: "nutriscore_grade" }, explanation: "why",
        source: { dataset: "open-dataset", idField: "code" } },
 select: { size: 3, seed: 2026, balanceBy: "expected" }
 // swiper.config.ts (excerpt)
@@ -331,7 +337,7 @@ mode: "classification", traits: { items: [{ id: "sugar", label: "Sugar" }] },
 actions: [{ id: "occasional", label: "Occasional", direction: "left",  key: "ArrowLeft" },
           { id: "everyday",   label: "Healthy",    direction: "right", key: "ArrowRight" }],
 expected: { rules: [{ when: { field: "traits.sugar", gt: 0.45 }, action: "occasional" },
-                    { when: { field: "meta.grade", in: ["a", "b"] }, action: "everyday" }],
+                    { when: { field: "meta.nutriscore", in: ["a", "b"] }, action: "everyday" }],
             otherwise: "skip-card" },
 effects: { onCorrect: [{ score: 1 }, { streak: "increment" }, { tally: "category" }],
            onWrong:   [{ streak: "reset" }, { review: true }] },
@@ -341,7 +347,7 @@ result: [{ strategy: "score-summary" }, { strategy: "category-breakdown" }]
 
 Build (in `@swiperkit/data`, using core's `resolveExpected`):
 
-| Record | `sugars_100g` → `traits.sugar` | `meta.grade` | Expected |
+| Record | `sugars_100g` → `traits.sugar` | `meta.nutriscore` | Expected |
 |---|---|---|---|
 | Gummy sweets (`sweets`) | 60 → 1.0 (clamped) | e | `occasional` (rule 1) |
 | Wholegrain crackers (`snacks`) | missing → no trait | b | `everyday` (rule 1 misses on missing field, rule 2) |
@@ -406,13 +412,15 @@ The last column is the same session with `prior: 0`; it reproduces the pre-prior
 
 Archetype: top adventure 0.800, second nature 0.727, gap 0.073 < 0.1 and `blends["adventure+nature"]` exists → `{ kind: "blend", traits: ["adventure", "nature"], name: "The Explorer" }`. (With `prior: 0` the gap is 0.170 and the result is the single "The Trailblazer".)
 
-Recommend over a 3-item catalog (`u = [0.800, 0.489, 0.670, 0.727]`):
+Recommend over a 3-item catalog, `match = Σ w·score / Σ w` with the prior-1 scores (adventure 0.8000, culture 0.4891, food 0.6705, nature 0.7266):
 
-| Item (adv, cul, food, nat) | cosine | percent | rank |
-|---|---|---|---|
-| Fjord trek (0.8, 0.1, 0.2, 0.9) | 0.885 | 89 | 1 |
-| Harbour old town (0.2, 0.5, 0.9, 0.2) | 0.793 | 79 | 2 |
-| Gallery city (0.1, 0.9, 0.6, 0.1) | 0.670 | 67 | 3 |
+| Item (adv, cul, food, nat) | Σ w·score | Σ w | match | percent | rank |
+|---|---|---|---|---|---|
+| Fjord trek (0.8, 0.1, 0.2, 0.9) | 1.4769 | 2.0 | 0.738 | 74 | 1 |
+| Harbour old town (0.2, 0.5, 0.9, 0.2) | 1.1533 | 1.8 | 0.641 | 64 | 2 |
+| Gallery city (0.1, 0.9, 0.6, 0.1) | 0.9951 | 1.7 | 0.585 | 59 | 3 |
+
+Exact inputs: culture `0.5 − 0.025/2.3`, food `0.5 + 0.375/2.2`, nature `0.5 + 0.725/3.2 = 0.7265625`. The unit test asserts the percents and `match` to 3 decimals.
 
 ## Testing strategy
 
@@ -429,31 +437,24 @@ Recommend over a 3-item catalog (`u = [0.800, 0.489, 0.670, 0.727]`):
 | `rule evaluation is total` | `arbRule`, `fc.anything()` plus `arbRecord` | boolean, no throw; missing field ⇒ false for non-`exists` |
 | `deck build primitives are deterministic` | seeds, arrays, rules, cards, decks | two runs identical; `shuffle` is a permutation |
 | (supporting) `every strategy presents each card once` | all order strategies | answered ids are a permutation of deck ids |
+| (supporting) `recommendation match is a bounded weighted mean` | preference configs with a catalog, any sequence, catalog permutations | `0 <= match <= 1`; one positive-weight trait ⇒ `match = score[t]`; equal weights ⇒ arithmetic mean; ranking identical for every catalog order, ties by id |
 
 Unit tests: one per effect primitive, each strategy's tie-breaks, archetype branches, both worked examples (with domain-free names: `alpha`, `beta`, …), storage failure paths, a static scan for `eval`/`Function`, and the N6 timing bound. Counterexamples found by fast-check become unit tests (testing.md). Tests inject seeds; nothing reads real time.
 
+## Resolved decisions
+
+| # | Question | Decision | Date |
+|---|---|---|---|
+| C1 | Exposure over cards shown or answered? | Answered; exposure moves in the same transition as the profile (in ADR 0002) | 2026-11-02 |
+| C2 | Two `traits` effects in one list can push `|profile|` past `exposure` | Each coefficient and each per-list sum in `[-1, 1]` (swiper-schema Req 4.5; ADR 0002) | 2026-11-02 |
+| C3 | PoC meters start at 0%; ADR normalisation is centred at 50% | Keep the ADR formula; the UI says "50% is neutral" and shows "not seen yet" for unseen traits; an app wanting "pass adds nothing" sets `pass: []` | 2026-11-02 |
+| C4 | Recommendation match: cosine or weighted mean? | Weighted mean `Σ w·score / Σ w` (Req 11.5, 11.8, 11.9; ADR 0002). Cosine may come later as an optional similarity, outside this contract | 2026-11-02 |
+| C5 | Blend name when `blends["a+b"]` is missing | Fall back to the single top archetype | 2026-11-02 |
+| C6 | Re-evaluate expected rules at run time? | No; the build writes `card.expected`, the engine trusts the validated deck (Req 7.4) | 2026-11-02 |
+| C7 | `tally` only in `onCorrect` gives no wrong counts | The category breakdown derives misses from `review` cards (Req 11.3) | 2026-11-02 |
+| C8 | Who picks the session seed? | The app shell, persisted in the state; `order.seed` pins it for demos; core never generates seeds (Req 16.3) | 2026-11-02 |
+| R1–R8 | ADR 0002 changes recommended by this spec (`meta.nutriscore`, `map.category`/`map.meta`, filter on raw records, coefficient bound, `traits` shape, effect keys = action ids, quiz = classification + pause, `deck.catalog`) | All applied in ADR 0002 (commit 2f2e9f1) | 2026-11-02 |
+
 ## Open questions
 
-| # | Question | Proposed answer |
-|---|---|---|
-| C1 | Earlier ADR text said exposure is summed over cards **shown**. Shown or answered? The current card is shown but has no effect yet. | **Answered** cards. Exposure moves in the same transition as the profile, so the live meter never dips when a card appears. The ADR now says "answered" (commit 96bca84). |
-| C2 | Two `traits` effects in one list (`[{traits: 1}, {traits: 0.5}]`) can push `|profile|` past `exposure`. | Schema adds a cross-field check: the sum of `traits` coefficients in one effect list is in `[-1, 1]` (code `traits-sum-out-of-range`). Added to swiper-schema Req 4.5. |
-| C3 | Designer PoC meters start at **0%** and say "100% means you loved all of it", with pass = "Nothing added". ADR normalisation is centred: start at **50%**, pass lowers the score. | Keep the ADR formula. The Designer updates the meter copy ("50% is neutral"; show "not seen yet" when `exposure = 0`). An app that wants "pass adds nothing" sets `pass: []`; the all-pass fallback ("The Open Mind") still works because no score rises above 0.5. |
-| C4 | Designer copy defines "% match" as "the average of your scores for what the place is known for"; ADR says cosine. | Keep cosine for the contract (ADR). Recommend the ADR change in R2 below; it would be an additive `similarity` option, not a breaking change. |
-| C5 | Blend name when `blends["a+b"]` is missing. ADR: "a near-tie gives a blended name". | Fall back to the single top archetype. Generating a name ("X / Y") reads badly in UI copy. |
-| C6 | Should a session re-evaluate expected rules at run time? | No. The build writes `card.expected`; the engine trusts the validated deck. One evaluation point means build report and game always agree. |
-| C7 | `tally` only in `onCorrect` (ADR example) gives no wrong counts per category. | Category breakdown derives misses from `review` cards, as the ADR says ("from `tally` + `review`"). No extra state. |
-| C8 | Seeds: who picks the session seed? | The app shell picks one at session start (for example from `crypto.getRandomValues` in the UI layer) and it is persisted in the state. `order.seed` pins it for demos. Core never generates seeds. |
-
-### Recommended ADR 0002 changes
-
-| # | Change | Why |
-|---|---|---|
-| R1 | Fix the expected-rule example to `field: "meta.nutriscore"` and add `map.meta` and `map.category` to the map example. | The rule runs over the mapped card; `nutriscore` is not a card field (schema Q2, Q4). |
-| R2 | Consider defining "match" as the weighted mean `Σ w[t]·score[t] / Σ w[t]` instead of cosine. Still open. | It matches the designer's explanation word for word, is easier to explain in the UI, and stays in [0, 1]. In the example above (prior 1) it gives 74%, 64%, 59% instead of cosine's 89%, 79%, 67%; the ranking is the same. The prior compresses scores toward 50%, which pulls the weighted mean down while cosine barely moves, because cosine ignores vector length. |
-| R3 | State that `select.filter` sees the raw record and `balanceBy`/`dedupeBy` see the mapped card. | Removes the stage-order ambiguity (schema Q1). |
-| R4 | Bound the `traits` coefficient (and per-list sum) to `[-1, 1]` in the ADR. ("Over cards answered" is in the ADR as of 96bca84.) | The ADR's invariant-5 argument (`|profile| ≤ exposure`) depends on this bound, which the ADR does not state (C2). |
-| R7 | Name `traits.prior` against the config shape: `traits` is `{ prior, items }` (swiper-schema Q10). | The ADR names `traits.prior`, but no ADR example shows the trait declaration. |
-| R8 | The stage-4 preference example `effects: { love, pass, skip: [] }` has a `skip` key with no `skip` action. | Schema Req 4.3 requires the effect keys to equal the action ids exactly, so the example as written is rejected. Either add a `skip` action or drop the key. |
-| R5 | Drop the separate quiz mode from PRD FR-04 or define it as classification + `pause` feedback. | Keeps two modes in the engine (schema Q5). |
-| R6 | Add `deck.catalog` as the source of recommendation items. | The ADR doesn't say where `recommend` gets its catalog (schema Q6). |
+None. Nothing in this spec blocks implementation.
