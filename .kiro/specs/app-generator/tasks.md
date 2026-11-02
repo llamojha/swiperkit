@@ -47,7 +47,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 3.3, 13.2_
   - [ ] 3.6 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. Briefs and samples (PR 4)
+- [x] 4. Briefs and samples (PR 4)
   - Depends on: nothing (`briefs/` is the Curator's). Can run in parallel with groups 1–3.
   - [x] 4.1 `[Curator]` Verify the third-app dataset: Toronto Waste Wizard URL, licence text (reuse with attribution), fields, availability and CSV distribution; keep it as primary if all hold, else switch to the Wikidata CC0 fallback (design "Third app", Q6); record findings in the brief.
     - _Requirements: 12.1, 12.3, 8.4_
