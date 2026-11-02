@@ -42,7 +42,7 @@ function expectBytes(name: string, file: string, actual: string): void {
   expect(actual).toBe(readFileSync(path, "utf8"));
 }
 
-describe.each(["alpha", "beta"])("golden fixture %s", (name) => {
+describe.each(["alpha", "beta", "gamma"])("golden fixture %s", (name) => {
   it("builds to the committed deck.json and deck.report.json, byte for byte", async () => {
     const out = await buildFixture(name);
     expectBytes(name, "expected.deck.json", out.deckJson);
@@ -94,5 +94,18 @@ describe("golden beta: what the fixture proves", () => {
     expect(deck.catalog?.find((c) => c.id === "c03")?.description).toBe("Two lines\nin one cell"); // multi-line CSV cell
     expect(deck.cards.find((c) => c.id === "b04")?.traits["warm"]).toBe(1); // 12 clamps to the top of [0, 10]
     expect(deck.cards.find((c) => c.id === "b05")?.traits).not.toHaveProperty("warm"); // "n/a" is omitted
+  });
+});
+
+describe("golden gamma: what the fixture proves", () => {
+  it("builds all four trait forms and omits traits it cannot compute", async () => {
+    const { deck, report } = await buildFixture("gamma");
+    const traits = (id: string) => deck.cards.find((c) => c.id === id)?.traits;
+    expect(traits("g02")).toEqual({ warm: 0.7, cool: 0.3, steady: 0.25, bright: 0.6, calm: 0.5 });
+    expect(traits("g05")).toEqual({ steady: 0.5, calm: 0.5 }); // "7" is a string, not a number
+    expect(traits("g06")).toEqual({ warm: 0.5, cool: 0.5, calm: 0.5 }); // null w2 omits the combined traits
+    expect(traits("g09")).toEqual({ warm: 1, cool: 0, calm: 0.5 }); // overflowing sum and difference are omitted
+    expect(deck.cards).toHaveLength(9); // an omitted trait never drops a card
+    expect(report.catalog?.drops).toEqual({ "no-traits": 1 });
   });
 });

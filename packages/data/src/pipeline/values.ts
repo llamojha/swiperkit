@@ -126,13 +126,41 @@ export function round4(weight: number): number {
   return rounded === 0 ? 0 : rounded;
 }
 
-/** A trait weight from a scaled numeric field or a constant; `undefined` omits the trait (Req 8.1-8.4). */
+function finiteAt(record: unknown, path: string): number | undefined {
+  const value = resolvePath(record, path);
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}
+
+/**
+ * A trait weight from a trait source; `undefined` omits the trait (Req 8.1-8.8). Total and pure:
+ * every failure is `undefined`, nothing throws. The value `v` is the field, `a - b` or the mean
+ * (sum in declared order), then `w = clamp01((v - from) / (to - from))`, rounded by `round4`.
+ */
 export function resolveTrait(source: TraitSource, record: unknown): number | undefined {
-  if (!("field" in source)) return round4(source.const);
-  const value = resolvePath(record, source.field);
-  if (typeof value !== "number" || !Number.isFinite(value)) return undefined;
-  const [min, max] = source.scale;
-  const scaled = (value - min) / (max - min);
-  if (Number.isNaN(scaled)) return undefined;
-  return round4(Math.min(1, Math.max(0, scaled)));
+  if ("const" in source) return round4(source.const);
+  const paths = "field" in source ? [source.field] : source.fields;
+  const values: number[] = [];
+  for (const path of paths) {
+    const value = finiteAt(record, path);
+    if (value === undefined) return undefined;
+    values.push(value);
+  }
+  let v: number;
+  if ("field" in source) {
+    v = values[0] as number;
+  } else if (source.combine === "difference") {
+    v = (values[0] as number) - (values[1] as number);
+  } else {
+    let sum = 0;
+    for (const value of values) sum += value; // declared order: bit-identical across runs
+    v = sum / values.length;
+  }
+  return scaleWeight(v, source.scale);
+}
+
+function scaleWeight(v: number, [from, to]: readonly [number, number]): number | undefined {
+  if (!Number.isFinite(v)) return undefined;
+  const w = (v - from) / (to - from);
+  if (!Number.isFinite(w)) return undefined;
+  return round4(Math.min(1, Math.max(0, w)));
 }

@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "0.1.0",
+  "app": {
+    "id": "gamma-app",
+    "name": "Gamma App",
+    "instruction": "Swipe on what you like."
+  },
+  "mode": "preference",
+  "deck": {
+    "id": "gamma",
+    "input": {
+      "path": "items.jsonl",
+      "format": "jsonl"
+    },
+    "map": {
+      "id": "code",
+      "title": {
+        "template": "{name} ({code})"
+      },
+      "category": "kind",
+      "traits": {
+        "warm": {
+          "field": "w1",
+          "scale": [
+            0,
+            10
+          ]
+        },
+        "cool": {
+          "field": "w1",
+          "scale": [
+            10,
+            0
+          ]
+        },
+        "steady": {
+          "fields": [
+            "w2",
+            "w3"
+          ],
+          "combine": "difference",
+          "scale": [
+            -10,
+            10
+          ]
+        },
+        "bright": {
+          "fields": [
+            "w1",
+            "w2",
+            "w3"
+          ],
+          "combine": "mean",
+          "scale": [
+            0,
+            10
+          ]
+        },
+        "calm": {
+          "const": 0.5
+        }
+      },
+      "source": {
+        "dataset": "gamma-set",
+        "idField": "code"
+      }
+    },
+    "select": {
+      "size": 24,
+      "seed": 3
+    },
+    "catalog": {
+      "input": {
+        "path": "catalog.json",
+        "format": "json"
+      },
+      "map": {
+        "id": "code",
+        "title": "name",
+        "traits": {
+          "warm": {
+            "field": "a",
+            "scale": [
+              0,
+              10
+            ]
+          },
+          "cool": {
+            "field": "a",
+            "scale": [
+              10,
+              0
+            ]
+          },
+          "steady": {
+            "fields": [
+              "a",
+              "b"
+            ],
+            "combine": "difference",
+            "scale": [
+              -10,
+              10
+            ]
+          },
+          "bright": {
+            "fields": [
+              "a",
+              "b"
+            ],
+            "combine": "mean",
+            "scale": [
+              0,
+              10
+            ]
+          }
+        },
+        "source": {
+          "dataset": "gamma-set",
+          "idField": "code"
+        }
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "like",
+      "label": "Like",
+      "direction": "right",
+      "key": "ArrowRight"
+    },
+    {
+      "id": "pass",
+      "label": "Pass",
+      "direction": "left",
+      "key": "ArrowLeft"
+    }
+  ],
+  "traits": {
+    "items": [
+      {
+        "id": "warm",
+        "label": "Warm"
+      },
+      {
+        "id": "cool",
+        "label": "Cool"
+      },
+      {
+        "id": "steady",
+        "label": "Steady"
+      },
+      {
+        "id": "bright",
+        "label": "Bright"
+      },
+      {
+        "id": "calm",
+        "label": "Calm"
+      }
+    ]
+  },
+  "effects": {
+    "like": [
+      {
+        "traits": 0.3
+      }
+    ],
+    "pass": [
+      {
+        "traits": -0.1
+      }
+    ]
+  },
+  "order": {
+    "strategy": "shuffle",
+    "seed": 5
+  },
+  "result": [
+    {
+      "strategy": "trait-profile",
+      "archetypes": {
+        "warm": "The Warm One",
+        "cool": "The Cool One",
+        "steady": "The Steady One",
+        "bright": "The Bright One",
+        "calm": "The Calm One"
+      },
+      "fallback": "Balanced"
+    },
+    {
+      "strategy": "recommend",
+      "topN": 3
+    }
+  ],
+  "theme": {
+    "id": "gamma-theme"
+  }
+}

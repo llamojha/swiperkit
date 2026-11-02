@@ -194,3 +194,54 @@ describe("trait weights (Req 8)", () => {
     expect(resolveTrait({ const: 0.123456 }, {})).toBe(0.1235);
   });
 });
+
+describe("trait source forms (Req 8.1, 8.5-8.8)", () => {
+  const diff = (a: unknown, b: unknown, scale: [number, number] = [-10, 10]) =>
+    resolveTrait({ fields: ["a", "b"], combine: "difference", scale }, { a, b });
+  const mean = (record: unknown, fields: string[] = ["a", "b"], scale: [number, number] = [0, 10]) =>
+    resolveTrait({ fields, combine: "mean", scale }, record);
+
+  it("keeps the forward scale unchanged: both clamps, midpoint, round4 of 1/3", () => {
+    const fwd = (v: number) => resolveTrait({ field: "v", scale: [0, 10] }, { v });
+    expect([fwd(-1), fwd(0), fwd(5), fwd(10), fwd(11)]).toEqual([0, 0, 0.5, 1, 1]);
+    expect(resolveTrait({ field: "v", scale: [0, 3] }, { v: 1 })).toBe(0.3333);
+  });
+
+  it("falls with the value on a reversed scale [50, 0]", () => {
+    const rev = (v: number) => resolveTrait({ field: "v", scale: [50, 0] }, { v });
+    expect([rev(0), rev(25), rev(50), rev(-10), rev(60)]).toEqual([1, 0.5, 0, 1, 0]);
+  });
+
+  it("scales a difference, including a negative result and the clamp", () => {
+    expect(diff(7, 3)).toBe(0.7);
+    expect(diff(3, 7)).toBe(0.3);
+    expect(diff(-30, 5)).toBe(0);
+    expect(diff(30, 5)).toBe(1);
+    expect(diff(2, 5, [0, 10])).toBe(0); // negative result clamps
+  });
+
+  it("averages 2 and 8 fields in declared order", () => {
+    expect(mean({ a: 2, b: 8 })).toBe(0.5);
+    const eight = ["a", "b", "c", "d", "e", "f", "g", "h"];
+    expect(mean({ a: 1, b: 2, c: 3, d: 4, e: 5, f: 6, g: 7, h: 8 }, eight)).toBe(0.45);
+  });
+
+  it.each([
+    ["a missing field", { a: 1 }],
+    ["a numeric string", { a: 1, b: "2" }],
+    ["null", { a: 1, b: null }],
+    ["an array", { a: 1, b: [2] }],
+    ["NaN", { a: 1, b: Number.NaN }],
+    ["Infinity", { a: 1, b: Number.POSITIVE_INFINITY }],
+  ])("omits a combined trait when one field is %s", (_name, record) => {
+    expect(mean(record)).toBeUndefined();
+    expect(resolveTrait({ fields: ["a", "b"], combine: "difference", scale: [0, 1] }, record)).toBeUndefined();
+  });
+
+  it("omits instead of throwing on overflow", () => {
+    const max = Number.MAX_VALUE;
+    expect(mean({ a: max, b: max })).toBeUndefined();
+    expect(diff(max, -max)).toBeUndefined();
+  });
+});
+

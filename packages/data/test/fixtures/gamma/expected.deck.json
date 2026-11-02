@@ -1,0 +1,207 @@
+{
+  "build": {
+    "seed": 3,
+    "size": 24
+  },
+  "cards": [
+    {
+      "category": "north",
+      "id": "g01",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g01"
+      },
+      "tags": [],
+      "title": "Sample 01 (g01)",
+      "traits": {
+        "bright": 0.4,
+        "calm": 0.5,
+        "cool": 0.8,
+        "steady": 0.9,
+        "warm": 0.2
+      }
+    },
+    {
+      "category": "south",
+      "id": "g02",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g02"
+      },
+      "tags": [],
+      "title": "Sample 02 (g02)",
+      "traits": {
+        "bright": 0.6,
+        "calm": 0.5,
+        "cool": 0.3,
+        "steady": 0.25,
+        "warm": 0.7
+      }
+    },
+    {
+      "category": "north",
+      "id": "g03",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g03"
+      },
+      "tags": [],
+      "title": "Sample 03 (g03)",
+      "traits": {
+        "bright": 0.6667,
+        "calm": 0.5,
+        "cool": 0,
+        "steady": 0,
+        "warm": 1
+      }
+    },
+    {
+      "category": "south",
+      "id": "g04",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g04"
+      },
+      "tags": [],
+      "title": "Sample 04 (g04)",
+      "traits": {
+        "bright": 0.1667,
+        "calm": 0.5,
+        "cool": 1,
+        "steady": 1,
+        "warm": 0
+      }
+    },
+    {
+      "category": "north",
+      "id": "g05",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g05"
+      },
+      "tags": [],
+      "title": "Sample 05 (g05)",
+      "traits": {
+        "calm": 0.5,
+        "steady": 0.5
+      }
+    },
+    {
+      "category": "south",
+      "id": "g06",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g06"
+      },
+      "tags": [],
+      "title": "Sample 06 (g06)",
+      "traits": {
+        "calm": 0.5,
+        "cool": 0.5,
+        "warm": 0.5
+      }
+    },
+    {
+      "category": "north",
+      "id": "g07",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g07"
+      },
+      "tags": [],
+      "title": "Sample 07 (g07)",
+      "traits": {
+        "bright": 0.3667,
+        "calm": 0.5,
+        "cool": 0,
+        "steady": 0.25,
+        "warm": 1
+      }
+    },
+    {
+      "category": "south",
+      "id": "g08",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g08"
+      },
+      "tags": [],
+      "title": "Sample 08 (g08)",
+      "traits": {
+        "calm": 0.5,
+        "cool": 0.6667,
+        "warm": 0.3333
+      }
+    },
+    {
+      "category": "north",
+      "id": "g09",
+      "meta": {},
+      "source": {
+        "dataset": "gamma-set",
+        "id": "g09"
+      },
+      "tags": [],
+      "title": "Sample 09 (g09)",
+      "traits": {
+        "calm": 0.5,
+        "cool": 0,
+        "warm": 1
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "id": "k1",
+      "source": {
+        "dataset": "gamma-set",
+        "id": "k1"
+      },
+      "title": "Option 1",
+      "traits": {
+        "bright": 0.5,
+        "cool": 0.2,
+        "steady": 0.8,
+        "warm": 0.8
+      }
+    },
+    {
+      "id": "k2",
+      "source": {
+        "dataset": "gamma-set",
+        "id": "k2"
+      },
+      "title": "Option 2",
+      "traits": {
+        "bright": 0.6,
+        "cool": 0.7,
+        "steady": 0.2,
+        "warm": 0.3
+      }
+    },
+    {
+      "id": "k4",
+      "source": {
+        "dataset": "gamma-set",
+        "id": "k4"
+      },
+      "title": "Option 4",
+      "traits": {
+        "bright": 0,
+        "cool": 1,
+        "steady": 0.5,
+        "warm": 0
+      }
+    }
+  ],
+  "id": "gamma",
+  "schemaVersion": "0.1.0"
+}
