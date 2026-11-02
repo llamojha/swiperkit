@@ -30,7 +30,7 @@ app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► Vercel 
 | `data/sources.json` | Curator | `{ "cards": ["Q…", …], "destinations": ["Q…", …] }` |
 | `data/fetch.mjs`, `data/raw/wikidata.json`, `data/raw/SOURCE.md` | Curator | Req 2 |
 | `data/traits-by-class.json` | Curator | `{ "<P31 QID>": { "label": "museum", "weights": { "culture": 3 } } }` |
-| `data/overlay.json` | Curator | `{ "cards": { "<QID>": { title, short, kind, line, art, weights?, reason? } }, "destinations": { "<QID>": { why, weights?, reason? } } }` |
+| `data/overlay.json` | Curator | `{ "cards": { "<QID>": { title, short, kind, line, art, weights?, reason?, country? } }, "destinations": { "<QID>": { why, weights?, reason? } } }` |
 | `data/prepare.mjs`, `data/records.json`, `data/destinations.json` | Curator | Req 3.4 |
 | `deck.json`, `deck.report.json` | Curator | generated, committed |
 | `theme.css` | Designer | tokens, scene colour roles, Haunted block, card, gauge, result and poster layout |
@@ -63,6 +63,8 @@ For each item: `weights = max over P31 of traits-by-class[p31].weights`, then `o
   "art": "huts", "country": "Italy", "place": "Alta Via 1", "lead": "adventure",
   "weights": { "adventure": 3, "nature": 2 }, "url": "https://www.wikidata.org/wiki/Q…" }
 ```
+
+`country` comes from Wikidata's current country claim (P17, keeping only claims that are not deprecated and have no end time, so a city is not "Kingdom of Italy"). The overlay card may carry an optional `country` string that wins over Wikidata. It is for items with no single current P17 value: a multi-country trail (`"France, Italy, Switzerland"`) or a territory (`"Hong Kong"`). `prepare.mjs` fails the item when neither source gives a country, so the kicker never lacks one. `country` is only valid on `cards`, not `destinations`. Reason: the kicker `"{country} · {kind}"` (Req 4.2) needs a text for every card, and Wikidata cannot always supply one.
 
 Destinations: `{ qid, title (Wikidata label), why, weights, url (Wikivoyage) }`. Missing traits are omitted from `weights`, so the map's scaled trait source leaves them out of the card (weight 0 = trait not carried).
 
@@ -231,5 +233,6 @@ All decided on 2026-11-02. Q3 (scene kit) and Q5 (README formula as a Designer t
 | Q8 | Can `defineDeckConfig` accept a computed `traits` record? | Yes (`DeckConfigInput` uses a record type); if literal inference complains, spell the six entries out. | 2026-11-02 |
 | Q9 | Should passing a card lower its traits (`−0.5`) or add nothing? | `−0.5`, matching the PoC, flows.md and the core worked example. | 2026-11-02 |
 | Q10 | Destinations repeat card places? | Allowed; the Curator avoids a card and a destination with the same QID. | 2026-11-02 |
+| Q11 | Cards whose Wikidata item has no single current country (multi-country trails, territories) | Optional `overlay.cards[qid].country` overrides P17; `prepare.mjs` fails when neither exists (written after the Curator's code) | 2026-11-02 |
 
 No open questions remain.
