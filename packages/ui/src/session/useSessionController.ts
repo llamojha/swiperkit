@@ -150,7 +150,7 @@ export function useSessionController(options: SessionControllerOptions): Session
       const created = portRef.current.createEngine({
         config: cfg.value,
         deck: deck.value,
-        registry: latest.current.registry,
+        ...(latest.current.registry !== undefined ? { registry: latest.current.registry } : {}),
         onDiagnostic: diagnostic,
       });
       if (!created.ok) return fail(created.error);
@@ -159,7 +159,7 @@ export function useSessionController(options: SessionControllerOptions): Session
       const store = (storeRef.current ??= selectStore());
       let stored: SessionState | null = null;
       try {
-        const loaded = portRef.current.loadSession(store, eng);
+        const loaded = portRef.current.loadSession(store, eng, diagnostic);
         if (loaded.ok) stored = loaded.value;
         else diagnostic(loaded.error);
       } catch (e) {

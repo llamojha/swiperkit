@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { KeyValueStore } from "../src/contract-stub";
-import { CorePortContext, type CorePort } from "../src/session/core-port";
+import { CorePortContext, realCorePort, type CorePort } from "../src/session/core-port";
 import { SwipeSession, type SwipeSessionProps } from "../src/session/SwipeSession";
 import type { SwipeUiEvent } from "../src/session/types";
 import {
@@ -12,7 +12,8 @@ import {
   preferenceDeckInput,
   preferenceInput,
 } from "./fixtures";
-import { createMemoryStore, sessionKey, stubCorePort, throwingStore } from "./stub-core";
+import { sessionKey } from "@swiperkit/core";
+import { createMemoryStore, throwingStore } from "./stub-core";
 
 let consoleError: ReturnType<typeof vi.spyOn>;
 beforeEach(() => {
@@ -24,7 +25,7 @@ afterEach(() => vi.restoreAllMocks());
 
 type Timing = Parameters<typeof classificationInput>[0];
 
-function mount(over: Partial<SwipeSessionProps> = {}, port: CorePort = stubCorePort) {
+function mount(over: Partial<SwipeSessionProps> = {}, port: CorePort = realCorePort) {
   const events: SwipeUiEvent[] = [];
   const onEvent = (e: SwipeUiEvent) => events.push(e);
   const props: SwipeSessionProps = {
@@ -97,7 +98,7 @@ describe("loading and starting (Req 2, 3)", () => {
   });
 
   it("the engine failing to start shows the error screen", async () => {
-    const failing: CorePort = { ...stubCorePort, createEngine: () => ({ ok: false, error: [{ code: "unknown-function", message: "x" }] }) };
+    const failing: CorePort = { ...realCorePort, createEngine: () => ({ ok: false, error: [{ code: "unknown-function", message: "x" }] }) };
     const { events } = mount({}, failing);
     await screen.findByRole("alert");
     expect(events).toContainEqual({ type: "error", errors: [{ code: "unknown-function", message: "x" }] });
@@ -370,14 +371,14 @@ describe("full play and restart (Req 4.3, 4.4)", () => {
   it("the event order for one answer is save, complete, announce, answer", async () => {
     const order: string[] = [];
     const port: CorePort = {
-      ...stubCorePort,
+      ...realCorePort,
       saveSession: (...a) => {
         order.push("save");
-        return stubCorePort.saveSession(...a);
+        return realCorePort.saveSession(...a);
       },
       recordCompleted: (...a) => {
         order.push("record");
-        return stubCorePort.recordCompleted(...a);
+        return realCorePort.recordCompleted(...a);
       },
     };
     mount({ storage: createMemoryStore(), deck: classificationDeckInput(1), onEvent: (e) => order.push(e.type) }, port);

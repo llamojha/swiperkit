@@ -77,7 +77,7 @@ Dependencies on the contract specs:
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6, 7.2_
   - [x] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
+- [x] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
   - [x] 4.1 `[UI]` Add `src/session/useSessionController.ts`: parse config and deck, deck loader with attempt numbers, `createEngine` with `onDiagnostic`, store selection (`local` with memory fallback, `none`, injected), seed per new session, `loadSession` routing to screens.
     - _Requirements: 1.4, 2.2, 2.3, 2.4, 2.5, 2.6, 2.9, 3.1, 3.4, 3.5_
   - [x] 4.2 `[UI]` Add `SwipeSession.tsx` with exactly the props in design "Public API": composes progress, stats, prompt, stack, feedback and action bar; renders only from engine-derived views; `data-sk-variant`; `className`.
@@ -94,7 +94,7 @@ Dependencies on the contract specs:
     - _Requirements: 18.2, 18.3, 18.4, 18.5, 18.6_
   - [x] 4.8 `[UI]` Wire preview and feedback fade to drag events (preference only, cleared on release; fade after 6px).
     - _Requirements: 12.1, 12.5, 12.7, 14.4_
-  - [ ] 4.9 `[UI]` Swap the stub for the real `@swiperkit/core` engine and persist functions once core groups 2 and 5 are merged; keep the stub only for tests that need a failing store. **Open: waits on core C2+C5.**
+  - [x] 4.9 `[UI]` Swap the stub for the real `@swiperkit/core` engine and persist functions once core groups 2 and 5 are merged; keep the stub only for tests that need a failing store.
     - _Requirements: 2.2, 2.7_
   - [x] 4.10 `[UI]` Component tests: error screen for an invalid deck shows no issue text and emits `error`; empty deck; resume Keep going / Start over; a stored complete session opens results without recording; throwing store keeps playing; key repeat and keys in a text input ignored; live region text after an answer in each mode.
     - _Requirements: 3.2, 3.3, 3.4, 3.5, 4.2, 10.2, 15.2, 23.2_
