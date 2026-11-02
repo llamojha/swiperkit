@@ -1,0 +1,627 @@
+[
+  {
+    "category": "Blue Bin",
+    "item": "baby food glass jar",
+    "image": "baby_food_jar.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0012",
+    "instructions": [
+      "Place this empty, rinsed item, with lid on, in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "cereal boxes",
+    "image": "cereal_boxes.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0031",
+    "instructions": [
+      "Remove any plastic/foil liners or windows and place those in the Garbage Bin.",
+      "Flatten box and place in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "paper coffee cup sleeves",
+    "image": "coffee_cup_sleeves.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0051",
+    "instructions": [
+      "Place this empty and clean item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "glass jars",
+    "image": "glass_jars.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0084",
+    "instructions": [
+      "Place this empty, rinsed item, with lid on, in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "juice boxes",
+    "image": "juice_cartons.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0095",
+    "instructions": [
+      "Remove plastic straw and place it in the Garbage Bin.",
+      "Place this empty item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "milk cartons",
+    "image": "milk_cartons.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0109",
+    "instructions": [
+      "Remove plastic straw and/or pull tab and place those in the Garbage Bin.",
+      "Place this empty item in the Blue Bin (recycling) without flattening it."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "plastic bottles",
+    "image": "plastic_salad_dressing_bottles.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0187",
+    "instructions": [
+      "Place any black or compostable plastic in the Garbage Bin.",
+      "Place this empty, rinsed item, with lid on, in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "shoe boxes",
+    "image": "shoe_boxes.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0226",
+    "instructions": [
+      "Place empty, flattened box in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "newspapers",
+    "image": "newsprint.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0311",
+    "instructions": [
+      "Remove any plastic wrapping/bag and place plastic and paper items separately in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "plastic sandwich bags",
+    "image": "plastic_sandwich_bags.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0332",
+    "instructions": [
+      "Place this empty and clean item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "aluminum bottles",
+    "image": "metal_bottle.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0272",
+    "instructions": [
+      "Place this empty, rinsed item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "tin cans",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A2167",
+    "instructions": [
+      "Empty and rinse item, then carefully place lid inside can and squeeze top to keep lid inside.",
+      "Place item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "mint metal tins",
+    "image": "candy_metal_tins.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0022",
+    "instructions": [
+      "Place this empty item, with lid on, in the Blue Bin (recycling)."
+    ]
+  },
+  {
+    "category": "Blue Bin",
+    "item": "plastic cups",
+    "image": "plastic_cups.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0150",
+    "instructions": [
+      "Place any black or compostable plastic in the Garbage Bin.",
+      "Place this empty, rinsed item in the Blue Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "banana",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0399",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "bread",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1319",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "coffee grounds",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1344",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "cupcake",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1355",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "paper towels",
+    "image": "unnamed.jpg",
+    "popular": true,
+    "find_out": "",
+    "id": "A1447",
+    "instructions": [
+      "Place this item in the Green Bin.",
+      "If soiled with chemicals such as cleaning products, place in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "pencil shavings",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1453",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "pizza",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1460",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "pizza boxes (food-soiled)",
+    "image": "pizza_boxes.jpg",
+    "popular": true,
+    "find_out": "",
+    "id": "A1461",
+    "instructions": [
+      "Remove any plastic pieces and place those in the Garbage Bin.",
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "paper tea bags",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1505",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "yogurt",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1513",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "paper napkins",
+    "image": "paper_napkin.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1443",
+    "instructions": [
+      "Place this item in the Green Bin.",
+      "If soiled with chemicals such as cleaning products, place in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "fish bones",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1317",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "fruit peels",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1392",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Green Bin",
+    "item": "pet waste",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1457",
+    "instructions": [
+      "Place this item in the Green Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "aluminum foil",
+    "image": "aluminum_foil.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0605",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "black plastic bags",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0629",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "bubble wrap",
+    "image": "bubble_wrap.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0639",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "chewing gum",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0663",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "plastic straw",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0919",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "toothbrushes (manual)",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1007",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "Dixie cup",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0715",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "hot drink paper cup",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0800",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "yogurt tube",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1054",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "duct tape",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0725",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "paintbrush",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0866",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "beverage pouch",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0624",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "bicycle tire",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A2133",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "Garbage Bin",
+    "item": "pill blister pack",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0887",
+    "instructions": [
+      "Place this item in the Garbage Bin."
+    ]
+  },
+  {
+    "category": "HHW",
+    "item": "oven cleaner",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1659",
+    "instructions": [
+      "This is Household Hazardous Waste (HHW) and MUST NOT be disposed of in the garbage, Blue Bin (recycling), Green Bin (organics), drain, toilet or sewer.",
+      "Take this item to one of the City's Drop-Off Depots or Community Environment Days.",
+      "For HHW from 10-50 L/kg, you can request a free Toxic Taxi pickup online or by calling 311. In an apartment/condo, building staff need to request pickup."
+    ]
+  },
+  {
+    "category": "HHW",
+    "item": "solvents",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1694",
+    "instructions": [
+      "This item is Household Hazardous Waste (HHW) and MUST NOT be disposed of in the garbage, Blue Bin (recycling), Green Bin (organics), drain, toilet or sewer.",
+      "Take this item to one of the City's Drop-Off Depots or Community Environment Days.",
+      "For HHW from 10-50 L/kg, you can request a free Toxic Taxi pickup online or by calling 311. In an apartment/condo, building staff need to request pickup."
+    ]
+  },
+  {
+    "category": "HHW",
+    "item": "isopropyl alcohol",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1822",
+    "instructions": [
+      "This item is Household Hazardous Waste (HHW) and MUST NOT be disposed of in the garbage, Blue Bin (recycling), Green Bin (organics), drain, toilet or sewer.",
+      "Take this item to one of the City's Drop-Off Depots or Community Environment Days.",
+      "For HHW from 10-50 L/kg, you can request a free Toxic Taxi pickup online or by calling 311. In an apartment/condo, building staff need to request pickup."
+    ]
+  },
+  {
+    "category": "Electronic Waste",
+    "item": "speakers",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0495",
+    "instructions": [
+      "Consider donating reusable items. Otherwise, set item out on the ground on garbage collection day 0.5 metre (2 feet) away from your Garbage Bin.",
+      "Apartment/condo residents should take electronics to their building’s drop-off area.",
+      "Electronics can also be taken to Drop-Off Depots or Community Environment Days."
+    ]
+  },
+  {
+    "category": "Electronic Waste",
+    "item": "telephones",
+    "image": "telephone.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0533",
+    "instructions": [
+      "Consider donating reusable items. Otherwise, place in a clear plastic bag or open cardboard box and on the ground 0.5 m (2 ft) from your Garbage Bin.",
+      "Apartment/condo residents should take electronics to their building’s drop-off area.",
+      "Electronics can also be taken to Drop-Off Depots or Community Environment Days."
+    ]
+  },
+  {
+    "category": "Electronic Waste",
+    "item": "hard drives",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0544",
+    "instructions": [
+      "Consider donating reusable items. Otherwise, place in a clear plastic bag or open cardboard box and on the ground 0.5 m (2 ft) from your Garbage Bin.",
+      "Apartment/condo residents should take electronics to their building’s drop-off area.",
+      "Electronics can also be taken to Drop-Off Depots or Community Environment Days."
+    ]
+  },
+  {
+    "category": "Oversized Item",
+    "item": "baby stroller",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1962",
+    "instructions": [
+      "Consider donating reusable items to non-profit organizations.",
+      "Otherwise, take item apart and place 0.5 metre (2 feet) away from your Garbage Bin on your garbage collection day.",
+      "Apartment/condo residents should take item to their building’s designated area for oversized items."
+    ]
+  },
+  {
+    "category": "Oversized Item",
+    "item": "patio umbrella",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A2004",
+    "instructions": [
+      "Consider donating reusable items to non-profit organizations.",
+      "Otherwise, place item 0.5 metre (2 feet) away from your Garbage Bin on your garbage collection day.",
+      "Apartment/condo residents should take item to their building’s designated area for oversized items."
+    ]
+  },
+  {
+    "category": "Depot",
+    "item": "doors",
+    "image": "doors.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A0373",
+    "instructions": [
+      "This item is not collected at curbside.",
+      "Take this item for disposal as garbage to one of the City's Drop-Off Depots. Disposal fees may apply."
+    ]
+  },
+  {
+    "category": "Yard Waste",
+    "item": "leaf",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A2084",
+    "instructions": [
+      "Place this item in a kraft paper yard waste bag, yard waste bin, or any open top, rigid, reusable container with handles.",
+      "Leave grass clippings on your lawn; yard waste containing grass clippings or sod will not be collected.",
+      "Place poisonous and invasive plants in your Garbage Bin."
+    ]
+  },
+  {
+    "category": "Yard Waste",
+    "item": "pine cone",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A2089",
+    "instructions": [
+      "Place this item in a kraft paper yard waste bag, yard waste bin, or any open top, rigid, reusable container with handles.",
+      "Leave grass clippings on your lawn; yard waste containing grass clippings or sod will not be collected."
+    ]
+  },
+  {
+    "category": "Not Accepted",
+    "item": "grass",
+    "image": "unnamed.jpg",
+    "popular": false,
+    "find_out": "",
+    "id": "A1844",
+    "instructions": [
+      "This type of waste is not accepted by the City of Toronto.",
+      "Do not place this item in the Garbage Bin, Green Bin or Blue Bin, and do not bring this item to the City's Drop-Off Depots.",
+      "Make arrangements with a private company specializing in handling this type of waste."
+    ]
+  }
+]
