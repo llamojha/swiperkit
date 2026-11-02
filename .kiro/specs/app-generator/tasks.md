@@ -4,23 +4,23 @@ Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` c
 
 Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swiper-schema, swiper-core, swiper-data, swiper-ui. `P1`–`P5` = Producer root-file changes in design "Requirements on other specs and root files", all done on 2026-11-02. Group 1 of this spec blocks group 1 of both foodsense and traveltaste.
 
-- [ ] 1. Template skeleton and copy script (PR 1)
+- [x] 1. Template skeleton and copy script (PR 1)
   - Depends on: schema 1–4; core 1–2; data 1–4 (CLI); ui 1–4 (`<SwipeSession>`, styles, variant toggle). P1, P2 done.
-  - [ ] 1.1 `[AppBuilder]` Create `templates/next-app/` with every file in design "Template", `package.json` scripts (the `tsx` `deck:build` / `deck:check` of swiper-data Req 18.1; `@swiperkit/data` as devDependency), `next.config.ts` (`output: "export"`, `transpilePackages`), `tsconfig.json`.
+  - [x] 1.1 `[AppBuilder]` Create `templates/next-app/` with every file in design "Template", `package.json` scripts (the `tsx` `deck:build` / `deck:check` of swiper-data Req 18.1; `@swiperkit/data` as devDependency), `next.config.ts` (`output: "export"`, `transpilePackages`), `tsconfig.json`.
     - _Requirements: 1.1, 1.3, 1.4_
-  - [ ] 1.2 `[AppBuilder]` Thin shell: `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` with `<SwipeSession>`, variant toggle, the local `useThemeVariant` hook (design "Template") and data credit; no game rule.
+  - [x] 1.2 `[AppBuilder]` Thin shell: `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` with `<SwipeSession>`, variant toggle, the local `useThemeVariant` hook (design "Template") and data credit; no game rule.
     - _Requirements: 1.5_
-  - [ ] 1.3 `[AppBuilder]` Placeholder data and configs: 20 generic records, two placeholder actions, expected rules over `meta.kind`; run `deck:build` and commit `deck.json` and `deck.report.json`.
+  - [x] 1.3 `[AppBuilder]` Placeholder data and configs: 20 generic records, two placeholder actions, expected rules over `meta.kind`; run `deck:build` and commit `deck.json` and `deck.report.json`.
     - _Requirements: 1.2, 1.8_
-  - [ ] 1.4 `[AppBuilder]` Template `theme.css` (App Builder path, `crew.md`): full `--sk-*` list with the Designer's neutral values that pass AA (`packages/ui/src/tokens/tokens.css`) and the Haunted block with the `docs/design/README.md` values; the Designer reviews the PR.
+  - [x] 1.4 `[AppBuilder]` Template `theme.css` (App Builder path, `crew.md`): full `--sk-*` list with the Designer's neutral values that pass AA (`packages/ui/src/tokens/tokens.css`) and the Haunted block with the `docs/design/README.md` values; the Designer reviews the PR.
     - _Requirements: 1.6_
-  - [ ] 1.5 `[AppBuilder]` `app.test.ts`: config, deck, compatibility, 20–30 cards, sources, contrast in both variants, no emoji, no `TODO` in an app's `ATTRIBUTION.md` or `README.md` (template exempt).
+  - [x] 1.5 `[AppBuilder]` `app.test.ts`: config, deck, compatibility, 20–30 cards, sources, contrast in both variants, no emoji, no `TODO` in an app's `ATTRIBUTION.md` or `README.md` (template exempt).
     - _Requirements: 1.7, 1.9_
-  - [ ] 1.6 `[AppBuilder]` `ATTRIBUTION.md`, `README.md`, `GENERATION.md` templates with headings and `TODO` markers; `slots/README.md`.
+  - [x] 1.6 `[AppBuilder]` `ATTRIBUTION.md`, `README.md`, `GENERATION.md` templates with headings and `TODO` markers; `slots/README.md`.
     - _Requirements: 1.9, 4.2_
-  - [ ] 1.7 `[AppBuilder]` `create-app.mjs`: name validation, refuse existing folder, sorted copy with exclusions, three-file id replacement, next-step output, Node built-ins only; a unit test copying into a temp dir and comparing bytes twice.
+  - [x] 1.7 `[AppBuilder]` `create-app.mjs`: name validation, refuse existing folder, sorted copy with exclusions, three-file id replacement, next-step output, Node built-ins only; a unit test copying into a temp dir and comparing bytes twice.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, N2_
-  - [ ] 1.8 `[AppBuilder]` Checkpoint: `pnpm check` passes (template builds its deck, tests pass, `next build` exports) and `git diff --stat main -- packages/` is empty.
+  - [x] 1.8 `[AppBuilder]` Checkpoint: `pnpm check` passes (template builds its deck, tests pass, `next build` exports) and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.2, N3, N4_
 
 - [ ] 2. End-to-end support and smoke template (PR 2)

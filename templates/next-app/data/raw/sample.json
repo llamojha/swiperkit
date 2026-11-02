@@ -1,0 +1,22 @@
+[
+  { "id": "item-01", "name": "Example item 1", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-02", "name": "Example item 2", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-03", "name": "Example item 3", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-04", "name": "Example item 4", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-05", "name": "Example item 5", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-06", "name": "Example item 6", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-07", "name": "Example item 7", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-08", "name": "Example item 8", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-09", "name": "Example item 9", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-10", "name": "Example item 10", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-11", "name": "Example item 11", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-12", "name": "Example item 12", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-13", "name": "Example item 13", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-14", "name": "Example item 14", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-15", "name": "Example item 15", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-16", "name": "Example item 16", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-17", "name": "Example item 17", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-18", "name": "Example item 18", "note": "A placeholder record that belongs on the right.", "kind": "b" },
+  { "id": "item-19", "name": "Example item 19", "note": "A placeholder record that belongs on the left.", "kind": "a" },
+  { "id": "item-20", "name": "Example item 20", "note": "A placeholder record that belongs on the right.", "kind": "b" }
+]
