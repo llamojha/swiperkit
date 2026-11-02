@@ -37,3 +37,9 @@ describe("layout (Req 22.2-22.4)", () => {
     expect(css).toMatch(/@media \(max-width: 359px\)\s*\{[^@]*\.sk-stats\[data-many\][^}]*repeat\(3, 1fr\)/);
   });
 });
+
+describe("footer row (Req 22.2)", () => {
+  it("takes only its own height so the stage shrinks to make room", () => {
+    expect(rule(".sk-footer")).toMatch(/flex:\s*none/);
+  });
+});

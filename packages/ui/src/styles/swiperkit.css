@@ -30,6 +30,9 @@
 }
 .sk-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--sk-space-1); min-width: 0; min-height: 0; }
 
+/* footer: app-owned last row, only its own height; the stage gives up the room. Not a focus trap, no tabindex. */
+.sk-footer { flex: none; min-width: 0; }
+
 /* progress: a 2px line */
 .sk-progress { flex: none; height: 2px; border-radius: 1px; background: var(--sk-color-track); overflow: hidden; }
 .sk-progress > i { display: block; height: 100%; width: 0; background: var(--sk-color-accent); transition: width var(--sk-motion-feedback) ease; }
