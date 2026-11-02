@@ -36,7 +36,7 @@ Glossary:
 
 1. THE SYSTEM SHALL provide `templates/next-app/` with: `package.json`, `next.config.ts`, `tsconfig.json`, `deck.config.ts`, `swiper.config.ts`, `registry.ts`, `data/fetch.mjs`, `data/prepare.mjs`, `data/raw/sample.json`, `data/raw/SOURCE.md`, `data/records.json`, `deck.json`, `deck.report.json`, `theme.css`, `slots/README.md`, `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx`, `app.test.ts`, `vitest.config.ts`, `ATTRIBUTION.md`, `README.md`, `GENERATION.md` and `create-app.mjs`.
 2. THE SYSTEM SHALL make the template a workspace package whose placeholder content (20 generic records, two placeholder actions, a one-rule classification) builds a valid deck with `pnpm deck:build`, passes `app.test.ts`, and builds with `next build` as a static export.
-3. THE SYSTEM SHALL configure `next.config.ts` with `output: "export"` and `transpilePackages` for `@swiperkit/schema`, `@swiperkit/core` and `@swiperkit/ui`, and SHALL contain no API route, server action, middleware or network call at build.
+3. THE SYSTEM SHALL configure `next.config.ts` with `output: "export"`, an optional `SWIPERKIT_BASE_PATH` read into `basePath` (unset builds at `/`) and `transpilePackages` for `@swiperkit/schema`, `@swiperkit/core` and `@swiperkit/ui`, and SHALL contain no API route, server action, middleware or network call at build.
 4. THE SYSTEM SHALL limit runtime dependencies to `@swiperkit/*`, `next`, `react` and `react-dom`, with `@swiperkit/data` as a dev dependency.
 5. THE SYSTEM SHALL keep `app/` to a layout, a static page and one client component that renders `<SwipeSession>`, the variant toggle and the data credit; it SHALL hold no game rule.
 6. THE SYSTEM SHALL provide `theme.css` as the full `--sk-*` token list with neutral values, scoped to `[data-app="<app id>"]`, and a block under `[data-theme-variant="haunted"] [data-app="<app id>"]` that remaps the illustration roles, so that any app gets the Haunted variant by declaring it. The Haunted palette comes from `@swiperkit/ui/haunted.css`, which `app/layout.tsx` loads after `theme.css`; the app shell sets `data-theme-variant` on the app root (Req 1.5).
@@ -168,7 +168,7 @@ Glossary:
 4. THE SYSTEM SHALL use the template's default card face and results (no app slots), proving the defaults are a finished product on their own.
 5. THE SYSTEM SHALL pass `recycle-app/e2e/recycle.spec.ts` against its static export.
 6. THE SYSTEM SHALL show an empty core-untouched proof in `recycle-app/GENERATION.md` against the base of the generation branch.
-7. THE SYSTEM SHALL deploy `recycle-app/` as its own Vercel project with Root Directory `recycle-app/` (P1: after FoodSense and TravelTaste are live).
+7. THE SYSTEM SHALL serve `recycle-app/` from the shared SwiperKit site at the path `/which-bin/`, by adding it to the site build (Requirement 14), with no new Vercel project (P1: after FoodSense and TravelTaste are live).
 
 ### Requirement 13: Demo repeatability
 
@@ -179,6 +179,17 @@ Glossary:
 1. THE SYSTEM SHALL provide a second short brief (`briefs/rehearsal/`) on a different topic, with its sample, for rehearsing the generation without overwriting `recycle-app/`.
 2. WHEN the generator runs on a brief in a scratch worktree THE SYSTEM SHALL reach state `generated` or a clearly stated `needs-input` within 20 minutes of wall-clock time on a developer laptop.
 3. THE SYSTEM SHALL let the demo show, in order: the brief, the hook starting the skill, the config files appearing, a `deck.report.json` iteration, the app running, and the empty core-untouched proof.
+
+### Requirement 14: Site hosting for generated apps
+
+**User Story:** As a judge, I want every app, including a generated one, under one public link, so that a new app needs a path and not a new project.
+
+#### Acceptance Criteria
+
+1. WHEN a generated app is added as one entry (folder, path) to the app list in `scripts/build-site.mjs` THE SYSTEM SHALL build it with `SWIPERKIT_BASE_PATH` set to that path and serve it from `dist/site/<path>/` on the `swiperkit` Vercel project.
+2. THE SYSTEM SHALL need no new Vercel project, no Root Directory and no change under `packages/` for that app to be reachable.
+3. THE SYSTEM SHALL serve a landing page from `site/` at `/` that links to each app in the app list, with no third-party request.
+4. THE SYSTEM SHALL keep production public and require Vercel Authentication on previews (ADR 0001 "Hosting: one site, one path per app").
 
 ## Non-functional requirements
 

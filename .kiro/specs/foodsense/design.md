@@ -18,7 +18,7 @@ deck.config.ts + swiper.config.ts ─┤   stage 1 map, stage 2 select, expected
                                    │   next build (output: "export")
 app/page.tsx ─► <Game> ("use client") ─► <SwipeSession config deck registry slots variant copy>
                                    │
-                         out/ ─► Vercel project (Root Directory foodsense-app/)
+                         out/ ─► scripts/build-site.mjs ─► dist/site/foodsense/ ─► Vercel project swiperkit
 ```
 
 ## Files
@@ -26,7 +26,7 @@ app/page.tsx ─► <Game> ("use client") ─► <SwipeSession config deck regis
 | Path | Owner | Contents |
 |---|---|---|
 | `package.json` | App Builder | name `foodsense-app`, private, scripts (Req 15.1), deps `@swiperkit/schema`, `@swiperkit/core`, `@swiperkit/ui`, `next`, `react`, `react-dom`; devDep `@swiperkit/data` |
-| `next.config.ts` | App Builder | `output: "export"`, `transpilePackages: ["@swiperkit/schema", "@swiperkit/core", "@swiperkit/ui"]`, `images: { unoptimized: true }` |
+| `next.config.ts` | App Builder | `output: "export"`, `transpilePackages: ["@swiperkit/schema", "@swiperkit/core", "@swiperkit/ui"]`, `images: { unoptimized: true }`, `basePath` from optional `SWIPERKIT_BASE_PATH` (the site build sets `/foodsense`; unset gives the root build the e2e suite uses; ADR 0001 "Hosting") |
 | `tsconfig.json` | App Builder | extends `../tsconfig.base.json`, Next.js plugin, includes `app`, `slots`, `art`, `*.ts` |
 | `deck.config.ts` | Curator | stage 1–2 (below) |
 | `swiper.config.ts` | App Builder (expected block: Curator, see Q3) | mode, actions, expected, effects, order, result, theme, copy |
@@ -298,7 +298,7 @@ All decided on 2026-11-02. Q3 and Q4 are Producer decisions; the rest are this s
 | Q7 | Which element carries the tokens? | `theme.css` sets base tokens on `[data-app="foodsense"]` and the Haunted illustration remap on `[data-theme-variant="haunted"] [data-app="foodsense"]`. The app shell sets both attributes on the app root, so the variant covers the footer toggle and data credit; `SwipeSession` keeps `data-sk-variant` on the session root as a state hook only (Producer decision; supersedes the earlier answer that used the session root, swiper-ui U13). | 2026-11-02 |
 | Q8 | 20 cards at kid pace: too long? | Keep 20 (PRD "18 / 20", app-authoring range 20–30). Resume covers interruptions. | 2026-11-02 |
 | Q9 | Inline feedback differs from the classification default (`pause`). | Use `inline`: the approved flow never blocks the next card (flows.md §1.3). | 2026-11-02 |
-| Q10 | "Demos" back link target. | `NEXT_PUBLIC_DEMOS_URL` set in Vercel; the link is hidden when unset. | 2026-11-02 |
+| Q10 | "Demos" back link target. | `NEXT_PUBLIC_DEMOS_URL`; the link is hidden when unset. Amended 2026-11-02: the apps share one site, so the site build can point it at the landing page `/` (App Builder confirms the mechanism). | 2026-11-02 |
 | Q11 | Is the Department of Health threshold source acceptable for kids' messaging? | Yes for "high" flags; card text never names numbers, only plain words. | 2026-11-02 |
 
 No open questions remain.

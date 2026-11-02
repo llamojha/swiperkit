@@ -16,14 +16,14 @@ deck.config.ts + swiper.config.ts ─┤   map, select (balance by lead trait), 
                                    ▼
                         deck.json (cards + catalog) + deck.report.json
                                    │   next build (output: "export")
-app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► Vercel (Root Directory traveltaste-app/)
+app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► scripts/build-site.mjs ─► dist/site/traveltaste/ ─► Vercel (project swiperkit)
 ```
 
 ## Files
 
 | Path | Owner | Contents |
 |---|---|---|
-| `package.json`, `next.config.ts`, `tsconfig.json` | App Builder | as FoodSense, name `traveltaste-app` |
+| `package.json`, `next.config.ts`, `tsconfig.json` | App Builder | as FoodSense (including `basePath` from optional `SWIPERKIT_BASE_PATH`, `/traveltaste` in the site build), name `traveltaste-app` |
 | `deck.config.ts` | Curator | map, select, catalog |
 | `swiper.config.ts` | App Builder | preference config, archetypes, copy |
 | `registry.ts` | App Builder | empty registry |

@@ -200,7 +200,7 @@ Glossary:
 1. THE SYSTEM SHALL define `package.json` scripts `data:fetch` (`node data/fetch.mjs`), `data:prepare` (`node data/prepare.mjs`), `deck:build` and `deck:check` (the `tsx` scripts of swiper-data Requirement 18.1), `build` (`next build`) and `test`.
 2. THE SYSTEM SHALL commit `deck.json` and `deck.report.json`, and WHEN `pnpm deck:check` runs on a clean clone THE SYSTEM SHALL exit 0.
 3. THE SYSTEM SHALL build as a static export (`output: "export"`), with no API routes, server actions, middleware, database or auth, and with no network access during `next build`.
-4. THE SYSTEM SHALL deploy as its own Vercel project with Root Directory `foodsense-app/`, free to use with no login, and the README SHALL give the public URL.
+4. THE SYSTEM SHALL be served from the shared SwiperKit site (one Vercel project `swiperkit`) at the path `/foodsense/`, free to use with no login, WHERE `next.config.ts` reads an optional `SWIPERKIT_BASE_PATH` into `basePath` (unset builds at `/`), and the README SHALL give the public URL.
 5. THE SYSTEM SHALL provide a README covering who it is for, what it does, how to run it from a clean clone (`pnpm install`, `pnpm --filter foodsense-app dev`), how to rebuild the deck and how to deploy.
 6. THE SYSTEM SHALL stay reachable at its public URL until 2027-01-29.
 
