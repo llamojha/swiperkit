@@ -1,0 +1,834 @@
+{
+  "source": {
+    "contents": "DbCL-1.0",
+    "licence": "ODbL-1.0",
+    "pinned": "data/sources.json",
+    "request": "GET https://world.openfoodfacts.org/api/v2/product/{code}.json?fields=code,product_name,brands,lang,categories_tags,pnns_groups_1,nutriscore_grade,nutriments.sugars_100g,nutriments.saturated-fat_100g,nutriments.salt_100g,nutriments.fiber_100g",
+    "retrieved": "2026-11-02",
+    "url": "https://world.openfoodfacts.org"
+  },
+  "products": [
+    {
+      "brands": "Sainsbury's",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:snacks",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-snacks",
+        "en:sweet-spreads",
+        "en:biscuits-and-cakes",
+        "en:fruit-and-vegetable-preserves",
+        "en:cakes",
+        "en:doughnuts",
+        "en:jam-doughnuts"
+      ],
+      "code": "01146356",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 1.3,
+        "salt_100g": 0.325,
+        "saturated-fat_100g": 7.1,
+        "sugars_100g": 26.5
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Jam doughnuts"
+    },
+    {
+      "brands": "Tesco",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:fruit-based-foods",
+        "en:fruits",
+        "en:fresh-fruits",
+        "en:apples",
+        "en:fresh-apples",
+        "en:sweet-apples",
+        "en:gala-apples"
+      ],
+      "code": "03249659",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 1.8,
+        "salt_100g": 0.01,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 11.8
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "Gala apples"
+    },
+    {
+      "brands": "TESCO",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:vegetable-based-foods-and-beverages",
+        "en:vegetables-based-foods",
+        "en:vegetables",
+        "en:leaf-vegetables",
+        "en:spinachs"
+      ],
+      "code": "03285725",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 2.1,
+        "salt_100g": 0.3925,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 1.5
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "Tesco British Baby Spinach"
+    },
+    {
+      "brands": "Tesco",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:nuts-and-their-products",
+        "en:nuts",
+        "en:almonds"
+      ],
+      "code": "10001219",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 10.6,
+        "salt_100g": 0.0975,
+        "saturated-fat_100g": 4.4,
+        "sugars_100g": 4.2
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Salty snacks",
+      "product_name": "Almonds"
+    },
+    {
+      "brands": "oaklands",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:vegetable-based-foods-and-beverages",
+        "en:vegetables-based-foods",
+        "en:fresh-foods",
+        "en:vegetables",
+        "en:fresh-plant-based-foods",
+        "en:fresh-vegetables",
+        "en:carrots"
+      ],
+      "code": "20165079",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 2.8,
+        "salt_100g": 0.07,
+        "saturated-fat_100g": 0.2,
+        "sugars_100g": 5.5
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "British carrots"
+    },
+    {
+      "brands": "Milbona",
+      "categories_tags": [
+        "en:dairies",
+        "en:fermented-foods",
+        "en:fermented-milk-products",
+        "en:cheeses",
+        "en:cow-cheeses",
+        "en:fresh-cheeses",
+        "en:cottage-cheeses"
+      ],
+      "code": "20994945",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0.52,
+        "saturated-fat_100g": 3,
+        "sugars_100g": 2.8
+      },
+      "nutriscore_grade": "b",
+      "pnns_groups_1": "Milk and dairy products",
+      "product_name": "Natural Cottage Cheese"
+    },
+    {
+      "brands": "Nutella, FERRERO FRANCE COMMERCIALE",
+      "categories_tags": [
+        "en:breakfasts",
+        "en:spreads",
+        "en:sweet-spreads",
+        "fr:pates-a-tartiner",
+        "en:chocolate-spreads",
+        "en:hazelnut-spreads",
+        "en:cocoa-and-hazelnuts-spreads",
+        "en:confectionary-based-spreads",
+        "en:pates-a-tartiner-au-chocolat",
+        "en:pates-a-tartiner-aux-noisettes",
+        "en:pates-a-tartiner-aux-noisettes-et-au-cacao",
+        "en:petit-dejeuners",
+        "en:produits-a-tartiner",
+        "en:produits-a-tartiner-sucres"
+      ],
+      "code": "3017620425035",
+      "lang": "fr",
+      "nutriments": {
+        "salt_100g": 0.107,
+        "saturated-fat_100g": 10.6,
+        "sugars_100g": 56.3
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Nutella"
+    },
+    {
+      "brands": "Milka, MONDELEZ EUROPE SERVICES GMBH",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:cocoa-and-its-products",
+        "en:chocolates",
+        "en:chocolate-bars",
+        "en:milk-chocolates",
+        "en:milk-chocolate-bars",
+        "en:cacao-et-dérivés",
+        "en:snacks-sucrés"
+      ],
+      "code": "3045140105502",
+      "lang": "fr",
+      "nutriments": {
+        "fiber_100g": 2.3,
+        "salt_100g": 0.28,
+        "saturated-fat_100g": 19,
+        "sugars_100g": 55
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Chocolat au lait du pays alpin Milka"
+    },
+    {
+      "brands": "Bonne Maman",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:chocolate-biscuits",
+        "en:drop-cookies",
+        "en:chocolate-chip-cookies"
+      ],
+      "code": "3178530407396",
+      "lang": "fr",
+      "nutriments": {
+        "fiber_100g": 3.6,
+        "salt_100g": 0.4325,
+        "saturated-fat_100g": 17,
+        "sugars_100g": 35
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Petit Cookies Pépites de chocolat"
+    },
+    {
+      "brands": "Freshona",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:legumes-and-their-products",
+        "en:vegetable-based-foods-and-beverages",
+        "en:frozen-foods",
+        "en:legumes",
+        "en:vegetables-based-foods",
+        "en:vegetables",
+        "en:frozen-plant-based-foods",
+        "en:frozen-vegetables",
+        "en:frozen-peas-and-carrots",
+        "en:green-peas"
+      ],
+      "code": "4056489008248",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 5.6,
+        "salt_100g": 0.1,
+        "saturated-fat_100g": 0.2,
+        "sugars_100g": 6.3
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "British Garden Peas"
+    },
+    {
+      "brands": "Sondey",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:cakes",
+        "en:doughnuts",
+        "fr:Donuts nappés au chocolat"
+      ],
+      "code": "4056489321170",
+      "lang": "fr",
+      "nutriments": {
+        "fiber_100g": 0.9,
+        "salt_100g": 0.29,
+        "saturated-fat_100g": 4.9,
+        "sugars_100g": 28.9
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Donuts"
+    },
+    {
+      "brands": "Lidl",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:snacks",
+        "en:spreads",
+        "en:plant-based-spreads",
+        "en:sweet-snacks",
+        "en:sweet-spreads",
+        "en:confectioneries",
+        "en:fruit-and-vegetable-preserves",
+        "en:candies",
+        "en:fruit-jellies"
+      ],
+      "code": "4056489704997",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0.1975,
+        "saturated-fat_100g": 0,
+        "sugars_100g": 59.6
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Watermelon Sweets"
+    },
+    {
+      "brands": "Brooklea",
+      "categories_tags": [
+        "en:dairies",
+        "en:fermented-foods",
+        "en:desserts",
+        "en:fermented-milk-products",
+        "en:dairy-desserts",
+        "en:fermented-dairy-desserts",
+        "en:yogurts",
+        "en:plain-fermented-dairy-desserts",
+        "en:cow-milk-yogurts",
+        "en:greek-style-yogurts",
+        "en:plain-yogurts",
+        "en:plain-cow-milk-yogurts"
+      ],
+      "code": "4088600060941",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0.09,
+        "saturated-fat_100g": 0,
+        "sugars_100g": 3.5
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Milk and dairy products",
+      "product_name": "Greek 0% Fat Authentic Greek Yogurt"
+    },
+    {
+      "brands": "Nature's Pick",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruit-based-foods-and-beverages",
+        "en:fruits-and-vegetables-based-foods",
+        "en:fruit-based-foods",
+        "en:fruits",
+        "en:tropical-fruits",
+        "en:bananas"
+      ],
+      "code": "4088600161143",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 2.6,
+        "salt_100g": 0.00862068965517241,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 12
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "Bananas"
+    },
+    {
+      "brands": "QUAKER",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:breakfasts",
+        "en:cereals-and-potatoes",
+        "en:seeds",
+        "en:cereals-and-their-products",
+        "en:breakfast-cereals",
+        "en:cereal-grains",
+        "en:flakes",
+        "en:cereal-flakes",
+        "en:rolled-flakes",
+        "en:porridge",
+        "en:rolled-oats",
+        "en:oat"
+      ],
+      "code": "5000108022152",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 9,
+        "salt_100g": 0,
+        "saturated-fat_100g": 1.5,
+        "sugars_100g": 1
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "PORRIDGE OATS"
+    },
+    {
+      "brands": "McVitie's, United Biscuits",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:biscuits-and-cakes",
+        "en:biscuits-and-crackers",
+        "en:biscuits",
+        "en:shortbread-cookies",
+        "en:plain-wheat-biscuits"
+      ],
+      "code": "5000168198491",
+      "lang": "fr",
+      "nutriments": {
+        "fiber_100g": 3.7,
+        "salt_100g": 1.3,
+        "saturated-fat_100g": 10.1,
+        "sugars_100g": 15.1
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Sablés Anglais L'Original"
+    },
+    {
+      "brands": "Napolina",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:legumes",
+        "en:seeds",
+        "en:canned-foods",
+        "en:legume-seeds",
+        "en:canned-plant-based-foods",
+        "en:pulses",
+        "en:chickpeas",
+        "en:canned-legumes",
+        "en:canned-chickpeas"
+      ],
+      "code": "5000232844217",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 7.4,
+        "salt_100g": 0.025,
+        "saturated-fat_100g": 0.3,
+        "sugars_100g": 0
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Chickpeas drained"
+    },
+    {
+      "brands": "Warburtons",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:cereals-and-potatoes",
+        "en:cereals-and-their-products",
+        "en:breads",
+        "en:sliced-breads",
+        "en:wholemeal-breads"
+      ],
+      "code": "5010044000251",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 6.47321428571429,
+        "salt_100g": 0.943080357142857,
+        "saturated-fat_100g": 0.446428571428571,
+        "sugars_100g": 2.45535714285714
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Wholemeal Bread"
+    },
+    {
+      "brands": "Haribo",
+      "categories_tags": [
+        "en:snacks",
+        "en:sweet-snacks",
+        "en:confectioneries",
+        "en:candies",
+        "en:gummi-candies"
+      ],
+      "code": "5012035927608",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0.03,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 50
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Sugary snacks",
+      "product_name": "Tangfastics"
+    },
+    {
+      "brands": "Mackie's of Scotland",
+      "categories_tags": [
+        "en:desserts",
+        "en:frozen-foods",
+        "en:frozen-desserts",
+        "en:ice-creams-and-sorbets",
+        "en:ice-creams"
+      ],
+      "code": "5012262004011",
+      "lang": "en",
+      "nutriments": {
+        "salt_100g": 0.1675,
+        "saturated-fat_100g": 6.4,
+        "sugars_100g": 18.2
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Milk and dairy products",
+      "product_name": "Traditional Dairy Ice Cream"
+    },
+    {
+      "brands": "Merchant Gourmet",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:legumes-and-their-products",
+        "en:legumes",
+        "en:meals",
+        "en:seeds",
+        "en:legume-seeds",
+        "en:prepared-vegetables",
+        "en:pulses",
+        "en:lentils",
+        "en:cooked-vegetables",
+        "en:green-lentils",
+        "en:cooked-lentils",
+        "en:prepared-lentils"
+      ],
+      "code": "5018095011271",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 5.2,
+        "salt_100g": 0.01,
+        "saturated-fat_100g": 0.4,
+        "sugars_100g": 1
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Composite foods",
+      "product_name": "Puy Lentils & French green lentils"
+    },
+    {
+      "brands": "TESCO",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:vegetable-based-foods-and-beverages",
+        "en:canned-foods",
+        "en:vegetables-based-foods",
+        "en:canned-plant-based-foods",
+        "en:tomatoes-and-their-products",
+        "en:vegetables",
+        "en:canned-tomato-products",
+        "en:canned-vegetables",
+        "en:tomatoes",
+        "en:canned-tomatoes"
+      ],
+      "code": "5031021164032",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0.9,
+        "salt_100g": 0.09,
+        "saturated-fat_100g": 0.1,
+        "sugars_100g": 4
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "Italian Chopped Tomatoes"
+    },
+    {
+      "brands": "Yeo Valley",
+      "categories_tags": [
+        "en:dairies",
+        "en:fermented-foods",
+        "en:fermented-milk-products",
+        "en:desserts",
+        "en:dairy-desserts",
+        "en:fermented-dairy-desserts",
+        "en:yogurts",
+        "en:plain-fermented-dairy-desserts",
+        "en:plain-yogurts"
+      ],
+      "code": "5036589255598",
+      "lang": "en",
+      "nutriments": {
+        "salt_100g": 0.1175,
+        "saturated-fat_100g": 2.5,
+        "sugars_100g": 4.9
+      },
+      "nutriscore_grade": "b",
+      "pnns_groups_1": "Milk and dairy products",
+      "product_name": "Yogurt"
+    },
+    {
+      "brands": "TESCO",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:cereals-and-potatoes",
+        "en:seeds",
+        "en:cereals-and-their-products",
+        "en:cereal-grains",
+        "en:rices",
+        "en:brown-rices",
+        "en:precooked-rices"
+      ],
+      "code": "5051008067439",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 1.84,
+        "salt_100g": 0.08,
+        "saturated-fat_100g": 0.24,
+        "sugars_100g": 0.24
+      },
+      "nutriscore_grade": "b",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Wholegrain Rice"
+    },
+    {
+      "brands": "Tesco",
+      "categories_tags": [
+        "en:meats-and-their-products",
+        "en:meats",
+        "en:pork-and-its-products",
+        "en:prepared-meats",
+        "en:cured-sausages",
+        "en:pork",
+        "en:salami",
+        "en:pork-salami"
+      ],
+      "code": "5051277822609",
+      "lang": "en",
+      "nutriments": {
+        "salt_100g": 4.13,
+        "saturated-fat_100g": 10.6,
+        "sugars_100g": 0.5
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Fish Meat Eggs",
+      "product_name": "Italian Salami"
+    },
+    {
+      "brands": "TESCO",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:frozen-foods",
+        "en:fruits-and-vegetables-based-foods",
+        "en:vegetable-based-foods-and-beverages",
+        "en:vegetables-based-foods",
+        "en:frozen-plant-based-foods",
+        "en:frozen-vegetables",
+        "en:Frozen-sweetcorn",
+        "en:Sweetcorn",
+        "en:frozen sweetcorn"
+      ],
+      "code": "5051898302276",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 4.25,
+        "salt_100g": 0.0625,
+        "saturated-fat_100g": 0.25,
+        "sugars_100g": 5.5
+      },
+      "nutriscore_grade": "a",
+      "pnns_groups_1": "Fruits and vegetables",
+      "product_name": "SUPERSWEET SWEETCORN cut from the cob"
+    },
+    {
+      "brands": "Tesco",
+      "categories_tags": [
+        "en:meats-and-their-products",
+        "en:snacks",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:meat-preparations",
+        "en:sausage-rolls"
+      ],
+      "code": "5052320986828",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 1.6,
+        "salt_100g": 0.73,
+        "saturated-fat_100g": 7,
+        "sugars_100g": 2.8
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Salty snacks",
+      "product_name": "Sausage Rolls"
+    },
+    {
+      "brands": "Pringles",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:crisps",
+        "en:salty-snacks-made-from-potato",
+        "en:stacked-extruded-potato-crisps"
+      ],
+      "code": "5053990107339",
+      "lang": "de",
+      "nutriments": {
+        "fiber_100g": 3.5,
+        "salt_100g": 1,
+        "saturated-fat_100g": 3,
+        "sugars_100g": 0.9
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Pringles Original"
+    },
+    {
+      "brands": "Tyrell’s",
+      "categories_tags": [
+        "en:plant-based-foods-and-beverages",
+        "en:plant-based-foods",
+        "en:snacks",
+        "en:cereals-and-potatoes",
+        "en:salty-snacks",
+        "en:appetizers",
+        "en:chips-and-fries",
+        "en:potatoes-and-their-products",
+        "en:crisps",
+        "en:salty-snacks-made-from-potato",
+        "en:potato-crisps",
+        "en:flavoured-potato-crisps",
+        "en:salt-and-vinegar-crisps",
+        "en:potato-crisps-in-sunflower-oil"
+      ],
+      "code": "5060042641406",
+      "lang": "nl",
+      "nutriments": {
+        "fiber_100g": 5.1,
+        "salt_100g": 1.77,
+        "saturated-fat_100g": 2.2,
+        "sugars_100g": 2.5
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Cereals and potatoes",
+      "product_name": "Sea salt & cider vinegar"
+    },
+    {
+      "brands": "COCA-COLA SERVICES SA/NV",
+      "categories_tags": [
+        "en:beverages-and-beverages-preparations",
+        "en:plant-based-foods-and-beverages",
+        "en:beverages",
+        "en:fruit-based-foods-and-beverages",
+        "en:non-alcoholic-beverages",
+        "en:plant-based-beverages",
+        "en:artificially-sweetened-beverages",
+        "en:carbonated-drinks",
+        "en:fruit-based-beverages",
+        "en:soft-drinks",
+        "en:fruit-soft-drinks",
+        "en:sodas",
+        "en:carbonated-fruit-soft-drink",
+        "en:fruit-sodas",
+        "en:carbonated-fruit-soft-drink-with-less-than-10-of-fruit-juice",
+        "en:orange-soft-drinks",
+        "en:sweetened-beverages",
+        "fr:Boisson gazeuse aux fruits avec moins de 20 % de jus non sucrée avec édulcorants",
+        "sr:Газирани сок"
+      ],
+      "code": "5449000004840",
+      "lang": "es",
+      "nutriments": {
+        "salt_100g": 0,
+        "saturated-fat_100g": 0,
+        "sugars_100g": 10.7
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Beverages",
+      "product_name": "Fanta Naranja"
+    },
+    {
+      "brands": "COCA-COLA SERVICES SA/NV, Coca-Cola",
+      "categories_tags": [
+        "en:beverages-and-beverages-preparations",
+        "en:beverages",
+        "en:non-alcoholic-beverages",
+        "en:carbonated-drinks",
+        "en:soft-drinks",
+        "en:sodas",
+        "en:colas",
+        "en:sweetened-beverages"
+      ],
+      "code": "5449000054227",
+      "lang": "en",
+      "nutriments": {
+        "fiber_100g": 0,
+        "salt_100g": 0,
+        "saturated-fat_100g": 0,
+        "sugars_100g": 10.6
+      },
+      "nutriscore_grade": "e",
+      "pnns_groups_1": "Beverages",
+      "product_name": "Coca-Cola Original Taste"
+    },
+    {
+      "brands": "Ben & Jerry's",
+      "categories_tags": [
+        "en:desserts",
+        "en:frozen-foods",
+        "en:frozen-desserts",
+        "en:ice-creams-and-sorbets",
+        "en:ice-creams",
+        "en:ice-cream-tubs",
+        "en:chocolate-ice-cream-tubs"
+      ],
+      "code": "8711327370708",
+      "lang": "de",
+      "nutriments": {
+        "fiber_100g": 2,
+        "salt_100g": 0.2,
+        "saturated-fat_100g": 7.8,
+        "sugars_100g": 26
+      },
+      "nutriscore_grade": "d",
+      "pnns_groups_1": "Milk and dairy products",
+      "product_name": "Chocolate Fudge Brownie"
+    }
+  ]
+}
