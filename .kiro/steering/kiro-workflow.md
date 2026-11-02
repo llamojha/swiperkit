@@ -33,3 +33,7 @@ The Devpost form needs a "how we used Kiro" write-up. Keep `docs/kiro-usage.md` 
 - how spec-driven work compared to vibe coding on this project.
 
 Durable decisions go in the docs. Routine progress does not.
+
+## Session log
+
+The Producer commits a session summary to `docs/sessions/YYYY-MM-DD-HHMMSS.md` (real clock, never overwrite) at each milestone: a completed wave of merges, a phase PR, a deploy, or before a context reset. Sections: Summary, Key Decisions (with reasons), Outcomes (SHAs, test counts), What specs, tests and hooks caught, Open Items. This is the raw trail behind `docs/kiro-usage.md`; the Storyteller distils from it. No secrets, no tokens.
