@@ -49,13 +49,13 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
 
 - [ ] 4. Briefs and samples (PR 4)
   - Depends on: nothing (`briefs/` is the Curator's). Can run in parallel with groups 1–3.
-  - [ ] 4.1 `[Curator]` Verify the third-app dataset: Toronto Waste Wizard URL, licence text (reuse with attribution), fields, availability and CSV distribution; keep it as primary if all hold, else switch to the Wikidata CC0 fallback (design "Third app", Q6); record findings in the brief.
+  - [x] 4.1 `[Curator]` Verify the third-app dataset: Toronto Waste Wizard URL, licence text (reuse with attribution), fields, availability and CSV distribution; keep it as primary if all hold, else switch to the Wikidata CC0 fallback (design "Third app", Q6); record findings in the brief.
     - _Requirements: 12.1, 12.3, 8.4_
-  - [ ] 4.2 `[Curator]` Commit `briefs/recycle/BRIEF.md` and `briefs/recycle/sample.*` (≥ 40 records spanning the three target bins plus some non-target categories, so the report shows drops).
+  - [x] 4.2 `[Curator]` Commit `briefs/recycle/BRIEF.md` and `briefs/recycle/sample.*` (≥ 40 records spanning the three target bins plus some non-target categories, so the report shows drops).
     - _Requirements: 12.1_
-  - [ ] 4.3 `[Curator]` Commit `briefs/rehearsal/BRIEF.md` and sample on a different topic with an open licence.
+  - [x] 4.3 `[Curator]` Commit `briefs/rehearsal/BRIEF.md` and sample on a different topic with an open licence.
     - _Requirements: 13.1_
-  - [ ] 4.4 `[Curator]` Checkpoint: `pnpm check` passes.
+  - [x] 4.4 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Generate the third app (PR 5)
   - Depends on: groups 1–4; ui 2–5 (default card face and results, three actions, pause with Next; design U1–U3); data 1 (CSV reader, if the CSV distribution is used). P3 done (any `*-app` with its `boundary-words.json`).
