@@ -35,20 +35,20 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
   - [x] 1.10 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: 1.2, 1.5_
 
-- [ ] 2. Stage 1: value sources, mapping, required fields and filter (PR 2)
-  - [ ] 2.1 `[Engine]` Add `src/pipeline/values.ts`: text conversion, `compileTemplate` (`invalid-template` at the template's config path) and `renderTemplate`, `const`, `meta` type keeping.
+- [x] 2. Stage 1: value sources, mapping, required fields and filter (PR 2)
+  - [x] 2.1 `[Engine]` Add `src/pipeline/values.ts`: text conversion, `compileTemplate` (`invalid-template` at the template's config path) and `renderTemplate`, `const`, `meta` type keeping.
     - _Requirements: 2.3, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
-  - [ ] 2.2 `[Engine]` Add trait resolution: `scale` with clamp, `const`, `round4` and `-0` normalisation, non-numeric omitted.
+  - [x] 2.2 `[Engine]` Add trait resolution: `scale` with clamp, `const`, `round4` and `-0` normalisation, non-numeric omitted.
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
-  - [ ] 2.3 `[Engine]` Add `src/pipeline/map.ts` `mapCard`: every card field from the design table, tags rule with `tags-truncated`, image with `image-without-alt` and the `alt: { const: "" }` exception, `CardSchema` validation (`invalid-card` with first issue path), no rewriting.
+  - [x] 2.3 `[Engine]` Add `src/pipeline/map.ts` `mapCard`: every card field from the design table, tags rule with `tags-truncated`, image with `image-without-alt` and the `alt: { const: "" }` exception, `CardSchema` validation (`invalid-card` with first issue path), no rewriting.
     - _Requirements: 9.2, 9.3, 9.4, 11.1, 11.2, 11.3, 11.4_
-  - [ ] 2.4 `[Engine]` Add `mapCatalogItem`: catalog fields, `no-traits` before `CatalogItemSchema`.
+  - [x] 2.4 `[Engine]` Add `mapCatalogItem`: catalog fields, `no-traits` before `CatalogItemSchema`.
     - _Requirements: 15.1, 15.2_
-  - [ ] 2.5 `[Engine]` Add `src/pipeline/collect.ts` steps 1–3: `not-an-object`, filter via `evaluateRule` on the raw record, mapping drops; counters and 5 samples per reason.
+  - [x] 2.5 `[Engine]` Add `src/pipeline/collect.ts` steps 1–3: `not-an-object`, filter via `evaluateRule` on the raw record, mapping drops; counters and 5 samples per reason.
     - _Requirements: 9.1, 9.5, 9.6, 10.1, 10.2, 10.3, 10.4_
-  - [ ] 2.6 `[Engine]` Unit tests: values rows and drop rows of design "Testing strategy"; a record with two problems records only the first reason.
+  - [x] 2.6 `[Engine]` Unit tests: values rows and drop rows of design "Testing strategy"; a record with two problems records only the first reason.
     - _Requirements: 7.2, 7.4, 8.1, 9.2, 9.5, 11.3_
-  - [ ] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Stage 2: expected answers, dedupe, sampling, catalog, assembly and report (PR 3)
   - [ ] 3.1 `[Engine]` Collector step 4: `resolveExpected` for `expected.rules` with per-rule hit counts (`no-rule-matched`), `from: "card"` checks (`missing-expected`, `unknown-expected`); preference sets no `expected`.
