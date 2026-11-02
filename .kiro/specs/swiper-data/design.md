@@ -1,6 +1,6 @@
 # Design: swiper-data
 
-Implements ADR 0002 stages 1–2 (map, select) for `@swiperkit/data`, the Node-only deck build. Config, card and deck types come from `@swiperkit/schema` (swiper-schema design); the rule evaluator, path resolver and seeded random source come from `@swiperkit/core` (swiper-core design, "Build time vs run time"). This spec adds no type to the contract; it consumes it.
+Implements ADR 0002 stages 1–2 (map, select) for `@swiperkit/data`, the Node-only deck build. Config, card and deck types come from `@swiperkit/schema` (swiper-schema design); the rule evaluator, path resolver and seeded random source come from `@swiperkit/core` (swiper-core design, "Build time vs run time"). This spec adds no type to the contract; it consumes it, including `stringifyCanonical` and `arbRecordFor` from the swiper-schema amendment of 2026-11-02.
 
 ## Overview
 
@@ -32,14 +32,13 @@ catalog.input ──reader──► same collector with catalog.map (no step 4) 
 
 ```text
 packages/data/
-  package.json            name @swiperkit/data, bin { "swiperkit-deck": "./bin/swiperkit-deck.mjs" },
+  package.json            name @swiperkit/data, bin { "swiperkit-deck": "./bin/swiperkit-deck.ts" },
                           dependencies @swiperkit/schema, @swiperkit/core (workspace:*)
   tsconfig.json           extends ../../tsconfig.base.json, references ../schema, ../core
-  bin/swiperkit-deck.mjs  #!/usr/bin/env node; imports ../src/cli.ts and calls main()
+  bin/swiperkit-deck.ts   run with tsx (D1); imports ../src/cli (extensionless) and calls main()
   src/
     index.ts              public re-exports only
     errors.ts             DataError, DataErrorCode, DropReason, WarningCode
-    canonical.ts          stringifyCanonical (until schema exports it, Open question D2)
     pipeline/
       values.ts           resolveText, resolveMeta, compileTemplate, renderTemplate, resolveTrait
       map.ts              mapCard, mapCatalogItem (returns card | drop reason + issue path)
@@ -107,7 +106,7 @@ export type CliIo = { stdout(line: string): void; stderr(line: string): void; cw
 export function runCli(argv: readonly string[], io: CliIo): Promise<0 | 1 | 2 | 3>;
 ```
 
-`Result`, `JsonValue`, `Input`, `Deck`, `AppConfig` are imported from `@swiperkit/schema` / `@swiperkit/core`; nothing is re-exported from them.
+`Result`, `JsonValue`, `Input`, `Deck`, `AppConfig`, `stringifyDeck` and `stringifyCanonical` are imported from `@swiperkit/schema` / `@swiperkit/core`; nothing is re-exported from them.
 
 ## Stage 1: map
 
@@ -185,7 +184,7 @@ selected = picked sorted by record index
 - Output keeps record order (Req 14.6). The play order is the engine's job (stage 3); record order keeps `deck.json` diffs readable when a curator edits one record.
 - Fewer candidates than `size` → all are selected and warning `shortfall` is recorded (Req 14.5).
 
-Catalog: same algorithm with `catalog.select`, `size` defaulting to 1000 and `seed` to `deck.select.seed` (Req 15.3). `balanceBy: "expected"` on the catalog fails with `invalid-config` (Req 2.4).
+Catalog: same algorithm with `catalog.select`, `size` defaulting to 1000 and `seed` to `deck.select.seed` (Req 15.3). `balanceBy: "expected"` on the catalog never reaches the build: `parseAppConfig` rejects it with schema code `catalog-balance-by-expected`, which the build reports as `invalid-config` (Req 2.4).
 
 ## Assembly and determinism (invariant 9)
 
@@ -268,7 +267,14 @@ swiperkit-deck build [--cwd <dir>] [--config <file>] [--out <file>] [--report <f
 swiperkit-deck --help
 ```
 
-App `package.json`: `"deck:build": "swiperkit-deck build"`, and optionally `"deck:check": "swiperkit-deck build --check"`.
+App `package.json` (D1, Producer decision 2026-11-02):
+
+```json
+"deck:build": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build",
+"deck:check": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build --check"
+```
+
+The app lists `@swiperkit/data` as a devDependency (`workspace:*`), so the path exists in every app and the template. `tsx` is a root devDependency; pnpm puts the workspace root's `node_modules/.bin` on `PATH` for package scripts (task 4.4 verifies this). Packages keep extensionless relative imports; no `erasableSyntaxOnly` or `.ts`-extension rule is needed, and there is still no build step.
 
 | Option | Default | Notes |
 |---|---|---|
@@ -279,7 +285,7 @@ App `package.json`: `"deck:build": "swiperkit-deck build"`, and optionally `"dec
 | `--check` | off | build in memory, write nothing, compare bytes |
 | `--quiet` | off | hides summary and warnings, never errors |
 
-Loading: `await import(pathToFileURL(configPath).href)`, then `mod.default ?? mod.config`. A thrown import or missing export → `config-load-failed` with the configured path and the error's message. This is the only dynamic import (Req 1.4); it imports the app's own file, which is how `next.config.ts` is loaded too.
+Loading: `await import(pathToFileURL(configPath).href)` inside the `tsx` process, then `mod.default ?? mod.config`. A thrown import or missing export → `config-load-failed` with the configured path and the error's message. This is the only dynamic import (Req 1.4); it imports the app's own file, which is how `next.config.ts` is loaded too.
 
 | Exit | Meaning |
 |---|---|
@@ -306,7 +312,7 @@ Vercel never runs this command: `deck.json` is committed and raw data may be git
 
 | Code | Raised by | When | Exit |
 |---|---|---|---|
-| `invalid-config` | build | `parseAppConfig` issue (path copied), `recordsAt` with non-JSON format, catalog `balanceBy: "expected"` | 1 |
+| `invalid-config` | build | `parseAppConfig` issue (path copied, schema code in `details.code`), including `records-at-format` and `catalog-balance-by-expected` | 1 |
 | `invalid-template` | build | bad placeholder or lone brace (path of the template) | 1 |
 | `input-outside-app` | reader | real path escapes the app folder | 1 |
 | `input-not-found` | reader | missing or unreadable file | 1 |
@@ -344,20 +350,24 @@ All exported functions catch file system and parser exceptions and return `DataE
 | `filter is total and every record is accounted for` | `arbRule` filters, `fc.anything()` records mixed with `arbRecord` | no throw; `read = filteredOut + dropped + candidates` for deck and catalog |
 | `cards no rule decides are dropped` | classification configs with `expected.rules` | every card's `expected === resolveExpected(config.expected, card)` and is non-null; `undecided` equals the `no-rule-matched` drop count |
 
-`arbRecord` needs to produce records that the generated map can read. The test builds the config first and then derives records from its field paths (`fc.record` over the paths used in `map`, `filter` and `dedupeBy`, each optional), so a meaningful share of records survive. That generator lives in `test/` of this package; if it proves generally useful it moves to `@swiperkit/schema/testing` (Open question D6).
+`arbRecord` needs to produce records that the generated map can read. The test builds the config first and then derives records from its field paths (`fc.record` over the paths used in `map`, `filter` and `dedupeBy`, each optional), so a meaningful share of records survive. That generator is `arbRecordFor(config)` in `@swiperkit/schema/testing` (swiper-schema Requirement 16, decision D6).
 
-## Open questions
+## Resolved decisions
 
-| # | Question | Proposed answer |
-|---|---|---|
-| D1 | How does `swiperkit-deck` load `swiper.config.ts` and the `@swiperkit/*` TypeScript sources it imports, with no runtime dependency beyond Node? | Use Node 26's built-in type stripping. That needs (a) erasable-only syntax in all packages and app config files (`erasableSyntaxOnly: true` in `tsconfig.base.json`), (b) explicit `.ts` extensions on relative imports in packages and in app config files (`allowImportingTsExtensions` + `rewriteRelativeImportExtensions`), and (c) a check that type stripping works through pnpm's symlinked workspace packages (Node strips only outside `node_modules` after realpath). Producer decision, because it changes `tsconfig.base.json` and how schema and core write imports. Fallback if (c) fails: a root devDependency `tsx` and `"deck:build": "tsx ../node_modules/@swiperkit/data/src/cli.ts build"`. |
-| D2 | The report needs the same canonical JSON as `stringifyDeck`, which swiper-schema keeps internal. | Ask swiper-schema to export `stringifyCanonical(value: JsonValue): string` (and define `stringifyDeck` as `stringifyCanonical` of the deck). Core's `serialize` already reuses it. Until then `src/canonical.ts` holds a local copy with a test asserting it equals `stringifyDeck` on decks. |
-| D3 | The schema names the line-delimited format `jsonl`; the brief says NDJSON. | Same format. Keep the schema's `jsonl` value, document it as NDJSON; no alias. |
-| D4 | `recordsAt` with `csv`/`jsonl`, and `balanceBy: "expected"` on the catalog, are accepted by the schema but meaningless. | The build rejects them with `invalid-config` (Req 2.4, 4.4). Better: swiper-schema adds cross-field codes `records-at-format` and `catalog-balance-by-expected` so the app-definition hook catches them too. |
-| D5 | swiper-schema Req 7.8 says `catalog: { map, select? }`, its design has `catalog: { input, map, select? }`. | The design is right: the catalog has its own input. Requirement 7.8 should name `input`. |
-| D6 | swiper-schema `arbRecord()` has no parameters, so most generated records will miss the generated map's fields. | Ask for `arbRecordFor(config)` in `@swiperkit/schema/testing` (records drawn over the config's own field paths). Until then the generator lives in this package's tests. |
-| D7 | Should selected cards keep record order or the shuffled sample order? | Record order (Req 14.6). The engine orders play; record order keeps diffs small when one record changes. |
-| D8 | Balance by group: equal counts (strict) or "as equal as possible"? | As equal as possible (differ by at most 1, small groups exhausted). Strict equality would shrink a 24-card deck to 2× the smallest group without telling the curator; the report shows `available` per group instead. |
-| D9 | Should the build round trait weights? | Yes, to 4 places (Req 8.4). Keeps `deck.json` readable and float formatting stable. The UI shows whole percentages. |
-| D10 | Where does `package.json` `bin` point, and who adds the root `tsconfig.json` reference and the `packages/data/test/**` glob in `vitest.config.ts`? | Engine owns `packages/data/package.json` (bin → `bin/swiperkit-deck.mjs`). The root `tsconfig.json` reference to `packages/data` is a Producer change; `vitest.config.ts` already includes `packages/*/test/**/*.test.ts`. |
-| D11 | Hotlinked image URLs: should the build check them? | No. The build is offline. Image licence and self-hosting stay with the curator (swiper-schema Q9). |
+All decided on 2026-11-02. D1 is the Producer's decision; D2, D4, D5 and D6 are the swiper-schema amendment of the same date; the rest are this spec's proposed answers, accepted by the Producer.
+
+| # | Question | Decision | Date |
+|---|---|---|---|
+| D1 | How does `swiperkit-deck` load `swiper.config.ts` and the `@swiperkit/*` TypeScript sources it imports, with no build step? | `tsx` (root devDependency). `deck:build` runs `tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build`; packages keep extensionless imports; no `erasableSyntaxOnly` or `.ts`-extension rules (Req 18.1, 18.3). | 2026-11-02 |
+| D2 | The report needs the same canonical JSON as `stringifyDeck`. | swiper-schema exports `stringifyCanonical(value)` and defines `stringifyDeck` through it (schema Req 13.4–13.5, task 3.5). This package imports it for the report and dedupe keys; no local copy (Req 1.3, 13.2, 17.1). | 2026-11-02 |
+| D3 | The schema names the line-delimited format `jsonl`; the brief says NDJSON. | Same format. Keep the schema's `jsonl` value, document it as NDJSON; no alias. | 2026-11-02 |
+| D4 | `recordsAt` with `csv`/`jsonl`, and `balanceBy: "expected"` on the catalog, were accepted by the schema but meaningless. | swiper-schema rejects them with `records-at-format` and `catalog-balance-by-expected` (schema Req 7.10–7.11), so the app-definition hook catches them too; the build reports them as `invalid-config` (Req 2.4, 4.4). | 2026-11-02 |
+| D5 | swiper-schema Req 7.8 vs its design on `catalog.input`. | The catalog has its own input; schema Req 7.8 names `catalog.input` (amendment). No change here. | 2026-11-02 |
+| D6 | `arbRecord()` has no parameters, so most generated records miss the generated map's fields. | `arbRecordFor(config)` in `@swiperkit/schema/testing` (schema Req 16, task 5.6). The property tests that need it run in group 3 (tasks 3.9–3.13). | 2026-11-02 |
+| D7 | Should selected cards keep record order or the shuffled sample order? | Record order (Req 14.6). The engine orders play; record order keeps diffs small when one record changes. | 2026-11-02 |
+| D8 | Balance by group: equal counts (strict) or "as equal as possible"? | As equal as possible (differ by at most 1, small groups exhausted). The report shows `available` per group instead of shrinking the deck silently. | 2026-11-02 |
+| D9 | Should the build round trait weights? | Yes, to 4 places (Req 8.4). | 2026-11-02 |
+| D10 | Where does `bin` point, and who adds the root `tsconfig.json` reference? | Engine owns `packages/data/package.json` (bin → `bin/swiperkit-deck.ts`). The Producer adds the root `tsconfig.json` reference when the package lands; `vitest.config.ts` already includes `packages/*/test/**/*.test.ts`. | 2026-11-02 |
+| D11 | Hotlinked image URLs: should the build check them? | No. The build is offline. Image licence and self-hosting stay with the Curator (swiper-schema Q9). | 2026-11-02 |
+
+No open questions remain.

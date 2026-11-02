@@ -5,7 +5,7 @@ Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` c
 Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N of swiper-schema, swiper-core, swiper-data, swiper-ui, app-generator. `fs N` = foodsense group N.
 
 - [ ] 1. App folder from the template (PR 1)
-  - Depends on: gen 1, Producer P1.
+  - Depends on: gen 1. Producer P1 is done (2026-11-02).
   - [ ] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs traveltaste`; set `package.json`, `next.config.ts` (`output: "export"`, `transpilePackages`).
     - _Requirements: 1.1, 1.2, 15.1, 15.3_
   - [ ] 1.2 `[AppBuilder]` Thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` on the template's placeholder deck; README skeleton.
@@ -55,7 +55,9 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 8.5, 12.2, 17.2, 17.4_
   - [ ] 4.5 `[Designer]` Check 390×844 and 320×568 (two-row stat row) in both variants with Playwright MCP screenshots.
     - _Requirements: 12.3, N6_
-  - [ ] 4.6 `[Designer]` Checkpoint: `pnpm check` passes.
+  - [ ] 4.6 `[Designer]` Update `docs/design/README.md` "TravelTaste trait gauges" so its formula includes the prior (`prior: 1`, swiper-core Req 10), matching flows.md and the 75% worked example (design Q5).
+    - _Requirements: 6.6_
+  - [ ] 4.7 `[Designer]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Game config, slots, results and share card (PR 5)
   - Depends on: groups 3–4; core 2–5 (effects, adaptive order, trait scores, trait-profile, weighted-mean recommend, persistence); ui 1–5 (gauges, preview, deltas, slots, copy, variants).
@@ -69,7 +71,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 3.6_
   - [ ] 5.5 `[AppBuilder]` Implement `SharePoster`: 4:5 flat poster, `role="img"` name, section note; no export, canvas or network.
     - _Requirements: 10.1, 10.2, 10.3, 10.4_
-  - [ ] 5.6 `[AppBuilder]` Wire the drag preview, deltas and feedback subject (`meta.short`, per design U2), the Haunted toggle and `?theme=`, resume, and the visible data credit.
+  - [ ] 5.6 `[AppBuilder]` Wire the drag preview, deltas and feedback subject (`cardSubject={(c) => String(c.meta.short ?? c.title)}`, design U2), the Haunted toggle and `?theme=` (the template's `useThemeVariant`), resume, and the visible data credit.
     - _Requirements: 7.2, 7.3, 11.3, 13.3, 14.3_
   - [ ] 5.7 `[AppBuilder]` Add the archetype and blend coverage test.
     - _Requirements: 17.3_
@@ -83,8 +85,8 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
   - [ ] 6.2 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 - [ ] 7. End-to-end tests (PR 7)
-  - Depends on: group 5; gen 2 (e2e support); Producer P1.
-  - [ ] 7.1 `[QA]` `e2e/traveltaste.spec.ts`: serve `out/`, play 24 cards with arrow keys only, see type, six values and three "% match" places.
+  - Depends on: group 5; gen 2 (e2e support, `e2e/playwright.config.ts`).
+  - [ ] 7.1 `[QA]` `traveltaste-app/e2e/traveltaste.spec.ts`: serve `out/`, play 24 cards with arrow keys only, see type, six values and three "% match" places.
     - _Requirements: 16.1_
   - [ ] 7.2 `[QA]` Accessible names: buttons, toggle, Start again, trait stats, share card image, card group name.
     - _Requirements: 16.2_
@@ -103,7 +105,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
 | 3.1–3.6 | 2.3, 2.4, 2.5, 2.6, 5.4 |
 | 4.1–4.4 | 2.4, 3.1 |
 | 5.1–5.6 | 3.1, 3.3 |
-| 6.1–6.7 | 3.2, 3.5, 5.1 |
+| 6.1–6.7 | 3.2, 3.5, 4.6, 5.1 |
 | 7.1–7.5 | 4.3, 5.2, 5.3, 5.6 |
 | 8.1–8.5 | 4.1, 4.3, 4.4, 5.3 |
 | 9.1–9.6 | 5.4 |

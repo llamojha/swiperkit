@@ -47,7 +47,7 @@ app/page.tsx ─► <Game> ("use client") ─► <SwipeSession config deck regis
 | `foodsense.test.ts` | App Builder (data checks reviewed by Curator) | Req 17 |
 | `ATTRIBUTION.md` | Curator | Req 14 |
 | `README.md` | App Builder | Req 15.5 |
-| `e2e/foodsense.spec.ts` (repo root `e2e/`) | QA | Req 16 |
+| `e2e/foodsense.spec.ts` (in `foodsense-app/e2e/`, `crew.md`) | QA | Req 16 |
 
 ## Data pipeline
 
@@ -83,7 +83,7 @@ It drops `product_name` and `brands`, fails on a code present on one side only, 
 
 ### Build (offline)
 
-`pnpm deck:build` runs `swiperkit-deck build` in `foodsense-app/` (swiper-data Requirement 18): loads `swiper.config.ts` (which imports `deck.config.ts`), filters raw records, maps, resolves expected answers, dedupes, balances, samples with the seed, and writes `deck.json` and `deck.report.json`. The Curator iterates on the overlay and the rules until the report meets Req 4.6.
+`pnpm deck:build` runs `tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build` in `foodsense-app/` (swiper-data Requirement 18, decision D1): loads `swiper.config.ts` (which imports `deck.config.ts`), filters raw records, maps, resolves expected answers, dedupes, balances, samples with the seed, and writes `deck.json` and `deck.report.json`. The Curator iterates on the overlay and the rules until the report meets Req 4.6.
 
 ### Topics
 
@@ -207,18 +207,22 @@ Keys follow swiper-ui design "Copy keys"; the names below are the ones in the si
 import Game from "./Game";
 export default function Page() { return <main><Game /></main>; }
 
-// app/Game.tsx
+// app/Game.tsx (from the template; the variant hook lives here, swiper-ui U7)
 "use client";
-import { SwipeSession, ThemeVariantToggle, useThemeVariant } from "@swiperkit/ui";
+import { SwipeSession, ThemeVariantToggle } from "@swiperkit/ui";
 import config from "../swiper.config";
 import deck from "../deck.json";
 import { registry } from "../registry";
 import { CardFace, CardBack, StatIcon, StateIcon, Results } from "../slots";
 
+// useThemeVariant(id, storageKey): after mount reads ?theme=<id>, else the remembered choice in
+// localStorage; returns [variant | undefined, set]. About 15 lines, carried by the template (Q6).
 export default function Game() {
-  const [variant, setVariant] = useThemeVariant(config);          // ?theme= and remembered choice (Q6)
+  const haunted = config.theme.variants?.find((v) => v.id === "haunted");
+  const [variant, setVariant] = useThemeVariant("haunted", "foodsense-app.variant");
   return (<>
-    <ThemeVariantToggle config={config} value={variant} onChange={setVariant} />
+    {haunted && <ThemeVariantToggle label={`${haunted.label} theme`} pressed={variant === "haunted"}
+      onPressedChange={(on) => setVariant(on ? "haunted" : undefined)} />}
     <SwipeSession config={config} deck={deck} registry={registry} variant={variant}
       slots={{ cardFace: CardFace, cardBack: CardBack, statIcon: StatIcon, stateIcon: StateIcon, results: Results }}
       exitHref={process.env.NEXT_PUBLIC_DEMOS_URL} />
@@ -250,39 +254,43 @@ The root selector is whatever swiper-ui puts its tokens on (Q7). The contrast te
 | Config and deck | `foodsense.test.ts` (Vitest) | Req 17.1–17.4 |
 | Contrast | `foodsense.test.ts` | Req 17.5: WCAG relative luminance per pair, both variants |
 | Deck reproducible | `pnpm deck:check` in `pnpm check` (Q4) | Req 15.2 |
-| Keyboard play-through, names, live region, Haunted, resume, no emoji | `e2e/foodsense.spec.ts` (Playwright) against `out/` served by `e2e/support/serve.mjs` | Req 16 |
+| Keyboard play-through, names, live region, Haunted, resume, no emoji | `foodsense-app/e2e/foodsense.spec.ts` (Playwright) against `out/` served by `e2e/support/serve.mjs` | Req 16 |
 
 ## Requirements on other specs
 
-These are requests, not assumptions. Each names the owning spec; the sibling drafts may already cover them.
+Each names the owning spec. As of 2026-11-02 every need is covered by an approved spec or done (Resolution column).
 
-| # | Spec | Need | Used by |
+| # | Spec | Need | Used by | Resolution |
+|---|---|---|---|---|
+| D1 | swiper-data | `swiperkit-deck build` and `--check` loading `swiper.config.ts` (which imports `deck.config.ts`) under Node 26 with no build step | Req 4, 15.1–15.2 | swiper-data Req 18.1–18.3, 18.6 (`tsx`, decision D1) |
+| D2 | swiper-data | Field paths with hyphens (`nutriments.saturated-fat_100g`) resolved on raw records | Req 4.2 | Field paths allow `-` in segments (swiper-schema Req 5.4); `resolvePath` (swiper-core) |
+| D3 | swiper-data | Report: expected-rule hit counts, undecided count, per-action counts, warnings `shortfall`, `unbalanced-answers`, `deck-size-outside-recommended` | Req 4.6, 5.4 | swiper-data Req 12.4, 17.3, 17.4 |
+| D4 | swiper-data | Mapped string value sources (`explanation`, `description`) copied verbatim, no trimming of the `·` separator | Req 6 | swiper-data Req 7.5 trims only leading and trailing whitespace; Req 11.4 forbids rewriting |
+| U1 | swiper-ui | Slots `cardFace`, `cardBack`, `statIcon`, `stateIcon`, `results` with the props in its design | Req 8, 10, 13 | swiper-ui design "Public API" (`SwipeSlots`) |
+| U2 | swiper-ui | Copy keys for prompt, first-run line, action sublabels (`action.<id>.sub`), stat labels and sentences, state screens, results announcement; variant copy under `variants.<id>.<key>` | Req 9, 11.3 | swiper-ui Req 21, design "Copy keys" |
+| U3 | swiper-ui | `inline` feedback in classification: one line with check or cross, "Correct" / "Not quite", the expected label, and a Why? button with `aria-expanded` that opens the explanation without blocking | Req 7.2 | swiper-ui Req 14.2–14.3 |
+| U4 | swiper-ui | `<ThemeVariantToggle>` plus a hook (proposed `useThemeVariant(config)`) that reads `?theme=<id>` and remembers the choice in `localStorage`, so the shell stays thin | Req 11.5 | Toggle: swiper-ui Req 20.6. Hook: declined by swiper-ui (U7); the template's `app/Game.tsx` carries it (Q6) |
+| U5 | swiper-ui | Default classification stat row: points, streak, remaining | Req 9.2 | swiper-ui Req 11.2 |
+| U6 | swiper-ui | Token root and `data-sk-variant` on the session root; stylesheet `@swiperkit/ui/styles.css` | Req 11.2, 12.1 | swiper-ui Req 20.5, design "Theme tokens" |
+| C1 | swiper-core | `category-breakdown.reviewCards` in review order and `score-summary.bestStreak` (already in the approved core spec) | Req 10 | swiper-core (approved) |
+| P1 | Producer (root files) | `pnpm-workspace.yaml` keeps `foodsense-app`; root `vitest.config.ts` includes `*-app/**/*.test.ts`; root devDep `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 15–17 | Done by the Producer 2026-11-02 |
+
+## Resolved decisions
+
+All decided on 2026-11-02. Q3 and Q4 are Producer decisions; the rest are this spec's proposed answers, accepted.
+
+| # | Question | Decision | Date |
 |---|---|---|---|
-| D1 | swiper-data | `swiperkit-deck build` and `--check` loading `swiper.config.ts` (which imports `deck.config.ts`) under Node 26 with no build step | Req 4, 15.1–15.2 |
-| D2 | swiper-data | Field paths with hyphens (`nutriments.saturated-fat_100g`) resolved on raw records | Req 4.2 |
-| D3 | swiper-data | Report: expected-rule hit counts, undecided count, per-action counts, warnings `shortfall`, `unbalanced-answers`, `deck-size-outside-recommended` | Req 4.6, 5.4 |
-| D4 | swiper-data | Mapped string value sources (`explanation`, `description`) copied verbatim, no trimming of the `·` separator | Req 6 |
-| U1 | swiper-ui | Slots `cardFace`, `cardBack`, `statIcon`, `stateIcon`, `results` with the props in its design | Req 8, 10, 13 |
-| U2 | swiper-ui | Copy keys for prompt, first-run line, action sublabels (`action.<id>.sub`), stat labels and sentences, state screens, results announcement; variant copy under `variants.<id>.<key>` | Req 9, 11.3 |
-| U3 | swiper-ui | `inline` feedback in classification: one line with check or cross, "Correct" / "Not quite", the expected label, and a Why? button with `aria-expanded` that opens the explanation without blocking | Req 7.2 |
-| U4 | swiper-ui | `<ThemeVariantToggle>` plus a hook (proposed `useThemeVariant(config)`) that reads `?theme=<id>` and remembers the choice in `localStorage`, so the shell stays thin | Req 11.5 |
-| U5 | swiper-ui | Default classification stat row: points, streak, remaining | Req 9.2 |
-| U6 | swiper-ui | Token root and `data-sk-variant` on the session root; stylesheet `@swiperkit/ui/styles.css` | Req 11.2, 12.1 |
-| C1 | swiper-core | `category-breakdown.reviewCards` in review order and `score-summary.bestStreak` (already in the approved core spec) | Req 10 |
-| P1 | Producer (root files) | `pnpm-workspace.yaml` keeps `foodsense-app`; root `vitest.config.ts` includes `*-app/**/*.test.ts`; root devDep `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 15–17 |
+| Q1 | Does FoodSense use OFF images or traits? | No. OFF images are photos of branded packaging (trademark risk). Original art via `meta.art`; nutrition values go through `meta`, so classification needs no `traits` block. | 2026-11-02 |
+| Q2 | Should `@swiperkit/data` support a second input joined by id? | Not for the MVP. The overlay join stays an app script; a generic `input.join` would be additive. | 2026-11-02 |
+| Q3 | Expected rules are curation work but live in `swiper.config.ts`. | The Curator writes the `expected` block in the deck PR (task 3.3) and the App Builder reviews; `crew.md` gives the Curator that block. | 2026-11-02 |
+| Q4 | Should `pnpm check` run `deck:check` for every app? | Yes. Done by the Producer: `pnpm check` runs `pnpm -r --if-present deck:check`. | 2026-11-02 |
+| Q5 | Copy key names. | swiper-ui is approved; task 5.2 maps the table in "Copy" onto swiper-ui design "Copy keys" and renames in `swiper.config.ts` only where they differ. | 2026-11-02 |
+| Q6 | Who reads `?theme=haunted` and remembers the variant? | The app shell: swiper-ui declined (U7), so the template's `app/Game.tsx` carries a small `useThemeVariant` hook and FoodSense keeps it. | 2026-11-02 |
+| Q7 | Which element carries the tokens? | `theme.css` sets base tokens on `:root` and the Haunted block on `[data-sk-variant="haunted"]`, which swiper-ui sets on the session root (swiper-ui Req 20.5). | 2026-11-02 |
+| Q8 | 20 cards at kid pace: too long? | Keep 20 (PRD "18 / 20", app-authoring range 20–30). Resume covers interruptions. | 2026-11-02 |
+| Q9 | Inline feedback differs from the classification default (`pause`). | Use `inline`: the approved flow never blocks the next card (flows.md §1.3). | 2026-11-02 |
+| Q10 | "Demos" back link target. | `NEXT_PUBLIC_DEMOS_URL` set in Vercel; the link is hidden when unset. | 2026-11-02 |
+| Q11 | Is the Department of Health threshold source acceptable for kids' messaging? | Yes for "high" flags; card text never names numbers, only plain words. | 2026-11-02 |
 
-## Open questions
-
-| # | Question | Proposed answer |
-|---|---|---|
-| Q1 | ADR 0002's example uses `image_small_url` and `traits.sugar`. Does FoodSense use OFF images or traits? | No. OFF images are CC BY-SA photos of branded packaging (trademark risk). Original art via `meta.art`; nutrition values go through `meta`, so classification needs no `traits` block. |
-| Q2 | The overlay join is an app script. Should `@swiperkit/data` support a second input joined by id? | Not for the MVP. A generic `input.join` would be additive; raise it on swiper-data only if the third app also needs it. |
-| Q3 | Expected rules are curation work but live in `swiper.config.ts` (App Builder). | The Curator writes the `expected` block in the deck PR (task 3.3) and the App Builder reviews. Alternative: a Curator-owned `expected.ts` imported by the config; rejected to keep the two-file layout from `app-authoring.md`. Producer to confirm. |
-| Q4 | Should `pnpm check` run `deck:check` for every app? | Yes: it is the cheapest proof that the committed deck matches the config (invariant 9 in practice). Producer owns the root script. |
-| Q5 | Copy key names are not final until swiper-ui is approved. | Use the names in the table; rename in `swiper.config.ts` only, in the PR that follows the swiper-ui approval. |
-| Q6 | Who reads `?theme=haunted` and remembers the variant? | swiper-ui (U4). If swiper-ui declines, the App Builder adds a 10-line hook in `app/Game.tsx` and the template carries it. |
-| Q7 | Which element carries the tokens? | Whatever swiper-ui design names (U6); `theme.css` uses that selector. |
-| Q8 | 20 cards at kid pace: is it too long? | Keep 20 (PRD example "18 / 20", app-authoring range 20–30). Resume covers interruptions. |
-| Q9 | Inline feedback differs from the classification default (`pause`). | Use `inline`: the approved flow never blocks the next card (flows.md §1.3). |
-| Q10 | "Demos" back link target. | `NEXT_PUBLIC_DEMOS_URL` set in Vercel to the project landing page (README section or a later hub); the link is hidden when unset. |
-| Q11 | Is the Department of Health threshold source acceptable for kids' messaging? | Yes for "high" flags; card text never names numbers, only plain words ("lots of sugar"). |
+No open questions remain.

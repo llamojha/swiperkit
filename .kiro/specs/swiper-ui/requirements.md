@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: swiper-ui
 
@@ -202,12 +202,13 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL reserve a fixed-height feedback slot between the card and the buttons so the layout does not move when feedback appears.
-2. WHEN `feedback.timing` is `inline` or `pause` and an action succeeds THE SYSTEM SHALL show one line that starts with the answered card's title, then: in classification a check or cross icon with the correct or wrong copy and the answer copy naming the expected action's label; in preference an up or down triangle with the traits that went up or down (from `outcome.traitDeltas`) or the no-change copy.
+2. WHEN `feedback.timing` is `inline` or `pause` and an action succeeds THE SYSTEM SHALL show one line that starts with the answered card's subject (Requirement 14.8), then: in classification a check or cross icon with the correct or wrong copy and the answer copy naming the expected action's label; in preference an up or down triangle with the traits that went up or down (from `outcome.traitDeltas`) or the no-change copy.
 3. WHEN the outcome has an `explanation` THE SYSTEM SHALL show a Why? button with `aria-expanded` and `aria-controls` that toggles the explanation text below the line, without blocking the next card.
 4. WHEN the player starts dragging the next card more than 6px THE SYSTEM SHALL fade the feedback line out over 160ms; WHEN a newer answer arrives THE SYSTEM SHALL replace the line and close Why?.
 5. WHEN `feedback.timing` is `pause` THE SYSTEM SHALL keep the answered card in place, show a Next button after the line, move focus to it, and advance on activation.
 6. WHEN `feedback.timing` is `end` or `none` THE SYSTEM SHALL show no feedback line; the results screen carries the review.
 7. THE SYSTEM SHALL never signal right or wrong by colour alone: an icon and words SHALL accompany the colour.
+8. THE SYSTEM SHALL take the subject of the feedback line and of its announcement from the optional `cardSubject(card)` prop, and SHALL use `card.title` WHEN the prop is absent or returns an empty string.
 
 ### Requirement 15: Live announcements
 

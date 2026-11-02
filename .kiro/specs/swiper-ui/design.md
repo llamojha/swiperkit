@@ -85,6 +85,7 @@ export type SwipeSessionProps = {
   slots?: SwipeSlots;
   stats?: readonly StatSpec[];                       // default derived from mode (Req 11.2)
   exitHref?: string;                                 // link on results and empty screens
+  cardSubject?: (card: Card) => string;              // feedback subject; default card.title (Req 14.8, U2)
   onEvent?: (event: SwipeUiEvent) => void;
   className?: string;
 };
@@ -134,7 +135,7 @@ export type StatView = {
 export type FeedbackView = {
   tone: "good" | "bad" | "neutral";
   icon: "check" | "cross" | "up" | "down" | "none";
-  subject: string;                                   // answered card's title
+  subject: string;                                   // cardSubject(card) || card.title (Req 14.8)
   title: string | null;                              // "Correct." / "Not quite." (classification)
   text: string;
   why: string | null;                                // outcome.explanation
@@ -447,19 +448,23 @@ Layout fit at 390 × 844 and 320 × 568, real motion and reduced motion in a bro
 
 Until `@swiperkit/core` groups 2–4 land, `test/stub-engine.ts` implements the `Engine` interface for sequential order, both modes and all three timings, typed against the contract, so groups 1–4 of the tasks can proceed. Each test file imports the engine from one module so the swap to the real core is a one-line change.
 
-## Open questions
+## Resolved decisions
 
-| # | Question | Proposed answer |
-|---|---|---|
-| U1 | Should the UI parse `config` and `deck` itself, or take parsed values? | Take `unknown` and parse (Req 2.2). Every app gets the designed error screen for a bad deck, and the app shell has no validation code. Cost: Zod runs once on mount (small decks). |
-| U2 | The PoC feedback line uses a short card name ("Quiet villa"), but `Card` has only `title`. | Use `title`. If short names matter, add an optional `card.shortTitle` (and `map.shortTitle`) to swiper-schema later; additive, not needed for MVP. |
-| U3 | swiper-core's `recommend` still specifies cosine; ADR 0002 (2f2e9f1) chose the weighted mean `Σ w·score / Σ w`. | The UI shows `percent` as given and its default `results.recommend.note` describes the weighted mean. swiper-core Req 11.5 and design "Result strategies" must switch to the weighted mean before UI group 5 merges, or the note is wrong. |
-| U4 | The PoC first-run line says traits "start at 50%"; core reports unseen traits as `seen: false`. | Unseen shows `--` and "not seen yet" (core Req 10.4); the app's `hint.first` copy explains the neutral start. No core change. |
-| U5 | FoodSense's design is non-blocking, but swiper-schema defaults classification to `feedback.timing: "pause"`. | Keep the schema default (quiz behaviour); FoodSense sets `feedback: { timing: "inline" }` in its config. The UI supports both (Req 14.2, 14.5). App Builder note, no contract change. |
-| U6 | Should custom effects be previewed while dragging? | No. Preview reads only `traits` primitives (design "Views"). Custom effects may be impure or expensive; calling them on every drag is wrong. |
-| U7 | Is `<ThemeVariantToggle>` in scope? It is not in the brief's component list. | Yes, minimal: the Haunted switch needs `aria-pressed` and a name (flows §3), and building it per app would put UI code in `app/`. The app owns where it sits and persisting the choice. |
-| U8 | Where do default tokens live? `packages/ui/src/tokens/` is the Designer's path (crew.md). | The Designer adds `src/tokens/tokens.css` (values of `docs/design/poc/tokens.css`) before UI group 4; UI imports it from the stylesheet and exports it as `./tokens.css`. |
-| U9 | Root changes needed for UI tests: `vitest.config.ts` includes only `*.test.ts`; no DOM environment; no React or Testing Library dev dependencies; root `tsconfig.json` does not reference `packages/ui`. | Producer adds devDependencies `react@^19`, `react-dom@^19`, `@types/react`, `@types/react-dom`, `@testing-library/react`, `@testing-library/dom`, `jsdom`; extends `include` to `*.test.tsx`; sets `environmentMatchGlobs` (or per-file `// @vitest-environment jsdom`); adds the `packages/ui` reference. Needed before UI group 1 merges. |
-| U10 | Should the stats be configurable in `swiper.config.ts` instead of a prop? | Prop for now (`stats`), default from mode. If the third app needs it without code, move it to an additive `ui.stats` config field in swiper-schema. |
-| U11 | Should the engine expose a "preview action" dry run? | Not needed: the preview is computed from config primitives, and deltas from `traitScores` before and after. No core change. |
-| U12 | Card `actions` subsets with direction gaps (a card allows only `right`). | Buttons for unavailable actions are disabled (Req 9.5) and their direction springs back (Req 6.3). Keyboard keys for them do nothing. |
+All decided on 2026-11-02: U3 and U9 by the Producer, the rest are this spec's proposed answers, accepted. None changes the approved schema or core contract.
+
+| # | Question | Decision | Date |
+|---|---|---|---|
+| U1 | Should the UI parse `config` and `deck` itself, or take parsed values? | Take `unknown` and parse (Req 2.2). Every app gets the designed error screen for a bad deck, and the app shell has no validation code. | 2026-11-02 |
+| U2 | The feedback line uses a short card name ("Quiet villa"), but `Card` has only `title`. | Optional `cardSubject(card)` prop, default `card.title` (Req 14.8). TravelTaste passes `meta.short`; no schema field. A `card.shortTitle` field stays a possible later additive schema change. | 2026-11-02 |
+| U3 | swiper-core's `recommend` once specified cosine. | Resolved: the approved core uses the weighted mean `Σ w·score / Σ w` (swiper-core Req 11.5, decision C4). The default `results.recommend.note` describes it. | 2026-11-02 |
+| U4 | The PoC first-run line says traits "start at 50%"; core reports unseen traits as `seen: false`. | Unseen shows `--` and "not seen yet" (core Req 10.4); the app's `hint.first` copy explains the neutral start. No core change. | 2026-11-02 |
+| U5 | swiper-schema defaults classification to `feedback.timing: "pause"`. | Keep the schema default (quiz behaviour); FoodSense sets `feedback: { timing: "inline" }`. The UI supports both (Req 14.2, 14.5). | 2026-11-02 |
+| U6 | Should custom effects be previewed while dragging? | No. Preview reads only `traits` primitives (design "Views"). | 2026-11-02 |
+| U7 | Is `<ThemeVariantToggle>` in scope? | Yes, minimal: `aria-pressed` and a name. The app owns where it sits, reading `?theme=` and persisting the choice; the template's `app/Game.tsx` carries that small hook (foodsense Q6 fallback), so the UI exports no variant hook. | 2026-11-02 |
+| U8 | Where do default tokens live? | The Designer adds `src/tokens/tokens.css` (values of `docs/design/poc/tokens.css`) before UI group 3 merges; UI imports it from the stylesheet and exports it as `./tokens.css`. | 2026-11-02 |
+| U9 | Root changes for UI tests. | Done by the Producer: root devDependencies `react@19`, `react-dom`, `@types/react`, `@types/react-dom`, `@testing-library/react`, `@testing-library/dom`, `jsdom`; `vitest.config.ts` runs `packages/ui/**` in jsdom, includes `*.test.tsx`, `*-app/**` and `templates/**` tests and excludes `e2e`. `packages/ui/tsconfig.json` is the UI mate's (task 1.1); the Producer adds the root `tsconfig.json` reference when the package lands. | 2026-11-02 |
+| U10 | Should the stats be configurable in `swiper.config.ts` instead of a prop? | Prop for now (`stats`), default from mode. A `ui.stats` config field would be an additive schema change, only if a later app needs it without code. | 2026-11-02 |
+| U11 | Should the engine expose a "preview action" dry run? | No: the preview is computed from config primitives, and deltas from `traitScores` before and after. | 2026-11-02 |
+| U12 | Card `actions` subsets with direction gaps. | Buttons for unavailable actions are disabled (Req 9.5), their direction springs back (Req 6.3), and their keys do nothing. | 2026-11-02 |
+
+No open questions remain.

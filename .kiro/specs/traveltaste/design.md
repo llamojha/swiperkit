@@ -39,7 +39,7 @@ app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► Vercel 
 | `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` | App Builder | thin shell |
 | `traveltaste.test.ts` | App Builder | Req 17 |
 | `ATTRIBUTION.md`, `README.md` | Curator / App Builder | Req 14, 15.5 |
-| `e2e/traveltaste.spec.ts` | QA | Req 16 |
+| `traveltaste-app/e2e/traveltaste.spec.ts` | QA (`crew.md`) | Req 16 |
 
 ## Data pipeline
 
@@ -196,36 +196,40 @@ Keys starting with `result.` are read by the app's own results slot; the others 
 | Contrast | `traveltaste.test.ts` | Req 17.4 |
 | Worked example | `traveltaste.test.ts` | build an engine from the real config and deck, love the first card, expect 75/70/63% by weight (Req 6.6) |
 | Deck reproducible | `pnpm deck:check` | Req 15.2 |
-| Keyboard play-through and names | `e2e/traveltaste.spec.ts` | Req 16 |
+| Keyboard play-through and names | `traveltaste-app/e2e/traveltaste.spec.ts` | Req 16 |
 
 ## Requirements on other specs
 
-| # | Spec | Need | Used by |
+| # | Spec | Need | Used by | Resolution |
+|---|---|---|---|---|
+| D1 | swiper-data | Same CLI and `--check` needs as FoodSense D1 | Req 5, 15 | swiper-data Req 18 (`tsx`, decision D1) |
+| D2 | swiper-data | Catalog build from `deck.catalog` (own input, map, select defaults to all) and its counts in the report | Req 5.5–5.6 | swiper-data Req 15, 17.2 |
+| D3 | swiper-data | `balanceBy` over a mapped `meta.*` path, and scaled trait sources that omit a trait when the field is missing | Req 5.2, 5.4 | swiper-data Req 8.2, 14.2 |
+| D4 | swiper-data | Template value sources (`"{country} · {kind}"`) with a missing placeholder meaning "value missing" (schema design) | Req 4.2 | swiper-data Req 7.2 |
+| C1 | swiper-core | `recommend` by weighted mean with unseen traits at 0.5 (approved contract on `crew/spec-architect/contract`, 337bde8) | Req 9.4 | swiper-core Req 11.5 (approved) |
+| C2 | swiper-core | `adaptive` order in preference, deterministic under the session seed | Req 6.4 | swiper-core (approved), `adaptive` order |
+| C3 | swiper-core | `trait-profile` with blends and fallback; `traitScores` with `seen` | Req 9 | swiper-core Req 10, 11 (approved) |
+| U1 | swiper-ui | Directional preview (arrows by weight bucket 1/3, 2/3, 1; preview line), change deltas above gauges, preference feedback line using a short name | Req 7.2–7.3 | swiper-ui Req 12, 13, 14.2 |
+| U2 | swiper-ui | The feedback line's subject: today it is the card title. TravelTaste wants `meta.short` ("Quiet villa"). Proposed: an optional copy template or a `cardShortName` source (`meta.short` when present) | Req 7.3 | swiper-ui Req 14.8: optional `cardSubject(card)` prop; `app/Game.tsx` passes `meta.short` (swiper-ui U2) |
+| U3 | swiper-ui | Stat row of trait gauges with `statIcon` slot receiving the score; two rows of three below 360px | Req 7.1, 7.4, 12.3 | swiper-ui Req 11, 22.4 (stat row wraps below 360px) |
+| U4 | swiper-ui | Same slots, copy, variant toggle and hook as FoodSense U1–U4 | Req 8, 11, 13 | As FoodSense U1–U4: slots and copy in swiper-ui; the variant hook lives in the template's `app/Game.tsx` (swiper-ui U7) |
+| P1 | Producer | Same root-file needs as FoodSense P1, for `traveltaste-app` | Req 15–17 | Done by the Producer 2026-11-02 |
+
+## Resolved decisions
+
+All decided on 2026-11-02. Q3 (scene kit) and Q5 (README formula as a Designer task) are Producer decisions; the rest are this spec's proposed answers, accepted.
+
+| # | Question | Decision | Date |
 |---|---|---|---|
-| D1 | swiper-data | Same CLI and `--check` needs as FoodSense D1 | Req 5, 15 |
-| D2 | swiper-data | Catalog build from `deck.catalog` (own input, map, select defaults to all) and its counts in the report | Req 5.5–5.6 |
-| D3 | swiper-data | `balanceBy` over a mapped `meta.*` path, and scaled trait sources that omit a trait when the field is missing | Req 5.2, 5.4 |
-| D4 | swiper-data | Template value sources (`"{country} · {kind}"`) with a missing placeholder meaning "value missing" (schema design) | Req 4.2 |
-| C1 | swiper-core | `recommend` by weighted mean with unseen traits at 0.5 (approved contract on `crew/spec-architect/contract`, 337bde8) | Req 9.4 |
-| C2 | swiper-core | `adaptive` order in preference, deterministic under the session seed | Req 6.4 |
-| C3 | swiper-core | `trait-profile` with blends and fallback; `traitScores` with `seen` | Req 9 |
-| U1 | swiper-ui | Directional preview (arrows by weight bucket 1/3, 2/3, 1; preview line), change deltas above gauges, preference feedback line using a short name | Req 7.2–7.3 |
-| U2 | swiper-ui | The feedback line's subject: today it is the card title. TravelTaste wants `meta.short` ("Quiet villa"). Proposed: an optional copy template or a `cardShortName` source (`meta.short` when present) | Req 7.3 |
-| U3 | swiper-ui | Stat row of trait gauges with `statIcon` slot receiving the score; two rows of three below 360px | Req 7.1, 7.4, 12.3 |
-| U4 | swiper-ui | Same slots, copy, variant toggle and hook as FoodSense U1–U4 | Req 8, 11, 13 |
-| P1 | Producer | Same root-file needs as FoodSense P1, for `traveltaste-app` | Req 15–17 |
+| Q1 | Wikidata has no "adventure" or "nightlife" values. Are editorial weights honest? | Yes, disclosed: defaults come from a published class table, overrides carry a reason, and the results and `ATTRIBUTION.md` say the weights are our judgement. | 2026-11-02 |
+| Q2 | Should card text quote Wikivoyage? | No by default; original one-liners avoid share-alike on the deck text. Quoting stays possible with the CC BY-SA marking (Req 2.5, 14.4). | 2026-11-02 |
+| Q3 | 24 original scenes is a lot of art. | A scene kit: sky, ground, water, landmark and figure primitives composed per card in `art/scenes.ts`; the 8 PoC scenes are the first 8 (task 4.3). | 2026-11-02 |
+| Q4 | `adaptive` or `shuffle`? | `adaptive`; fall back to `shuffle` if core group 3 slips. | 2026-11-02 |
+| Q5 | The design README formula omits the prior; flows.md includes it. | Follow the approved core contract (`prior: 1`). The Designer updates `docs/design/README.md` "TravelTaste trait gauges" (task 4.6). | 2026-11-02 |
+| Q6 | Unseen traits in the match: 0.5 or skipped? | 0.5, as the core contract says. | 2026-11-02 |
+| Q7 | Share poster export (PNG)? | Out of scope; preview only, no canvas or library. | 2026-11-02 |
+| Q8 | Can `defineDeckConfig` accept a computed `traits` record? | Yes (`DeckConfigInput` uses a record type); if literal inference complains, spell the six entries out. | 2026-11-02 |
+| Q9 | Should passing a card lower its traits (`−0.5`) or add nothing? | `−0.5`, matching the PoC, flows.md and the core worked example. | 2026-11-02 |
+| Q10 | Destinations repeat card places? | Allowed; the Curator avoids a card and a destination with the same QID. | 2026-11-02 |
 
-## Open questions
-
-| # | Question | Proposed answer |
-|---|---|---|
-| Q1 | Wikidata has no "adventure" or "nightlife" values. Are editorial weights honest? | Yes, if disclosed: defaults come from the item's Wikidata classes through a published class table, overrides carry a reason, and the results and `ATTRIBUTION.md` say the weights are our judgement. |
-| Q2 | Should card text quote Wikivoyage? | No by default: original one-liners avoid share-alike on the deck text. Quoting stays possible with the CC BY-SA marking (Req 2.5, 14.4). |
-| Q3 | 24 original scenes is a lot of art. | A scene kit: a few sky, ground, water, landmark and figure primitives composed per card in `art/scenes.ts`. The 8 PoC scenes are the first 8; the other 16 are compositions. |
-| Q4 | `adaptive` or `shuffle`? | `adaptive`: it shows an engine capability FoodSense does not use and fills all six gauges early. Fall back to `shuffle` if core group 3 slips. |
-| Q5 | The design README formula omits the prior; flows.md includes it. | Follow the approved core contract (`prior: 1`). The Designer updates README "TravelTaste trait gauges" in their next round. |
-| Q6 | Unseen traits in the match: 0.5 or skipped? | 0.5, as the core contract says and the PoC does; a destination whose traits the player never saw reads near 50%. |
-| Q7 | Share poster export (PNG) is tempting for the demo. | Out of scope (P1 "shareable results" in PRD §21); preview only, which needs no canvas or library. |
-| Q8 | Can `defineDeckConfig` accept a computed `traits` record? | It is typed by `DeckConfigInput`, a record type, so yes; if literal inference complains, spell the six entries out. |
-| Q9 | Should passing a card lower its traits (`−0.5`) or add nothing? | `−0.5`, matching the PoC, flows.md and the core worked example; all-pass still yields The Open Mind. |
-| Q10 | Destinations repeat card places (Iceland card and Iceland destination)? | Allowed; cards are experiences, destinations are places to go next. The Curator avoids a card and a destination with the same QID. |
+No open questions remain.

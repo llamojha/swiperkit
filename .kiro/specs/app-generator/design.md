@@ -17,7 +17,7 @@ swiperkit-app-generator (SKILL.md)
   6 pnpm --filter <name>-app deck:build ◄──┐
   7 read deck.report.json ── unhealthy ────┘  (≤ 5 iterations, one change each, log)
   8 write theme.css, copy, ATTRIBUTION.md, README.md
-  9 write e2e/<name>.spec.ts from e2e/templates/app-smoke.spec.ts
+  9 write <name>-app/e2e/<name>.spec.ts from e2e/templates/app-smoke.spec.ts
  10 pnpm check, e2e, core-untouched proof     ── package change needed? ──► core-gap, log
  11 final state in GENERATION.md
         │
@@ -45,7 +45,7 @@ templates/next-app/
   slots/README.md       which slots exist (cardFace, cardBack, statIcon, stateIcon, results) and when to use them
   app/layout.tsx        html lang="en", imports @swiperkit/ui/styles.css then ../theme.css, data credit footer
   app/page.tsx          static server component rendering <Game />
-  app/Game.tsx          "use client"; SwipeSession + ThemeVariantToggle + variant hook
+  app/Game.tsx          "use client"; SwipeSession + ThemeVariantToggle + useThemeVariant (local hook, swiper-ui U7)
   app.test.ts           generic checks (Req 1.7, 1.9)
   ATTRIBUTION.md        template headings (Source, Licence, Retrieved, Files, Changes made, Own work)
   README.md             template headings (Who it is for, What it does, Run, Rebuild the deck, Deploy, Data)
@@ -53,7 +53,7 @@ templates/next-app/
   create-app.mjs        copy script (not copied)
 ```
 
-Scripts in `package.json`: `dev` (`next dev`), `build` (`next build`), `data:fetch`, `data:prepare`, `deck:build` (`swiperkit-deck build`), `deck:check` (`swiperkit-deck build --check`), `test` (`vitest run app.test.ts`).
+Scripts in `package.json`: `dev` (`next dev`), `build` (`next build`), `data:fetch`, `data:prepare`, `deck:build` (`tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build`), `deck:check` (the same with `--check`; swiper-data Req 18.1, decision D1), `test` (`vitest run app.test.ts`). `@swiperkit/data` is a devDependency (`workspace:*`). `useThemeVariant(id, storageKey)` in `app/Game.tsx` reads `?theme=<id>` after mount, else the remembered choice in `localStorage`, and returns `[variant | undefined, set]`.
 
 Placeholder config, valid and minimal:
 
@@ -104,9 +104,9 @@ The placeholder `deck.json` still says `id: "starter"`, so the copied app fails 
 | | |
 |---|---|
 | Inputs | `brief`: path to `briefs/<name>/BRIEF.md`; `sample`: path to a JSON, JSONL or CSV file with ≥ 40 records; optional `name` (default: the brief folder name) |
-| Outputs | `<name>-app/` (all template files, filled), `<name>-app/data/raw/<sample file>`, `deck.json`, `deck.report.json`, `GENERATION.md`; `e2e/<name>.spec.ts` |
+| Outputs | `<name>-app/` (all template files, filled), `<name>-app/data/raw/<sample file>`, `deck.json`, `deck.report.json`, `boundary-words.json`, `GENERATION.md`, `e2e/<name>.spec.ts` (all inside `<name>-app/`) |
 | Exit states | `generated`, `needs-input` (with the missing piece), `core-gap` (with the generic capability) |
-| Never writes | `packages/**`, other `*-app/` folders, `templates/**`, root files, `.kiro/**` |
+| Never writes | `packages/**`, other `*-app/` folders, `templates/**`, `briefs/**` (read only), root `e2e/`, root files, `.kiro/**` |
 
 ### Procedure (what SKILL.md says, condensed)
 
@@ -117,8 +117,8 @@ The placeholder `deck.json` still says `id: "starter"`, so the copied app fails 
 5. **Configs.** Map only observed fields; put rule inputs in `meta`; choose `select` (size 20–30, `balanceBy`); write expected rules or trait effects; choose order, feedback and results; validate with `parseAppConfig`.
 6. **Build loop.** `deck:build`, read the report, change one thing, repeat (≤ 5). `references/report.md` lists the usual fixes: `shortfall` → widen the filter or lower the size; `unbalanced-answers` → `balanceBy: "expected"` or a tighter rule for the dominant answer; many `missing-required` drops → map a different field.
 7. **Look and words.** `theme.css` palette (distinct, AA), copy, Haunted copy map, `ATTRIBUTION.md`, `README.md`.
-8. **Tests.** Copy QA's smoke template to `e2e/<name>.spec.ts`, fill the app name, card count and action keys. Run `pnpm check` and the e2e spec.
-9. **Prove.** Core-untouched proof and `pnpm check:boundaries`; paste outputs.
+8. **Tests.** Copy QA's smoke template to `<name>-app/e2e/<name>.spec.ts`, fill the app name, card count and action keys. Run `pnpm check` and the e2e spec (`pnpm exec playwright test -c e2e/playwright.config.ts <name>-app/e2e`).
+9. **Prove.** Write `boundary-words.json` (domain words from the brief, for example `recycling`, `compost`; never a word that also names a code concept, such as `bin`, which `packages/data` uses for its CLI entry); core-untouched proof and `pnpm check:boundaries`; paste outputs.
 10. **Close.** Write the final state and the checklist into `GENERATION.md`.
 
 Stop rules: never edit outside the outputs; never weaken a test or the schema to pass; never invent data values; never use an image not made in this run; at most 5 build iterations.
@@ -227,35 +227,40 @@ Why these choices show the skeleton: three actions including `up` (neither other
 
 ## Requirements on other specs and root files
 
-| # | Owner | Need | Used by |
+| # | Owner | Need | Used by | Resolution |
+|---|---|---|---|---|
+| D1 | swiper-data | CSV reader with header row, UTF-8, quoted fields; JSON and JSONL readers | Req 12.3 | swiper-data Req 3–6 (JSON, NDJSON, CSV readers) |
+| D2 | swiper-data | `swiperkit-deck build` / `--check` callable via `pnpm --filter <app> deck:build`; exit codes as drafted (0, 1, 2, 3) so the skill can branch on them | Req 7 | swiper-data Req 18.1, 18.7 (`tsx` scripts, exit codes 0–3) |
+| D3 | swiper-data | Report warnings named stably (`shortfall`, `unbalanced-answers`, `deck-size-outside-recommended`) and drop reasons with samples, documented in its design so `references/report.md` can cite them | Req 7.2–7.4 | swiper-data Req 9, 17.4, design "Build report" |
+| U1 | swiper-ui | Default card face without a slot: title and description, never `category`, `expected` or `meta`; default classification results (score and review list) that look finished | Req 12.4 | swiper-ui Req 5.2, 17 (default face and results) |
+| U2 | swiper-ui | Three and four actions: `up` / `down` buttons, keys and drag, laid out within the shared grammar | Req 12, design fallback | swiper-ui Req 6, 9, 10 (any declared direction) |
+| U3 | swiper-ui | `pause` feedback with a focusable Next control bound to Enter | Req 12.5 | swiper-ui Req 14.5, 10 |
+| U4 | swiper-ui | Variant toggle and variant hook (FoodSense U4), copy keys stable before ~Nov 20 | Req 1.5, 8.3 | Toggle: swiper-ui Req 20.6; hook in the template's `app/Game.tsx` (swiper-ui U7); copy keys fixed by the approved swiper-ui |
+| S1 | swiper-schema | No change. `actions` 2–4, `tally` over `expected`, `category-breakdown.by: "expected"` are already valid | Req 12 | No change needed |
+| Q1 | QA (`e2e/`) | `e2e/support/serve.mjs` (static server for `out/`, Node built-ins), `e2e/support/play.ts` (keyboard play-through helper), `e2e/templates/app-smoke.spec.ts` | Req 9.2 | Tasks 2.1–2.3 (QA), plus `e2e/playwright.config.ts` |
+| P1 | Producer | `pnpm-workspace.yaml`: add `templates/*` and `*-app` | Req 1.2, 2 | Done (2026-11-02) |
+| P2 | Producer | Root `vitest.config.ts` includes `*-app/**/*.test.ts` and `templates/**/*.test.ts`; `tsconfig.json` references apps and the template | Req 1.7 | Done (2026-11-02); the Producer adds `tsconfig.json` references as each package and app lands |
+| P3 | Producer | `scripts/check-boundaries.mjs`: match any `*-app` folder in the app-import rule (today it names the two apps), and read extra domain words from a list each app can append to (`scripts/domain-words.txt`), so the third app's words (recycle, compost, bin) are guarded too | Req 10.2, 10.4 | Done (2026-11-02) as per-app `<app>/boundary-words.json` (JSON array of lowercase words, Curator-owned) instead of `scripts/domain-words.txt` |
+| P4 | Producer | Root devDependency `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 7.5, 9 | Done (2026-11-02): `pnpm check` runs `pnpm -r --if-present deck:check` |
+| P5 | Producer | Ownership of `briefs/` (proposed Curator), `.kiro/skills/swiperkit-app-generator/` and the two hooks (proposed: App Builder drafts, Producer merges, per crew.md) | Req 3, 11, 12.1 | Done (2026-11-02) in `crew.md`: `briefs/` Curator; skill and the generator's hooks App Builder |
+
+## Resolved decisions
+
+All decided on 2026-11-02. Q3, Q5, Q6 and the Curator's expected-rules block are Producer decisions; G1 follows from the `crew.md` ownership update of the same day; the rest are this spec's proposed answers, accepted.
+
+| # | Question | Decision | Date |
 |---|---|---|---|
-| D1 | swiper-data | CSV reader with header row, UTF-8, quoted fields; JSON and JSONL readers | Req 12.3 |
-| D2 | swiper-data | `swiperkit-deck build` / `--check` callable via `pnpm --filter <app> deck:build`; exit codes as drafted (0, 1, 2, 3) so the skill can branch on them | Req 7 |
-| D3 | swiper-data | Report warnings named stably (`shortfall`, `unbalanced-answers`, `deck-size-outside-recommended`) and drop reasons with samples, documented in its design so `references/report.md` can cite them | Req 7.2–7.4 |
-| U1 | swiper-ui | Default card face without a slot: title and description, never `category`, `expected` or `meta`; default classification results (score and review list) that look finished | Req 12.4 |
-| U2 | swiper-ui | Three and four actions: `up` / `down` buttons, keys and drag, laid out within the shared grammar | Req 12, design fallback |
-| U3 | swiper-ui | `pause` feedback with a focusable Next control bound to Enter | Req 12.5 |
-| U4 | swiper-ui | Variant toggle and variant hook (FoodSense U4), copy keys stable before ~Nov 20 | Req 1.5, 8.3 |
-| S1 | swiper-schema | No change. `actions` 2–4, `tally` over `expected`, `category-breakdown.by: "expected"` are already valid | Req 12 |
-| Q1 | QA (`e2e/`) | `e2e/support/serve.mjs` (static server for `out/`, Node built-ins), `e2e/support/play.ts` (keyboard play-through helper), `e2e/templates/app-smoke.spec.ts` | Req 9.2 |
-| P1 | Producer | `pnpm-workspace.yaml`: add `templates/*` and `*-app` | Req 1.2, 2 |
-| P2 | Producer | Root `vitest.config.ts` includes `*-app/**/*.test.ts` and `templates/**/*.test.ts`; `tsconfig.json` references apps and the template | Req 1.7 |
-| P3 | Producer | `scripts/check-boundaries.mjs`: match any `*-app` folder in the app-import rule (today it names the two apps), and read extra domain words from a list each app can append to (`scripts/domain-words.txt`), so the third app's words (recycle, compost, bin) are guarded too | Req 10.2, 10.4 |
-| P4 | Producer | Root devDependency `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 7.5, 9 |
-| P5 | Producer | Ownership of `briefs/` (proposed Curator), `.kiro/skills/swiperkit-app-generator/` and the two hooks (proposed: App Builder drafts, Producer merges, per crew.md) | Req 3, 11, 12.1 |
+| Q1 | Should the generator be a script instead of a skill? | A skill. The deterministic parts (copy, build, check) are already commands; Studio calls the same skill. | 2026-11-02 |
+| Q2 | Where do briefs and samples live? | `briefs/<name>/` at the repo root, committed, owned by the Curator. The generator only reads them; generated apps copy the sample into their own `data/raw/`. | 2026-11-02 |
+| Q3 | Who owns the per-app e2e file the generator writes? | QA owns `*-app/e2e/` (`crew.md`). The generator writes `<name>-app/e2e/<name>.spec.ts` from QA's template; QA reviews it (task 6.1). Shared helpers and `e2e/playwright.config.ts` stay in root `e2e/`. | 2026-11-02 |
+| Q4 | Does the template's placeholder app need a deploy? | No. It is built and tested in `pnpm check` only. | 2026-11-02 |
+| Q5 | Is `userTriggered` the right hook type? | Keep `userTriggered`; task 3.4 verifies it in this Kiro version, with the fallback of a `fileCreated` hook on `briefs/*/BRIEF.md`. | 2026-11-02 |
+| Q6 | Toronto Waste Wizard licence and fields are from memory. | Keep it as primary. The Curator verifies URL, licence text, fields and availability in task 4.1; fallback Wikidata household objects (CC0). | 2026-11-02 |
+| Q7 | Should the generator draw art? | No for the third app (Req 12.4). Art is optional in the skill and must be original flat SVG. | 2026-11-02 |
+| Q8 | How is the base commit chosen for the proof? | `git merge-base HEAD main` at generation start, written into `GENERATION.md`; the guard hook uses the same expression. | 2026-11-02 |
+| Q9 | Should `create-app.mjs` live at the repo root? | Keep it inside the template. A root alias `pnpm new-app` is optional for the Producer. | 2026-11-02 |
+| Q10 | Does the generator need a programmatic `@swiperkit/data` API? | Not for the MVP: the CLI and the report file are enough. | 2026-11-02 |
+| Q11 | Generated theme or preset list? | Generated under the AA test, reviewed by the Designer (task 5.4). | 2026-11-02 |
+| G1 | A generation run writes files that `crew.md` gives to other mates in a generated app (`deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json` and the `expected` block: Curator; `theme.css`: Designer; `e2e/`: QA). | The App Builder runs the generator, which writes the whole folder in one run (task 5.1). Each owner reviews their files in that PR (Curator 5.3, Designer 5.4, QA 6.1) and asks for changes through a re-run, not hand edits, except typos. | 2026-11-02 |
 
-## Open questions
-
-| # | Question | Proposed answer |
-|---|---|---|
-| Q1 | Should the generator be a script instead of a skill? | A skill. The value shown in the demo is Kiro reasoning over a brief and a report; the deterministic parts (copy, build, check) are already commands. Studio calls the same skill. |
-| Q2 | Where do briefs and samples live? | `briefs/<name>/` at the repo root, committed, owned by the Curator (P5). Generated apps copy the sample into their own `data/raw/`. |
-| Q3 | Who owns the per-app e2e file the generator writes? | QA owns `e2e/`. The generator fills QA's template; QA reviews it in the PR like any other test. |
-| Q4 | The template is also a workspace package: does its placeholder app need a deploy? | No. It is built and tested in `pnpm check` only. |
-| Q5 | Is `userTriggered` the right hook type for "start a generation"? | Yes if Kiro supports it in this version; otherwise a `fileCreated` hook on `briefs/*/BRIEF.md`. Verify in task 3.4. |
-| Q6 | Toronto Waste Wizard licence and fields are from memory. | Curator verifies URL, licence text and fields in task 4.1 before the brief is committed; the fallback dataset is ready in the brief template. |
-| Q7 | Should the generator draw art? | No for the third app (Req 12.4: defaults only). Art is optional in the skill and must be original flat SVG when used. |
-| Q8 | How is the base commit chosen for the proof when the demo branch has several commits? | `git merge-base HEAD main` at generation start, written into `GENERATION.md`; the guard hook uses the same expression. |
-| Q9 | Should `create-app.mjs` live at the repo root (`pnpm new-app`)? | Keep it inside the template (App Builder's path). A root alias `pnpm new-app` is a nice extra the Producer may add. |
-| Q10 | Does the generator need `@swiperkit/data` to expose a programmatic API? | Not for the MVP: the CLI and the report file are enough. Studio may want the API later; swiper-data already drafts one. |
-| Q11 | Should the theme be generated or picked from a small preset list? | Generated by Kiro under the AA test, then reviewed by the Designer (task 5.4). A preset list would make generated apps look alike. |
+No open questions remain.
