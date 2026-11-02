@@ -14,7 +14,8 @@ describe("Result helpers (Req 15.1, 15.3)", () => {
   });
 
   it("narrows on the ok flag", () => {
-    const r: Result<string> = ok("v");
-    expect(r.ok ? r.value : r.error.code).toBe("v");
+    const pick = (r: Result<string>) => (r.ok ? r.value : r.error.code);
+    expect(pick(ok("v"))).toBe("v");
+    expect(pick(err({ code: "wrong-phase", message: "no" }))).toBe("wrong-phase");
   });
 });

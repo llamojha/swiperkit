@@ -67,19 +67,19 @@ Amendment 2026-11-02 (requirements.md note, design "Amendment 2026-11-02"): new 
     - _Requirements: 11.6, 11.7, 2.3_
   - [x] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5). Depends on: groups 1–4.
-  - [ ] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.
+- [x] 5. Session snapshot, arbitraries and schema property tests (PR 5). Depends on: groups 1–4.
+  - [x] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.
     - _Requirements: 1.2, 15.1, 15.2, 2.1_
-  - [ ] 5.2 `[Engine]` Extend `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`; preference effects draw coefficients so each list sums inside `[-1, 1]`), `arbDeckFor` (catalog items included when `recommend` is configured) and `arbActionSequence`.
+  - [x] 5.2 `[Engine]` Extend `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`; preference effects draw coefficients so each list sums inside `[-1, 1]`), `arbDeckFor` (catalog items included when `recommend` is configured) and `arbActionSequence`.
     - _Requirements: 14.1 (supports swiper-core 17)_
-  - [ ] 5.3 `[Engine]` Property test `generated configs always parse`: every `arbAppConfig()` value and every `arbDeckFor` deck parse, and `checkDeckAgainstConfig` returns `[]`.
+  - [x] 5.3 `[Engine]` Property test `generated configs always parse`: every `arbAppConfig()` value and every `arbDeckFor` deck parse, and `checkDeckAgainstConfig` returns `[]`.
     - _Requirements: 2.2, 9.1_
-  - [ ] 5.4 `[Engine]` Property test `parse never throws`: every `parse*` returns a result for `fc.anything()`.
+  - [x] 5.4 `[Engine]` Property test `parse never throws`: every `parse*` returns a result for `fc.anything()`.
     - _Requirements: 2.4, N3_
-  - [ ] 5.5 `[Engine]` Property test `deck stringify is canonical`: deep-equal decks give identical strings, and `parseDeck(JSON.parse(stringifyDeck(d)))` deep-equals `d`; for any `JsonValue` (fast-check `fc.jsonValue()` and key-shuffled copies), `stringifyCanonical` gives identical strings and `JSON.parse` round-trips.
+  - [x] 5.5 `[Engine]` Property test `deck stringify is canonical`: deep-equal decks give identical strings, and `parseDeck(JSON.parse(stringifyDeck(d)))` deep-equals `d`; for any `JsonValue` (fast-check `fc.jsonValue()` and key-shuffled copies), `stringifyCanonical` gives identical strings and `JSON.parse` round-trips.
     - _Requirements: 13.2, 13.3, 13.5 (supports invariant 9)_
-  - [ ] 5.6 `[Engine]` Extend `src/testing.ts` with `arbRecordFor(config, { section? })`: collect the raw-record paths the section reads (map value sources and template placeholders, trait sources, `source.idField`, `source.url`, `select.filter` conditions), then build `fc.record` objects with each path optional and values drawn from blank and non-empty strings, finite numbers, booleans, `null` and string arrays. (Amendment D6.)
+  - [x] 5.6 `[Engine]` Extend `src/testing.ts` with `arbRecordFor(config, { section? })`: collect the raw-record paths the section reads (map value sources and template placeholders, trait sources, `source.idField`, `source.url`, `select.filter` conditions), then build `fc.record` objects with each path optional and values drawn from blank and non-empty strings, finite numbers, booleans, `null` and string arrays. (Amendment D6.)
     - _Requirements: 16.1, 16.2 (supports swiper-data 20)_
-  - [ ] 5.7 `[Engine]` Property test `config-aware records cover the read paths`: every `arbRecordFor(arbAppConfig())` value is a plain JSON object; with a fixed seed over 200 runs, each read path is present at least once and absent at least once.
+  - [x] 5.7 `[Engine]` Property test `config-aware records cover the read paths`: every `arbRecordFor(arbAppConfig())` value is a plain JSON object; with a fixed seed over 200 runs, each read path is present at least once and absent at least once.
     - _Requirements: 16.1, 16.2_
-  - [ ] 5.8 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 5.8 `[Engine]` Checkpoint: `pnpm check` passes.

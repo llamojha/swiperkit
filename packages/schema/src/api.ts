@@ -7,6 +7,8 @@ import { DeckSchema } from "./card.js";
 import type { DeckConfig, DeckConfigInput } from "./deck-config.js";
 import { DeckConfigSchema } from "./deck-config.js";
 import type { JsonValue } from "./primitives.js";
+import type { SessionSnapshot } from "./session.js";
+import { SessionSnapshotSchema } from "./session.js";
 
 export type Issue = { code: string; path: (string | number)[]; message: string };
 export type ParseResult<T> = { ok: true; value: T } | { ok: false; issues: Issue[] };
@@ -114,6 +116,10 @@ export function parseDeckConfig(input: unknown): ParseResult<DeckConfig> {
 
 export function parseDeck(input: unknown): ParseResult<Deck> {
   return runParse(DeckSchema, input);
+}
+
+export function parseSessionSnapshot(input: unknown): ParseResult<SessionSnapshot> {
+  return runParse(SessionSnapshotSchema, input);
 }
 
 /** `deck.json` text: `stringifyCanonical` of the (parsed) deck. */
