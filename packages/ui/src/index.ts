@@ -13,6 +13,8 @@ export { ActionBar } from "./components/ActionBar";
 export type { ActionBarProps } from "./components/ActionBar";
 export { Card } from "./components/Card";
 export type { CardFaceProps, CardProps } from "./components/Card";
+export { CardStack } from "./components/CardStack";
+export type { CardStackProps } from "./components/CardStack";
 export { Feedback } from "./components/Feedback";
 export type { FeedbackProps } from "./components/Feedback";
 export { Progress } from "./components/Progress";

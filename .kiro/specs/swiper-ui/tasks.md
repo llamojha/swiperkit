@@ -58,24 +58,24 @@ Dependencies on the contract specs:
     - _Requirements: 23.2, 23.3, 3.6, 9.2, 11.4, 14.3, 16.1_
   - [x] 2.8 `[UI]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Gestures, motion, reduced motion and stylesheet (PR 3)
-  - [ ] 3.1 `[UI]` Add `src/gesture/usePointerDrag.ts`: primary-pointer start and capture, rAF-throttled frames, release and cancel handling, tap ignored, `touch-action` by declared directions.
+- [x] 3. Gestures, motion, reduced motion and stylesheet (PR 3)
+  - [x] 3.1 `[UI]` Add `src/gesture/usePointerDrag.ts`: primary-pointer start and capture, rAF-throttled frames, release and cancel handling, tap ignored, `touch-action` by declared directions.
     - _Requirements: 6.1, 6.2, 6.4, 6.5, 6.6, 6.7_
-  - [ ] 3.2 `[UI]` Viewport clamp of the visible pill (up to three passes) using `clampToViewport`; commit uses the raw distance.
+  - [x] 3.2 `[UI]` Viewport clamp of the visible pill (up to three passes) using `clampToViewport`; commit uses the raw distance.
     - _Requirements: 7.2, 7.3_
-  - [ ] 3.3 `[UI]` Add `src/gesture/motion.ts`: fly-off, spring-back, flip-in with token durations and a no-`animate` fallback.
+  - [x] 3.3 `[UI]` Add `src/gesture/motion.ts`: fly-off, spring-back, flip-in with token durations and a no-`animate` fallback.
     - _Requirements: 6.5, 8.2, 8.3, 8.5_
-  - [ ] 3.4 `[UI]` Add `CardStack.tsx`: one interactive card, inert leaving layer removed on animation end, flip-in of the new current card, last-card handling via `exit` and `onExitDone`.
+  - [x] 3.4 `[UI]` Add `CardStack.tsx`: one interactive card, inert leaving layer removed on animation end, flip-in of the new current card, last-card handling via `exit` and `onExitDone`.
     - _Requirements: 5.5, 8.2, 8.3, 8.4_
-  - [ ] 3.5 `[UI]` Add `src/session/useReducedMotion.ts` (matchMedia after mount, live) and apply reduced behaviour to drag, fly-off, flip, spring, pulse, fill and deltas.
+  - [x] 3.5 `[UI]` Add `src/session/useReducedMotion.ts` (matchMedia after mount, live) and apply reduced behaviour to drag, fly-off, flip, spring, pulse, fill and deltas.
     - _Requirements: 19.1, 19.2, 19.3, 19.4_
-  - [ ] 3.6 `[UI]` Add `src/styles/swiperkit.css`: `sk-` classes, layout grammar and stage sizing with container queries, stat row wrap below 360px, focus ring, colour pairs per design usage map, reduced-motion media block, delta fade with `DELTA_HOLD_MS`; import `../tokens/tokens.css`.
+  - [x] 3.6 `[UI]` Add `src/styles/swiperkit.css`: `sk-` classes, layout grammar and stage sizing with container queries, stat row wrap below 360px, focus ring, colour pairs per design usage map, reduced-motion media block, delta fade with `DELTA_HOLD_MS`; import `../tokens/tokens.css`.
     - _Requirements: 5.6, 13.2, 13.4, 18.1, 19.5, 20.1, 20.3, 20.4, 22.1, 22.3, 22.4, 22.5_
-  - [ ] 3.7 `[UI]` Static test: no colour literals in `src/` outside `src/tokens/`; every `var(--sk-…)` used is in the design token list.
+  - [x] 3.7 `[UI]` Static test: no colour literals in `src/` outside `src/tokens/`; every `var(--sk-…)` used is in the design token list.
     - _Requirements: 20.1, 20.2_
-  - [ ] 3.8 `[UI]` Component tests: pointer drag commits past the threshold, springs back below it, ignores taps and secondary buttons, toward an undeclared direction always springs back; pill opacity follows distance.
+  - [x] 3.8 `[UI]` Component tests: pointer drag commits past the threshold, springs back below it, ignores taps and secondary buttons, toward an undeclared direction always springs back; pill opacity follows distance.
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6, 7.2_
-  - [ ] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
   - [ ] 4.1 `[UI]` Add `src/session/useSessionController.ts`: parse config and deck, deck loader with attempt numbers, `createEngine` with `onDiagnostic`, store selection (`local` with memory fallback, `none`, injected), seed per new session, `loadSession` routing to screens.

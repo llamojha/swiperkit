@@ -1,20 +1,11 @@
 // @vitest-environment node
 // Static guards for the package (Req 1.1-1.3, 1.5, 1.6, N4; 20.1, 20.2 are in tokens-static.test.ts).
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { PKG, walk } from "./fs-util";
 
-export const PKG = fileURLToPath(new URL("..", import.meta.url));
 const REPO = join(PKG, "..", "..");
-
-export function walk(dir: string): string[] {
-  return readdirSync(dir).flatMap((name) => {
-    if (name === "node_modules" || name === "dist") return [];
-    const path = join(dir, name);
-    return statSync(path).isDirectory() ? walk(path) : [path];
-  });
-}
 
 const srcFiles = walk(join(PKG, "src")).filter((f) => /\.(ts|tsx)$/.test(f));
 const testFiles = walk(join(PKG, "test")).filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith("static.test.ts"));
