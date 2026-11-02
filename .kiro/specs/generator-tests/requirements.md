@@ -24,8 +24,9 @@ Glossary:
 | Fresh mate | A `swiperkit-app-builder` subagent started with memory and lessons off, that has never seen the case |
 | Verifier | `e2e/generator/verify-run.mjs`, QA-owned, checks one run against its case |
 | Dispatcher | `e2e/generator/runs.mjs`, QA-owned, prepares, times, seals and cleans up runs |
+| Orchestrator | The Producer. Runs `runs.mjs prepare` and `start`, spawns each wave of mates, runs `finish` when a mate completes. QA runs `verify`, `classify`, `seal` and `report` and reviews the mate traces |
 | Base | As defined in app-generator: the `Base:` line of `GENERATION.md`, `git rev-parse HEAD` when the run began |
-| Phase branch | The current `phase/<n>-<slug>` branch (today `phase/1-foundation`) |
+| Phase branch | The `phase/<n>-<slug>` branch the Producer passes to `runs.mjs prepare --phase`; no file in this spec names it |
 | Domain list | The words of a case's domain, kept in the manifest, that must not appear in a `core-gap` description |
 | Stop state | `needs-input` or `core-gap` |
 
@@ -92,11 +93,11 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL run each case with a fresh `swiperkit-app-builder` subagent with memory and lessons off, given only the skill name, the brief path and the sample path, in the prompt of design "Run-mate prompt".
-2. THE SYSTEM SHALL start every run on its own branch `crew/generator-run/<run id>` cut from the current phase branch tip, in its own git worktree, so that no run sees another run's output.
+2. THE SYSTEM SHALL start every run on its own branch `crew/generator-run/<run id>` cut from the tip of the phase branch given to `prepare --phase` (required, never defaulted), in its own git worktree, so that no run sees another run's output.
 3. THE SYSTEM SHALL leave the Base to the skill: the run's `Base:` line is `git rev-parse HEAD` as the skill records it, and the dispatcher SHALL record the commit it cut the branch from and fail the run record WHEN the two differ.
 4. THE SYSTEM SHALL instruct the mate not to commit, push or create branches; the verifier SHALL fail a run that has commits after the cut commit.
 5. THE SYSTEM SHALL record for each run: run id, case id, branch, cut commit, start and end time from the dispatcher's clock, wall time in seconds, iteration count read from the `Build iterations` table of `GENERATION.md`, final state read from `GENERATION.md`, verifier exit code and verifier JSON.
-6. WHEN several runs are dispatched together THE SYSTEM SHALL run them in separate worktrees in parallel waves of at most four, after checking host headroom, and SHALL not let two runs share a branch, a worktree, a port or an `out/` folder.
+6. WHEN several runs are dispatched together THE SYSTEM SHALL have the Producer spawn them in one batch, in separate worktrees in parallel waves of at most four, after checking host headroom, and SHALL not let two runs share a branch, a worktree, a port or an `out/` folder. QA SHALL not spawn mates.
 7. WHEN a run ends THE SYSTEM SHALL record the mate's final message verbatim next to the run record and SHALL record a run that exceeds 20 minutes of wall time as a timeout, which is a failed run, not a pass.
 
 ### Requirement 6: Verifier, write scope

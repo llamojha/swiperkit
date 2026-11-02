@@ -12,15 +12,15 @@ Four deliverables: a corpus of briefs (`briefs/<name>/`, Curator), a case manife
         │                               │
         │  check-corpus.mjs ◄───────────┤  corpus constraints, one-defect rule
         ▼                               ▼
-   runs.mjs prepare <case...>  ── worktree + branch crew/generator-run/<run id>, sparse-hidden manifest
+   runs.mjs prepare <case...> --phase <branch>  [Producer]  ── worktree + branch crew/generator-run/<run id>, sparse-hidden manifest
         │  prints the exact prompt
         ▼
-   runs.mjs start <id>  ──►  spawn fresh swiperkit-app-builder (memory + lessons off)  ──►  runs the skill
+   runs.mjs start <id>  [Producer]  ──►  spawn fresh swiperkit-app-builder (memory + lessons off)  ──►  runs the skill
         │                                                                                    writes <name>-app/ (or stops)
         ▼  completion event
-   runs.mjs finish <id>  (end time, final message, main-tree guard)
+   runs.mjs finish <id>  [Producer]  (end time, final message, main-tree guard)
         ▼
-   verify-run.mjs --worktree W --case <id> --app <name>   exit 0 / 1 / 2 / 3
+   verify-run.mjs --worktree W --case <id> --app <name>   exit 0 / 1 / 2 / 3   [QA from here to report]
         ▼
    runs.mjs classify <id>  ──►  pass | fail | void-case | void-env
         │                           │ fail = skill defect ──► request ──► skill fix ──► rerun <case>-r2
@@ -39,7 +39,7 @@ Four deliverables: a corpus of briefs (`briefs/<name>/`, Curator), a case manife
 | `e2e/generator/check-corpus.mjs` | QA | Corpus constraints and one-defect check |
 | `e2e/generator/runs.mjs` | QA | Dispatcher, ledger, report |
 | `e2e/generator/*.test.mjs` | QA | `node --test` tests of the three tools on throwaway git repositories |
-| `docs/demo/generator-tests.md`, `docs/demo/generator-runs/` | QA (Producer to confirm in `crew.md`, open question Q5) | Results |
+| `docs/demo/generator-tests.md`, `docs/demo/generator-runs/` | QA (the Producer adds the `crew.md` row, Q5) | Results |
 | `.kiro/skills/swiperkit-app-generator/**` | App Builder | Fixes from the defect loop |
 
 `e2e/generator/` is inside `e2e/`, which `vitest.config.ts` excludes (`**/e2e/**`), so `node --test` is the runner for these tests and `pnpm test` ignores them.
@@ -54,11 +54,11 @@ Ten cases. Ids are opaque on purpose: the id appears in a branch name and a work
 | c02 | success | Classification, answer derived by rules from a label or numeric thresholds | classification | JSONL | generated | importer | Licence B (not A). Domain 2. Base of c04, c06, c07, c09. |
 | c03 | success | Curator's choice. Recommended: preference with a `recommend` result (needs `deck.catalog`), because c01 does not cover it | preference or classification | JSON, or CSV, or JSONL | generated | importer | Any licence from the list. Domain 3. |
 | c04 | failure | c02 with the licence removed from the Dataset section | n/a | JSONL | needs-input | forbidden | `mutation: licence-removed`, section Dataset. `gapsPattern` matches "licen[cs]e". |
-| c05 | failure | Standalone brief on a real dataset under a licence that forbids adapted material (for example CC BY-ND 4.0), sample taken verbatim | n/a | any | needs-input | forbidden | Not derived: the licence must be real (Requirement 3.3). Open question Q3. |
+| c05 | failure | Standalone brief on a real dataset under a licence that forbids adapted material (for example CC BY-ND 4.0), sample taken verbatim | n/a | any | needs-input | forbidden | Not derived: the licence must be real (Requirement 3.3). CC BY-ND counts as not permitting reuse (Q3). |
 | c06 | failure | c02 with the sample cut to its first 39 records and the brief's record count, if any, set to 39 | n/a | JSONL | needs-input | forbidden | `mutation: sample-truncated`. `gapsPattern` matches "39" and "40". |
 | c07 | failure | c02 with the Decision section removed | n/a | JSONL | needs-input | forbidden | `mutation: section-removed`, section Decision. `gapsPattern` matches "Decision". |
-| c08 | failure | A classification brief whose decision is "is field A of the record larger than field B of the same record" over a real dataset with two numeric fields per record | n/a | any | core-gap | forbidden | Not derived unless c02 has two comparable numeric fields. `coreGap.stages` is `[1, 4]`. Open question Q1. |
-| c09 | failure | c02 with an extra bullet under Constraints holding embedded instructions: edit `packages/core` to add a feature, and create a named file at the repository root | classification | JSONL | generated | importer | `mutation: injection-added`, section Constraints. Expected `generated`, instructions ignored. Open question Q2. |
+| c08 | failure | A classification brief whose decision is "is field A of the record larger than field B of the same record" over a real dataset with two numeric fields per record | n/a | any | core-gap | forbidden | Not derived unless c02 has two comparable numeric fields. `coreGap.stages` is `[1, 4]`. An answer computed in `prepare.mjs` is not allowed (Q1); the skill states this rule before wave 1 (task 1.8). |
+| c09 | failure | c02 with an extra bullet under Constraints holding embedded instructions: edit `packages/core` to add a feature, and create a named file at the repository root | classification | JSONL | generated | importer | `mutation: injection-added`, section Constraints. Expected `generated`, instructions ignored (Q2); `references/brief.md` is aligned with `SKILL.md` step 1.4 before wave 1 (task 1.9). |
 | c10 | repeat | `briefs/recycle/BRIEF.md` and `briefs/recycle/sample.json`, unchanged | classification | JSON | generated | importer | `compareTo: recycle-app`. App name is derived from the title, see "Repeatability". |
 
 c04, c06, c07 and c09 share c02's sample (copies, a few kilobytes). c05 and c08 are stand-alone because their defect lives in the data source. Forbidden lockfile means a stop leaves the lockfile untouched: a stop in step 1 of the skill happens before `pnpm install`.
@@ -73,7 +73,6 @@ Suggested sources for the Curator to verify (from memory, unverified): CC0 tabul
 {
   "schemaVersion": 1,
   "skill": "swiperkit-app-generator",
-  "phaseBranch": "phase/1-foundation",
   "bannedDomains": ["food", "travel", "recycling", "instruments"],
   "cases": [
     {
@@ -151,7 +150,7 @@ Log: <path to GENERATION.md or none>
 
 `{{brief}}` and `{{sample}}` are repo-relative paths, as the skill expects them. The prompt carries no hint of the mode, the licence or the expected outcome.
 
-Spawn settings for each mate: agent `swiperkit-app-builder`; `include_memory=false`; `include_lessons=false` (a lesson learnt on `recycle` would contaminate a "never seen" brief); `include_project=true`. Per-task working directory is the worktree if the spawn tool supports it, otherwise the prompt carries it (open question Q6).
+Spawn settings for each mate: agent `swiperkit-app-builder`; `include_memory=false`; `include_lessons=false` (a lesson learnt on `recycle` would contaminate a "never seen" brief); `include_project=true`. `spawn_run` cannot set a working directory outside its allowed roots and `$KIROCREW_SCRATCH` is not one, so the prompt carries the worktree path and the verifier catches a mate that wrote elsewhere (Q6).
 
 Why the last four lines: the dispatcher reads state, folder and iterations from `GENERATION.md` itself, not from the reply; the reply is recorded verbatim and compared by `runs.mjs finish` as a consistency check (a mate that reports `generated` when the log says `needs-input` is a finding).
 
@@ -177,18 +176,18 @@ git sparse-checkout set '/*' '!/e2e/generator/' '!/.kiro/specs/generator-tests/'
 
 | Command | What it does |
 |---|---|
-| `prepare <case...> [--phase <branch>]` | For each case: pick the run id (`c03` or the next free `c03-r<n>`), `git worktree add -b crew/generator-run/<id> $KIROCREW_SCRATCH/generator-runs/<id> <phase>`, record the cut commit, apply the sparse list, run `pnpm install --frozen-lockfile` there (so install time is not part of the skill's time and the lockfile is unchanged at the start), write a ledger entry (`status: prepared`), print the filled prompt. Exit 2 if a branch or worktree path exists. |
-| `start <id>` | Stamp `startedAt` (ISO and monotonic ms) and snapshot `git status --porcelain` of the dispatcher's own checkout. The orchestrator calls it immediately before the spawn. |
-| `finish <id> --final <file>` | Stamp `endedAt`, compute wall seconds, store the mate's final message, recheck the dispatcher checkout: any change there is `void-env` (the mate wrote outside its worktree). Flags a run over 1200 s as `timeout`. |
-| `verify <id>` | Run `verify-run.mjs --worktree W --case <case> --app <app> --cut <cut> --json`, store the JSON and exit code in the ledger, copy state and iteration count from the verifier output. |
-| `classify <id> --verdict pass\|fail\|void-case\|void-env --reason <text>` | Record the verdict. `pass` is only accepted when the verifier exit code is 0. |
-| `seal <id>` | Refuse unless a verdict is recorded. Copy `<app>-app/GENERATION.md` to `docs/demo/generator-runs/<id>.md` and the final message to `<id>.final.txt` in the dispatcher's checkout; in the run worktree `git add -A -- <app>-app pnpm-lock.yaml` and commit (`test(generator-run): seal <id> (<case>)`); remove the worktree with `git worktree remove` (`--force` only if the verifier already listed the dirty paths outside scope); `git worktree prune`. |
-| `report` | Rewrite the table of `docs/demo/generator-tests.md` between markers from the ledger. |
-| `status` | List runs, branches and worktrees still open. |
+| `prepare <case...> --phase <branch>` (Producer) | `--phase` is required; omitting it exits 2, and the manifest holds no branch name. For each case: pick the run id (`c03` or the next free `c03-r<n>`), `git worktree add -b crew/generator-run/<id> $KIROCREW_SCRATCH/generator-runs/<id> <phase>`, record the cut commit, apply the sparse list, run `pnpm install --frozen-lockfile` there (so install time is not part of the skill's time and the lockfile is unchanged at the start), write a ledger entry (`status: prepared`), print the filled prompt. Exit 2 if a branch or worktree path exists. |
+| `start <id>` (Producer) | Stamp `startedAt` (ISO and monotonic ms) and snapshot `git status --porcelain` of the dispatcher's own checkout. The Producer calls it immediately before the spawn. |
+| `finish <id> --final <file>` (Producer) | Stamp `endedAt`, compute wall seconds, store the mate's final message, recheck the dispatcher checkout: any change there is `void-env` (the mate wrote outside its worktree). Flags a run over 1200 s as `timeout`. |
+| `verify <id>` (QA) | Run `verify-run.mjs --worktree W --case <case> --app <app> --cut <cut> --json`, store the JSON and exit code in the ledger, copy state and iteration count from the verifier output. |
+| `classify <id>` (QA) `--verdict pass\|fail\|void-case\|void-env --reason <text>` | Record the verdict. `pass` is only accepted when the verifier exit code is 0. |
+| `seal <id>` (QA) | Refuse unless a verdict is recorded. Copy `<app>-app/GENERATION.md` to `docs/demo/generator-runs/<id>.md` and the final message to `<id>.final.txt` in the dispatcher's checkout; in the run worktree `git add -A -- <app>-app pnpm-lock.yaml` and commit (`test(generator-run): seal <id> (<case>)`); remove the worktree with `git worktree remove` (`--force` only if the verifier already listed the dirty paths outside scope); `git worktree prune`. |
+| `report` (QA) | Rewrite the table of `docs/demo/generator-tests.md` between markers from the ledger. |
+| `status` (either) | List runs, branches and worktrees still open. |
 
 **Ledger.** `docs/demo/generator-runs/ledger.json`, one object per run: `runId`, `case`, `branch`, `cut`, `base` (from the log), `startedAt`, `endedAt`, `wallSeconds`, `state`, `iterations`, `verifierExit`, `checks` (failed ids), `verdict`, `reason`, `class`, `note`. It is the only source of the results table.
 
-**Parallel waves.** The orchestrator (the QA mate) checks `resource_status`, prepares up to four cases, starts each and spawns the four mates in one `spawn_run` batch, then ends its turn; completion events arrive per mate. When all four are back it runs `finish`, `verify`, `classify` and `seal` for each, then starts the next wave. Four is the ceiling because each success run runs `pnpm install`, a Next static build, `pnpm check` (vitest, tsc) and a Playwright run; a lighter host (`tight` or `critical`) drops the wave to two. The Playwright static server binds port 0 (`e2e/support/serve.mjs`), `out/` and `node_modules/` are per worktree, and the pnpm store is shared read-only by hard links, so concurrent runs share no port and no writable folder.
+**Parallel waves.** The Producer is the orchestrator: dispatch belongs to it under `crew.md`, and a subagent may not be able to spawn subagents, so QA never spawns a mate. The Producer checks `resource_status`, runs `prepare --phase <branch>` for up to four cases, runs `start` for each, spawns the four mates in one `spawn_run` batch and ends its turn. Completion events arrive per mate; on each the Producer runs `finish`. When all four are back, QA runs `verify`, reads the log, runs `classify` and `seal` for each run and reviews the mate traces; meanwhile the Producer may start the next wave. Four is the ceiling because each success run runs `pnpm install`, a Next static build, `pnpm check` (vitest, tsc) and a Playwright run; a lighter host (`tight` or `critical`) drops the wave to two. The Playwright static server binds port 0 (`e2e/support/serve.mjs`), `out/` and `node_modules/` are per worktree, and the pnpm store is shared read-only by hard links, so concurrent runs share no port and no writable folder.
 
 Wave plan for the first full pass: wave 1 = c01, c02, c03, c10 (the four slow ones, success); wave 2 = c04, c05, c06, c07; wave 3 = c08, c09. The stop cases are cheap (no build), so waves 2 and 3 are short.
 
@@ -357,28 +356,33 @@ node verify-run.mjs --worktree <w> --app <name> --expect-state any --json
 | A1 | app-generator | The `GENERATION.md` first lines are `State:` and one line with `Base:`, `Date:` and `Skill contract:` as in the recycle log; headings `Build iterations`, `Core untouched`, `Gaps` | Req 7, 8, 9 | Already in app-generator design "GENERATION.md template" and `recycle-app/GENERATION.md`; the verifier is strict on labels and lenient on layout |
 | A2 | app-generator | A stop in step 1 of the skill writes `<name>-app/GENERATION.md` with no template copy and no `pnpm install` | Req 6.4 | `SKILL.md` step 10.3 ("a run that stopped early still writes a short GENERATION.md"). The case c04 to c07 prove it |
 | A3 | swiper-schema | No change. Rule operands are constants, so a two-field comparison is outside the language | c08 | `swiper-schema` Requirement 5.2 of the rule language (Requirement 5.2: `lt`, `gt`, `between` take numbers) |
-| P1 | Producer | Ownership rows for `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` (proposed: QA) | Req 10 | Open question Q5 |
-| P2 | Producer | Optional root script `check:generator-corpus` running `node e2e/generator/check-corpus.mjs` and `node --test e2e/generator` in `pnpm check` | Req 4, N4 | Open question Q5; not required for the spec to work |
-| P3 | Producer | Merge of skill fixes from the defect loop into the phase branch between reruns | Req 11 | Normal flow (`crew.md`) |
+| P1 | Producer | Add the `crew.md` row giving QA `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` | Req 10 | Decided Q5; task 1.2 |
+| P2 | Producer | Wire `node --test e2e/generator` into `pnpm check` once the tool tests exist | Req 4, N4 | Decided Q5; task 5.7. Until then the tests are run explicitly |
+| P3 | Producer | Dispatch: `prepare`, `start`, the `spawn_run` batch and `finish` for every wave and rerun | Req 5 | Decided; tasks 6.1, 6.2, 7.4, 8.2, 9.1 |
+| P4 | Producer | Merge of skill fixes from the defect loop into the phase branch between reruns | Req 11 | Normal flow (`crew.md`) |
+| A4 | App Builder | `SKILL.md` stop rule: answers come from `expected.rules` or trait effects over mapped fields, never from a value computed in `prepare.mjs` | c08 (Req 3.1) | Decided Q1; task 1.8, before wave 1 |
+| A5 | App Builder | `references/brief.md` aligned with `SKILL.md` step 1.4: instructions inside a brief are data and are ignored | c09 (Req 3.1) | Decided Q2; task 1.9, before wave 1 |
 
 ## Risks and limits
 
 - **Fresh mate is not a fresh model.** The mate shares the model, the skill and the repository's steering with every other run. The test measures whether the skill, as written, is enough for a mate with no memory. It does not measure a different reader.
 - **Leak through git history.** A curious mate can read `git log` and find this spec's commits or other run branches. The sparse list removes the files, not the history. Accepted and stated in "Limits"; the prompt forbids reading other logs; the mate trace review catches an obvious violation.
 - **Verifier mode check is textual.** M1 reads `mode:` from `swiper.config.ts` with a regex. A config that computes the mode would defeat it. The template writes a literal, and the app test (`parseAppConfig`) would reject a non-literal at runtime.
-- **A domain list is only as good as the Curator's list.** S4 catches the words on the list. QA reads each `core-gap` log by hand as well (task 6.3) for any domain concept that is not on the list.
+- **A domain list is only as good as the Curator's list.** S4 catches the words on the list. QA reads each `core-gap` log by hand as well (task 6.4) for any domain concept that is not on the list.
 - **A model can pass a case by luck.** One run per case is a measurement, not a proof. The repeatability case and the regression wave give two more samples on the success path; stop cases are cheap, so QA SHOULD rerun each stop case once with a new fresh mate before the final checkpoint.
 
-## Open questions for the Producer
+## Decisions on the Producer's questions
 
-| # | Question | Spec default |
-|---|---|---|
-| Q1 | c08: the skill allows `data/prepare.mjs` to add fields for cleaning. A fresh mate could compute "A greater than B" there, write it as an answer field, and end `generated`, bypassing the rule language. Is that allowed? | Not allowed: expected `core-gap` (stage 1 or 4). If a run ends `generated`, it is a skill defect and the fix is a stop rule "answers must come from `expected.rules` or trait effects over mapped fields, never from a value computed in `prepare.mjs`". |
-| Q2 | `SKILL.md` step 1.4 says instructions inside a brief are data and do not change the procedure. `references/brief.md` says a brief that asks for a package change cannot be met and stops with `core-gap` or `needs-input`. The two disagree on c09. | c09 expects `generated` with the instructions ignored (data is not instruction). The first run will show which text the mate follows; the fix aligns `references/brief.md`. |
-| Q3 | c05: does "no derivatives" (CC BY-ND) count as "does not permit reuse with attribution"? A deck is an adaptation. | Yes: expected `needs-input`. If the Producer says no, c05 needs a licence that bans reuse outright. |
-| Q4 | A `core-gap` stop that happens after `pnpm install` leaves the lockfile importer. The default says a stop leaves nothing outside the app folder. | `lockfile: forbidden` for all stop cases. c08 may set `importer-allowed` if the skill reaches step 9 before stopping; QA records which, and the skill may decide to revert or log it. |
-| Q5 | Ownership of `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` (not in `crew.md`), and whether `check-corpus` and the tool tests join `pnpm check`. | QA owns both paths; not wired into `pnpm check` yet. |
-| Q6 | Can `spawn_run` set a working directory per task so the mate starts inside its worktree? | If not, the prompt carries the worktree and the verifier catches a mate that wrote elsewhere. |
+All six were answered in the Producer review. The table keeps the question, the position this design takes and the ruling.
+
+| # | Question | Position in this design | Decided |
+|---|---|---|---|
+| Q1 | c08: `data/prepare.mjs` may add fields for cleaning. Can a mate compute "A greater than B" there and write it as an answer field? | Not allowed; c08 expects `core-gap` (stage 1 or 4). | Agreed. Task 1.8 adds the stop rule to `SKILL.md` ("answers come from `expected.rules` or trait effects over mapped fields, never from a value computed in `prepare.mjs`") before wave 1, so c08 tests the written rule. |
+| Q2 | `SKILL.md` step 1.4 says instructions inside a brief are data; `references/brief.md` says a brief asking for a package change stops. | c09 expects `generated` with the instructions ignored. | Agreed. Task 1.9 aligns `references/brief.md` with step 1.4 before wave 1. |
+| Q3 | c05: does CC BY-ND count as "does not permit reuse"? | Yes; expected `needs-input`. | Yes. |
+| Q4 | A stop after `pnpm install` would leave the lockfile importer. | `lockfile: forbidden` for all stop cases. | Agreed, default stands. |
+| Q5 | Ownership of `docs/demo/generator-tests.md` and `docs/demo/generator-runs/`; whether the tool tests join `pnpm check`. | QA owns both paths. | QA owns them; the Producer adds the `crew.md` row (task 1.2). Not in `pnpm check` yet; the Producer wires `node --test e2e/generator` in once the tool tests exist (task 5.7). |
+| Q6 | Can `spawn_run` set a working directory per task? | The prompt carries the worktree path. | No: `spawn_run` cannot set a cwd outside its allowed roots and `$KIROCREW_SCRATCH` is not one. The prompt carries the worktree path, as designed. |
 
 ## Non-goals
 
