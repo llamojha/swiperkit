@@ -52,6 +52,8 @@ Other warnings (`image-without-alt`, `tags-truncated`) do not make the deck unhe
 
 `deck.counts.filteredOut` is the records `select.filter` removed. A large number is normal when the sample includes non-target categories on purpose.
 
+**Where non-target records land.** A non-target record is counted in `filteredOut` when `select.filter` excludes it, and in `deck.drops['no-rule-matched']` (equal to `expected.undecided`) when the rules refuse it instead. The brief decides which: if it names the target set by a raw field, filter on it; if it names the answers by value, let the rules refuse the rest. Use one mechanism per class of record, and say which in the log, so the two counters are not both used for the same records.
+
 ## Iteration discipline
 
 1. Change ONE thing per iteration: a rule, a filter, the map, or the size. Never two.
