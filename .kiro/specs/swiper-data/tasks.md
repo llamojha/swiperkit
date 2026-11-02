@@ -79,17 +79,17 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
     - _Requirements: 20.4, 10.4, 1.3_
   - [x] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. File build, `deck:build` CLI and performance (PR 4)
-  - [ ] 4.1 `[Engine]` Add `src/build-deck.ts` `buildDeck({ config, appDir })`: streams both inputs through the collectors, returns `BuildResult`, never throws.
+- [x] 4. File build, `deck:build` CLI and performance (PR 4)
+  - [x] 4.1 `[Engine]` Add `src/build-deck.ts` `buildDeck({ config, appDir })`: streams both inputs through the collectors, returns `BuildResult`, never throws.
     - _Requirements: 3.1, 5.4, 19.2, N2_
-  - [ ] 4.2 `[Engine]` Add `src/cli.ts` `parseArgs` and `runCli`: options and defaults, path containment (`usage`), config discovery (`config-not-found`), one dynamic `import()` with `default ?? config` (`config-load-failed`), summary/warning/error line formats, `--quiet`.
+  - [x] 4.2 `[Engine]` Add `src/cli.ts` `parseArgs` and `runCli`: options and defaults, path containment (`usage`), config discovery (`config-not-found`), one dynamic `import()` with `default ?? config` (`config-load-failed`), summary/warning/error line formats, `--quiet`.
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.8, 1.4_
-  - [ ] 4.3 `[Engine]` Add `src/io/write.ts`: both temp files written before either rename; on failure nothing renamed (`write-failed`); `--check` byte compare.
+  - [x] 4.3 `[Engine]` Add `src/io/write.ts`: both temp files written before either rename; on failure nothing renamed (`write-failed`); `--check` byte compare.
     - _Requirements: 18.5, 18.6_
-  - [ ] 4.4 `[Engine]` Add `bin/swiperkit-deck.ts` (D1: run with `tsx`, extensionless imports) and document the `deck:build` / `deck:check` scripts of design "CLI contract" for the App Builder (`templates/next-app/`). Verify in a scratch app folder that `pnpm --filter <app> deck:build` finds `tsx` from the root `node_modules/.bin` and loads a `swiper.config.ts` that imports `deck.config.ts` and `@swiperkit/schema`; if `tsx` is not on the script `PATH`, report to the Producer (fallback: `tsx` as a devDependency of the template).
+  - [x] 4.4 `[Engine]` Add `bin/swiperkit-deck.ts` (D1: run with `tsx`, extensionless imports) and document the `deck:build` / `deck:check` scripts of design "CLI contract" for the App Builder (`templates/next-app/`). Verify in a scratch app folder that `pnpm --filter <app> deck:build` finds `tsx` from the root `node_modules/.bin` and loads a `swiper.config.ts` that imports `deck.config.ts` and `@swiperkit/schema`; if `tsx` is not on the script `PATH`, report to the Producer (fallback: `tsx` as a devDependency of the template).
     - _Requirements: 18.1, 18.3_
-  - [ ] 4.5 `[Engine]` CLI tests through `runCli` in a temp app folder: exit 0, 1, 2, 3; existing files untouched on error; output is identical when run from a different working directory with `--cwd`.
+  - [x] 4.5 `[Engine]` CLI tests through `runCli` in a temp app folder: exit 0, 1, 2, 3; existing files untouched on error; output is identical when run from a different working directory with `--cwd`.
     - _Requirements: 18.5, 18.6, 18.7, 16.3_
-  - [ ] 4.6 `[Engine]` Benchmark-style test: a generated 100 000-line NDJSON input builds in under 30 s.
+  - [x] 4.6 `[Engine]` Benchmark-style test: a generated 100 000-line NDJSON input builds in under 30 s.
     - _Requirements: N2_
-  - [ ] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
