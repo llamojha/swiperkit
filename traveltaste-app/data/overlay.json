@@ -1,0 +1,326 @@
+{
+  "cards": {
+    "Q105893254": {
+      "title": "Wading through white terraces of warm water",
+      "short": "White spring terraces",
+      "kind": "A slow day",
+      "line": "Bare feet, bright pools and a view over the whole valley.",
+      "art": "white-terraces"
+    },
+    "Q1203550": {
+      "title": "Joining a street party of backpackers and food carts",
+      "short": "Backpacker street",
+      "kind": "After dark",
+      "line": "Noodles, buckets of ice and music pouring out of every doorway.",
+      "art": "backpacker-street",
+      "weights": { "nightlife": 3, "food": 1 },
+      "reason": "The street class carries no traits; the draw is the late-night crowd, with street food as a side note."
+    },
+    "Q12506": {
+      "title": "Standing under a giant ancient dome",
+      "short": "Ancient dome",
+      "kind": "1 hour",
+      "line": "A hall of gold mosaics and one huge dome, nearly 1,500 years old.",
+      "art": "ancient-dome"
+    },
+    "Q131013": {
+      "title": "Climbing a hilltop of ancient temples",
+      "short": "Hilltop temples",
+      "kind": "Half a day",
+      "line": "Walk up marble steps to columns older than most cities.",
+      "art": "hilltop-temples"
+    },
+    "Q1334899": {
+      "title": "Grazing through a bustling covered market",
+      "short": "Covered market",
+      "kind": "A morning",
+      "line": "Taste fruit, ham and fresh juice from stall to stall.",
+      "art": "covered-market"
+    },
+    "Q1373418": {
+      "title": "Watching fish fly at a harbour-side market",
+      "short": "Harbour market",
+      "kind": "A morning",
+      "line": "Flowers, fresh seafood and street music above the water.",
+      "art": "harbour-market",
+      "weights": { "culture": 1 },
+      "reason": "The historic-district class adds culture 2; the visit is mostly about eating, so culture drops to 1."
+    },
+    "Q1374": {
+      "title": "Climbing a pointed peak on the Swiss border",
+      "short": "Pointed-peak climb",
+      "kind": "2 days",
+      "line": "Rope up, rise before dawn and stand on a ridge above the clouds.",
+      "art": "pointed-peak",
+      "weights": { "adventure": 3, "nature": 2 },
+      "reason": "The mountain class puts nature first; the experience is the climb, so adventure leads."
+    },
+    "Q15523": {
+      "title": "Idling on a lake with villas and gardens",
+      "short": "Lakeside villas",
+      "kind": "A long weekend",
+      "line": "Ferries, coffee by the water and mountains fading into haze.",
+      "art": "lakeside-villas",
+      "weights": { "relaxation": 3, "nature": 2 },
+      "reason": "The glacial-lake class puts nature first; the draw is slow lakeside days, so relaxation leads."
+    },
+    "Q186822": {
+      "title": "Driving between fishing huts and sharp sea cliffs",
+      "short": "Arctic fishing islands",
+      "kind": "A week",
+      "line": "Red cabins, midnight sun or northern lights, and peaks rising from the sea.",
+      "art": "arctic-fishing-islands"
+    },
+    "Q189849": {
+      "title": "Following boardwalks between turquoise lakes",
+      "short": "Turquoise lakes",
+      "kind": "A full day",
+      "line": "Sixteen lakes linked by waterfalls, with wooden paths just above the water.",
+      "art": "turquoise-lakes"
+    },
+    "Q190128": {
+      "title": "Drifting past limestone towers in a green bay",
+      "short": "Limestone bay",
+      "kind": "2 days",
+      "line": "Glide by thousands of rocky islands in the morning mist.",
+      "art": "limestone-bay"
+    },
+    "Q194783": {
+      "title": "Soaking in steaming outdoor pools in winter",
+      "short": "Steaming pools",
+      "kind": "An afternoon",
+      "line": "Warm water, snow in the air and chess boards on floating tables.",
+      "art": "steaming-pools"
+    },
+    "Q19675": {
+      "title": "Wandering a former palace full of art",
+      "short": "Palace museum",
+      "kind": "A full day",
+      "line": "Lose an afternoon among paintings and statues from every age.",
+      "art": "palace-gallery"
+    },
+    "Q23883": {
+      "title": "Floating on a lake too salty to sink in",
+      "short": "Salty floating lake",
+      "kind": "A lazy day",
+      "line": "Read a book on the water, then rest on the shore in the warm sun.",
+      "art": "floating-lake",
+      "weights": { "relaxation": 3, "nature": 1 },
+      "reason": "The lake classes give nature and relaxation equal weight; the visit is floating and resting, so relaxation leads."
+    },
+    "Q24777": {
+      "title": "Walking around the highest peak in the Alps",
+      "short": "Mont Blanc loop",
+      "kind": "10 days",
+      "line": "Cross three countries on foot, sleeping in mountain huts.",
+      "art": "mont-blanc-loop",
+      "country": "France, Italy, Switzerland"
+    },
+    "Q258348": {
+      "title": "Dining in a square that fills with food stalls at dusk",
+      "short": "Night food stalls",
+      "kind": "After sunset",
+      "line": "Smoke, spice and lantern light over long tables of grilled food.",
+      "art": "dusk-food-square",
+      "weights": { "food": 3, "culture": 2, "nightlife": 2 },
+      "reason": "The square and bazaar classes tie culture with food; the main draw is the evening stalls, so food leads."
+    },
+    "Q3124270": {
+      "title": "Bar-hopping through a lively city lane",
+      "short": "Bar-lined lane",
+      "kind": "After dark",
+      "line": "Rooftop drinks, crowded steps and the skyline lit up at midnight.",
+      "art": "bar-lined-lane",
+      "weights": { "nightlife": 3, "food": 1 },
+      "reason": "The street class carries no traits; the area is known for its bars, with eating as a side note.",
+      "country": "Hong Kong"
+    },
+    "Q381683": {
+      "title": "Crossing a high Himalayan pass on foot",
+      "short": "Himalayan pass",
+      "kind": "2 weeks",
+      "line": "Tea-house stays, thin air and a white wall of peaks on the horizon.",
+      "art": "himalayan-pass"
+    },
+    "Q3976": {
+      "title": "Wandering a neon strip of clubs and live music",
+      "short": "Neon club strip",
+      "kind": "Until sunrise",
+      "line": "Small stages, late bars and a port city that never seems to sleep.",
+      "art": "neon-club-strip",
+      "weights": { "nightlife": 3, "culture": 1 },
+      "reason": "The street class carries no traits; the strip is known for clubs and small music venues."
+    },
+    "Q41858": {
+      "title": "Paddling a glacier-green lake in the Rockies",
+      "short": "Rocky Mountain lake",
+      "kind": "A weekend",
+      "line": "Pine forests, snowy peaks and wildlife on every road.",
+      "art": "rockies-lake"
+    },
+    "Q417645": {
+      "title": "Browsing a long market of spices and olives",
+      "short": "Spice and olive market",
+      "kind": "A slow morning",
+      "line": "Sample your way down a street of stalls, then sit down for brunch.",
+      "art": "spice-market"
+    },
+    "Q47476": {
+      "title": "Exploring a hilltop palace of carved arches",
+      "short": "Carved-arch palace",
+      "kind": "Half a day",
+      "line": "Courtyards, fountains and patterned ceilings above a sunny old town.",
+      "art": "carved-arch-palace",
+      "weights": { "nature": 1, "relaxation": 1 },
+      "reason": "The garden and palace classes add nature 2 and relaxation 2; gardens are a bonus, not the reason to go."
+    },
+    "Q51252": {
+      "title": "Spending a morning with Renaissance paintings",
+      "short": "Renaissance gallery",
+      "kind": "A morning",
+      "line": "Long corridors, famous faces and a river view through the windows.",
+      "art": "renaissance-gallery"
+    },
+    "Q5502736": {
+      "title": "Catching live jazz in a tiny club",
+      "short": "Jazz street",
+      "kind": "After dark",
+      "line": "Brass bands, packed rooms and an art market under string lights.",
+      "art": "jazz-street",
+      "weights": { "nightlife": 3, "culture": 2 },
+      "reason": "The street class carries no traits; the draw is live jazz after dark, which is also a music heritage."
+    },
+    "Q6014019": {
+      "title": "Hiking an old stone road to a lost city",
+      "short": "Stone-road trek",
+      "kind": "4 days",
+      "line": "Climb ancient steps through cloud forest and arrive at sunrise.",
+      "art": "stone-road-trek",
+      "weights": { "adventure": 3, "culture": 2, "nature": 1 },
+      "reason": "The archaeological-site class puts culture first; the experience is a four-day trek, so adventure leads."
+    },
+    "Q671040": {
+      "title": "Resting in a hot-spring town below a volcano",
+      "short": "Hot-spring town",
+      "kind": "2 days",
+      "line": "Soak in an outdoor bath with a view of Mount Fuji on clear days.",
+      "art": "hot-spring-town",
+      "weights": { "relaxation": 3, "nature": 1, "culture": 1 },
+      "reason": "The town class carries no traits; the draw is onsen baths and calm, with mountain views and ryokan tradition."
+    },
+    "Q7296": {
+      "title": "Walking up Africa's highest mountain",
+      "short": "Highest African peak",
+      "kind": "6 days",
+      "line": "A slow climb from rainforest to a glacier at the top of the continent.",
+      "art": "kilimanjaro-summit",
+      "weights": { "adventure": 3, "nature": 2 },
+      "reason": "The massif and volcano classes put nature first; the draw is the multi-day summit push, so adventure leads."
+    },
+    "Q812917": {
+      "title": "Following live blues down a neon street",
+      "short": "Blues street",
+      "kind": "After dark",
+      "line": "Door after door of guitars, brass and dancing until late.",
+      "art": "blues-street",
+      "weights": { "nightlife": 3, "culture": 2 },
+      "reason": "The historic-district class gives culture only; the draw is live music after dark, with blues heritage as a second note."
+    },
+    "Q894072": {
+      "title": "Eating your way round a London food market",
+      "short": "London food market",
+      "kind": "Lunchtime",
+      "line": "Cheese, pies and street food under old iron arches.",
+      "art": "iron-arch-market"
+    },
+    "Q901646": {
+      "title": "Hiking below granite towers in Patagonia",
+      "short": "Patagonian towers",
+      "kind": "5 days",
+      "line": "Wind, glaciers and three stone spires over a turquoise lake.",
+      "art": "granite-towers"
+    }
+  },
+  "destinations": {
+    "Q101625": {
+      "why": "Spice stalls, walled gardens and quiet courtyards in a rose-red old city.",
+      "weights": { "culture": 2, "food": 2, "relaxation": 1, "nightlife": 0 },
+      "reason": "The city classes give a generic culture-food-nightlife mix; this old town is about souks, food and riad calm, not clubs."
+    },
+    "Q1861": {
+      "why": "Street food on every corner, golden temples and nights that run late.",
+      "weights": { "culture": 2, "food": 3, "nightlife": 3 },
+      "reason": "The city classes give a generic mix; Bangkok is known first for street food and late nights."
+    },
+    "Q189": {
+      "why": "Glaciers, waterfalls and steaming lagoons on a road around an island.",
+      "weights": { "adventure": 2, "nature": 3, "relaxation": 1 },
+      "reason": "The country classes carry no traits; the island is known for landscapes, with hikes and geothermal pools."
+    },
+    "Q1891": {
+      "why": "Fresh pasta, long arcades and one of Italy's best food scenes.",
+      "weights": { "culture": 2, "food": 3 },
+      "reason": "The comune class carries no traits; the city is known for its food, with an old university town and arcades."
+    },
+    "Q131429": {
+      "why": "Mole, mezcal and busy markets in a colourful southern city.",
+      "weights": { "culture": 2, "food": 3, "nature": 1 },
+      "reason": "The locality class carries no traits; the city is known for regional cooking and craft markets."
+    },
+    "Q2044": {
+      "why": "Renaissance art, stone bridges and long lunches in the heart of Tuscany.",
+      "weights": { "culture": 3, "food": 2, "nightlife": 0 },
+      "reason": "The city-state class gives culture; the old centre is quiet at night, and Tuscan food is a strong second."
+    },
+    "Q210654": {
+      "why": "Rice terraces, art studios and slow mornings in the Balinese hills.",
+      "weights": { "culture": 2, "food": 1, "nature": 2, "relaxation": 3 },
+      "reason": "The town class gives culture 1 only; the town is known for yoga retreats, rice fields and craft studios."
+    },
+    "Q26253": {
+      "why": "Green cliffs, flower-lined paths and gentle sun in the Atlantic.",
+      "weights": { "adventure": 2, "nature": 3, "relaxation": 2 },
+      "reason": "The regional-unit classes carry no traits; the island is known for levada walks, cliffs and mild weather."
+    },
+    "Q34600": {
+      "why": "Quiet temples, moss gardens and tea houses in an old capital.",
+      "weights": { "culture": 3, "food": 1, "nature": 1, "relaxation": 2, "nightlife": 0 },
+      "reason": "The city classes give a generic mix; Kyoto is known for temples and gardens rather than nightlife."
+    },
+    "Q406": {
+      "why": "Domes on two continents, ferry rides and bazaars full of spice and tea.",
+      "weights": { "culture": 3, "food": 2, "nightlife": 1, "relaxation": 1 },
+      "reason": "The city classes give culture 3, food 1, nightlife 1; food rises for the bazaars and the baths add relaxation."
+    },
+    "Q5582862": {
+      "why": "Stone streets high in the Andes and the gateway to old Inca roads.",
+      "weights": { "adventure": 2, "culture": 3, "food": 1, "nightlife": 0 },
+      "reason": "The city classes give a generic mix; Cusco is known for Inca heritage and as the start point for treks."
+    },
+    "Q52028": {
+      "why": "Mountain temples, night markets and noodle bowls in northern Thailand.",
+      "weights": { "adventure": 1, "culture": 2, "food": 2, "nature": 2, "relaxation": 1, "nightlife": 0 },
+      "reason": "The city classes give a generic mix; the north is known for temples, hills, markets and a slow pace."
+    },
+    "Q597": {
+      "why": "Tiled hills, custard tarts and late nights in tiny bars.",
+      "weights": { "culture": 2, "food": 2, "nightlife": 2, "relaxation": 1 },
+      "reason": "The city classes carry only culture 2; the city is also known for food, bar districts and sunny viewpoints."
+    },
+    "Q613602": {
+      "why": "Lakes, ski slopes and every kind of leap or ride in the New Zealand Alps.",
+      "weights": { "adventure": 3, "culture": 0, "food": 1, "nature": 2, "nightlife": 1 },
+      "reason": "The city classes give culture 1 and food 1; the resort is known for outdoor sport and mountain scenery."
+    },
+    "Q64": {
+      "why": "Big museums by day, live music and club queues until sunrise.",
+      "weights": { "culture": 2, "food": 1, "nightlife": 3 },
+      "reason": "The city classes give nightlife 1; Berlin is best known for its club and live-music scene."
+    },
+    "Q994": {
+      "why": "Sulphur baths, wine cellars and lively courtyards in a hillside capital.",
+      "weights": { "culture": 2, "food": 2, "nature": 1, "nightlife": 2 },
+      "reason": "The city classes give a generic mix; the capital is known for feasts, wine and a growing bar scene."
+    }
+  }
+}
