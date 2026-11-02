@@ -1,4 +1,10 @@
 import type { z } from "zod";
+import { stringifyCanonical } from "./canonical.js";
+import type { Deck } from "./card.js";
+import { DeckSchema } from "./card.js";
+import type { DeckConfig } from "./deck-config.js";
+import { DeckConfigSchema } from "./deck-config.js";
+import type { JsonValue } from "./primitives.js";
 
 export type Issue = { code: string; path: (string | number)[]; message: string };
 export type ParseResult<T> = { ok: true; value: T } | { ok: false; issues: Issue[] };
@@ -94,4 +100,18 @@ export function runParse<S extends z.ZodType>(schema: S, input: unknown): ParseR
       issues: [{ code: "unparseable", path: [], message: "Input could not be read." }],
     };
   }
+}
+
+export function parseDeckConfig(input: unknown): ParseResult<DeckConfig> {
+  return runParse(DeckConfigSchema, input);
+}
+
+export function parseDeck(input: unknown): ParseResult<Deck> {
+  return runParse(DeckSchema, input);
+}
+
+/** `deck.json` text: `stringifyCanonical` of the (parsed) deck. */
+export function stringifyDeck(deck: Deck): string {
+  // A parsed Deck holds only JSON values; optional keys are absent, not `undefined`.
+  return stringifyCanonical(deck as unknown as JsonValue);
 }

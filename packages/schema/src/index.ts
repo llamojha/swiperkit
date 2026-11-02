@@ -19,7 +19,8 @@ export type {
   TraitId,
   CardId,
 } from "./primitives.js";
-export { formatPath } from "./api.js";
+export { formatPath, parseDeckConfig, parseDeck, stringifyDeck } from "./api.js";
+export { stringifyCanonical } from "./canonical.js";
 export type { Issue, ParseResult } from "./api.js";
 export { MAX_RULE_DEPTH, RULE_OPERATORS, RuleSchema, ConditionSchema } from "./rule.js";
 export type { Rule, Condition } from "./rule.js";
@@ -27,3 +28,25 @@ export { ActionSchema, DirectionSchema, RESERVED_KEYS } from "./action.js";
 export type { Action, Direction } from "./action.js";
 export { EffectSchema, EFFECT_PRIMITIVES } from "./effect.js";
 export type { Effect } from "./effect.js";
+export {
+  ValueSourceSchema,
+  TraitSourceSchema,
+  InputSchema,
+  CardMapSchema,
+  CatalogMapSchema,
+  SelectSchema,
+  DeckConfigSchema,
+  deckConfigChecks,
+} from "./deck-config.js";
+export type {
+  ValueSource,
+  TraitSource,
+  Input,
+  CardMap,
+  CatalogMap,
+  Select,
+  DeckConfig,
+  DeckConfigInput,
+} from "./deck-config.js";
+export { CardSchema, CatalogItemSchema, DeckSchema } from "./card.js";
+export type { Card, CatalogItem, Deck } from "./card.js";

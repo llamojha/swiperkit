@@ -35,22 +35,22 @@ Amendment 2026-11-02 (requirements.md note, design "Amendment 2026-11-02"): new 
     - _Requirements: 5.1, 5.2, 5.3 (supports swiper-core 17.8)_
   - [x] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 3. Deck config, cards and deck.json (PR 3). Depends on: groups 1–2.
-  - [ ] 3.1 `[Engine]` Add `src/deck-config.ts`: `ValueSourceSchema`, `TraitSourceSchema`, `InputSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `DeckConfigSchema`.
+- [x] 3. Deck config, cards and deck.json (PR 3). Depends on: groups 1–2.
+  - [x] 3.1 `[Engine]` Add `src/deck-config.ts`: `ValueSourceSchema`, `TraitSourceSchema`, `InputSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `DeckConfigSchema`.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.6, 7.8, 7.9_
-  - [ ] 3.2 `[Engine]` Add `src/card.ts`: `CardSchema` (defaults for `tags`, `traits`, `meta`), `CatalogItemSchema`, `DeckSchema` with unique-id refinements for cards and catalog.
+  - [x] 3.2 `[Engine]` Add `src/card.ts`: `CardSchema` (defaults for `tags`, `traits`, `meta`), `CatalogItemSchema`, `DeckSchema` with unique-id refinements for cards and catalog.
     - _Requirements: 1.2, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7_
-  - [ ] 3.3 `[Engine]` Add `parseDeckConfig`, `parseDeck`, `stringifyDeck` (sorted keys, 2-space indent, trailing newline).
+  - [x] 3.3 `[Engine]` Add `parseDeckConfig`, `parseDeck`, `stringifyDeck` (sorted keys, 2-space indent, trailing newline).
     - _Requirements: 2.1, 2.2, 13.1_
-  - [ ] 3.4 `[Engine]` Unit tests: empty deck parses; duplicate card id fails at the second index; trait weight 1.01 fails; `actions: []` fails; `map.image` accepts both a field path and `{ src, alt }`; a card `image` without `alt` fails.
+  - [x] 3.4 `[Engine]` Unit tests: empty deck parses; duplicate card id fails at the second index; trait weight 1.01 fails; `actions: []` fails; `map.image` accepts both a field path and `{ src, alt }`; a card `image` without `alt` fails.
     - _Requirements: 7.9, 8.2, 8.3, 8.4, 8.5, 8.7_
-  - [ ] 3.5 `[Engine]` Add `src/canonical.ts` with `stringifyCanonical(value)` (recursive code-point key sort, arrays in order, 2-space indent, trailing newline); define `stringifyDeck` as `stringifyCanonical` of the deck; export both from `src/index.ts`. (Amendment D2.)
+  - [x] 3.5 `[Engine]` Add `src/canonical.ts` with `stringifyCanonical(value)` (recursive code-point key sort, arrays in order, 2-space indent, trailing newline); define `stringifyDeck` as `stringifyCanonical` of the deck; export both from `src/index.ts`. (Amendment D2.)
     - _Requirements: 13.1, 13.4_
-  - [ ] 3.6 `[Engine]` Add `deckConfigChecks` as a `superRefine` on `DeckConfigSchema`: `records-at-format` for `input.recordsAt` and `catalog.input.recordsAt` with a non-`json` format, `catalog-balance-by-expected` for `catalog.select.balanceBy: "expected"`. (Amendment D4.)
+  - [x] 3.6 `[Engine]` Add `deckConfigChecks` as a `superRefine` on `DeckConfigSchema`: `records-at-format` for `input.recordsAt` and `catalog.input.recordsAt` with a non-`json` format, `catalog-balance-by-expected` for `catalog.select.balanceBy: "expected"`. (Amendment D4.)
     - _Requirements: 7.10, 7.11_
-  - [ ] 3.7 `[Engine]` Unit tests: `stringifyCanonical` sorts nested keys, keeps array order, ends with one newline and equals `stringifyDeck` on a deck; `recordsAt` with `jsonl` and with `csv` fails at the `recordsAt` path, with `json` passes; catalog `balanceBy: "expected"` fails at `["catalog", "select", "balanceBy"]`; the same configs nested in an app config report under `["deck", …]`; a catalog with its own `input` and no `select` parses.
+  - [x] 3.7 `[Engine]` Unit tests: `stringifyCanonical` sorts nested keys, keeps array order, ends with one newline and equals `stringifyDeck` on a deck; `recordsAt` with `jsonl` and with `csv` fails at the `recordsAt` path, with `json` passes; catalog `balanceBy: "expected"` fails at `["catalog", "select", "balanceBy"]`; the same configs nested in an app config report under `["deck", …]`; a catalog with its own `input` and no `select` parses.
     - _Requirements: 7.8, 7.10, 7.11, 13.4_
-  - [ ] 3.8 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 3.8 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. App config, compatibility and function refs (PR 4). Depends on: groups 1–3.
   - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
