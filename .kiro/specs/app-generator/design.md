@@ -169,7 +169,7 @@ Base: <commit>   Date: <YYYY-MM-DD>   Skill contract: 1
   "description": "When an app folder changes, prove packages/ is untouched and the boundary check still passes.",
   "version": "1",
   "when": { "type": "fileEdited", "patterns": ["*-app/**"] },
-  "then": { "type": "askAgent", "prompt": "Run `git diff --stat $(git merge-base HEAD main) -- packages/`, `git status --porcelain -- packages/` and `pnpm check:boundaries`. Report any output under packages/ and which app change caused it. Do not revert or edit files you did not change." }
+  "then": { "type": "askAgent", "prompt": "An app folder changed. Run the core-untouched proof: `git status --porcelain -- packages/`, `git diff --stat HEAD -- packages/`, and, when the changed app's GENERATION.md has a real `Base:` commit (not TODO and not 'hand-built'), `git diff --stat <that commit> -- packages/`. Then run `pnpm check:boundaries`. Report any output under packages/ and which app change caused it, and any boundary violation with its file and line. Do not revert or edit files you did not change, and do not touch packages/ yourself. If everything is empty and passes, say so in one line." }
 }
 ```
 
@@ -269,10 +269,10 @@ All decided on 2026-11-02. Q3, Q5, Q6 and the Curator's expected-rules block are
 | Q2 | Where do briefs and samples live? | `briefs/<name>/` at the repo root, committed, owned by the Curator. The generator only reads them; generated apps copy the sample into their own `data/raw/`. | 2026-11-02 |
 | Q3 | Who owns the per-app e2e file the generator writes? | QA owns `*-app/e2e/` (`crew.md`). The generator writes `<name>-app/e2e/<name>.spec.ts` from QA's template; QA reviews it (task 6.1). Shared helpers and `e2e/playwright.config.ts` stay in root `e2e/`. | 2026-11-02 |
 | Q4 | Does the template's placeholder app need a deploy? | No. It is built and tested in `pnpm check` only. | 2026-11-02 |
-| Q5 | Is `userTriggered` the right hook type? | Keep `userTriggered`; task 3.4 verifies it in this Kiro version, with the fallback of a `fileCreated` hook on `briefs/*/BRIEF.md`. | 2026-11-02 |
+| Q5 | Is `userTriggered` the right hook type? | Keep `userTriggered`; task 3.4 verifies it in this Kiro version, with the fallback of a `fileCreated` hook on `briefs/*/BRIEF.md`. Verified: the installed Kiro hook schema has `userTriggered`, and `.kiro/hooks/new-swiperkit-app.kiro.hook` uses it, so the fallback is unused. | 2026-11-02 |
 | Q6 | Toronto Waste Wizard licence and fields are from memory. | Keep it as primary. The Curator verifies URL, licence text, fields and availability in task 4.1; fallback Wikidata household objects (CC0). | 2026-11-02 |
 | Q7 | Should the generator draw art? | No for the third app (Req 12.4). Art is optional in the skill and must be original flat SVG. | 2026-11-02 |
-| Q8 | How is the base commit chosen for the proof? | `git merge-base HEAD main` at generation start, written into `GENERATION.md`; the guard hook uses the same expression. | 2026-11-02 |
+| Q8 | How is the base commit chosen for the proof? | The commit recorded at the start of the run: `git rev-parse HEAD`, written as the `Base:` line of `GENERATION.md` (SKILL.md, procedure step 1). Not `git merge-base HEAD main`: on a phase branch that diff includes the whole phase, so the proof would never be empty. The "Generated app guard" hook reads the `Base:` commit from the changed app's `GENERATION.md` (skipping TODO and 'hand-built') and also checks `git diff --stat HEAD -- packages/` and `git status --porcelain -- packages/`. | 2026-11-02 |
 | Q9 | Should `create-app.mjs` live at the repo root? | Keep it inside the template. A root alias `pnpm new-app` is optional for the Producer. | 2026-11-02 |
 | Q10 | Does the generator need a programmatic `@swiperkit/data` API? | Not for the MVP: the CLI and the report file are enough. | 2026-11-02 |
 | Q11 | Generated theme or preset list? | Generated under the AA test, reviewed by the Designer (task 5.4). | 2026-11-02 |
@@ -280,3 +280,12 @@ All decided on 2026-11-02. Q3, Q5, Q6 and the Curator's expected-rules block are
 | G1 | A generation run writes files that `crew.md` gives to other mates in a generated app (`deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json` and the `expected` block: Curator; `theme.css`: Designer; `e2e/`: QA). | The App Builder runs the generator, which writes the whole folder in one run (task 5.1). Each owner reviews their files in that PR (Curator 5.3, Designer 5.4, QA 6.1) and asks for changes through a re-run, not hand edits, except typos. | 2026-11-02 |
 
 No open questions remain.
+
+## Non-goals for now
+
+Two optional kit improvements the App Builder found while generating the sample apps. Neither is planned; the workarounds below are accepted.
+
+| Idea | Why not now | Workaround in use |
+|---|---|---|
+| A starts-with operator in the rule language (swiper-schema) | The language stays small and the sample is a closed set. | List the exact values under `in` and say so in the log (SKILL.md "Rule language"). |
+| A `map.id` that can take the last segment of a URI (swiper-data) | Not needed for the MVP; the generator can clean ids itself. | `data/prepare.mjs` writes an `id` made from the last URI segment and keeps the URI as `source.url` (SKILL.md, "Prepared" fields). |

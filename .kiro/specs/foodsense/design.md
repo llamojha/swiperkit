@@ -232,11 +232,13 @@ export default function Game() {
 }
 ```
 
+The toggle's accessible name is "Haunted theme" (`${haunted.label} theme`, Req 11.5; verified in `foodsense-app/app/Game.tsx`). The label is composed in the shell because swiper-ui's toggle uses `label` as its name as given.
+
 The toggle and the data credit go through `SwipeSession`'s `footer` extension point (swiper-ui Req 22.6), not a footer row below the session, so the page stays one viewport tall (swiper-ui Req 22.2).
 
 - `app/layout.tsx` imports `@swiperkit/ui/styles.css`, then `../theme.css`, then `../art/layout.css`, then `@swiperkit/ui/haunted.css`, and sets `<html lang="en">` and the title "FoodSense". The data credit (Req 14.4) is passed to `SwipeSession` through `footer` in `app/Game.tsx`.
 - `art/index.ts` exports (verified against `foodsense-app/art/index.ts`): `FOOD_ART: Record<string, ComponentType>` with 18 keys, one per distinct `meta.art` (yogurt and ice-cream each appear on two of the 20 cards); `STAT_ICONS: Record<string, ComponentType>` keyed by the engine stat kinds `points`, `streak`, `remaining` (the spec's Score, Streak and Left are labels, not keys); `STATE_ICONS: Record<"loading" | "empty" | "error" | "resume", ComponentType>`; and `Mark`, `Ghost`.
-- `slots/Results.tsx` reads only `ResultsSlotProps`: `score-summary` for `correct`, `total`, `accuracy`, `bestStreak`; `category-breakdown` for `reviewCards`; looks each review card up in `deck.cards` for title, expected and explanation; picks the headline band (Req 10.2). The band thresholds are presentation and stay in the slot.
+- `slots/Results.tsx` reads only `ResultsSlotProps`: `score-summary` for `correct`, `total`, `accuracy`, `bestStreak`; `category-breakdown` for `reviewCards`; looks each review card up in `deck.cards` for title, expected and explanation, and renders each review line with the `results.review.item` copy `{card}: {answer}` (not "{title} is a {label}", which breaks on plural titles); the visible heading is the "Your score" eyebrow, while swiper-ui's `h2` "Results" stays in the DOM, visually hidden by `slots/slots.css` (`.sk-result-heading`), so the shared e2e helper (`e2e/support/play.ts`, heading role level 2 named "Results") and screen readers still find it; picks the headline band (Req 10.2). The band thresholds are presentation and stay in the slot.
 - `slots/CardFace.tsx` renders `FOOD_ART[card.meta.art]` inside `.fs-art`, `card.title` as `h2.fs-name`, `card.description` as `p.fs-facts`.
 
 ## Theme

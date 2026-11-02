@@ -197,7 +197,7 @@ Also exported: `TraitId`, `TRAIT_IDS`, `TRAIT_PATHS`, `Mark`, `Ghost`, `StateKin
 
 - `CardFace`: `SCENES[card.meta.art]` drawn by the kit in `.tt-art`; `card.meta.kicker` in `.tt-kicker`; title `h2.tt-title`; description `.tt-line`.
 - `StatIcon`: the trait silhouette with an inner fill rect clipped to the icon, height `score × 100%`; empty for unseen traits. Decorative.
-- `Results`: reads `trait-profile` (`archetype`, `traits`) and `recommend` (`items`); sorts the six traits by `score` for display only; looks up `why` in `deck.catalog`; renders `SharePoster`.
+- `Results`: swiper-ui renders an `h2` "Results" above the slot and focuses it; `slots/slots.css` hides it visually (`.sk-result-heading`) and the eyebrow from copy (`result.eyebrow`) is the visible heading. The shared e2e helper (`e2e/support/play.ts`) finds results by that `h2`, so it must stay in the DOM. Reads `trait-profile` (`archetype`, `traits`) and `recommend` (`items`); sorts the six traits by `score` for display only; looks up `why` in `deck.catalog`; renders `SharePoster`.
 - `SharePoster`: 4:5 box; scene = `POSTER_SCENE[archetype.traits[0]]` (one of the card scenes per lead trait, fallback scene for The Open Mind); `role="img"` with the Req 10.2 name and the inner content `aria-hidden`.
 
 ## Theme
