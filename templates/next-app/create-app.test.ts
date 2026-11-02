@@ -81,7 +81,7 @@ describe("create-app", () => {
     expect(existsSync(join(fake, "lean-app", "node_modules"))).toBe(false);
   });
 
-  it.each(["", "A", "a", "1abc", "has_underscore", "has space", "-lead", "x".repeat(32), "../up"])(
+  it.each(["", "A", "a", "1abc", "has_underscore", "has space", "-lead", "-x", "which-bin-", "which--bin", "x".repeat(32), "../up"])(
     "refuses the name %j and writes nothing",
     (name) => {
       const root = tempRoot();
@@ -89,6 +89,12 @@ describe("create-app", () => {
       expect(readdirSync(root)).toEqual([]);
     },
   );
+
+  it.each(["which-bin", "recycle", "a1", "foodsense", "traveltaste"])("accepts the name %j", (name) => {
+    const root = tempRoot();
+    expect(createApp({ name, root }).files.length).toBeGreaterThan(0);
+    expect(existsSync(join(root, `${name}-app`))).toBe(true);
+  });
 
   it("refuses an existing folder and leaves it untouched", () => {
     const root = tempRoot();
