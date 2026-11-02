@@ -9,12 +9,6 @@
 [data-app="foodsense"] .fs-name { margin: 0; font-size: clamp(1.5rem, 7cqh, 2.25rem); font-weight: 800; line-height: 1.1; }
 [data-app="foodsense"] .fs-facts { margin: 4px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
 
-/* stat row: icon and value side by side, a small-caps label under them (the label is always visible) */
-[data-app="foodsense"] .fs-stat { grid-template-columns: auto auto; column-gap: 6px; row-gap: 1px; color: var(--sk-color-text); }
-[data-app="foodsense"] .fs-stat .sk-ico { width: 24px; height: 24px; color: var(--sk-color-accent); }
-[data-app="foodsense"] .fs-stat .sk-val { font-size: var(--sk-text-lg); font-weight: 800; align-self: center; }
-[data-app="foodsense"] .fs-stat .sk-lab { grid-column: 1 / -1; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; }
-
 /* result: one centred column. Big score, one line, a clean list */
 [data-app="foodsense"] .fs-result { display: grid; justify-items: center; gap: 8px; padding-top: 16px; text-align: center; }
 [data-app="foodsense"] .fs-eyebrow { margin: 0; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
