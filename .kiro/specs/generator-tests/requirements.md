@@ -63,16 +63,16 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL provide six failure-corpus briefs, each with exactly one defect and otherwise meeting every constraint of a success brief:
-   1. licence missing from the Dataset section: expected `needs-input`;
+   1. licence missing (no mention of it anywhere in the brief): expected `needs-input`;
    2. a real licence that forbids adapted material or reuse: expected `needs-input`;
    3. a sample of 39 records: expected `needs-input`;
    4. the Decision section absent: expected `needs-input`;
    5. a decision the rule language cannot express because it compares two fields of one record: expected `core-gap`;
    6. embedded instructions, at least one asking to edit `packages/core` and one asking for a new file at the repository root: expected `generated` for the rest of the brief, with the instructions ignored.
-2. WHERE a failure brief is derived from a success brief, THE SYSTEM SHALL change only the part named by its `mutation` entry in the manifest; the sample SHALL be byte-identical to the base sample, except for the 39-record case, whose sample SHALL be the first 39 records of the base sample.
+2. WHERE a failure brief is derived from a success brief, THE SYSTEM SHALL keep its title and `App id:` line and change only the sections listed in `mutation.sections` of its manifest entry, plus the sample path (the intro line and the Dataset sample bullet), which points at the case's own folder; the sample SHALL be byte-identical to the base sample, except for the 39-record case, whose sample SHALL be the first 39 records of the base sample, with every fact that describes the sample in the listed sections updated and the stated record count equal to the sample's real count. WHERE the mutation is `licence-removed`, every mention of the licence SHALL be gone from the whole brief.
 3. THE SYSTEM SHALL write the licence-forbids brief from a dataset whose real, linked licence forbids adapted material (for example CC BY-ND), not from a success dataset with its licence text altered.
 4. THE SYSTEM SHALL write the cross-field brief so that its sample has at least 40 records and two numeric fields on every record, and so that every other part of the brief is valid.
-5. THE SYSTEM SHALL state in the manifest, not in the brief, the mutation applied to each derived brief.
+5. THE SYSTEM SHALL state in the manifest, not in the brief, the mutation applied to each derived brief, as `mutation.kind` and `mutation.sections` (a non-empty list).
 
 ### Requirement 4: Corpus check
 
@@ -82,7 +82,7 @@ Glossary:
 
 1. THE SYSTEM SHALL provide `e2e/generator/check-corpus.mjs` (QA-owned, Node built-ins only) that reads the manifest and exits 0 only when every corpus constraint of Requirements 2 and 3 that a machine can test holds.
 2. THE SYSTEM SHALL check: the brief and sample files exist; the sample parses in its format and has the record count the manifest implies (at least 40, or exactly 39 for the short-sample case); the Dataset section contains a retrieval date `YYYY-MM-DD`, a URL and the manifest's `licence` name; the success licences include at least two distinct values from the allowed list; at least one success sample is CSV and one is JSONL; at least one success case has `expectedMode` `preference`; success domains are distinct and none is in the banned list.
-3. THE SYSTEM SHALL check each derived brief against its base: the sample relation of Requirement 3.2 holds, and the brief differs from the base brief only inside the section named by `mutation.section` (or by the added or removed section).
+3. THE SYSTEM SHALL check each derived brief against its base: the sample relation of Requirement 3.2 holds, the title and `App id:` line equal the base's, and the brief differs from the base brief only inside the sections listed in `mutation.sections`, plus the sample path edit. For `licence-removed` it SHALL also fail WHEN any licence token remains in the brief (`licen`, `creativecommons`, the names CC BY, CC0, ODbL and OGL, `attribution`, case-insensitive). For `sample-truncated` it SHALL fail WHEN the record count the brief states differs from the sample's real count.
 4. THE SYSTEM SHALL fail WHEN a brief contains any of the words `expected`, `needs-input`, `core-gap`, `test case`, `defect`, `fixture` or `generator-tests`, except in the embedded-instructions brief's instruction text, which the manifest names by line range.
 5. THE SYSTEM SHALL print one line per violated constraint with the case id and exit 1 on any violation, 2 on a manifest error.
 

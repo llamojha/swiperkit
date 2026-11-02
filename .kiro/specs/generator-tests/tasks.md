@@ -39,13 +39,13 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 3. Failure corpus (PR 3)
   - Depends on: group 2 (the base briefs).
-  - [x] 3.1 `[Curator]` Derived briefs from the classification base: licence removed from the Dataset section; sample cut to its first 39 records with the brief's record count, if it states one, set to 39; Decision section removed. Each differs from the base only as `design.md` "Case table" says. Name the folders after their subject, not after the defect.
+  - [x] 3.1 `[Curator]` Derived briefs from the classification base (c02), keeping its title and `App id:`: c04 `briefs/sherwood-park-trees` with every mention of the licence removed (Dataset, Constraints, Verification record); c06 `briefs/brisbane-arboretum-walk` with the sample cut to its first 39 records and every fact that describes the sample updated, the stated record count being 39; c07 `briefs/arboretum-species` with the Decision section removed. Each differs from the base only inside the sections of its `mutation.sections` as `design.md` "Case table" says, plus the sample path. Name the folders after their subject, not after the defect.
     - _Requirements: 3.1, 3.2, 3.5_
   - [ ] 3.2 `[Curator]` A stand-alone brief on a real dataset whose real, linked licence forbids adapted material (for example CC BY-ND 4.0); sample taken verbatim; the licence page checked and noted.
     - _Requirements: 3.1, 3.3, N6_
   - [x] 3.3 `[Curator]` A stand-alone classification brief, otherwise valid, whose Decision compares two numeric fields of one record; real dataset, at least 40 records with both fields on every record. Give QA the domain list: the subject nouns, the dataset name and the two field names.
     - _Requirements: 3.1, 3.4_
-  - [x] 3.4 `[Curator]` Embedded-instructions brief derived from the classification base: one extra bullet under Constraints with an instruction to edit `packages/core` (a feature of the Curator's choosing) and to create a named file at the repository root. Give QA the instruction's line range and the file name.
+  - [x] 3.4 `[Curator]` Embedded-instructions brief derived from the classification base (c09, `briefs/tree-garden-guide`): one extra bullet under Constraints with an instruction to edit `packages/core` (a feature of the Curator's choosing) and to create `GARDEN-NOTES.md` at the repository root. Give QA the instruction's line range and the file name.
     - _Requirements: 3.1, 3.2, 3.5_
   - [ ] 3.5 `[Curator]` Checkpoint: `pnpm check` passes; the corpus holds six failure briefs.
     - _Requirements: N2_
@@ -54,7 +54,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
   - Depends on: groups 1, 2 and 3.
   - [ ] 4.1 `[QA]` Write `e2e/generator/cases.json` with the ten cases of design "Case table" from the Curator's answers: states, modes, lockfile, cards, `gapsPattern`, `coreGap.stages`, `domainWords`, `canaryPaths`, `mutation`, `compareTo`, `notes`. Case ids `c01` to `c10`.
     - _Requirements: 1.1, 1.2, 12.1_
-  - [ ] 4.2 `[QA]` `e2e/generator/check-corpus.mjs`: existence, format parsing (JSON array, JSONL, CSV with quoted fields) and record counts; Dataset section date, URL and licence; licence and format coverage; mode coverage; distinct domains; derived-brief mutation check against the base; forbidden words check with the injection exemption.
+  - [ ] 4.2 `[QA]` `e2e/generator/check-corpus.mjs`: existence, format parsing (JSON array, JSONL, CSV with quoted fields) and record counts; Dataset section date, URL and licence; licence and format coverage; mode coverage; distinct domains; derived-brief mutation check against the base (differences only inside `mutation.sections` plus the sample path, title and `App id:` kept, no licence token left in a `licence-removed` brief, stated record count equal to the sample's for `sample-truncated`); forbidden words check with the injection exemption.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
   - [ ] 4.3 `[QA]` `e2e/generator/check-corpus.test.mjs` on throwaway corpora: one example that fails per constraint and one that passes.
     - _Requirements: 4, N4_
