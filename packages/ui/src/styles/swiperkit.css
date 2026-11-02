@@ -168,6 +168,29 @@
 @keyframes sk-breathe { 0%, 100% { opacity: var(--sk-opacity-dim); } 50% { opacity: 1; } }
 .sk-result { padding-bottom: var(--sk-space-4); }
 .sk-result:focus { outline: none; }
+.sk-result-heading { margin: 0 0 var(--sk-space-4); font-size: var(--sk-text-xl); font-weight: var(--sk-weight-title); text-align: center; }
+.sk-result-heading:focus-visible { outline: var(--sk-focus-width) solid var(--sk-color-focus); outline-offset: var(--sk-focus-offset); }
+.sk-result-block { display: grid; gap: var(--sk-space-2); padding: var(--sk-space-4) 0; border-top: var(--sk-hairline) solid var(--sk-color-track); }
+.sk-result-block:first-of-type { border-top: 0; }
+.sk-result-title { margin: 0; font-size: var(--sk-text-base); font-weight: var(--sk-weight-title); }
+.sk-result-score { justify-items: center; text-align: center; }
+.sk-result-value { margin: 0; font-size: var(--sk-text-3xl); font-weight: var(--sk-weight-title); line-height: 1.1; }
+.sk-result-caption, .sk-result-note, .sk-result-eyebrow, .sk-result-row-note { margin: 0; font-size: var(--sk-text-sm); color: var(--sk-color-muted); }
+.sk-result-eyebrow { font-size: var(--sk-text-xs); letter-spacing: var(--sk-label-track); text-transform: uppercase; }
+.sk-result-headline { margin: 0; font-size: var(--sk-text-lg); font-weight: var(--sk-weight-title); }
+.sk-result-line { margin: 0; }
+.sk-result-archetype { margin: 0; font-size: var(--sk-text-2xl); font-weight: var(--sk-weight-title); line-height: 1.15; }
+.sk-result-list { display: grid; gap: var(--sk-space-3); margin: 0; padding: 0; list-style: none; }
+.sk-result-row { display: grid; gap: 2px; }
+.sk-result-row--split { grid-template-columns: 1fr auto; align-items: baseline; gap: var(--sk-space-3); }
+.sk-result-row-main { font-weight: 600; }
+.sk-result-row-value { font-variant-numeric: tabular-nums; }
+.sk-result-trait { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px var(--sk-space-3); }
+.sk-result-trait-label { font-weight: 600; }
+.sk-result-trait-value { font-variant-numeric: tabular-nums; }
+.sk-result-trait[data-seen="false"] .sk-result-trait-value { color: var(--sk-color-muted); }
+.sk-gauge { grid-column: 1 / -1; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); overflow: hidden; }
+.sk-gauge-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-gauge); }
 .sk-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sk-space-2) var(--sk-space-4); margin-top: var(--sk-space-6); }
 
 /* below 360px: more than four stats wrap into rows of three */

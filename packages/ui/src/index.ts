@@ -19,6 +19,8 @@ export { Feedback } from "./components/Feedback";
 export type { FeedbackProps } from "./components/Feedback";
 export { Progress } from "./components/Progress";
 export type { ProgressProps } from "./components/Progress";
+export { Results } from "./components/Results";
+export type { ResultsProps } from "./components/Results";
 export { StatRow } from "./components/StatRow";
 export type { StatIconProps, StatRowProps } from "./components/StatRow";
 export { ThemeVariantToggle } from "./components/ThemeVariantToggle";

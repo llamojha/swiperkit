@@ -34,7 +34,7 @@ describe("package boundaries", () => {
     expect(bad.map(at)).toEqual([]);
   });
 
-  it("routes every contract type through contract-stub (group 4 swaps one file)", () => {
+  it("routes every contract type through contract-stub (the one file that touches @swiperkit/*)", () => {
     const bad = srcFiles.filter((f) => !f.endsWith("contract-stub.ts") && /from\s+["']@swiperkit\//.test(readFileSync(f, "utf8")));
     expect(bad.map(at)).toEqual([]);
   });

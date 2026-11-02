@@ -77,7 +77,7 @@ Dependencies on the contract specs:
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6, 7.2_
   - [x] 3.9 `[UI]` Checkpoint: `pnpm check` passes.
 
-- [ ] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
+- [x] 4. `<SwipeSession>` wiring, keyboard, announcements, focus and persistence (PR 4)
   - [x] 4.1 `[UI]` Add `src/session/useSessionController.ts`: parse config and deck, deck loader with attempt numbers, `createEngine` with `onDiagnostic`, store selection (`local` with memory fallback, `none`, injected), seed per new session, `loadSession` routing to screens.
     - _Requirements: 1.4, 2.2, 2.3, 2.4, 2.5, 2.6, 2.9, 3.1, 3.4, 3.5_
   - [x] 4.2 `[UI]` Add `SwipeSession.tsx` with exactly the props in design "Public API": composes progress, stats, prompt, stack, feedback and action bar; renders only from engine-derived views; `data-sk-variant`; `className`.
@@ -94,19 +94,19 @@ Dependencies on the contract specs:
     - _Requirements: 18.2, 18.3, 18.4, 18.5, 18.6_
   - [x] 4.8 `[UI]` Wire preview and feedback fade to drag events (preference only, cleared on release; fade after 6px).
     - _Requirements: 12.1, 12.5, 12.7, 14.4_
-  - [ ] 4.9 `[UI]` Swap the stub for the real `@swiperkit/core` engine and persist functions once core groups 2 and 5 are merged; keep the stub only for tests that need a failing store. **Open: waits on core C2+C5.**
+  - [x] 4.9 `[UI]` Swap the stub for the real `@swiperkit/core` engine and persist functions once core groups 2 and 5 are merged; keep the stub only for tests that need a failing store.
     - _Requirements: 2.2, 2.7_
   - [x] 4.10 `[UI]` Component tests: error screen for an invalid deck shows no issue text and emits `error`; empty deck; resume Keep going / Start over; a stored complete session opens results without recording; throwing store keeps playing; key repeat and keys in a text input ignored; live region text after an answer in each mode.
     - _Requirements: 3.2, 3.3, 3.4, 3.5, 4.2, 10.2, 15.2, 23.2_
   - [x] 4.11 `[UI]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Results and full keyboard play-through (PR 5)
-  - [ ] 5.1 `[UI]` Add `Results.tsx` and `ResultSections.tsx`: heading with focus, sections in config order, default renderers for the five kinds, every number labelled, `results` slot, Play again, exit link, `complete` event once.
+- [x] 5. Results and full keyboard play-through (PR 5)
+  - [x] 5.1 `[UI]` Add `Results.tsx` and `ResultSections.tsx`: heading with focus, sections in config order, default renderers for the five kinds, every number labelled, `results` slot, Play again, exit link, `complete` event once.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7_
-  - [ ] 5.2 `[UI]` Last-card flow: fly-off then results, results announcement, `recordCompleted` once.
+  - [x] 5.2 `[UI]` Last-card flow: fly-off then results, results announcement, `recordCompleted` once.
     - _Requirements: 8.4, 15.4, 4.3_
-  - [ ] 5.3 `[UI]` Component tests: keyboard-only play-through to results in classification and preference (generated two-action decks, fixed seed, memory store, fake timers); unseen traits show "not seen yet" on results; recommend note present.
+  - [x] 5.3 `[UI]` Component tests: keyboard-only play-through to results in classification and preference (generated two-action decks, fixed seed, memory store, fake timers); unseen traits show "not seen yet" on results; recommend note present.
     - _Requirements: 23.4, 23.6, 17.2, 11.3_
-  - [ ] 5.4 `[UI]` Hand the layout and motion checks to QA: list the 390 × 844 and 320 × 568 fit, reduced-motion and keyboard-only checks for the apps' Playwright smoke tests in the PR description.
+  - [x] 5.4 `[UI]` Hand the layout and motion checks to QA: list the 390 × 844 and 320 × 568 fit, reduced-motion and keyboard-only checks for the apps' Playwright smoke tests in the PR description.
     - _Requirements: 22.2, 23.5, N3_
-  - [ ] 5.5 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 5.5 `[UI]` Checkpoint: `pnpm check` passes.

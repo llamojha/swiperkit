@@ -5,6 +5,7 @@ import { CardStack } from "../components/CardStack";
 import { Feedback } from "../components/Feedback";
 import { Progress } from "../components/Progress";
 import { Prompt } from "../components/Prompt";
+import { Results } from "../components/Results";
 import { StatRow } from "../components/StatRow";
 import { StateScreen } from "../components/StateScreen";
 import type { Card, Direction, KeyValueStore, Registry, TraitId } from "../contract-stub";
@@ -20,7 +21,6 @@ import {
 import { hintLine } from "../views/hint";
 import { NO_PREVIEW, previewFor } from "../views/preview";
 import { buildStats, decorateStats, defaultStats, type StatSpec } from "../views/stats";
-import { ResultsShell } from "./ResultsShell";
 import type { AnswerVia, SwipeSlots, SwipeUiEvent } from "./types";
 import { useAnnouncer } from "./useAnnouncer";
 import { useKeyboard } from "./useKeyboard";
@@ -306,7 +306,24 @@ export function SwipeSession(props: SwipeSessionProps) {
       );
       break;
     case "results":
-      body = <ResultsShell copy={copy} exitHref={exitHref} onRestart={restart} />;
+      if (engine === null) {
+        body = null;
+        break;
+      }
+      body = (
+        <Results
+          result={
+            engine.getResult(ui.state) ?? { answered: ui.state.answers.length, total: engine.progress(ui.state).total, sections: [] }
+          }
+          config={engine.config}
+          deck={engine.deck}
+          traitScores={engine.traitScores(ui.state)}
+          copy={copy}
+          slot={slots?.results}
+          exitHref={exitHref}
+          onRestart={restart}
+        />
+      );
       break;
     case "playing": {
       if (engine === null || state === null || progress === null) {
