@@ -6,18 +6,18 @@ Dependency order: 1 → 2 → 3 → 4 → 5. Each group adds its own files under
 
 Amendment 2026-11-02 (requirements.md note, design "Amendment 2026-11-02"): new tasks 3.5–3.7 and 5.6–5.7 only; groups 1–2 are unchanged. swiper-data group 3 needs schema group 3 (`stringifyCanonical`) and group 5 (`arbRecordFor`).
 
-- [ ] 1. Primitives, versioning and the parse API (PR 1). Depends on: nothing.
-  - [ ] 1.1 `[Engine]` Add `src/version.ts`: keep `SCHEMA_VERSION = "0.1.0"`, add `SchemaVersionSchema` and `isCompatibleVersion` with the table in design "Versioning".
+- [x] 1. Primitives, versioning and the parse API (PR 1). Depends on: nothing.
+  - [x] 1.1 `[Engine]` Add `src/version.ts`: keep `SCHEMA_VERSION = "0.1.0"`, add `SchemaVersionSchema` and `isCompatibleVersion` with the table in design "Versioning".
     - _Requirements: 1.1, 1.3, 1.4_
-  - [ ] 1.2 `[Engine]` Add `src/primitives.ts`: `JsonPrimitiveSchema`, recursive `JsonValueSchema`, `FieldPathSchema` (rejects `__proto__`, `prototype`, `constructor`), id and function-name schemas.
+  - [x] 1.2 `[Engine]` Add `src/primitives.ts`: `JsonPrimitiveSchema`, recursive `JsonValueSchema`, `FieldPathSchema` (rejects `__proto__`, `prototype`, `constructor`), id and function-name schemas.
     - _Requirements: 5.4, 12.1, 14.1_
-  - [ ] 1.3 `[Engine]` Add `src/api.ts` scaffolding: `Issue`, `ParseResult`, `formatPath`, and a `toIssues` mapper from Zod issues to `{ code, path, message }` with `try/catch` for unparseable input.
+  - [x] 1.3 `[Engine]` Add `src/api.ts` scaffolding: `Issue`, `ParseResult`, `formatPath`, and a `toIssues` mapper from Zod issues to `{ code, path, message }` with `try/catch` for unparseable input.
     - _Requirements: 2.1, 2.3, 2.4, N5_
-  - [ ] 1.4 `[Engine]` Unit tests: version accept/reject table, field path accept/reject list, `formatPath`.
+  - [x] 1.4 `[Engine]` Unit tests: version accept/reject table, field path accept/reject list, `formatPath`.
     - _Requirements: 1.3, 1.4, 5.4_
-  - [ ] 1.5 `[Engine]` Static test: `src/` contains no `eval(`, `new Function` or `Function(`.
+  - [x] 1.5 `[Engine]` Static test: `src/` contains no `eval(`, `new Function` or `Function(`.
     - _Requirements: N2_
-  - [ ] 1.6 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
+  - [x] 1.6 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: N1_
 
 - [ ] 2. Rule language, actions and effects (PR 2). Depends on: group 1.
