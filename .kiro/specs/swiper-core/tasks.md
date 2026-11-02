@@ -14,20 +14,20 @@ Dependencies (schema groups are swiper-schema tasks):
 
 Groups 3, 4 and 5 can be built at the same time by different people; each wires one entry point into `engine.ts`, so expect a small merge there.
 
-- [ ] 1. Results, determinism primitives and the rule evaluator (PR 1)
-  - [ ] 1.1 `[Engine]` Add `src/result.ts`: `Result`, `EngineError`, `EngineErrorCode` (full list from design), `ok`, `err`.
+- [x] 1. Results, determinism primitives and the rule evaluator (PR 1)
+  - [x] 1.1 `[Engine]` Add `src/result.ts`: `Result`, `EngineError`, `EngineErrorCode` (full list from design), `ok`, `err`.
     - _Requirements: 15.1, 15.3_
-  - [ ] 1.2 `[Engine]` Add `src/random.ts`: `createRng` (mulberry32) and `shuffle` (Fisher–Yates, new array). Unit test pins the first 5 values for seeds 0, 1 and 2026 so the algorithm never drifts.
+  - [x] 1.2 `[Engine]` Add `src/random.ts`: `createRng` (mulberry32) and `shuffle` (Fisher–Yates, new array). Unit test pins the first 5 values for seeds 0, 1 and 2026 so the algorithm never drifts.
     - _Requirements: 16.1, 16.2_
-  - [ ] 1.3 `[Engine]` Add `src/rules.ts`: `resolvePath` (own properties, array indices, `try/catch`) and `evaluateRule` (structural dispatch, depth cap, `try/catch`).
+  - [x] 1.3 `[Engine]` Add `src/rules.ts`: `resolvePath` (own properties, array indices, `try/catch`) and `evaluateRule` (structural dispatch, depth cap, `try/catch`).
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
-  - [ ] 1.4 `[Engine]` Unit tests: each operator's truth table from swiper-schema design, `not` over a missing field, `all: []` / `any: []`, `__proto__` paths.
+  - [x] 1.4 `[Engine]` Unit tests: each operator's truth table from swiper-schema design, `not` over a missing field, `all: []` / `any: []`, `__proto__` paths.
     - _Requirements: 6.1, 6.2, 6.3_
-  - [ ] 1.5 `[Engine]` Property test `rule evaluation is total`: `arbRule` (swiper-schema task 2.6) and `fc.anything()` subjects (plus malformed rules) always return a boolean; a missing field never matches a non-`exists` condition.
+  - [x] 1.5 `[Engine]` Property test `rule evaluation is total`: `arbRule` (swiper-schema task 2.6) and `fc.anything()` subjects (plus malformed rules) always return a boolean; a missing field never matches a non-`exists` condition.
     - _Requirements: 17.8, 6.4, N4_
-  - [ ] 1.6 `[Engine]` Static test: `packages/core/src` has no `eval(`, `new Function`, `Function(`, `Math.random`, `Date`, `crypto`, `setTimeout`.
+  - [x] 1.6 `[Engine]` Static test: `packages/core/src` has no `eval(`, `new Function`, `Function(`, `Math.random`, `Date`, `crypto`, `setTimeout`.
     - _Requirements: N2, 16.3_
-  - [ ] 1.7 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 1.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 2. Engine, session lifecycle and effects (PR 2)
   - [ ] 2.0 `[Engine]` Add `resolveExpected` to `src/rules.ts`, with unit tests for first-match-wins, no match → `null`, and `{ from: "card" }`.
