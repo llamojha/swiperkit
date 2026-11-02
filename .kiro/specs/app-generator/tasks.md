@@ -72,9 +72,9 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [x] 5.6 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat <base> -- packages/` is empty, where `<base>` is the commit recorded as the `Base:` line of the run's `GENERATION.md` (`git rev-parse HEAD` at the start of the run).
     - _Requirements: 10.1, 10.4, N1_
 
-- [x] 6. Third-app e2e and demo rehearsal (PR 6)
+- [ ] 6. Third-app e2e and demo rehearsal (PR 6)
   - Depends on: group 5; group 2.
-  - [x] 6.1 `[QA]` Review and run the generated `recycle-app/e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
+  - [ ] 6.1 `[QA]` (Open: the 320x568 feedback-state no-scroll check is `test.fixme` until the overflow is fixed.) Review and run the generated `recycle-app/e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
     - _Requirements: 12.5, 9.2_
   - [x] 6.2 `[QA]` Independently re-run the core-untouched proof on the PR branch and check the guard hook fired during generation (Kiro hook history or the log).
     - _Requirements: 10.1, 11.2_
