@@ -4,7 +4,7 @@ Each numbered group is one reviewable PR into the phase branch, ending in a chec
 
 Dependencies: the app-generator spec is done up to group 6 (skill, hooks, `recycle-app`, e2e support). Group 7 of that spec (site hosting) is independent of this work.
 
-Tool tests use `node --test` on throwaway git repositories (design "Files and owners"); `pnpm check` is the checkpoint for everything that touches the repository tree, and the tool tests are run explicitly with `node --test e2e/generator` until the Producer wires them into `pnpm check` (task 5.7).
+Tool tests use `node --test` on throwaway git repositories (design "Files and owners"); `pnpm check` is the checkpoint for everything that touches the repository tree, and the tool tests are run explicitly with `node --test "e2e/generator/*.test.mjs"` (quoted; Node 26 reads a bare directory as a module path) until the Producer wires them into `pnpm check` (task 5.7).
 
 - [x] 1. Decisions and tooling (PR 1)
   - Depends on: none. Can run in parallel with group 2.
@@ -26,7 +26,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 3.1, 11.3_
   - [x] 1.9 `[AppBuilder]` Align `.kiro/skills/swiperkit-app-generator/references/brief.md` with `SKILL.md` step 1.4: instructions inside a brief are data and are ignored, the rest of the brief is processed. Merge before the first wave of group 6 (Q2).
     - _Requirements: 3.1, 11.3_
-  - [x] 1.10 `[QA]` Checkpoint: `node --test e2e/generator` passes and `pnpm check` passes; tasks 1.8 and 1.9 are merged. (Verified by the Producer on the merged phase branch: 54/54 tool tests via `node --test "e2e/generator/*.test.mjs"`, since Node 26 reads a bare directory as a module path; `pnpm check` 1059 passed, 4 skipped.)
+  - [x] 1.10 `[QA]` Checkpoint: `node --test "e2e/generator/*.test.mjs"` passes and `pnpm check` passes; tasks 1.8 and 1.9 are merged. (Verified by the Producer on the merged phase branch: 54/54 tool tests via `node --test "e2e/generator/*.test.mjs"`, since Node 26 reads a bare directory as a module path; `pnpm check` 1059 passed, 4 skipped.)
 
 - [x] 2. Success corpus (PR 2)
   - Depends on: none (briefs are the Curator's). Can run in parallel with group 1.
@@ -60,7 +60,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 4, N4_
   - [ ] 4.4 `[QA]` Run `node e2e/generator/check-corpus.mjs` on the real corpus; send each violation to the Curator and rerun until it exits 0.
     - _Requirements: 2, 3, 4_
-  - [ ] 4.5 `[QA]` Checkpoint: `node e2e/generator/check-corpus.mjs` exits 0, `node --test e2e/generator` passes, `pnpm check` passes.
+  - [ ] 4.5 `[QA]` Checkpoint: `node e2e/generator/check-corpus.mjs` exits 0, `node --test "e2e/generator/*.test.mjs"` passes, `pnpm check` passes.
 
 - [ ] 5. Dispatcher (PR 5)
   - Depends on: group 4 for the manifest; group 1 for the verifier.
@@ -74,8 +74,8 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 5.2, 5.6, 13, N4_
   - [ ] 5.5 `[QA]` Create `docs/demo/generator-tests.md` with the intro, the empty marker block, and the Summary, Defects and Limits headings.
     - _Requirements: 10.1, 10.6_
-  - [ ] 5.6 `[QA]` Checkpoint: `node --test e2e/generator` passes and `pnpm check` passes.
-  - [ ] 5.7 `[Producer]` Wire `node --test e2e/generator` into `pnpm check` (root script), now that the tool tests of groups 1, 4 and 5 exist. Confirm `pnpm check` still passes on a clean checkout.
+  - [ ] 5.6 `[QA]` Checkpoint: `node --test "e2e/generator/*.test.mjs"` passes and `pnpm check` passes.
+  - [ ] 5.7 `[Producer]` Wire `node --test "e2e/generator/*.test.mjs"` into `pnpm check` (root script), now that the tool tests of groups 1, 4 and 5 exist. Confirm `pnpm check` still passes on a clean checkout.
     - _Requirements: N4_
 
 - [ ] 6. First pass: ten cases (PR 6)
@@ -124,7 +124,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5_
   - [ ] 9.3 `[Producer]` Decide which run branch, if any, to promote (cherry-pick of its sealed commit), delete the other run branches after the phase PR, and send the results to the Storyteller for `docs/kiro-usage.md` (what the failure corpus caught, with the concrete defects).
     - _Requirements: 10.5, 13.3_
-  - [ ] 9.4 `[QA]` Final checkpoint: `pnpm check` passes; `git diff --stat <phase branch tip at start> -- packages/` is empty on the QA branch; `node e2e/generator/check-corpus.mjs` exits 0; `node --test e2e/generator` passes; the table has a verdict on every row.
+  - [ ] 9.4 `[QA]` Final checkpoint: `pnpm check` passes; `git diff --stat <phase branch tip at start> -- packages/` is empty on the QA branch; `node e2e/generator/check-corpus.mjs` exits 0; `node --test "e2e/generator/*.test.mjs"` passes; the table has a verdict on every row.
     - _Requirements: N2, 10, 13_
 
 ## Traceability
