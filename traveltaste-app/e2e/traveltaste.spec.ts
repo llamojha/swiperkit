@@ -35,8 +35,8 @@ const ACTIONS: ActionSpec[] = [
   { label: "Not for me", key: "ArrowLeft" },
   { label: "Love it", key: "ArrowRight" },
 ];
-// app/Game.tsx passes the variant label as is: the toggle reads "Haunted" (FoodSense adds " theme").
-const VARIANT: { id: string; label: string } | null = { id: "haunted", label: "Haunted" };
+// Req 11.5: the toggle reads "Haunted theme" (the variant label plus " theme"), as in FoodSense.
+const VARIANT: { id: string; label: string } | null = { id: "haunted", label: "Haunted theme" };
 // ---------------------------------------------------------------------------------------------------
 
 const KEYS = ACTIONS.map((a) => a.key);
@@ -154,43 +154,32 @@ test(`${APP_NAME}: Start again and the share card image have accessible names`, 
 /** Req 16.3: with prior 1, scaled weight 1 gives 75%, 0.6667 gives 70% and 0.3333 gives 62% (0.62499, not 0.63). */
 const PERCENT_BY_WEIGHT: Record<string, number> = { "1.0000": 75, "0.6667": 70, "0.3333": 62 };
 const LOVING_CARD = "Q6014019";
+/** `?seed=<uint32>` (app/Game.tsx) fixes the adaptive order. Seed 2 makes `Q6014019` the first card (checked against the build). */
+const LOVING_SEED = 2;
 
-/**
- * The shell has no seed seam (`SwipeSession` takes `seed` but `app/Game.tsx` does not pass one), so the first
- * card is random. Start fresh visits until the first card is the loving card, or else any card with three traits.
- */
-async function startOnThreeTraitCard(page: Page): Promise<DeckCard> {
-  let fallback: DeckCard | null = null;
-  for (let attempt = 0; attempt < 30; attempt++) {
-    await page.evaluate(() => window.localStorage.clear());
-    await page.goto(server.url);
-    await waitForPlaying(page, CARD_COUNT);
-    const { title } = await currentCard(page);
-    const card = deck.cards.find((c) => c.title === title);
-    expect(card, `first card "${title}" is in deck.json`).toBeDefined();
-    if (card!.id === LOVING_CARD) return card!;
-    if (fallback === null && Object.keys(card!.traits).length === 3) fallback = card!;
-    if (attempt >= 10 && fallback !== null) break;
-  }
-  if (fallback === null) throw new Error("no fresh visit started on a three-trait card");
-  // Back to a card with three traits: restart until the fallback card is first again.
-  for (let attempt = 0; attempt < 60; attempt++) {
-    await page.evaluate(() => window.localStorage.clear());
-    await page.goto(server.url);
-    await waitForPlaying(page, CARD_COUNT);
-    if ((await currentCard(page)).title === fallback.title) return fallback;
-  }
-  throw new Error(`could not start on "${fallback.title}" again`);
+/** A fresh visit with the seed that puts the loving card first. */
+async function startOnLovingCard(page: Page): Promise<DeckCard> {
+  await page.evaluate(() => window.localStorage.clear());
+  await page.goto(`${server.url}/?seed=${LOVING_SEED}`);
+  await waitForPlaying(page, CARD_COUNT);
+  const { title } = await currentCard(page);
+  const card = deck.cards.find((c) => c.title === title);
+  expect(card, `first card "${title}" is in deck.json`).toBeDefined();
+  expect(card!.id, `?seed=${LOVING_SEED} starts on ${LOVING_CARD}`).toBe(LOVING_CARD);
+  return card!;
 }
 
-test(`${APP_NAME}: loving a three-trait card moves each of its traits to the value for its weight`, async ({ page }) => {
-  const card = await startOnThreeTraitCard(page);
-  const carried = Object.entries(card.traits).map(([id, weight]) => ({
-    label: TRAITS.find((t) => t.toLowerCase() === id) as string,
-    percent: PERCENT_BY_WEIGHT[weight.toFixed(4)] as number,
-  }));
-  expect(carried).toHaveLength(3);
-  for (const t of carried) expect(t.percent, `weight rule covers ${t.label}`).toBeDefined();
+test(`${APP_NAME}: loving ${LOVING_CARD} moves its three traits to 75, 70 and 62 percent`, async ({ page }) => {
+  const card = await startOnLovingCard(page);
+  // Deck weights for this card: adventure 1, culture 0.6667, nature 0.3333.
+  expect(card.traits).toEqual({ adventure: 1, culture: 0.6667, nature: 0.3333 });
+  const carried = [
+    { label: "Adventure", percent: 75 },
+    { label: "Culture", percent: 70 },
+    { label: "Nature", percent: 62 },
+  ];
+  // The weight rule table agrees with the numbers above.
+  expect(carried.map((t) => PERCENT_BY_WEIGHT[card.traits[t.label.toLowerCase()]!.toFixed(4)])).toEqual([75, 70, 62]);
 
   // Before: every trait is "--" (not seen yet).
   for (const label of TRAITS) await expect(traitStat(page, label)).toHaveText(unseen(label));
@@ -205,12 +194,6 @@ test(`${APP_NAME}: loving a three-trait card moves each of its traits to the val
   await expect.poll(() => liveText(page)).toContain("Love it");
   const live = await liveText(page);
   for (const t of carried) expect(live, `live region names ${t.label}`).toContain(`${t.label} up ${t.percent - 50}`);
-
-  if (card.id === LOVING_CARD) {
-    expect(carried.map((t) => t.percent)).toEqual([75, 70, 62]);
-  } else {
-    test.info().annotations.push({ type: "note", description: `first card was ${card.id}, not ${LOVING_CARD}; rule asserted from deck.json weights` });
-  }
 });
 
 test(`${APP_NAME}: passing every card gives The Open Mind`, async ({ page }) => {
@@ -219,10 +202,11 @@ test(`${APP_NAME}: passing every card gives The Open Mind`, async ({ page }) => 
   await expect(page.getByRole("img", { name: /^Share card preview: The Open Mind\./ })).toBeVisible();
 });
 
-test(`${APP_NAME}: the results announcement says what it says today`, async ({ page }) => {
+test(`${APP_NAME}: the results announcement names the traveller type shown on screen (Req 9.7)`, async ({ page }) => {
   await playThrough(page, { cardCount: CARD_COUNT, keys: KEYS });
-  // GAP: results.announce carries no numbers yet (UI change in progress). Assert today's copy only.
-  await expect.poll(() => liveText(page)).toBe("Your travel style is ready.");
+  const type = ((await page.getByRole("banner").getByRole("heading", { level: 3 }).textContent()) ?? "").trim();
+  expect(type.length).toBeGreaterThan(0);
+  await expect.poll(() => liveText(page)).toBe(`Results. Your travel style is ${type}.`);
 });
 
 // ---- 7.4 (Req 16.5, N3): Haunted, resume, no emoji -------------------------------------------------
