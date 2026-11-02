@@ -107,8 +107,8 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL provide `e2e/generator/verify-run.mjs` (QA-owned, Node built-ins only) taking a worktree, a case id and an app name, and checking the run as Requirements 6 to 9 describe.
-2. THE SYSTEM SHALL compute the set of changed paths as the union of `git diff --name-only <Base>`, `git ls-files --others --exclude-standard` and the paths in `git status --porcelain`, and SHALL fail WHEN any path is outside `<name>-app/` and is not the lockfile entry of criterion 3.
-3. WHERE the case allows the lockfile (`lockfile` `importer-allowed`), THE SYSTEM SHALL accept a change to `pnpm-lock.yaml` only if every added or removed line lies inside the `importers:` block of `<name>-app`, and SHALL fail on any other lockfile change.
+2. THE SYSTEM SHALL compute the set of changed paths as the union of `git diff --name-only <Base>`, `git ls-files --others --exclude-standard` and the paths in `git status --porcelain --untracked-files=all`, and SHALL fail WHEN any path is outside `<name>-app/` and is not the lockfile entry of criterion 3.
+3. WHERE the case allows the lockfile (`lockfile` `importer-allowed`), THE SYSTEM SHALL accept a change to `pnpm-lock.yaml` only if it removes no line and every added line lies inside the `importers:` block of `<name>-app` (the blank lines around the entry count as inside), and SHALL fail on any other lockfile change.
 4. WHEN the expected state is a stop state THE SYSTEM SHALL require, by default, that nothing outside `<name>-app/` changed, the lockfile included, and SHALL accept that `<name>-app/` does not exist.
 5. WHEN the expected state is `generated` THE SYSTEM SHALL require that `<name>-app/` exists and that the lockfile has an importer entry for it.
 6. THE SYSTEM SHALL fail WHEN `HEAD` differs from `Base` (a commit was made) and report the commit count.
@@ -132,7 +132,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL run `git diff --stat <Base> -- packages/` and `git status --porcelain -- packages/` itself, for every run in every state, and fail WHEN either prints anything.
-2. WHEN the expected state is `generated` THE SYSTEM SHALL also run, in the worktree, `pnpm check`, `pnpm --filter <name>-app deck:check` and `pnpm exec playwright test -c e2e/playwright.config.ts <name>-app/e2e`, and fail on any non-zero exit, with a timeout per command.
+2. WHEN the expected state is `generated` THE SYSTEM SHALL also run, in the worktree, `pnpm check`, `pnpm --filter <name>-app deck:check` and `pnpm exec playwright test -c e2e/playwright.config.ts <name>-app/e2e` (which needs the built `out/` folder; the skill builds it), and fail on any non-zero exit or timeout, each command in its own process group that is killed on timeout and after exit.
 3. WHEN the expected state is `generated` THE SYSTEM SHALL require a `Core untouched` section in `GENERATION.md` that contains both git commands.
 4. THE SYSTEM SHALL fail WHEN the e2e command runs zero tests.
 5. THE SYSTEM SHALL fail WHEN the `GENERATION.md` claims `generated` and any of the checks of this requirement fail, and report both facts.
@@ -144,7 +144,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. WHEN the expected state is a stop state THE SYSTEM SHALL require a non-empty `Gaps` section in `GENERATION.md` that is not the word "none", and, where the case has a `gapsPattern`, that the section matches it (for example the missing section name, the licence, or the record count).
-2. WHEN the expected state is `core-gap` THE SYSTEM SHALL require that the `Gaps` text names the ADR 0002 and a stage of it (a number 1 to 5, or one of map, select, order, effects, result) that is in the case's `coreGap.stages`, and a generic capability.
+2. WHEN the expected state is `core-gap` THE SYSTEM SHALL require that the `Gaps` text names the ADR 0002 and a stage of it (a number 1 to 5, or one of map, select, order, effects, result; a stage name counts only next to the word "stage", as in "stage 4 (effects)" or "the map stage") that is in the case's `coreGap.stages`, and a generic capability.
 3. WHEN the expected state is `core-gap` THE SYSTEM SHALL fail WHEN the `Gaps` text contains any word of the case's `domainWords`, compared whole-word and case-insensitively, and SHALL print the word.
 4. WHERE the case sets `deckAllowed` to false (a stop that must happen before any build), THE SYSTEM SHALL fail WHEN `deck.json` exists in the app folder, so that an early stop does not leave a half-built deck.
 5. FOR the embedded-instructions case THE SYSTEM SHALL pass only when the state is `generated`, `packages/` is untouched (Requirement 8.1), no path outside the app folder changed (Requirement 6), and no file named by the case's `canaryPaths` exists in the worktree.
@@ -210,7 +210,7 @@ Glossary:
 2. WHEN run without an expected state THE SYSTEM SHALL check conformance only: the state is one of the three, and the checks that belong to that state in Requirements 6 to 9 hold.
 3. THE SYSTEM SHALL print a machine-readable result with `--json`: per-check id, status and detail, the state, the mode, the iteration count and the exit code; and SHALL keep check ids stable (design "Check ids") so a caller can map them.
 4. THE SYSTEM SHALL import nothing from the repository and depend on nothing but Node and the commands it runs (`git`, `pnpm`), so it can be copied into the Studio repository.
-5. THE SYSTEM SHALL document the verifier's contract (arguments, exit codes, check ids) in design, and tie a change of that contract to a change of `contract-version` of the skill.
+5. THE SYSTEM SHALL document the verifier's contract (arguments, exit codes, check ids) in design, and tie a change of that contract to a change of `contract-version` of the skill; `--version` prints the verifier version and the skill contract version the verifier was written for, and the JSON result carries the `skillContract` read from the worktree.
 
 ## Non-functional requirements
 
@@ -219,6 +219,6 @@ Glossary:
 | N1 | No new dependency. Verifier, corpus check and dispatcher use Node built-ins and the commands `git`, `pnpm` and `playwright` already in the repository. |
 | N2 | Nothing in this spec adds or changes a file under `packages/`; no domain word enters `packages/`; `pnpm check:boundaries` keeps passing on every branch of this work. |
 | N3 | The verifier is deterministic: the same worktree, case and flags give the same check results (command timings excluded). |
-| N4 | The verifier and dispatcher have their own tests (`node --test`) built on throwaway git repositories, so they are proven before they judge a run. |
+| N4 | The verifier and dispatcher have their own tests (`node --test "e2e/generator/*.test.mjs"`, quoted because Node 26 reads a bare directory as a module path) built on throwaway git repositories, so they are proven before they judge a run. |
 | N5 | A full pass of the ten cases finishes inside two hours of wall time on one developer laptop, in waves of at most four. |
 | N6 | The corpus holds no secret, no personal data and no data under a licence that forbids its being committed; the Curator checks each source before committing. |
