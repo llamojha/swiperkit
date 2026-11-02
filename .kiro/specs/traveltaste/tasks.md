@@ -44,10 +44,10 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
   - [ ] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. Theme, Haunted variant, scene kit and icons (PR 4)
-  - Depends on: group 3 (selected art keys); ui 1 (token names, `data-sk-variant`). Can run in parallel with fs 4.
+  - Depends on: group 3 (selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`). Can run in parallel with fs 4.
   - [ ] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles, gauge and poster layout.
     - _Requirements: 12.1, 12.4, 8.3_
-  - [ ] 4.2 `[Designer]` Add the Haunted block: tokens and scene remap.
+  - [ ] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="traveltaste"]`: the scene remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.1_
   - [ ] 4.3 `[Designer]` Build the scene kit and one scene per selected card, plus one poster scene per lead trait and a fallback; trait silhouettes, mark, ghost, state icons. Original, no text, no emoji.
     - _Requirements: 8.2, 7.4, 10.1, 11.3, N3, N4_

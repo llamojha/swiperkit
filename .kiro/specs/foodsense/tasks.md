@@ -48,10 +48,10 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - [ ] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
 
 - [ ] 4. Theme, Haunted variant and art (PR 4)
-  - Depends on: group 3 (the 20 selected art keys); ui 1 (token names, `data-sk-variant`); design README tokens.
+  - Depends on: group 3 (the 20 selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`); design README tokens.
   - [ ] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key, card and result layout classes.
     - _Requirements: 12.1, 12.4, 8.3_
-  - [ ] 4.2 `[Designer]` Add the Haunted block under `[data-sk-variant="haunted"]`: Haunted tokens and the illustration remap.
+  - [ ] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="foodsense"]`: the illustration remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.2_
   - [ ] 4.3 `[Designer]` Draw one original flat SVG per selected card in `art/` (basic shapes, 2–3 colour roles, no text, no emoji, nothing traced), plus the mark, ghost, Score/Streak/Left icons and state icons; export `FOOD_ART`.
     - _Requirements: 8.2, 8.5, 11.4, N3, N4_

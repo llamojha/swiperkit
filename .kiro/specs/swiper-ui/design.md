@@ -80,7 +80,7 @@ export type SwipeSessionProps = {
   registry?: Registry;                               // named custom effects, selectors, results
   storage?: "local" | "none" | KeyValueStore;        // default "local"
   seed?: number;                                     // default: crypto.getRandomValues per new session
-  variant?: string;                                  // a theme.variants id; sets data-sk-variant and variant copy
+  variant?: string;                                  // a theme.variants id; sets data-sk-variant (state hook, no tokens) and variant copy
   copy?: CopyOverrides;                              // highest-precedence copy
   slots?: SwipeSlots;
   stats?: readonly StatSpec[];                       // default derived from mode (Req 11.2)
@@ -363,7 +363,7 @@ Resolution (Req 21.2): `props.copy[k] ?? config.copy["variants.<variant>." + k] 
 
 ## Theme tokens
 
-Components and `styles/swiperkit.css` read only these custom properties (design README "Shared token list"). Values live in `src/tokens/tokens.css` (Designer, neutral defaults) and each app's `theme.css`.
+Components and `styles/swiperkit.css` read only these custom properties (design README "Shared token list"). Values live in `src/tokens/tokens.css` (Designer, neutral defaults), `src/tokens/haunted.css` (Haunted palette) and each app's `theme.css`. Theme CSS scopes the Haunted variant on `data-theme-variant="haunted"`, set by the app shell on the app root so it also covers the footer toggle and data credit. `SwipeSession` sets `data-sk-variant` on its own root only as a state hook for variant copy and tests; no stylesheet selects on it.
 
 | Group | Tokens |
 |---|---|
@@ -466,5 +466,6 @@ All decided on 2026-11-02: U3 and U9 by the Producer, the rest are this spec's p
 | U10 | Should the stats be configurable in `swiper.config.ts` instead of a prop? | Prop for now (`stats`), default from mode. A `ui.stats` config field would be an additive schema change, only if a later app needs it without code. | 2026-11-02 |
 | U11 | Should the engine expose a "preview action" dry run? | No: the preview is computed from config primitives, and deltas from `traitScores` before and after. | 2026-11-02 |
 | U12 | Card `actions` subsets with direction gaps. | Buttons for unavailable actions are disabled (Req 9.5), their direction springs back (Req 6.3), and their keys do nothing. | 2026-11-02 |
+| U13 | Which attribute carries the Haunted tokens? | `data-theme-variant` on the app root, set by the app shell (Producer, after the Designer's `haunted.css` shipped). `SwipeSession` keeps `data-sk-variant` on the session root as its state hook (copy, tests). Reason: the session root excludes the footer toggle and data credit, so tokens scoped there would miss them. | 2026-11-02 |
 
 No open questions remain.

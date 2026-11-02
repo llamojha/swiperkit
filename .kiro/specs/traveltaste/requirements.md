@@ -154,7 +154,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL declare `theme: { id: "traveltaste", variants: [{ id: "haunted", label: "Haunted" }] }` and define the Haunted tokens and scene remap in `theme.css` under `[data-sk-variant="haunted"]`.
+1. THE SYSTEM SHALL declare `theme: { id: "traveltaste", variants: [{ id: "haunted", label: "Haunted" }] }` and take the Haunted palette from `@swiperkit/ui/haunted.css` and define the scene remap in `theme.css` under `[data-theme-variant="haunted"] [data-app="traveltaste"]`, where `data-theme-variant` is set by the app shell on the app root.
 2. THE SYSTEM SHALL set the Haunted copy from `poc/haunted-copy.js` (prompt "Would you haunt it?", sublabels "let it haunt someone else" and "sign me up", "Phantom traveller", "Haunts you may enjoy", "My phantom travel style") under `variants.haunted.`; action labels, trait names and maths SHALL NOT change.
 3. THE SYSTEM SHALL use the ghost as the only motif and offer the same toggle, `?theme=haunted` start and remembered choice as FoodSense.
 
@@ -212,7 +212,7 @@ Glossary:
 2. THE SYSTEM SHALL check accessible names for both action buttons, the Haunted toggle, Start again, every trait stat and the share card image, and the card group name "Card {n} of 24: {title}".
 3. THE SYSTEM SHALL check that loving the first card moves each trait it carries from `--` to the value for its weight with `prior: 1` (weight 3 → `75%`, 2 → `70%`, 1 → `63%`), reading the weights from the committed `deck.json` by the card's title, and that the live region names the trait changes.
 4. THE SYSTEM SHALL check that passing every card yields "The Open Mind".
-5. THE SYSTEM SHALL check `?theme=haunted` (variant attribute, "Would you haunt it?", unchanged labels), resume after reload, and no emoji in visible text.
+5. THE SYSTEM SHALL check `?theme=haunted` (`data-theme-variant="haunted"` on the app root, `data-sk-variant="haunted"` on the session root, "Would you haunt it?", unchanged labels), resume after reload, and no emoji in visible text.
 
 ### Requirement 17: App unit tests
 

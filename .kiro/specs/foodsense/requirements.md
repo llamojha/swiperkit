@@ -154,7 +154,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL declare `theme: { id: "foodsense", variants: [{ id: "haunted", label: "Haunted" }] }`.
-2. THE SYSTEM SHALL define the Haunted tokens in `theme.css` under `[data-sk-variant="haunted"]`, with the values in `docs/design/README.md` "Shared token list" and the illustration remap from `poc/haunted.css`, and SHALL change no component, art file or config field other than copy.
+2. THE SYSTEM SHALL take the Haunted palette from `@swiperkit/ui/haunted.css` (values in `docs/design/README.md` "Shared token list") and define the illustration remap from `poc/haunted.css` in `theme.css` under `[data-theme-variant="haunted"] [data-app="foodsense"]`, where `data-theme-variant` is set by the app shell on the app root, and SHALL change no component, art file or config field other than copy.
 3. THE SYSTEM SHALL set the Haunted copy from `poc/haunted-copy.js` under the `variants.haunted.` copy prefix; action labels and what actions do SHALL NOT change.
 4. THE SYSTEM SHALL show one quiet motif only: a small ghost silhouette on the card back, on the state screens and in the theme toggle. No mist, cobweb, flicker or glow.
 5. THE SYSTEM SHALL offer the toggle with `aria-pressed` and the accessible name "Haunted theme", start Haunted WHEN the URL has `?theme=haunted`, and remember the choice on this device.
@@ -213,7 +213,7 @@ Glossary:
 1. THE SYSTEM SHALL provide `foodsense-app/e2e/foodsense.spec.ts` that serves the static export, opens the app, answers all 20 cards with ArrowLeft / ArrowRight only, and sees the results screen with "/ 20".
 2. THE SYSTEM SHALL check that the Sometimes food and Everyday food buttons, the Why? button, the Haunted toggle, Play again and every stat have a non-empty accessible name, and that the card group is named "Card {n} of 20: {title}".
 3. THE SYSTEM SHALL check that after one answer the `aria-live` region contains the card title and "correct" or "not quite".
-4. THE SYSTEM SHALL check that `?theme=haunted` sets `data-sk-variant="haunted"` and shows the Haunted prompt, while the button labels stay "Sometimes food" and "Everyday food".
+4. THE SYSTEM SHALL check that `?theme=haunted` sets `data-theme-variant="haunted"` on the app root and `data-sk-variant="haunted"` on the session root, and shows the Haunted prompt, while the button labels stay "Sometimes food" and "Everyday food".
 5. THE SYSTEM SHALL check that reloading mid-round shows the resume screen and Keep going returns to the same card.
 6. THE SYSTEM SHALL check that the page shows no emoji character (Unicode `Extended_Pictographic`) in visible text.
 

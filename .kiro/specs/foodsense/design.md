@@ -239,13 +239,14 @@ export default function Game() {
 `theme.css` copies the token values from `docs/design/README.md` (FoodSense and Haunted columns) and the illustration roles from `poc/theme-foodsense.css` and `poc/haunted.css`:
 
 ```css
-.sk-root { --sk-color-bg: #F8EFDF; --sk-color-text: #2B2118; /* … full FoodSense list … */ --sk-tilt-max: 12deg; }
-.ill--broccoli { --c0: …; --c1: …; --c2: …; --c3: …; }
-[data-sk-variant="haunted"] { --sk-color-bg: #110E18; /* … Haunted list … */ }
-[data-sk-variant="haunted"] [class*="ill--"] { --c1: …; --c2: …; --c3: …; }   /* purples plus the orange accent */
+[data-app="foodsense"] { --sk-color-bg: #F8EFDF; --sk-color-text: #2B2118; /* … full FoodSense list … */ --sk-tilt-max: 12deg; }
+[data-app="foodsense"] { --sk-scene-broccoli-1: …; --sk-scene-broccoli-2: …; --sk-scene-broccoli-3: …; /* … per illustration … */ }
+/* The Haunted palette comes from @swiperkit/ui/haunted.css, loaded after this file. Here only the illustration remap: */
+[data-theme-variant="haunted"] [data-app="foodsense"],
+[data-app="foodsense"][data-theme-variant="haunted"] { --sk-art-1: #ff8a3d; /* … purples plus the orange accent … */ }
 ```
 
-The root selector is whatever swiper-ui puts its tokens on (Q7). The contrast test parses this file with a small regex reader and checks the pairs in design README "Contrast".
+The app shell sets `data-app` and `data-theme-variant` on the app root (Q7). The contrast test parses this file with a small regex reader and checks the pairs in design README "Contrast".
 
 ## Testing
 
@@ -271,7 +272,7 @@ Each names the owning spec. As of 2026-11-02 every need is covered by an approve
 | U3 | swiper-ui | `inline` feedback in classification: one line with check or cross, "Correct" / "Not quite", the expected label, and a Why? button with `aria-expanded` that opens the explanation without blocking | Req 7.2 | swiper-ui Req 14.2–14.3 |
 | U4 | swiper-ui | `<ThemeVariantToggle>` plus a hook (proposed `useThemeVariant(config)`) that reads `?theme=<id>` and remembers the choice in `localStorage`, so the shell stays thin | Req 11.5 | Toggle: swiper-ui Req 20.6. Hook: declined by swiper-ui (U7); the template's `app/Game.tsx` carries it (Q6) |
 | U5 | swiper-ui | Default classification stat row: points, streak, remaining | Req 9.2 | swiper-ui Req 11.2 |
-| U6 | swiper-ui | Token root and `data-sk-variant` on the session root; stylesheet `@swiperkit/ui/styles.css` | Req 11.2, 12.1 | swiper-ui Req 20.5, design "Theme tokens" |
+| U6 | swiper-ui | Token root `[data-app]` and `data-theme-variant` set by the app shell; `data-sk-variant` on the session root is a state hook only; stylesheets `@swiperkit/ui/styles.css` and `@swiperkit/ui/haunted.css` | Req 11.2, 12.1 | swiper-ui Req 20.5, design "Theme tokens" |
 | C1 | swiper-core | `category-breakdown.reviewCards` in review order and `score-summary.bestStreak` (already in the approved core spec) | Req 10 | swiper-core (approved) |
 | P1 | Producer (root files) | `pnpm-workspace.yaml` keeps `foodsense-app`; root `vitest.config.ts` includes `*-app/**/*.test.ts`; root devDep `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 15–17 | Done by the Producer 2026-11-02 |
 
@@ -287,7 +288,7 @@ All decided on 2026-11-02. Q3 and Q4 are Producer decisions; the rest are this s
 | Q4 | Should `pnpm check` run `deck:check` for every app? | Yes. Done by the Producer: `pnpm check` runs `pnpm -r --if-present deck:check`. | 2026-11-02 |
 | Q5 | Copy key names. | swiper-ui is approved; task 5.2 maps the table in "Copy" onto swiper-ui design "Copy keys" and renames in `swiper.config.ts` only where they differ. | 2026-11-02 |
 | Q6 | Who reads `?theme=haunted` and remembers the variant? | The app shell: swiper-ui declined (U7), so the template's `app/Game.tsx` carries a small `useThemeVariant` hook and FoodSense keeps it. | 2026-11-02 |
-| Q7 | Which element carries the tokens? | `theme.css` sets base tokens on `:root` and the Haunted block on `[data-sk-variant="haunted"]`, which swiper-ui sets on the session root (swiper-ui Req 20.5). | 2026-11-02 |
+| Q7 | Which element carries the tokens? | `theme.css` sets base tokens on `[data-app="foodsense"]` and the Haunted illustration remap on `[data-theme-variant="haunted"] [data-app="foodsense"]`. The app shell sets both attributes on the app root, so the variant covers the footer toggle and data credit; `SwipeSession` keeps `data-sk-variant` on the session root as a state hook only (Producer decision; supersedes the earlier answer that used the session root, swiper-ui U13). | 2026-11-02 |
 | Q8 | 20 cards at kid pace: too long? | Keep 20 (PRD "18 / 20", app-authoring range 20–30). Resume covers interruptions. | 2026-11-02 |
 | Q9 | Inline feedback differs from the classification default (`pause`). | Use `inline`: the approved flow never blocks the next card (flows.md §1.3). | 2026-11-02 |
 | Q10 | "Demos" back link target. | `NEXT_PUBLIC_DEMOS_URL` set in Vercel; the link is hidden when unset. | 2026-11-02 |

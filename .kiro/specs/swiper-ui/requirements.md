@@ -283,7 +283,7 @@ Glossary:
 2. THE SYSTEM SHALL NOT contain colour literals (`#hex`, `rgb(`, `hsl(`, named colours) in its components or stylesheet outside `src/tokens/` (checked by a unit test).
 3. THE SYSTEM SHALL export its stylesheet as `@swiperkit/ui/styles.css`, with all class names prefixed `sk-`, and the Designer's default tokens as `@swiperkit/ui/tokens.css`.
 4. THE SYSTEM SHALL use every `--sk-color-<x>` only with its paired `--sk-color-on-<x>` (or `text` on `bg`, `muted` on `bg`, `on-surface` / `surface-muted` on `surface`), never across pairs.
-5. WHEN `variant` is set THE SYSTEM SHALL set `data-sk-variant="<id>"` on the session root and use the variant's copy (Requirement 21.2); the variant's tokens come from the app's theme CSS.
+5. WHEN `variant` is set THE SYSTEM SHALL set `data-sk-variant="<id>"` on the session root as a state hook and use the variant's copy (Requirement 21.2). `data-sk-variant` carries no tokens: the variant's tokens come from the app's theme CSS, which scopes on `data-theme-variant` set by the app shell on the app root.
 6. THE SYSTEM SHALL export `<ThemeVariantToggle>`, a toggle button with `aria-pressed` and an accessible name from its label, for apps that declare `theme.variants`.
 
 ### Requirement 21: Copy
