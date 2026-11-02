@@ -80,9 +80,9 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 6. First pass: ten cases (PR 6)
   - Depends on: groups 4 and 5, and tasks 1.8 and 1.9 merged, so c08 and c09 test the written rules. Skill and template at the phase branch tip when the pass starts; record that commit in `docs/demo/generator-tests.md`. The Producer dispatches (`prepare`, `start`, spawn, `finish`); QA verifies and records.
-  - [ ] 6.1 `[Producer]` Wave 1 (c01, c02, c03, c10): check `resource_status`, run `runs.mjs prepare c01 c02 c03 c10 --phase <branch>` and `start` for each, spawn four fresh `swiperkit-app-builder` mates (memory and lessons off) in one `spawn_run` batch, end the turn.
+  - [x] 6.1 `[Producer]` Wave 1 (c01, c02, c03, c10): check `resource_status`, run `runs.mjs prepare c01 c02 c03 c10 --phase <branch>` and `start` for each, spawn four fresh `swiperkit-app-builder` mates (memory and lessons off) in one `spawn_run` batch, end the turn.
     - _Requirements: 5.1, 5.2, 5.6, 12.1_
-  - [ ] 6.2 `[Producer]` On each completion event run `runs.mjs finish`. When a wave is back, hand it to QA and dispatch waves 2 (c04 to c07) and 3 (c08, c09) the same way as 6.1.
+  - [x] 6.2 `[Producer]` On each completion event run `runs.mjs finish`. When a wave is back, hand it to QA and dispatch waves 2 (c04 to c07) and 3 (c08, c09) the same way as 6.1. (Done in waves of two to three, not four, so queue time stays out of wall time: c01+c02, c03+c10, c04+c06+c07, c08+c09+c10-r2. c05 is on hold, no source yet.)
     - _Requirements: 5.5, 5.6, 5.7_
   - [x] 6.3 `[QA]` For each finished run: `verify`, read the log, `classify`, `seal`.
     - _Requirements: 5.5, 5.7, 10.4, 13_
@@ -90,7 +90,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 9.3, 10_
   - [x] 6.5 `[QA]` Review the mate traces for reads of hidden files (any run that read them is `void-env`), run `runs.mjs report`, and commit `docs/demo/generator-tests.md`, `ledger.json` and the run logs.
     - _Requirements: 10.1, 10.2, 10.3, 5.5_
-  - [ ] 6.6 `[QA]` Checkpoint: every run has a verdict, `runs.mjs status` lists no worktree, `pnpm check` passes.
+  - [x] 6.6 `[QA]` Checkpoint: every run has a verdict, `runs.mjs status` lists no worktree, `pnpm check` passes. (Verified by the Producer on the merged phase branch f078b98: 1067 passed, 4 skipped. QA saw one unidentified failure on a first `pnpm check` run that did not recur.)
     - _Requirements: 10, 13.5_
 
 - [ ] 7. Defect loop and reruns (PR 7 and following; repeat until no open defect)
