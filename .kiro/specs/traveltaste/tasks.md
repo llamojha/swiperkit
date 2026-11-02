@@ -39,7 +39,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 5.6, 15.2, N1_
   - [x] 3.4 `[Curator]` Complete `ATTRIBUTION.md` "changes made" and per-item source links.
     - _Requirements: 14.2, 14.4_
-  - [ ] 3.5 `[AppBuilder]` Add `traveltaste.test.ts`: config and deck parse, compatibility `[]`, counts, weight values, source URLs, and the worked example (75/70/63%).
+  - [x] 3.5 `[AppBuilder]` Add `traveltaste.test.ts`: config and deck parse, compatibility `[]`, counts, weight values, source URLs, and the worked example (75/70/63%).
     - _Requirements: 6.6, 6.7, 17.1, 17.2_
   - [x] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
