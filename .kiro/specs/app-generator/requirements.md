@@ -52,7 +52,7 @@ Glossary:
 
 1. THE SYSTEM SHALL provide `node templates/next-app/create-app.mjs <name>` that copies the template to `<name>-app/`, excluding `node_modules/`, `.next/`, `out/` and `create-app.mjs` itself.
 2. THE SYSTEM SHALL replace the placeholder id `starter` with `<name>` in `package.json` (`<name>-app`), `deck.config.ts` (`id`) and `swiper.config.ts` (`app.id`, `theme.id`), and nowhere else.
-3. IF `<name>` does not match `^[a-z][a-z0-9-]{1,30}$`, or `<name>-app/` already exists, THEN THE SYSTEM SHALL exit non-zero without writing anything.
+3. IF `<name>` does not match `^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$`, or `<name>-app/` already exists, THEN THE SYSTEM SHALL exit non-zero without writing anything.
 4. THE SYSTEM SHALL be deterministic (same template, same name, same bytes) and use only Node built-ins.
 5. WHEN the copy succeeds THE SYSTEM SHALL print the next steps: `pnpm install`, `pnpm --filter <name>-app deck:build`, `pnpm --filter <name>-app test`.
 

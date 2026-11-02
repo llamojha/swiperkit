@@ -92,7 +92,7 @@ All apps are served by one Vercel project `swiperkit` at the repo root (ADR 0001
 
 ### `create-app.mjs`
 
-1. Validate `<name>` (`^[a-z][a-z0-9-]{1,30}$`) and that `<repo>/<name>-app` does not exist.
+1. Validate `<name>` (`^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$`) and that `<repo>/<name>-app` does not exist.
 2. Walk `templates/next-app/` in sorted order, skipping `node_modules`, `.next`, `out`, `create-app.mjs` and `create-app.test.ts` (the `EXCLUDED` set); copy bytes.
 3. In exactly three files, replace the token `starter` where it is the app id: `package.json` `"name": "starter-app"`; `deck.config.ts` `id: "starter"`; `swiper.config.ts` `id: "starter"` (twice: `app.id`, `theme.id`). Literal string replacement of those quoted forms only.
 4. Print next steps. No network, no `pnpm install` (the caller runs it; the workspace glob picks the folder up).
@@ -282,6 +282,7 @@ All decided on 2026-11-02. Q3, Q5, Q6 and the Curator's expected-rules block are
 | Q11 | Generated theme or preset list? | Generated under the AA test, reviewed by the Designer (task 5.4). | 2026-11-02 |
 | Q12 | Which attribute scopes the theme CSS: `data-sk-variant` on the session root, or `data-theme-variant` on the app root? | `data-theme-variant` set by the app shell on the app root (Producer, 2026-11-02, after the Designer's `haunted.css` and the three `theme.css` files shipped). The variant must cover the footer toggle and data credit, which sit outside the session root. `data-sk-variant` stays on the session root as swiper-ui's state hook. | 2026-11-02 |
 | G1 | A generation run writes files that `crew.md` gives to other mates in a generated app (`deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json` and the `expected` block: Curator; `theme.css`: Designer; `e2e/`: QA). | The App Builder runs the generator, which writes the whole folder in one run (task 5.1). Each owner reviews their files in that PR (Curator 5.3, Designer 5.4, QA 6.1) and asks for changes through a re-run, not hand edits, except typos. | 2026-11-02 |
+| Q13 | Why does the app-name rule forbid leading, trailing and doubled hyphens? | Derived names trim leading and trailing `-`, and the pattern is `^[a-z](?:[a-z0-9]\|-(?=[a-z0-9])){1,30}$` (2 to 31 characters). Generator run c10 turned `# Brief: Which Bin?` into `which-bin-` and the folder `which-bin--app`; fixed in 4ecd32d. | 2026-11-02 |
 
 No open questions remain.
 

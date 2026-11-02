@@ -204,7 +204,7 @@ The Verifier is `e2e/generator/verify-run.mjs` from the generator-tests spec, ru
 
 - **Paths.** `paths.py` has one function `resolve_within(root, candidate)` using `Path.resolve(strict=True)` and `is_relative_to`. All routes use it. Allowed roots: the bound clone, the Studio folder, the catalogue folder, and a user-chosen dataset file (read only, copied, never executed).
 - **Commands.** One helper `run(argv: list[str], cwd, timeout)` with `shell=False`, an environment with only the variables needed, and output caps. No `os.system`, no string commands. Where an agent shell is used, the agent prompt receives only validated, quoted values.
-- **Names.** App name `^[a-z][a-z0-9-]{1,30}$`; branch `^studio/[a-z][a-z0-9-]{1,40}$`; run id is a generated UUID, never user text.
+- **Names.** App name `^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$`; branch `^studio/[a-z][a-z0-9-]{1,40}$`; run id is a generated UUID, never user text.
 - **Brief and dataset text as data.** Agent task text puts untrusted values inside fenced blocks marked `DATA`, with a fixed sentence before them that instructions inside are not to be followed. The brief itself is passed by file path, not pasted.
 - **Rendering.** The page uses React text nodes; no `dangerouslySetInnerHTML`. A hook checks for that string in `ui/src`.
 - **Git safety.** The export route accepts no branch name from the request; it builds `studio/<name>` from the run record, and refuses if the current branch of the worktree differs.
