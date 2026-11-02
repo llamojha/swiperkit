@@ -15,19 +15,19 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - [ ] 1.4 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.5_
 
-- [ ] 2. Open Food Facts subset and overlay (PR 2)
+- [x] 2. Open Food Facts subset and overlay (PR 2)
   - Depends on: nothing in packages (plain Node scripts). Can run in parallel with group 1.
-  - [ ] 2.1 `[Curator]` Pick 30–40 product codes (about half likely Everyday, half likely Sometimes) and write `data/sources.json`.
+  - [x] 2.1 `[Curator]` Pick 30–40 product codes (about half likely Everyday, half likely Sometimes) and write `data/sources.json`.
     - _Requirements: 2.4_
-  - [ ] 2.2 `[Curator]` Write `data/fetch.mjs`: OFF v2 product API with the field list, descriptive `User-Agent`, sequential with ≥ 1 s delay, skip-and-report on missing data, no images, sorted canonical JSON with the `source` header; write `data/raw/SOURCE.md`. Run it and commit the raw subset.
+  - [x] 2.2 `[Curator]` Write `data/fetch.mjs`: OFF v2 product API with the field list, descriptive `User-Agent`, sequential with ≥ 1 s delay, skip-and-report on missing data, no images, sorted canonical JSON with the `source` header; write `data/raw/SOURCE.md`. Run it and commit the raw subset.
     - _Requirements: 2.1, 2.2, 2.3, 2.5, 2.6, 2.7_
-  - [ ] 2.3 `[Curator]` Write `data/overlay.json` for every code: generic `name`, `facts`, kid-level `explanation`, `topic`, `art` key. Build `data/brand-blocklist.json` from the raw `brands` values.
+  - [x] 2.3 `[Curator]` Write `data/overlay.json` for every code: generic `name`, `facts`, kid-level `explanation`, `topic`, `art` key. Build `data/brand-blocklist.json` from the raw `brands` values.
     - _Requirements: 3.1, 3.2, 3.5, 6.1_
-  - [ ] 2.4 `[Curator]` Write `data/prepare.mjs` (deterministic join, fails on one-sided codes, drops `product_name` and `brands`); commit `data/records.json`.
+  - [x] 2.4 `[Curator]` Write `data/prepare.mjs` (deterministic join, fails on one-sided codes, drops `product_name` and `brands`); commit `data/records.json`.
     - _Requirements: 3.3, 3.4_
-  - [ ] 2.5 `[Curator]` Draft `ATTRIBUTION.md`: source, ODbL/DbCL links, date, URL template, files holding OFF data, derivative-database statement, own-work statement.
+  - [x] 2.5 `[Curator]` Draft `ATTRIBUTION.md`: source, ODbL/DbCL links, date, URL template, files holding OFF data, derivative-database statement, own-work statement.
     - _Requirements: 14.1, 14.3_
-  - [ ] 2.6 `[Curator]` Checkpoint: `pnpm check` passes.
+  - [x] 2.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Deck config, expected rules and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1–2 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
