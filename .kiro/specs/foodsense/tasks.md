@@ -49,17 +49,17 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
 
 - [ ] 4. Theme, Haunted variant and art (PR 4)
   - Depends on: group 3 (the 20 selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`); design README tokens.
-  - [ ] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key, card and result layout classes.
+  - [x] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key, card and result layout classes.
     - _Requirements: 12.1, 12.4, 8.3_
-  - [ ] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="foodsense"]`: the illustration remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
+  - [x] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="foodsense"]`: the illustration remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.2_
-  - [ ] 4.3 `[Designer]` Draw one original flat SVG per selected card in `art/` (basic shapes, 2–3 colour roles, no text, no emoji, nothing traced), plus the mark, ghost, Score/Streak/Left icons and state icons; export `FOOD_ART`.
+  - [x] 4.3 `[Designer]` Draw one original flat SVG per selected card in `art/` (basic shapes, 2–3 colour roles, no text, no emoji, nothing traced), plus the mark, ghost, Score/Streak/Left icons and state icons; export `FOOD_ART`.
     - _Requirements: 8.2, 8.5, 11.4, N3, N4_
   - [ ] 4.4 `[AppBuilder]` Add the contrast test and the art-coverage test to `foodsense.test.ts`.
     - _Requirements: 12.2, 17.5, 8.6, 17.2_
-  - [ ] 4.5 `[Designer]` Check 390×844 and 320×568 in both variants (Playwright MCP screenshots into the PR).
+  - [x] 4.5 `[Designer]` Check 390×844 and 320×568 in both variants (Playwright MCP screenshots into the PR).
     - _Requirements: 12.3, N6_
-  - [ ] 4.6 `[Designer]` Checkpoint: `pnpm check` passes.
+  - [x] 4.6 `[Designer]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Game config, slots, copy and results (PR 5)
   - Depends on: groups 3–4; core 2–5 (engine, effects, order, results, persistence); ui 1–5 (`<SwipeSession>`, slots, copy, variants, results slot).
