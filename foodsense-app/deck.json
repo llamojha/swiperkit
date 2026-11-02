@@ -5,303 +5,443 @@
   },
   "cards": [
     {
-      "description": "A placeholder record that belongs on the left.",
-      "expected": "sometimes",
-      "id": "item-01",
-      "meta": {
-        "kind": "a"
-      },
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-01"
-      },
-      "tags": [],
-      "title": "Example item 1",
-      "traits": {}
-    },
-    {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Fruit",
+      "description": "Crunchy · Fibre and vitamins",
       "expected": "everyday",
-      "id": "item-02",
+      "explanation": "An apple is sweet from fruit sugar and comes with fibre and vitamins, so it is an everyday food.",
+      "id": "03249659",
       "meta": {
-        "kind": "b"
+        "art": "apple",
+        "nutriscore": "a",
+        "salt": 0.01,
+        "satfat": 0.1,
+        "sugar": 11.8
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-02"
+        "dataset": "open-food-facts",
+        "id": "03249659",
+        "url": "https://world.openfoodfacts.org/product/03249659"
       },
       "tags": [],
-      "title": "Example item 2",
+      "title": "Apple",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "expected": "sometimes",
-      "id": "item-03",
-      "meta": {
-        "kind": "a"
-      },
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-03"
-      },
-      "tags": [],
-      "title": "Example item 3",
-      "traits": {}
-    },
-    {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Vegetables",
+      "description": "Crunchy · Vitamins",
       "expected": "everyday",
-      "id": "item-04",
+      "explanation": "Carrots are crunchy vegetables with very little fat or salt, so they are an everyday food.",
+      "id": "20165079",
       "meta": {
-        "kind": "b"
+        "art": "carrot",
+        "nutriscore": "a",
+        "salt": 0.07,
+        "satfat": 0.2,
+        "sugar": 5.5
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-04"
+        "dataset": "open-food-facts",
+        "id": "20165079",
+        "url": "https://world.openfoodfacts.org/product/20165079"
       },
       "tags": [],
-      "title": "Example item 4",
+      "title": "Carrots",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Spreads",
+      "description": "Sweet · Spreads on toast",
       "expected": "sometimes",
-      "id": "item-05",
+      "explanation": "More than half of this spread is sugar, so it is a sometimes food.",
+      "id": "3017620425035",
       "meta": {
-        "kind": "a"
+        "art": "spread",
+        "nutriscore": "e",
+        "salt": 0.107,
+        "satfat": 10.6,
+        "sugar": 56.3
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-05"
+        "dataset": "open-food-facts",
+        "id": "3017620425035",
+        "url": "https://world.openfoodfacts.org/product/3017620425035"
       },
       "tags": [],
-      "title": "Example item 5",
+      "title": "Chocolate hazelnut spread",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "expected": "everyday",
-      "id": "item-06",
-      "meta": {
-        "kind": "b"
-      },
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-06"
-      },
-      "tags": [],
-      "title": "Example item 6",
-      "traits": {}
-    },
-    {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Snacks",
+      "description": "Crunchy · Chocolatey",
       "expected": "sometimes",
-      "id": "item-07",
+      "explanation": "Cookies have lots of sugar and rich fat, so they are a sometimes food.",
+      "id": "3178530407396",
       "meta": {
-        "kind": "a"
+        "art": "cookie",
+        "nutriscore": "e",
+        "salt": 0.4325,
+        "satfat": 17,
+        "sugar": 35
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-07"
+        "dataset": "open-food-facts",
+        "id": "3178530407396",
+        "url": "https://world.openfoodfacts.org/product/3178530407396"
       },
       "tags": [],
-      "title": "Example item 7",
+      "title": "Chocolate chip cookies",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Vegetables",
+      "description": "Green · Fibre and protein",
       "expected": "everyday",
-      "id": "item-08",
+      "explanation": "Peas are full of fibre and have hardly any fat or salt, so they are an everyday food.",
+      "id": "4056489008248",
       "meta": {
-        "kind": "b"
+        "art": "peas",
+        "nutriscore": "a",
+        "salt": 0.1,
+        "satfat": 0.2,
+        "sugar": 6.3
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-08"
+        "dataset": "open-food-facts",
+        "id": "4056489008248",
+        "url": "https://world.openfoodfacts.org/product/4056489008248"
       },
       "tags": [],
-      "title": "Example item 8",
+      "title": "Garden peas",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Sweets",
+      "description": "Soft · Sugary",
       "expected": "sometimes",
-      "id": "item-09",
+      "explanation": "A donut is very sugary and gives you little else, so it is a sometimes food.",
+      "id": "4056489321170",
       "meta": {
-        "kind": "a"
+        "art": "donut",
+        "nutriscore": "d",
+        "salt": 0.29,
+        "satfat": 4.9,
+        "sugar": 28.9
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-09"
+        "dataset": "open-food-facts",
+        "id": "4056489321170",
+        "url": "https://world.openfoodfacts.org/product/4056489321170"
       },
       "tags": [],
-      "title": "Example item 9",
+      "title": "Donut",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Dairy",
+      "description": "Thick · Packed with protein",
       "expected": "everyday",
-      "id": "item-10",
+      "explanation": "Greek yogurt is thick, creamy and low in sugar and fat, so it is an everyday food.",
+      "id": "4088600060941",
       "meta": {
-        "kind": "b"
+        "art": "yogurt",
+        "nutriscore": "a",
+        "salt": 0.09,
+        "satfat": 0,
+        "sugar": 3.5
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-10"
+        "dataset": "open-food-facts",
+        "id": "4088600060941",
+        "url": "https://world.openfoodfacts.org/product/4088600060941"
       },
       "tags": [],
-      "title": "Example item 10",
+      "title": "Greek yogurt",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Grains",
+      "description": "Whole grain · Fibre to fill you up",
+      "expected": "everyday",
+      "explanation": "Wholemeal bread keeps the whole grain, which has lots of fibre and little sugar, so it is an everyday food.",
+      "id": "5010044000251",
+      "meta": {
+        "art": "bread",
+        "nutriscore": "a",
+        "salt": 0.943080357142857,
+        "satfat": 0.446428571428571,
+        "sugar": 2.45535714285714
+      },
+      "source": {
+        "dataset": "open-food-facts",
+        "id": "5010044000251",
+        "url": "https://world.openfoodfacts.org/product/5010044000251"
+      },
+      "tags": [],
+      "title": "Wholemeal bread",
+      "traits": {}
+    },
+    {
+      "category": "Sweets",
+      "description": "Cold · Creamy",
       "expected": "sometimes",
-      "id": "item-11",
+      "explanation": "Ice cream has a lot of sugar and rich fat, so it is a sometimes food.",
+      "id": "5012262004011",
       "meta": {
-        "kind": "a"
+        "art": "ice-cream",
+        "nutriscore": "d",
+        "salt": 0.1675,
+        "satfat": 6.4,
+        "sugar": 18.2
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-11"
+        "dataset": "open-food-facts",
+        "id": "5012262004011",
+        "url": "https://world.openfoodfacts.org/product/5012262004011"
       },
       "tags": [],
-      "title": "Example item 11",
+      "title": "Dairy ice cream",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Beans and nuts",
+      "description": "Protein · Fibre",
       "expected": "everyday",
-      "id": "item-12",
+      "explanation": "Lentils are full of fibre and protein and have almost no sugar or fat, so they are an everyday food.",
+      "id": "5018095011271",
       "meta": {
-        "kind": "b"
+        "art": "lentils",
+        "nutriscore": "a",
+        "salt": 0.01,
+        "satfat": 0.4,
+        "sugar": 1
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-12"
+        "dataset": "open-food-facts",
+        "id": "5018095011271",
+        "url": "https://world.openfoodfacts.org/product/5018095011271"
       },
       "tags": [],
-      "title": "Example item 12",
+      "title": "Lentils",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Vegetables",
+      "description": "Juicy · Great in sauces",
+      "expected": "everyday",
+      "explanation": "Chopped tomatoes are a vegetable with very little sugar, fat or salt, so they are an everyday food.",
+      "id": "5031021164032",
+      "meta": {
+        "art": "tomato",
+        "nutriscore": "a",
+        "salt": 0.09,
+        "satfat": 0.1,
+        "sugar": 4
+      },
+      "source": {
+        "dataset": "open-food-facts",
+        "id": "5031021164032",
+        "url": "https://world.openfoodfacts.org/product/5031021164032"
+      },
+      "tags": [],
+      "title": "Chopped tomatoes",
+      "traits": {}
+    },
+    {
+      "category": "Dairy",
+      "description": "Creamy · Calcium for strong bones",
+      "expected": "everyday",
+      "explanation": "Plain yogurt has only a little sugar and lots of goodness for strong bones, so it is an everyday food.",
+      "id": "5036589255598",
+      "meta": {
+        "art": "yogurt",
+        "nutriscore": "b",
+        "salt": 0.1175,
+        "satfat": 2.5,
+        "sugar": 4.9
+      },
+      "source": {
+        "dataset": "open-food-facts",
+        "id": "5036589255598",
+        "url": "https://world.openfoodfacts.org/product/5036589255598"
+      },
+      "tags": [],
+      "title": "Plain yogurt",
+      "traits": {}
+    },
+    {
+      "category": "Grains",
+      "description": "Whole grain · Fibre",
+      "expected": "everyday",
+      "explanation": "Wholegrain rice keeps the whole grain and has hardly any sugar, fat or salt, so it is an everyday food.",
+      "id": "5051008067439",
+      "meta": {
+        "art": "rice",
+        "nutriscore": "b",
+        "salt": 0.08,
+        "satfat": 0.24,
+        "sugar": 0.24
+      },
+      "source": {
+        "dataset": "open-food-facts",
+        "id": "5051008067439",
+        "url": "https://world.openfoodfacts.org/product/5051008067439"
+      },
+      "tags": [],
+      "title": "Wholegrain rice",
+      "traits": {}
+    },
+    {
+      "category": "Snacks",
+      "description": "Meaty · Very salty",
       "expected": "sometimes",
-      "id": "item-13",
+      "explanation": "Salami has a lot of salt and rich fat, so it is a sometimes food.",
+      "id": "5051277822609",
       "meta": {
-        "kind": "a"
+        "art": "salami",
+        "nutriscore": "e",
+        "salt": 4.13,
+        "satfat": 10.6,
+        "sugar": 0.5
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-13"
+        "dataset": "open-food-facts",
+        "id": "5051277822609",
+        "url": "https://world.openfoodfacts.org/product/5051277822609"
       },
       "tags": [],
-      "title": "Example item 13",
+      "title": "Salami",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
+      "category": "Vegetables",
+      "description": "Golden · Fibre",
       "expected": "everyday",
-      "id": "item-14",
+      "explanation": "Sweetcorn is a vegetable with fibre and very little fat or salt, so it is an everyday food.",
+      "id": "5051898302276",
       "meta": {
-        "kind": "b"
+        "art": "sweetcorn",
+        "nutriscore": "a",
+        "salt": 0.0625,
+        "satfat": 0.25,
+        "sugar": 5.5
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-14"
+        "dataset": "open-food-facts",
+        "id": "5051898302276",
+        "url": "https://world.openfoodfacts.org/product/5051898302276"
       },
       "tags": [],
-      "title": "Example item 14",
+      "title": "Sweetcorn",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Ready meals",
+      "description": "Flaky · Savoury",
       "expected": "sometimes",
-      "id": "item-15",
+      "explanation": "A sausage roll has a lot of rich fat, so it is a sometimes food.",
+      "id": "5052320986828",
       "meta": {
-        "kind": "a"
+        "art": "sausage-roll",
+        "nutriscore": "d",
+        "salt": 0.73,
+        "satfat": 7,
+        "sugar": 2.8
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-15"
+        "dataset": "open-food-facts",
+        "id": "5052320986828",
+        "url": "https://world.openfoodfacts.org/product/5052320986828"
       },
       "tags": [],
-      "title": "Example item 15",
+      "title": "Sausage roll",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "expected": "everyday",
-      "id": "item-16",
-      "meta": {
-        "kind": "b"
-      },
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-16"
-      },
-      "tags": [],
-      "title": "Example item 16",
-      "traits": {}
-    },
-    {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Snacks",
+      "description": "Crunchy · Salty",
       "expected": "sometimes",
-      "id": "item-17",
+      "explanation": "Crisps are a crunchy treat without much goodness, so they are a sometimes food.",
+      "id": "5053990107339",
       "meta": {
-        "kind": "a"
+        "art": "crisps",
+        "nutriscore": "d",
+        "salt": 1,
+        "satfat": 3,
+        "sugar": 0.9
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-17"
+        "dataset": "open-food-facts",
+        "id": "5053990107339",
+        "url": "https://world.openfoodfacts.org/product/5053990107339"
       },
       "tags": [],
-      "title": "Example item 17",
+      "title": "Potato crisps",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "expected": "everyday",
-      "id": "item-18",
-      "meta": {
-        "kind": "b"
-      },
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-18"
-      },
-      "tags": [],
-      "title": "Example item 18",
-      "traits": {}
-    },
-    {
-      "description": "A placeholder record that belongs on the left.",
+      "category": "Drinks",
+      "description": "Fizzy · Sweet",
       "expected": "sometimes",
-      "id": "item-19",
+      "explanation": "Fizzy orange drink has a lot of sugar and little else, so it is a sometimes food.",
+      "id": "5449000004840",
       "meta": {
-        "kind": "a"
+        "art": "fizzy-orange",
+        "nutriscore": "e",
+        "salt": 0,
+        "satfat": 0,
+        "sugar": 10.7
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-19"
+        "dataset": "open-food-facts",
+        "id": "5449000004840",
+        "url": "https://world.openfoodfacts.org/product/5449000004840"
       },
       "tags": [],
-      "title": "Example item 19",
+      "title": "Fizzy orange",
       "traits": {}
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "expected": "everyday",
-      "id": "item-20",
+      "category": "Drinks",
+      "description": "Fizzy · Sweet",
+      "expected": "sometimes",
+      "explanation": "Cola is a fizzy drink with a lot of sugar and nothing to help you grow, so it is a sometimes food.",
+      "id": "5449000054227",
       "meta": {
-        "kind": "b"
+        "art": "cola",
+        "nutriscore": "e",
+        "salt": 0,
+        "satfat": 0,
+        "sugar": 10.6
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-20"
+        "dataset": "open-food-facts",
+        "id": "5449000054227",
+        "url": "https://world.openfoodfacts.org/product/5449000054227"
       },
       "tags": [],
-      "title": "Example item 20",
+      "title": "Cola",
+      "traits": {}
+    },
+    {
+      "category": "Sweets",
+      "description": "Cold · Chocolatey",
+      "expected": "sometimes",
+      "explanation": "This ice cream has lots of sugar and rich fat, so it is a sometimes food.",
+      "id": "8711327370708",
+      "meta": {
+        "art": "ice-cream",
+        "nutriscore": "d",
+        "salt": 0.2,
+        "satfat": 7.8,
+        "sugar": 26
+      },
+      "source": {
+        "dataset": "open-food-facts",
+        "id": "8711327370708",
+        "url": "https://world.openfoodfacts.org/product/8711327370708"
+      },
+      "tags": [],
+      "title": "Chocolate ice cream",
       "traits": {}
     }
   ],

@@ -5,29 +5,29 @@
       "by": "expected",
       "groups": [
         {
-          "available": 10,
+          "available": 16,
           "key": "everyday",
           "selected": 10
         },
         {
-          "available": 10,
+          "available": 16,
           "key": "sometimes",
           "selected": 10
         }
       ]
     },
     "counts": {
-      "candidates": 20,
+      "candidates": 32,
       "dropped": 0,
       "filteredOut": 0,
-      "read": 20,
+      "read": 32,
       "requested": 20,
       "selected": 20
     },
     "drops": {},
     "input": {
       "format": "json",
-      "path": "data/raw/sample.json"
+      "path": "data/records.json"
     },
     "samples": {}
   },
@@ -37,12 +37,12 @@
       {
         "action": "sometimes",
         "index": 0,
-        "matched": 10
+        "matched": 16
       },
       {
         "action": "everyday",
         "index": 1,
-        "matched": 10
+        "matched": 16
       }
     ],
     "selectedByAction": {

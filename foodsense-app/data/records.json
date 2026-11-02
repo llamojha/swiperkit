@@ -241,7 +241,7 @@
   {
     "art": "biscuit",
     "code": "5000168198491",
-    "explanation": "These biscuits have lots of rich fat and a bit of salt, so they are a sometimes food.",
+    "explanation": "These biscuits have lots of rich fat and quite a lot of sugar, so they are a sometimes food.",
     "facts": "Crumbly · Buttery",
     "name": "Sweet biscuits",
     "nutriments": {
@@ -462,7 +462,7 @@
   {
     "art": "fizzy-orange",
     "code": "5449000004840",
-    "explanation": "Fizzy orange drink has a lot of sugar and no real fruit goodness, so it is a sometimes food.",
+    "explanation": "Fizzy orange drink has a lot of sugar and little else, so it is a sometimes food.",
     "facts": "Fizzy · Sweet",
     "name": "Fizzy orange",
     "nutriments": {
