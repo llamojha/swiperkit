@@ -72,15 +72,15 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [x] 5.6 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat <base> -- packages/` is empty, where `<base>` is the commit recorded as the `Base:` line of the run's `GENERATION.md` (`git rev-parse HEAD` at the start of the run).
     - _Requirements: 10.1, 10.4, N1_
 
-- [ ] 6. Third-app e2e and demo rehearsal (PR 6)
+- [x] 6. Third-app e2e and demo rehearsal (PR 6)
   - Depends on: group 5; group 2.
-  - [ ] 6.1 `[QA]` Review and run the generated `recycle-app/e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
+  - [x] 6.1 `[QA]` Review and run the generated `recycle-app/e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
     - _Requirements: 12.5, 9.2_
-  - [ ] 6.2 `[QA]` Independently re-run the core-untouched proof on the PR branch and check the guard hook fired during generation (Kiro hook history or the log).
+  - [x] 6.2 `[QA]` Independently re-run the core-untouched proof on the PR branch and check the guard hook fired during generation (Kiro hook history or the log).
     - _Requirements: 10.1, 11.2_
-  - [ ] 6.3 `[QA]` Rehearsal: run the generator on `briefs/rehearsal/` in a scratch worktree, time it, and record the outcome and the demo beats (brief, hook, configs, report iteration, app, proof) in the PR.
+  - [x] 6.3 `[QA]` Rehearsal: run the generator on `briefs/rehearsal/` in a scratch worktree, time it, and record the outcome and the demo beats (brief, hook, configs, report iteration, app, proof) in the PR.
     - _Requirements: 13.2, 13.3_
-  - [ ] 6.4 `[QA]` Checkpoint: `pnpm check` passes and all e2e specs pass.
+  - [x] 6.4 `[QA]` Checkpoint: `pnpm check` passes and all e2e specs pass.
 
 - [ ] 7. Deploy the third app (PR 7, P1)
   - Depends on: group 6; foodsense group 6 (Vercel pattern).
