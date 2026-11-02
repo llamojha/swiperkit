@@ -29,26 +29,26 @@ Groups 3, 4 and 5 can be built at the same time by different people; each wires 
     - _Requirements: N2, 16.3_
   - [x] 1.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
-- [ ] 2. Engine, session lifecycle and effects (PR 2)
-  - [ ] 2.0 `[Engine]` Add `resolveExpected` to `src/rules.ts`, with unit tests for first-match-wins, no match → `null`, and `{ from: "card" }`.
+- [x] 2. Engine, session lifecycle and effects (PR 2)
+  - [x] 2.0 `[Engine]` Add `resolveExpected` to `src/rules.ts`, with unit tests for first-match-wins, no match → `null`, and `{ from: "card" }`.
     - _Requirements: 7.1, 7.2, 7.3_
-  - [ ] 2.1 `[Engine]` Add `src/registry.ts`: `Registry`, `CustomEffect`, `CustomSelector`, `CustomResult`, `defineRegistry`.
+  - [x] 2.1 `[Engine]` Add `src/registry.ts`: `Registry`, `CustomEffect`, `CustomSelector`, `CustomResult`, `defineRegistry`.
     - _Requirements: 14.1, 14.2_
-  - [ ] 2.2 `[Engine]` Add `createEngine` in `src/engine.ts`: run `checkDeckAgainstConfig`, check `collectFunctionRefs` against the registry, compute `fingerprint`, return `Result<Engine, EngineError[]>`.
+  - [x] 2.2 `[Engine]` Add `createEngine` in `src/engine.ts`: run `checkDeckAgainstConfig`, check `collectFunctionRefs` against the registry, compute `fingerprint`, return `Result<Engine, EngineError[]>`.
     - _Requirements: 1.1, 1.2, 1.3, 1.4_
-  - [ ] 2.3 `[Engine]` Implement `createSession`, `dispatch` (action, advance, restart, invalid event), `applyAction`, `advance`, `currentCard`, `availableActions`, `progress` per the design pseudocode, with `sequential` order only.
+  - [x] 2.3 `[Engine]` Implement `createSession`, `dispatch` (action, advance, restart, invalid event), `applyAction`, `advance`, `currentCard`, `availableActions`, `progress` per the design pseudocode, with `sequential` order only.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 7.4, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 4.1, 4.2, 4.3, 4.4, 9.1_
-  - [ ] 2.4 `[Engine]` Add `src/effects.ts`: the seven primitives per the design table, exposure update, `-0` normalisation, `traitDeltas`; custom effects validated as JSON, failure aborts the transition.
+  - [x] 2.4 `[Engine]` Add `src/effects.ts`: the seven primitives per the design table, exposure update, `-0` normalisation, `traitDeltas`; custom effects validated as JSON, failure aborts the transition.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 14.3, N7_
-  - [ ] 2.5 `[Engine]` Unit tests: one per effect primitive, every error code from `dispatch`, pause vs inline timing, empty deck starts complete, failed transitions return the same reference.
+  - [x] 2.5 `[Engine]` Unit tests: one per effect primitive, every error code from `dispatch`, pause vs inline timing, empty deck starts complete, failed transitions return the same reference.
     - _Requirements: 2.2, 3.5, 3.6, 4.1, 4.3, 5.1_
-  - [ ] 2.6 `[Engine]` Property test `every card has at least one valid action`.
+  - [x] 2.6 `[Engine]` Property test `every card has at least one valid action`.
     - _Requirements: 17.1_
-  - [ ] 2.7 `[Engine]` Property test `every declared action resolves to a valid transition`.
+  - [x] 2.7 `[Engine]` Property test `every declared action resolves to a valid transition`.
     - _Requirements: 17.2_
-  - [ ] 2.8 `[Engine]` Property test `progress never exceeds deck length`, with sequences that include unknown ids, stray `advance` and actions after completion; also asserts the card partition (Req 2.3) after every step.
+  - [x] 2.8 `[Engine]` Property test `progress never exceeds deck length`, with sequences that include unknown ids, stray `advance` and actions after completion; also asserts the card partition (Req 2.3) after every step.
     - _Requirements: 17.3, 9.2, 2.3, 15.2_
-  - [ ] 2.9 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 2.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Order strategies (PR 3)
   - [ ] 3.1 `[Engine]` Add `src/order.ts` with `baseOrder` / `pick` for `sequential` and `shuffle` (`order.seed ?? state.seed`).

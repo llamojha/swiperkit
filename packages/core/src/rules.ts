@@ -1,5 +1,5 @@
 import { MAX_RULE_DEPTH, RULE_OPERATORS } from "@swiperkit/schema";
-import type { FieldPath, Rule } from "@swiperkit/schema";
+import type { ActionId, Card, Expected, FieldPath, Rule } from "@swiperkit/schema";
 
 const CANONICAL_INDEX = /^(?:0|[1-9][0-9]*)$/;
 
@@ -103,4 +103,19 @@ export function evaluateRule(rule: Rule, subject: unknown): boolean {
   } catch {
     return false;
   }
+}
+
+/**
+ * Expected-answer resolution for the deck build (Req 7). `rules`: the action of the first rule
+ * whose `when` matches the card, else `null`. `{ from: "card" }`: `card.expected ?? null`.
+ * Never called during a session; at run time only `card.expected` is read.
+ */
+export function resolveExpected(expected: Expected, card: Card): ActionId | null {
+  if ("rules" in expected) {
+    for (const rule of expected.rules) {
+      if (evaluateRule(rule.when, card)) return rule.action;
+    }
+    return null;
+  }
+  return card.expected ?? null;
 }
