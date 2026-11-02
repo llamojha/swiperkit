@@ -1,9 +1,12 @@
 // Smoke template for a generated app (app-generator Req 9.2).
 // Copy to `<name>-app/e2e/<name>.spec.ts`, then replace every value in the CONFIG block below and
 // nothing else. Import paths assume `<name>-app/e2e/`, two folders below the repo root.
+// Keep the support imports without a `.ts` extension: `next build` type-checks everything under the app folder,
+// including e2e/, and rejects `.ts` import paths there.
 // Run: pnpm exec playwright test -c e2e/playwright.config.ts <name>-app/e2e
 // The app must be built first (`pnpm build` inside the app folder writes `out/`).
 import { expect, test } from "@playwright/test";
+import { freshVisitOnce } from "../../e2e/support/checks";
 import {
   assertActionNames,
   assertCardOnScreen,
@@ -13,7 +16,7 @@ import {
   VIEWPORTS,
   waitForPlaying,
   type ActionSpec,
-} from "../../e2e/support/play.ts";
+} from "../../e2e/support/play";
 
 // ---- CONFIG: fill from the app's swiper.config.ts and deck.json -------------------------------
 const APP_DIR = "__APP_DIR__"; // folder of the app, relative to the repo root, e.g. "recycle-app"
@@ -37,8 +40,9 @@ test.afterAll(async () => {
   await server.close();
 });
 test.beforeEach(async ({ page }) => {
-  // Each test starts a fresh visit: no saved session, no remembered variant.
-  await page.addInitScript(() => window.localStorage.clear());
+  // Each test starts a fresh visit: no saved session, no remembered variant. Cleared once per tab, so a reload
+  // inside a test (resume) keeps what the test saved.
+  await freshVisitOnce(page);
   await page.goto(server.url);
 });
 

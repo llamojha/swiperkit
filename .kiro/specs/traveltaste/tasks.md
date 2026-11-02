@@ -84,17 +84,17 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
     - _Requirements: 15.3, 15.4, 15.5, N2, N5_
   - [ ] 6.2 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
-- [ ] 7. End-to-end tests (PR 7)
+- [x] 7. End-to-end tests (PR 7)
   - Depends on: group 5; gen 2 (e2e support, `e2e/playwright.config.ts`).
-  - [ ] 7.1 `[QA]` `traveltaste-app/e2e/traveltaste.spec.ts`: serve `out/`, play 24 cards with arrow keys only, see type, six values and three "% match" places.
+  - [x] 7.1 `[QA]` `traveltaste-app/e2e/traveltaste.spec.ts`: serve `out/`, play 24 cards with arrow keys only, see type, six values and three "% match" places.
     - _Requirements: 16.1_
-  - [ ] 7.2 `[QA]` Accessible names: buttons, toggle, Start again, trait stats, share card image, card group name.
+  - [x] 7.2 `[QA]` Accessible names: buttons, toggle, Start again, trait stats, share card image, card group name.
     - _Requirements: 16.2_
-  - [ ] 7.3 `[QA]` Loving card `Q6014019` (first card with seed 2) moves traits to 75/70/62% by weight (4-decimal scaled weights); live region names the changes; all-pass gives The Open Mind.
+  - [x] 7.3 `[QA]` Loving card `Q6014019` (first card with seed 2) moves traits to 75/70/62% by weight (4-decimal scaled weights); live region names the changes; all-pass gives The Open Mind.
     - _Requirements: 16.3, 16.4_
-  - [ ] 7.4 `[QA]` Haunted via `?theme=haunted`, resume after reload, no emoji.
+  - [x] 7.4 `[QA]` Haunted via `?theme=haunted`, resume after reload, no emoji.
     - _Requirements: 16.5, N3_
-  - [ ] 7.5 `[QA]` Checkpoint: `pnpm check` passes and the e2e suite passes against the built output.
+  - [x] 7.5 `[QA]` Checkpoint: `pnpm check` passes and the e2e suite passes against the built output.
 
 ## Traceability
 
