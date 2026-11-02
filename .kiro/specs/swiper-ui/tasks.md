@@ -101,11 +101,11 @@ Dependencies on the contract specs:
   - [x] 4.11 `[UI]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Results and full keyboard play-through (PR 5)
-  - [ ] 5.1 `[UI]` Add `Results.tsx` and `ResultSections.tsx`: heading with focus, sections in config order, default renderers for the five kinds, every number labelled, `results` slot, Play again, exit link, `complete` event once.
+  - [x] 5.1 `[UI]` Add `Results.tsx` and `ResultSections.tsx`: heading with focus, sections in config order, default renderers for the five kinds, every number labelled, `results` slot, Play again, exit link, `complete` event once.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7_
-  - [ ] 5.2 `[UI]` Last-card flow: fly-off then results, results announcement, `recordCompleted` once.
+  - [x] 5.2 `[UI]` Last-card flow: fly-off then results, results announcement, `recordCompleted` once.
     - _Requirements: 8.4, 15.4, 4.3_
-  - [ ] 5.3 `[UI]` Component tests: keyboard-only play-through to results in classification and preference (generated two-action decks, fixed seed, memory store, fake timers); unseen traits show "not seen yet" on results; recommend note present.
+  - [x] 5.3 `[UI]` Component tests: keyboard-only play-through to results in classification and preference (generated two-action decks, fixed seed, memory store, fake timers); unseen traits show "not seen yet" on results; recommend note present.
     - _Requirements: 23.4, 23.6, 17.2, 11.3_
   - [ ] 5.4 `[UI]` Hand the layout and motion checks to QA: list the 390 × 844 and 320 × 568 fit, reduced-motion and keyboard-only checks for the apps' Playwright smoke tests in the PR description.
     - _Requirements: 22.2, 23.5, N3_
