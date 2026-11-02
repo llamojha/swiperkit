@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: foodsense
 
@@ -197,7 +197,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL define `package.json` scripts `data:fetch` (`node data/fetch.mjs`), `data:prepare` (`node data/prepare.mjs`), `deck:build` (`swiperkit-deck build`), `deck:check` (`swiperkit-deck build --check`), `build` (`next build`) and `test`.
+1. THE SYSTEM SHALL define `package.json` scripts `data:fetch` (`node data/fetch.mjs`), `data:prepare` (`node data/prepare.mjs`), `deck:build` and `deck:check` (the `tsx` scripts of swiper-data Requirement 18.1), `build` (`next build`) and `test`.
 2. THE SYSTEM SHALL commit `deck.json` and `deck.report.json`, and WHEN `pnpm deck:check` runs on a clean clone THE SYSTEM SHALL exit 0.
 3. THE SYSTEM SHALL build as a static export (`output: "export"`), with no API routes, server actions, middleware, database or auth, and with no network access during `next build`.
 4. THE SYSTEM SHALL deploy as its own Vercel project with Root Directory `foodsense-app/`, free to use with no login, and the README SHALL give the public URL.
@@ -210,7 +210,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL provide `e2e/foodsense.spec.ts` that serves the static export, opens the app, answers all 20 cards with ArrowLeft / ArrowRight only, and sees the results screen with "/ 20".
+1. THE SYSTEM SHALL provide `foodsense-app/e2e/foodsense.spec.ts` that serves the static export, opens the app, answers all 20 cards with ArrowLeft / ArrowRight only, and sees the results screen with "/ 20".
 2. THE SYSTEM SHALL check that the Sometimes food and Everyday food buttons, the Why? button, the Haunted toggle, Play again and every stat have a non-empty accessible name, and that the card group is named "Card {n} of 20: {title}".
 3. THE SYSTEM SHALL check that after one answer the `aria-live` region contains the card title and "correct" or "not quite".
 4. THE SYSTEM SHALL check that `?theme=haunted` sets `data-sk-variant="haunted"` and shows the Haunted prompt, while the button labels stay "Sometimes food" and "Everyday food".

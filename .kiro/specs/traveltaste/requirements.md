@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: traveltaste
 
@@ -97,7 +97,7 @@ Glossary:
 3. THE SYSTEM SHALL declare `effects: { love: [{ traits: 1 }], pass: [{ traits: -0.5 }] }`.
 4. THE SYSTEM SHALL declare `feedback: { timing: "inline" }` and `order: { strategy: "adaptive" }`.
 5. THE SYSTEM SHALL declare `result: [trait-profile, recommend]` with the archetypes, blends, `blendGap: 0.1` and `fallback: "The Open Mind"` in design "Archetypes", and `recommend` with `topN: 3`.
-6. WHEN the first answered card carrying a trait has weight 3 and is loved THE SYSTEM SHALL show that trait at 75% (swiper-core Requirement 10.5 with `prior: 1`).
+6. WHEN the first answered card carrying a trait has raw weight 3 (card weight 1 after `scale: [0, 3]`) and is loved THE SYSTEM SHALL show that trait at 75% (swiper-core Requirement 10.5 with `prior: 1`).
 7. WHEN `swiper.config.ts` is parsed THE SYSTEM SHALL pass `parseAppConfig`, and `checkDeckAgainstConfig(deck, config)` SHALL return `[]`.
 
 ### Requirement 7: Trait gauges, preview and change
@@ -208,7 +208,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL provide `e2e/traveltaste.spec.ts` that serves the static export, answers all 24 cards with ArrowLeft / ArrowRight only, and sees the results with a traveller type, six trait values and three places with "% match".
+1. THE SYSTEM SHALL provide `traveltaste-app/e2e/traveltaste.spec.ts` that serves the static export, answers all 24 cards with ArrowLeft / ArrowRight only, and sees the results with a traveller type, six trait values and three places with "% match".
 2. THE SYSTEM SHALL check accessible names for both action buttons, the Haunted toggle, Start again, every trait stat and the share card image, and the card group name "Card {n} of 24: {title}".
 3. THE SYSTEM SHALL check that loving the first card moves each trait it carries from `--` to the value for its weight with `prior: 1` (weight 3 → `75%`, 2 → `70%`, 1 → `63%`), reading the weights from the committed `deck.json` by the card's title, and that the live region names the trait changes.
 4. THE SYSTEM SHALL check that passing every card yields "The Open Mind".

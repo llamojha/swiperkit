@@ -5,7 +5,7 @@ Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` c
 Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-core group N, `data N` = swiper-data group N, `ui N` = swiper-ui group N, `gen N` = app-generator group N.
 
 - [ ] 1. App folder from the template (PR 1)
-  - Depends on: gen 1 (template and `create-app.mjs`), Producer P1 (workspace, vitest include).
+  - Depends on: gen 1 (template and `create-app.mjs`). Producer P1 is done (2026-11-02).
   - [ ] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs foodsense`; set `package.json` name, scripts and dependencies; set `next.config.ts` (`output: "export"`, `transpilePackages`).
     - _Requirements: 1.1, 1.2, 15.1, 15.3_
   - [ ] 1.2 `[AppBuilder]` Keep the template's placeholder deck and config so the app builds; add the thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx`.
@@ -30,7 +30,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - [ ] 2.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Deck config, expected rules and deck build (PR 3)
-  - Depends on: groups 1–2; schema 1–4; core 1 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
+  - Depends on: groups 1–2; schema 1–4; core 1–2 (rule evaluator, `resolveExpected`); data 1–4 (`swiperkit-deck build`, report, `--check`).
   - [ ] 3.1 `[Curator]` Write `deck.config.ts` per design (map with `meta`, `category`, `source`; select with filter, `balanceBy: "expected"`, `size: 20`, seed, `dedupeBy`).
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5_
   - [ ] 3.2 `[AppBuilder]` Replace the template config in `swiper.config.ts` with the FoodSense mode, actions and `app` block; import the deck config.
@@ -45,7 +45,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 14.2, 5.5_
   - [ ] 3.7 `[AppBuilder]` Add `foodsense.test.ts`: config parses, deck parses, `checkDeckAgainstConfig` is `[]`, 20 cards with 10 per action, explanations consistent, `source.url` present, no blocklisted brand term.
     - _Requirements: 7.7, 17.1, 17.2, 17.3, 17.4, 3.2, 6.2_
-  - [ ] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check` once Producer P1 lands).
+  - [ ] 3.8 `[Curator]` Checkpoint: `pnpm check` passes (includes `deck:check`).
 
 - [ ] 4. Theme, Haunted variant and art (PR 4)
   - Depends on: group 3 (the 20 selected art keys); ui 1 (token names, `data-sk-variant`); design README tokens.
@@ -65,13 +65,13 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - Depends on: groups 3–4; core 2–5 (engine, effects, order, results, persistence); ui 1–5 (`<SwipeSession>`, slots, copy, variants, results slot).
   - [ ] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: effects, `feedback: { timing: "inline" }`, balanced order by category, results, theme with the Haunted variant.
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 11.1_
-  - [ ] 5.2 `[AppBuilder]` Set the copy table from design "Copy", including `variants.haunted.*`; confirm no engine terms and no emoji.
+  - [ ] 5.2 `[AppBuilder]` Set the copy table from design "Copy" on the swiper-ui copy keys (design Q5), including `variants.haunted.*`; confirm no engine terms and no emoji.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 11.3, 13.1, N3_
   - [ ] 5.3 `[AppBuilder]` Implement `slots/CardFace.tsx`, `CardBack.tsx`, `StatIcon.tsx`, `StateIcon.tsx` using `art/`; illustrations `aria-hidden`.
     - _Requirements: 8.1, 8.4, 8.5_
   - [ ] 5.4 `[AppBuilder]` Implement `slots/Results.tsx`: score, headline band, longest streak line, review list with art and reason, perfect-round line; numbers only from `SessionResult`.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
-  - [ ] 5.5 `[AppBuilder]` Wire the Haunted toggle, `?theme=haunted` and the remembered choice (swiper-ui hook, or the fallback in design Q6); wire resume through `<SwipeSession>`.
+  - [ ] 5.5 `[AppBuilder]` Wire the Haunted toggle, `?theme=haunted` and the remembered choice (the template's `useThemeVariant` in `app/Game.tsx`, design Q6); wire resume through `<SwipeSession>`.
     - _Requirements: 11.5, 13.2_
   - [ ] 5.6 `[AppBuilder]` Add the footer data credit linking to the attribution.
     - _Requirements: 14.4, 14.5_
@@ -87,8 +87,8 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
   - [ ] 6.3 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 - [ ] 7. End-to-end tests (PR 7)
-  - Depends on: group 5 (built `out/`); gen 2 (`e2e/support/serve.mjs`, keyboard helpers); Producer P1 (`@playwright/test`).
-  - [ ] 7.1 `[QA]` `e2e/foodsense.spec.ts`: serve `out/`, play all 20 cards with arrow keys only, see "/ 20" on the results screen.
+  - Depends on: group 5 (built `out/`); gen 2 (`e2e/support/serve.mjs`, keyboard helpers, `e2e/playwright.config.ts`). `@playwright/test` is a root devDependency.
+  - [ ] 7.1 `[QA]` `foodsense-app/e2e/foodsense.spec.ts`: serve `out/`, play all 20 cards with arrow keys only, see "/ 20" on the results screen.
     - _Requirements: 16.1_
   - [ ] 7.2 `[QA]` Accessible names for both action buttons, Why?, Haunted toggle, Play again, every stat, and the card group name.
     - _Requirements: 16.2_

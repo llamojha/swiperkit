@@ -1,5 +1,7 @@
 Status: approved
 
+> **Amendment 2026-11-02** (Producer-approved, raised by swiper-data D2, D4, D5, D6). Additive; the spec stays approved and task groups 1–2 are unchanged. Adds Requirement 13.4–13.5 (`stringifyCanonical`), 7.10–7.11 (cross-field codes `records-at-format`, `catalog-balance-by-expected`), clarifies 7.8 (`catalog.input`), and adds Requirement 16 (`arbRecordFor(config)`). Tasks: group 3 (3.5–3.7) and group 5 (5.6–5.7). `SCHEMA_VERSION` stays `0.1.0`: no field is added, removed or retyped, and nothing has been released.
+
 # Requirements: swiper-schema
 
 ## Introduction
@@ -103,8 +105,10 @@ Glossary:
 5. IF `map.traits` names a trait not declared in the app config's `traits.items` THEN THE SYSTEM SHALL return an issue at that key.
 6. THE SYSTEM SHALL define `select` as `{ filter?: Rule, balanceBy?: "expected" | FieldPath, size: integer 1..1000, seed: integer 0..2^32-1, dedupeBy?: FieldPath }`, and SHALL document that `filter` paths address the **raw record** while `balanceBy` and `dedupeBy` paths address the **mapped card** (ADR 0002 stage 2; executed by swiper-data).
 7. IF `select.balanceBy` is `"expected"` and the mode is not `classification` THEN THE SYSTEM SHALL return an issue.
-8. THE SYSTEM SHALL accept an optional `catalog: { input, map: CatalogMap, select?: Select }` for recommendation items, where `CatalogMap` requires `id`, `title`, `source` and a non-empty `traits`; the build writes the result to `deck.catalog`, which the `recommend` result reads.
+8. THE SYSTEM SHALL accept an optional `catalog: { input, map: CatalogMap, select?: Select }` for recommendation items, where `catalog.input` is an `Input` of its own (read independently of the deck's `input`), `CatalogMap` requires `id`, `title`, `source` and a non-empty `traits`, and `catalog.select` makes `size` and `seed` optional; the build writes the result to `deck.catalog`, which the `recommend` result reads.
 9. THE SYSTEM SHALL accept `map.image` either as `{ src, alt }` (two value sources) or as a single value source, which is shorthand for `{ src: <source>, alt: { const: "" } }` (decorative, because the card title carries the meaning; matches the ADR 0002 map example).
+10. IF `input.recordsAt` (deck or catalog) is set and that input's `format` is not `json` THEN THE SYSTEM SHALL return an issue with code `records-at-format` at the `recordsAt` path.
+11. IF `catalog.select.balanceBy` is `"expected"` THEN THE SYSTEM SHALL return an issue with code `catalog-balance-by-expected` at `["catalog", "select", "balanceBy"]` (catalog items never carry an expected answer). Both checks belong to `DeckConfigSchema`, so `parseDeckConfig` reports them at these paths and `parseAppConfig` reports them under `["deck", …]`.
 
 ### Requirement 8: Cards and deck.json
 
@@ -179,6 +183,8 @@ Glossary:
 1. THE SYSTEM SHALL export `stringifyDeck(deck): string` producing JSON with object keys sorted by code point, arrays in their given order, 2-space indentation and a trailing newline.
 2. WHEN `stringifyDeck` is applied to two decks that are deep-equal THE SYSTEM SHALL return identical strings.
 3. WHEN the output of `stringifyDeck(d)` is parsed by `parseDeck` THE SYSTEM SHALL return a value deep-equal to `d`.
+4. THE SYSTEM SHALL export `stringifyCanonical(value: JsonValue): string` with the same rules as 13.1, and SHALL define `stringifyDeck(d)` as `stringifyCanonical(d)`, so that the deck build's report and dedupe keys use the same canonical form.
+5. WHEN `stringifyCanonical` is applied to two deep-equal JSON values THE SYSTEM SHALL return identical strings, and `JSON.parse(stringifyCanonical(v))` SHALL deep-equal `v`.
 
 ### Requirement 14: Inferred types and authoring helpers
 
@@ -198,6 +204,15 @@ Glossary:
 
 1. THE SYSTEM SHALL export `SessionSnapshotSchema` describing `{ kind: "swiperkit-session", schemaVersion, fingerprint, state }` with the `SessionState` shape defined in swiper-core design.
 2. IF a snapshot has extra keys, non-finite numbers or the wrong `kind` THEN THE SYSTEM SHALL return an issue.
+
+### Requirement 16: Config-aware record arbitrary
+
+**User Story:** As the deck build's property tests, I want raw records generated over the field paths a config actually reads, so that a meaningful share of generated records become cards instead of being dropped as `missing-id`.
+
+#### Acceptance Criteria
+
+1. THE SYSTEM SHALL export `arbRecordFor(config: AppConfig, options?: { section?: "deck" | "catalog" })` from `@swiperkit/schema/testing`, generating plain JSON objects whose keys cover every field path the section reads from the raw record: map value sources (including template placeholders), trait sources, `source.idField`, `source.url` and `select.filter` conditions.
+2. THE SYSTEM SHALL make each read path independently present or absent, and when present draw values of the kinds the stage can meet (non-empty and blank strings, finite numbers, booleans, `null`, arrays of strings for `tags`), so that both kept and dropped records occur.
 
 ## Non-functional requirements
 
@@ -219,4 +234,4 @@ The property tests live in `packages/core` (see swiper-core Requirement 17). Thi
 | 2. Every declared action resolves to a valid transition | preference effects cover every action; classification cards carry a playable `expected` | 4.3, 9.3 |
 | 5. Preference scores stay in range | card weights in [0,1], coefficients in [-1,1], `traits.prior` finite and >= 0 | 4.5, 8.2, 11.6, 11.7 |
 | 8. Rule evaluation is total | rules are bounded plain data with safe paths | 5.1–5.5 |
-| 9. Deck build is deterministic | canonical `stringifyDeck` | 13.1–13.3 |
+| 9. Deck build is deterministic | canonical `stringifyDeck` and `stringifyCanonical` | 13.1–13.5 |

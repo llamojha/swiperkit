@@ -1,4 +1,4 @@
-Status: draft
+Status: approved
 
 # Requirements: app-generator
 
@@ -65,7 +65,7 @@ Glossary:
 1. THE SYSTEM SHALL provide `.kiro/skills/swiperkit-app-generator/SKILL.md` with `name` and `description` front matter, a "Contract" section (inputs, outputs, exit states), the procedure in Requirements 4–10, and the stop rules.
 2. THE SYSTEM SHALL take as input a brief path and a sample path, and SHALL produce exactly the outputs in design "Outputs".
 3. THE SYSTEM SHALL end every run in one of three recorded states in the generation log: `generated` (all checks pass), `needs-input` (the brief or sample cannot support a playable deck; the gap is stated) or `core-gap` (a generic capability is missing; the request is written for the Spec Architect).
-4. THE SYSTEM SHALL write only inside `<name>-app/`, `e2e/<name>.spec.ts` and, WHEN the brief is new, `briefs/<name>/`; IF a step would edit any other path THEN THE SYSTEM SHALL stop with state `core-gap` or `needs-input` instead.
+4. THE SYSTEM SHALL write only inside `<name>-app/` (including `<name>-app/e2e/`) and SHALL only read `briefs/` (the Curator commits briefs); IF a step would edit any other path THEN THE SYSTEM SHALL stop with state `core-gap` or `needs-input` instead.
 5. THE SYSTEM SHALL follow `.kiro/steering/app-authoring.md`, `design.md`, `hackathon-compliance.md` and `structure.md`, and SHALL cite in the generation log which rule drove each non-obvious decision.
 
 ### Requirement 4: Brief and generation log
@@ -132,7 +132,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL keep the template's `app.test.ts` passing for the new app.
-2. THE SYSTEM SHALL write `e2e/<name>.spec.ts` from QA's smoke template (`e2e/templates/app-smoke.spec.ts`): serve the static export, play every card with keys only, reach the results screen, and check accessible names of every action button and the variant toggle.
+2. THE SYSTEM SHALL write `<name>-app/e2e/<name>.spec.ts` from QA's smoke template (`e2e/templates/app-smoke.spec.ts`): serve the static export, play every card with keys only, reach the results screen, and check accessible names of every action button and the variant toggle.
 3. WHEN `pnpm check` and the new e2e spec pass THE SYSTEM SHALL record both results in the generation log.
 
 ### Requirement 10: Core-untouched proof
@@ -142,7 +142,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. WHEN generation ends in state `generated` THE SYSTEM SHALL run `git diff --stat <base> -- packages/` and `git status --porcelain -- packages/`, both SHALL print nothing, and THE SYSTEM SHALL paste both commands and their (empty) output into the generation log.
-2. THE SYSTEM SHALL run `pnpm check:boundaries` and record that it passed.
+2. THE SYSTEM SHALL write `<name>-app/boundary-words.json` (a JSON array of lowercase domain words from the brief that no package may contain, avoiding words that also name generic code concepts), run `pnpm check:boundaries`, and record that it passed.
 3. IF the generator concludes the app needs a package change THEN THE SYSTEM SHALL NOT edit `packages/`; it SHALL stop with `core-gap` and write, in the generation log, the generic capability needed, the stage of ADR 0002 it belongs to, and the smallest config field or extension point that would provide it.
 4. THE SYSTEM SHALL add no application-domain word to `packages/` and SHALL import only public `@swiperkit/*` exports.
 
@@ -166,7 +166,7 @@ Glossary:
 2. WHEN the generator runs on that brief THE SYSTEM SHALL produce `recycle-app/` in state `generated`, with 20 to 30 cards, answers derived by rules from the dataset's bin labels, explanations taken from the dataset's own disposal instructions with markup removed, and a passing `pnpm check`.
 3. THE SYSTEM SHALL use an input format or source that neither FoodSense nor TravelTaste uses, so the third app exercises a different reader or dataset.
 4. THE SYSTEM SHALL use the template's default card face and results (no app slots), proving the defaults are a finished product on their own.
-5. THE SYSTEM SHALL pass `e2e/recycle.spec.ts` against its static export.
+5. THE SYSTEM SHALL pass `recycle-app/e2e/recycle.spec.ts` against its static export.
 6. THE SYSTEM SHALL show an empty core-untouched proof in `recycle-app/GENERATION.md` against the base of the generation branch.
 7. THE SYSTEM SHALL deploy `recycle-app/` as its own Vercel project with Root Directory `recycle-app/` (P1: after FoodSense and TravelTaste are live).
 
@@ -187,5 +187,5 @@ Glossary:
 | N1 | No LLM call inside any generated app at run time; generation happens in Kiro at authoring time only. |
 | N2 | Determinism: re-running `deck:build` on a generated app gives a byte-identical deck; `create-app.mjs` is deterministic. |
 | N3 | Template and skill contain no code or assets copied from earlier projects. |
-| N4 | The template and the skill are domain-free; domain words appear only in an app folder, its brief and its e2e spec. |
+| N4 | The template and the skill are domain-free; domain words appear only in an app folder (including its `e2e/`) and its brief. |
 | N5 | The skill's contract (Requirement 3.1–3.3) is versioned in `SKILL.md` front matter so SwiperKit Studio can detect changes. |

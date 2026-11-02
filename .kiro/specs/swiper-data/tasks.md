@@ -7,12 +7,14 @@ Dependencies on the contract specs:
 | Group | Needs merged | Can start early against |
 |---|---|---|
 | 1. Package, errors, readers | swiper-schema 1 (`JsonValue`, `Result` shape), 3 (`InputSchema`) | contract types only; `resolvePath` from a typed stub in `test/stubs/core.ts` |
-| 2. Map and filter | swiper-schema 3 (`CardSchema`, `CatalogItemSchema`, value/trait sources); swiper-core 1 (`resolvePath`, `evaluateRule`) | a typed stub of the two core functions for unit tests; the filter property (2.8) waits for real core 1 |
-| 3. Select, expected, assembly, report | swiper-schema 3–4 (`parseDeck`, `stringifyDeck`, `parseAppConfig`, `checkDeckAgainstConfig`), 5 (arbitraries); swiper-core 1 (`resolveExpected`, `createRng`, `shuffle`) | none: property tests need the real primitives |
-| 4. I/O build and CLI | group 3; Producer decision D1 (TypeScript loading) and root `tsconfig.json` reference | unit tests of `parseArgs` and exit codes can start after group 3 |
+| 2. Map and filter | swiper-schema 3 (`CardSchema`, `CatalogItemSchema`, value/trait sources); swiper-core 1 (`resolvePath`, `evaluateRule`) | a typed stub of the two core functions for unit tests |
+| 3. Select, expected, assembly, report, properties | swiper-schema 3–4 (`parseDeck`, `stringifyDeck`, `stringifyCanonical`, `parseAppConfig` with `records-at-format` / `catalog-balance-by-expected`, `checkDeckAgainstConfig`), 5 (`arbAppConfig`, `arbRecordFor`); swiper-core 1 (`createRng`, `shuffle`) and 2 (`resolveExpected`) | none: property tests need the real primitives |
+| 4. I/O build and CLI | group 3 | unit tests of `parseArgs` and exit codes can start after group 3 |
+
+Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CLI (D1), `stringifyCanonical` and `arbRecordFor` come from swiper-schema (D2, D6). The Producer adds the root `tsconfig.json` reference to `packages/data` when group 1 lands.
 
 - [ ] 1. Package scaffold, error model and readers (PR 1)
-  - [ ] 1.1 `[Engine]` Create `packages/data/` with `package.json` (`@swiperkit/data`, dependencies `@swiperkit/schema` and `@swiperkit/core` only, `bin` → `bin/swiperkit-deck.mjs`), `tsconfig.json` referencing schema and core, and `src/index.ts`. Ask the Producer to add the root `tsconfig.json` reference.
+  - [ ] 1.1 `[Engine]` Create `packages/data/` with `package.json` (`@swiperkit/data`, dependencies `@swiperkit/schema` and `@swiperkit/core` only, `bin` → `bin/swiperkit-deck.ts`), `tsconfig.json` referencing schema and core, and `src/index.ts`. Ask the Producer to add the root `tsconfig.json` reference.
     - _Requirements: 1.1, N1_
   - [ ] 1.2 `[Engine]` Add `src/errors.ts`: `DataError`, `DataErrorCode`, `DropReason`, `WarningCode` exactly as in design "Public API".
     - _Requirements: 19.1, 19.3_
@@ -46,11 +48,7 @@ Dependencies on the contract specs:
     - _Requirements: 9.1, 9.5, 9.6, 10.1, 10.2, 10.3, 10.4_
   - [ ] 2.6 `[Engine]` Unit tests: values rows and drop rows of design "Testing strategy"; a record with two problems records only the first reason.
     - _Requirements: 7.2, 7.4, 8.1, 9.2, 9.5, 11.3_
-  - [ ] 2.7 `[Engine]` Property test `no record invents fields`.
-    - _Requirements: 20.3, 11.1, 11.4_
-  - [ ] 2.8 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`).
-    - _Requirements: 20.4, 10.4, 1.3_
-  - [ ] 2.9 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [ ] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Stage 2: expected answers, dedupe, sampling, catalog, assembly and report (PR 3)
   - [ ] 3.1 `[Engine]` Collector step 4: `resolveExpected` for `expected.rules` with per-rule hit counts (`no-rule-matched`), `from: "card"` checks (`missing-expected`, `unknown-expected`); preference sets no `expected`.
@@ -59,11 +57,11 @@ Dependencies on the contract specs:
     - _Requirements: 13.1, 13.2, 13.3, 13.4_
   - [ ] 3.3 `[Engine]` Add `src/pipeline/select.ts`: unbalanced seeded sample and the balanced round-robin over key-sorted groups with one `createRng(seed)`; output in record order; `shortfall`.
     - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6_
-  - [ ] 3.4 `[Engine]` Catalog section: own input, `catalog.select` defaults (size 1000, deck seed), `invalid-config` for `balanceBy: "expected"`, `recordsAt` with a non-JSON format rejected.
+  - [ ] 3.4 `[Engine]` Catalog section: own input, `catalog.select` defaults (size 1000, deck seed); a test that catalog `balanceBy: "expected"` and `recordsAt` with a non-JSON format come back as `invalid-config` with `details.code` `catalog-balance-by-expected` / `records-at-format` from `parseAppConfig`, before any input is read.
     - _Requirements: 2.4, 4.4, 15.1, 15.3, 15.4_
-  - [ ] 3.5 `[Engine]` Add `src/canonical.ts` (`stringifyCanonical`, local until swiper-schema exports it, D2) with a test that it equals `stringifyDeck` on decks.
-    - _Requirements: 17.1, 16.3_
-  - [ ] 3.6 `[Engine]` Add `src/pipeline/build.ts` `buildFromRecords`: `parseAppConfig` (`invalid-config` with formatted paths), template precompile, both sections, assembly, `parseDeck` + `checkDeckAgainstConfig` (`invalid-deck`), `stringifyDeck` of the parsed deck.
+  - [ ] 3.5 `[Engine]` Use `stringifyCanonical` from `@swiperkit/schema` (schema task 3.5, D2) for `deck.report.json` and for `dedupeBy` equality keys; no local canonicaliser. Static test: no `JSON.stringify(` under `src/pipeline/`.
+    - _Requirements: 1.3, 13.2, 17.1, 16.3_
+  - [ ] 3.6 `[Engine]` Add `src/pipeline/build.ts` `buildFromRecords`: `parseAppConfig` (`invalid-config` with formatted paths and `details.code`), template precompile, both sections, assembly, `parseDeck` + `checkDeckAgainstConfig` (`invalid-deck`), `stringifyDeck` of the parsed deck.
     - _Requirements: 2.1, 2.2, 16.1, 16.2, 16.4, 19.1, 19.2_
   - [ ] 3.7 `[Engine]` Add `src/pipeline/report.ts`: `BuildReport` per design, expected section, the five warnings, canonical serialisation.
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
@@ -75,7 +73,11 @@ Dependencies on the contract specs:
     - _Requirements: 20.2, 14.4_
   - [ ] 3.11 `[Engine]` Property test `cards no rule decides are dropped`.
     - _Requirements: 20.5, 12.1, 12.2_
-  - [ ] 3.12 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [ ] 3.12 `[Engine]` Property test `no record invents fields` (records from `arbRecordFor(config)`; moved from group 2 because it needs schema group 5).
+    - _Requirements: 20.3, 11.1, 11.4_
+  - [ ] 3.13 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`; `arbRecordFor` records mixed with `fc.anything()`).
+    - _Requirements: 20.4, 10.4, 1.3_
+  - [ ] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. File build, `deck:build` CLI and performance (PR 4)
   - [ ] 4.1 `[Engine]` Add `src/build-deck.ts` `buildDeck({ config, appDir })`: streams both inputs through the collectors, returns `BuildResult`, never throws.
@@ -84,8 +86,8 @@ Dependencies on the contract specs:
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.8, 1.4_
   - [ ] 4.3 `[Engine]` Add `src/io/write.ts`: both temp files written before either rename; on failure nothing renamed (`write-failed`); `--check` byte compare.
     - _Requirements: 18.5, 18.6_
-  - [ ] 4.4 `[Engine]` Add `bin/swiperkit-deck.mjs` per the Producer's decision on D1, and document `"deck:build": "swiperkit-deck build"` in the package README section of design (handed to the App Builder for `templates/next-app/`).
-    - _Requirements: 18.1_
+  - [ ] 4.4 `[Engine]` Add `bin/swiperkit-deck.ts` (D1: run with `tsx`, extensionless imports) and document the `deck:build` / `deck:check` scripts of design "CLI contract" for the App Builder (`templates/next-app/`). Verify in a scratch app folder that `pnpm --filter <app> deck:build` finds `tsx` from the root `node_modules/.bin` and loads a `swiper.config.ts` that imports `deck.config.ts` and `@swiperkit/schema`; if `tsx` is not on the script `PATH`, report to the Producer (fallback: `tsx` as a devDependency of the template).
+    - _Requirements: 18.1, 18.3_
   - [ ] 4.5 `[Engine]` CLI tests through `runCli` in a temp app folder: exit 0, 1, 2, 3; existing files untouched on error; output is identical when run from a different working directory with `--cwd`.
     - _Requirements: 18.5, 18.6, 18.7, 16.3_
   - [ ] 4.6 `[Engine]` Benchmark-style test: a generated 100 000-line NDJSON input builds in under 30 s.

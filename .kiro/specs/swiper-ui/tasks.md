@@ -6,9 +6,10 @@ Prerequisites owned by others (ask the owner with the exact change, `crew.md`):
 
 | Needed | Owner | Before |
 |---|---|---|
-| Root dev dependencies, `vitest.config.ts` (`*.test.tsx`, jsdom), root `tsconfig.json` reference to `packages/ui` (design U9) | Producer | group 1 merges |
+| Root dev dependencies and `vitest.config.ts` (jsdom for `packages/ui/**`) (design U9) | Producer | done 2026-11-02 |
+| Root `tsconfig.json` reference to `packages/ui` (design U9) | Producer | when group 1 lands |
 | `packages/ui/src/tokens/tokens.css` with every token in design "Theme tokens" (design U8) | Designer | group 3 merges |
-| swiper-core `recommend` switched to the weighted mean (design U3) | Spec Architect + Engine | group 5 merges |
+| swiper-core `recommend` uses the weighted mean (design U3) | Engine (approved core spec, task 4.2) | group 5 merges |
 
 Dependencies on the contract specs:
 
@@ -18,7 +19,7 @@ Dependencies on the contract specs:
 | 2. Presentational components | swiper-schema 3–4 types | **contract types only** |
 | 3. Gestures, motion, styles | none beyond group 2 | **contract types only** |
 | 4. `<SwipeSession>` wiring | swiper-core 2 (engine), 5 (persistence) for the swap | **typed stub**: `test/stub-engine.ts` plus a stub of the persist functions; swap to real core in 4.9 |
-| 5. Results and full play-through | swiper-core 4 (results), 5; design U3 resolved | none: needs the real engine |
+| 5. Results and full play-through | swiper-core 4 (results), 5 | none: needs the real engine |
 
 - [ ] 1. Package setup, copy and pure view logic (PR 1)
   - [ ] 1.1 `[UI]` Update `packages/ui/package.json` (`exports` for `.`, `./styles.css`, `./tokens.css`; peers `react`/`react-dom` ^19) and add `packages/ui/tsconfig.json` (`jsx: react-jsx`, references schema and core). Add `"use client"` to `src/index.ts`.
@@ -29,8 +30,8 @@ Dependencies on the contract specs:
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5_
   - [ ] 1.4 `[UI]` Add `src/gesture/math.ts`: `dragFrame`, `clampToViewport`, `isTap`, `releaseOutcome` per design "Gesture model".
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7.2, 7.3_
-  - [ ] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, and announcement text.
-    - _Requirements: 11.2, 11.3, 11.4, 11.7, 12.1, 12.2, 12.3, 12.6, 12.7, 13.1, 13.3, 14.2, 14.6, 15.2, 15.3, 15.6_
+  - [ ] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, the feedback subject (`cardSubject` or title), and announcement text.
+    - _Requirements: 11.2, 11.3, 11.4, 11.7, 12.1, 12.2, 12.3, 12.6, 12.7, 13.1, 13.3, 14.2, 14.6, 14.8, 15.2, 15.3, 15.6_
   - [ ] 1.6 `[UI]` Add `src/session/controller.ts`: the pure `UiState` reducer with every row of design "Session controller".
     - _Requirements: 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.4_
   - [ ] 1.7 `[UI]` Unit tests for 1.3–1.6 (tables in design "Testing strategy").

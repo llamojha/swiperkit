@@ -1,18 +1,18 @@
 # Tasks: app-generator
 
-Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` checkpoint. Builders tick their own boxes and start only once `requirements.md` says `Status: approved`. Owner tags: `[Curator]` data, briefs, attribution; `[Designer]` theme and art; `[AppBuilder]` template, skill, hooks, config, shell, deploy; `[QA]` end-to-end.
+Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` checkpoint. Builders tick their own boxes and start only once `requirements.md` says `Status: approved`. Owner tags follow `crew.md` (2026-11-02): `[Curator]` briefs, app data, decks, attribution, boundary words and the `expected` block; `[Designer]` design values and app `theme.css`; `[AppBuilder]` template, skill, the generator's hooks, rest of the app, deploy; `[QA]` root `e2e/` and `*-app/e2e/`. In a generated app the generator writes every file in one run and each owner reviews theirs (design G1).
 
-Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swiper-schema, swiper-core, swiper-data, swiper-ui. `P1`–`P5` = Producer root-file changes in design "Requirements on other specs and root files". Group 1 of this spec blocks group 1 of both foodsense and traveltaste.
+Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swiper-schema, swiper-core, swiper-data, swiper-ui. `P1`–`P5` = Producer root-file changes in design "Requirements on other specs and root files", all done on 2026-11-02. Group 1 of this spec blocks group 1 of both foodsense and traveltaste.
 
 - [ ] 1. Template skeleton and copy script (PR 1)
-  - Depends on: schema 1–4; core 1–2; data 1–4 (CLI); ui 1–4 (`<SwipeSession>`, styles, variant toggle); P1, P2.
-  - [ ] 1.1 `[AppBuilder]` Create `templates/next-app/` with every file in design "Template", `package.json` scripts, `next.config.ts` (`output: "export"`, `transpilePackages`), `tsconfig.json`.
+  - Depends on: schema 1–4; core 1–2; data 1–4 (CLI); ui 1–4 (`<SwipeSession>`, styles, variant toggle). P1, P2 done.
+  - [ ] 1.1 `[AppBuilder]` Create `templates/next-app/` with every file in design "Template", `package.json` scripts (the `tsx` `deck:build` / `deck:check` of swiper-data Req 18.1; `@swiperkit/data` as devDependency), `next.config.ts` (`output: "export"`, `transpilePackages`), `tsconfig.json`.
     - _Requirements: 1.1, 1.3, 1.4_
-  - [ ] 1.2 `[AppBuilder]` Thin shell: `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` with `<SwipeSession>`, variant toggle and data credit; no game rule.
+  - [ ] 1.2 `[AppBuilder]` Thin shell: `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` with `<SwipeSession>`, variant toggle, the local `useThemeVariant` hook (design "Template") and data credit; no game rule.
     - _Requirements: 1.5_
   - [ ] 1.3 `[AppBuilder]` Placeholder data and configs: 20 generic records, two placeholder actions, expected rules over `meta.kind`; run `deck:build` and commit `deck.json` and `deck.report.json`.
     - _Requirements: 1.2, 1.8_
-  - [ ] 1.4 `[Designer]` Template `theme.css`: full `--sk-*` list with neutral values that pass AA, and the Haunted block with the README values.
+  - [ ] 1.4 `[AppBuilder]` Template `theme.css` (App Builder path, `crew.md`): full `--sk-*` list with the Designer's neutral values that pass AA (`packages/ui/src/tokens/tokens.css`) and the Haunted block with the `docs/design/README.md` values; the Designer reviews the PR.
     - _Requirements: 1.6_
   - [ ] 1.5 `[AppBuilder]` `app.test.ts`: config, deck, compatibility, 20–30 cards, sources, contrast in both variants, no emoji, no `TODO` in an app's `ATTRIBUTION.md` or `README.md` (template exempt).
     - _Requirements: 1.7, 1.9_
@@ -24,8 +24,8 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 1.2, N3, N4_
 
 - [ ] 2. End-to-end support and smoke template (PR 2)
-  - Depends on: group 1 (template `out/`); P4 (`@playwright/test`).
-  - [ ] 2.1 `[QA]` `e2e/support/serve.mjs`: static server for an app's `out/` on 127.0.0.1, Node built-ins only.
+  - Depends on: group 1 (template `out/`). P4 done (`@playwright/test`).
+  - [ ] 2.1 `[QA]` `e2e/support/serve.mjs`: static server for an app's `out/` on 127.0.0.1, Node built-ins only; `e2e/playwright.config.ts` with `testDir` at the repo root matching `e2e/*.spec.ts` and `*-app/e2e/**/*.spec.ts`.
     - _Requirements: 9.2_
   - [ ] 2.2 `[QA]` `e2e/support/play.ts`: keyboard-only play-through (reads action keys from the app's config, presses Enter on a Next control when feedback pauses), accessible-name assertions for actions and the variant toggle.
     - _Requirements: 9.2_
@@ -34,7 +34,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [ ] 2.4 `[QA]` Checkpoint: `pnpm check` passes and `e2e/starter.spec.ts` passes.
 
 - [ ] 3. Generator skill and hooks (PR 3)
-  - Depends on: groups 1–2; P5 (ownership of `.kiro/skills/` and `.kiro/hooks/` paths).
+  - Depends on: groups 1–2. P5 done (`crew.md` ownership).
   - [ ] 3.1 `[AppBuilder]` `SKILL.md` with front matter (`name`, `description`, `contract-version: 1`), Contract, Procedure steps 1–10, Stop rules and exit states.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, N5_
   - [ ] 3.2 `[AppBuilder]` Procedure detail in `SKILL.md`: brief sections and `needs-input` rules, mode and action rules, config rules (observed fields only, `meta` for rule inputs, size and balance, no custom function without reason, `parseAppConfig` loop).
@@ -48,8 +48,8 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [ ] 3.6 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. Briefs and samples (PR 4)
-  - Depends on: P5 (`briefs/` ownership). Can run in parallel with groups 1–3.
-  - [ ] 4.1 `[Curator]` Verify the third-app dataset: URL, licence text (reuse with attribution), fields, CSV availability; choose primary or fallback (design "Third app"); record findings in the brief.
+  - Depends on: nothing (`briefs/` is the Curator's). Can run in parallel with groups 1–3.
+  - [ ] 4.1 `[Curator]` Verify the third-app dataset: Toronto Waste Wizard URL, licence text (reuse with attribution), fields, availability and CSV distribution; keep it as primary if all hold, else switch to the Wikidata CC0 fallback (design "Third app", Q6); record findings in the brief.
     - _Requirements: 12.1, 12.3, 8.4_
   - [ ] 4.2 `[Curator]` Commit `briefs/recycle/BRIEF.md` and `briefs/recycle/sample.*` (≥ 40 records spanning the three target bins plus some non-target categories, so the report shows drops).
     - _Requirements: 12.1_
@@ -58,23 +58,23 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
   - [ ] 4.4 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Generate the third app (PR 5)
-  - Depends on: groups 1–4; ui U1–U3 (default card face and results, three actions, pause with Next); data D1 (CSV reader, if the CSV distribution is used); P3 (boundary check covers `*-app` and the domain-word list).
+  - Depends on: groups 1–4; ui 2–5 (default card face and results, three actions, pause with Next; design U1–U3); data 1 (CSV reader, if the CSV distribution is used). P3 done (any `*-app` with its `boundary-words.json`).
   - [ ] 5.1 `[AppBuilder]` Run the generator via the "New SwiperKit app" hook on `briefs/recycle/BRIEF.md`; commit `recycle-app/` exactly as generated, including `GENERATION.md` with every build iteration.
     - _Requirements: 12.2, 4.2, 4.3, 7.5_
   - [ ] 5.2 `[AppBuilder]` Confirm the generated app uses three actions (or the logged two-action fallback), `pause` feedback, `shuffle` order, rules over the bin label, explanations from the dataset, no slots, and no network or LLM call at run time.
     - _Requirements: 12.2, 12.3, 12.4, N1_
-  - [ ] 5.3 `[Curator]` Review `recycle-app/ATTRIBUTION.md`, `data/raw/SOURCE.md` and `deck.json` against the licence and the sample; request fixes through a re-run, not hand edits, unless the fix is a typo.
+  - [ ] 5.3 `[Curator]` Review the Curator-owned generated files (design G1): `recycle-app/ATTRIBUTION.md`, `data/`, `deck.config.ts`, the `expected` block, `boundary-words.json`, `deck.json` and `deck.report.json` against the licence and the sample; request fixes through a re-run, not hand edits, unless the fix is a typo.
     - _Requirements: 8.4, 12.2_
   - [ ] 5.4 `[Designer]` Review `recycle-app/theme.css` (distinct palette, AA in both variants, Haunted block intact) and screenshots at 390×844 and 320×568.
     - _Requirements: 8.1, 8.2, 8.3_
-  - [ ] 5.5 `[AppBuilder]` Paste the core-untouched proof and `pnpm check:boundaries` output into `GENERATION.md`; confirm state `generated`.
+  - [ ] 5.5 `[AppBuilder]` Confirm the generator wrote `recycle-app/boundary-words.json` (no generic code word such as `bin`) and pasted the core-untouched proof and `pnpm check:boundaries` output into `GENERATION.md`; confirm state `generated`.
     - _Requirements: 10.1, 10.2, 12.6_
   - [ ] 5.6 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat $(git merge-base HEAD main) -- packages/` is empty.
     - _Requirements: 10.1, 10.4, N1_
 
 - [ ] 6. Third-app e2e and demo rehearsal (PR 6)
   - Depends on: group 5; group 2.
-  - [ ] 6.1 `[QA]` Review and run the generated `e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
+  - [ ] 6.1 `[QA]` Review and run the generated `recycle-app/e2e/recycle.spec.ts` against `recycle-app/out/`: keyboard-only play of every card, Next on Enter, results reached, accessible names.
     - _Requirements: 12.5, 9.2_
   - [ ] 6.2 `[QA]` Independently re-run the core-untouched proof on the PR branch and check the guard hook fired during generation (Kiro hook history or the log).
     - _Requirements: 10.1, 11.2_

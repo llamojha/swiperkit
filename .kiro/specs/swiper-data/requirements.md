@@ -1,10 +1,10 @@
-Status: draft
+Status: approved
 
 # Requirements: swiper-data
 
 ## Introduction
 
-`@swiperkit/data` is the Node-only deck build: stages 1 (map) and 2 (select) of ADR 0002. It reads an app's raw dataset (JSON, NDJSON, CSV), filters raw records with the rule language, maps them to canonical cards, resolves classification answers from expected rules at build time, dedupes, balances and samples with a seed, builds the recommendation catalog, and writes a byte-identical `deck.json` plus a `deck.report.json`. Apps run it as `pnpm deck:build`. It reuses the rule evaluator, path resolver and seeded random source from `@swiperkit/core` and all types and validators from `@swiperkit/schema`. Sources of truth: `docs/decisions/0002-from-dataset-to-game.md`, the `swiper-schema` spec (config and deck types, `stringifyDeck`) and the `swiper-core` spec (`resolvePath`, `evaluateRule`, `resolveExpected`, `createRng`, `shuffle`).
+`@swiperkit/data` is the Node-only deck build: stages 1 (map) and 2 (select) of ADR 0002. It reads an app's raw dataset (JSON, NDJSON, CSV), filters raw records with the rule language, maps them to canonical cards, resolves classification answers from expected rules at build time, dedupes, balances and samples with a seed, builds the recommendation catalog, and writes a byte-identical `deck.json` plus a `deck.report.json`. Apps run it as `pnpm deck:build`. It reuses the rule evaluator, path resolver and seeded random source from `@swiperkit/core` and all types and validators from `@swiperkit/schema`. Sources of truth: `docs/decisions/0002-from-dataset-to-game.md`, the `swiper-schema` spec (config and deck types, `stringifyDeck`, `stringifyCanonical`, `arbRecordFor`; amendment 2026-11-02) and the `swiper-core` spec (`resolvePath`, `evaluateRule`, `resolveExpected`, `createRng`, `shuffle`).
 
 Glossary:
 
@@ -27,7 +27,7 @@ Glossary:
 
 1. THE SYSTEM SHALL be published as the workspace package `@swiperkit/data` with runtime dependencies `@swiperkit/schema` and `@swiperkit/core` only.
 2. THE SYSTEM SHALL NOT import React, Next.js, any app folder or any `@swiperkit/*` path other than a package's public entry (enforced by `pnpm check:boundaries` and a unit test over `src/`).
-3. THE SYSTEM SHALL evaluate rules only through `evaluateRule` from `@swiperkit/core`, resolve field paths only through `resolvePath`, resolve expected answers only through `resolveExpected`, and draw randomness only from `createRng` and `shuffle`.
+3. THE SYSTEM SHALL evaluate rules only through `evaluateRule` from `@swiperkit/core`, resolve field paths only through `resolvePath`, resolve expected answers only through `resolveExpected`, draw randomness only from `createRng` and `shuffle`, and serialise JSON only through `stringifyDeck` and `stringifyCanonical` from `@swiperkit/schema`.
 4. THE SYSTEM SHALL NOT use `eval`, `new Function`, `Math.random`, `Date`, timers or network access in `src/`, except the CLI's single dynamic import of the app config file (Requirement 18.3).
 5. THE SYSTEM SHALL contain no application-domain words in identifiers, messages, fixtures or comments.
 
@@ -38,9 +38,9 @@ Glossary:
 #### Acceptance Criteria
 
 1. WHEN a build starts THE SYSTEM SHALL validate the composed app config with `parseAppConfig` and use `config.deck` as the deck config.
-2. IF `parseAppConfig` returns issues THEN THE SYSTEM SHALL fail the build with error `invalid-config`, report every issue with its path formatted by `formatPath`, and write no file.
+2. IF `parseAppConfig` returns issues THEN THE SYSTEM SHALL fail the build with error `invalid-config`, report every issue with its path formatted by `formatPath` and its schema code in `details.code`, and write no file.
 3. IF a template value source contains a placeholder that is not a valid field path, or an unbalanced `{` or `}` that is not part of an escape `{{` / `}}`, THEN THE SYSTEM SHALL fail the build with error `invalid-template` at the template's config path before reading any input.
-4. IF `deck.catalog.select.balanceBy` is `"expected"` THEN THE SYSTEM SHALL fail the build with error `invalid-config` at `["deck", "catalog", "select", "balanceBy"]`.
+4. IF `deck.catalog.select.balanceBy` is `"expected"` THEN THE SYSTEM SHALL fail the build with error `invalid-config` at `["deck", "catalog", "select", "balanceBy"]` with `details.code` `catalog-balance-by-expected`, as reported by `parseAppConfig` (swiper-schema 7.11), before reading any input.
 
 ### Requirement 3: Input files
 
@@ -64,7 +64,7 @@ Glossary:
 1. WHEN `format` is `json` and `recordsAt` is absent THE SYSTEM SHALL require the root value to be an array and use its elements as records.
 2. WHEN `recordsAt` is set THE SYSTEM SHALL resolve it with `resolvePath` on the root value and require the result to be an array.
 3. IF the file is not valid JSON THEN THE SYSTEM SHALL fail with error `invalid-json`, and IF the record container is not an array THEN THE SYSTEM SHALL fail with error `records-not-array`.
-4. IF `recordsAt` is set and `format` is not `json` THEN THE SYSTEM SHALL fail with error `invalid-config` at `["deck", "input", "recordsAt"]`.
+4. IF `recordsAt` is set and `format` is not `json` THEN THE SYSTEM SHALL fail with error `invalid-config` at that input's `recordsAt` path (`["deck", "input", "recordsAt"]` or `["deck", "catalog", "input", "recordsAt"]`) with `details.code` `records-at-format`, as reported by `parseAppConfig` (swiper-schema 7.10), before reading any input.
 
 ### Requirement 5: NDJSON reader
 
@@ -168,7 +168,7 @@ Glossary:
 #### Acceptance Criteria
 
 1. IF a valid card has the same `id` as an earlier kept card THEN THE SYSTEM SHALL drop it with reason `duplicate-id`.
-2. WHEN `select.dedupeBy` is set THE SYSTEM SHALL read it with `resolvePath` on the mapped card and drop any later card whose value equals an earlier kept card's value, with reason `duplicate`; values are equal when their canonical JSON strings are equal.
+2. WHEN `select.dedupeBy` is set THE SYSTEM SHALL read it with `resolvePath` on the mapped card and drop any later card whose value equals an earlier kept card's value, with reason `duplicate`; values are equal when their `stringifyCanonical` strings are equal.
 3. WHEN the `dedupeBy` value is missing THE SYSTEM SHALL keep the card.
 4. THE SYSTEM SHALL keep the first card in record order in every duplicate group.
 
@@ -213,7 +213,7 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL write `deck.report.json` in the shape defined in design "Build report", serialised as canonical JSON (sorted keys, 2-space indent, trailing newline).
+1. THE SYSTEM SHALL write `deck.report.json` in the shape defined in design "Build report", serialised with `stringifyCanonical` (sorted keys, 2-space indent, trailing newline).
 2. THE SYSTEM SHALL report, for the deck and for the catalog: input path and format, counts `read`, `filteredOut`, `dropped`, `candidates`, `requested`, `selected`, drop counts by reason, up to 5 samples per reason, and balance groups with `available` and `selected` per key.
 3. WHEN mode is `classification` THE SYSTEM SHALL report the expected-rule hit counts (Requirement 12.4) and the number of selected cards per action id.
 4. THE SYSTEM SHALL report warnings `shortfall`, `image-without-alt`, `tags-truncated`, `deck-size-outside-recommended` (selected outside 20..30) and `unbalanced-answers` (classification, one action above 60% of selected cards), each with a count.
@@ -225,9 +225,9 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL provide a bin `swiperkit-deck` with the command `build` and options `--cwd <dir>`, `--config <file>`, `--out <file>`, `--report <file>`, `--check`, `--quiet` and `--help`; apps SHALL define `"deck:build": "swiperkit-deck build"`.
+1. THE SYSTEM SHALL provide a TypeScript entry `bin/swiperkit-deck.ts` (package `bin` name `swiperkit-deck`), run with `tsx`, with the command `build` and options `--cwd <dir>`, `--config <file>`, `--out <file>`, `--report <file>`, `--check`, `--quiet` and `--help`; apps SHALL define `"deck:build": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build"` and `"deck:check": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build --check"`.
 2. THE SYSTEM SHALL default `--cwd` to the process working directory, `--config` to the first existing of `swiper.config.ts`, `swiper.config.mts`, `swiper.config.mjs`, `swiper.config.js` in that directory, `--out` to `deck.json` and `--report` to `deck.report.json`, all resolved against `--cwd`.
-3. THE SYSTEM SHALL load the config with one dynamic `import()` of the config file's URL, use its `default` export or else its `config` export, and IF neither exists or the import throws THEN fail with error `config-load-failed`.
+3. THE SYSTEM SHALL load the config with one dynamic `import()` of the config file's URL (under `tsx`, which loads `.ts` config files and the extensionless imports of workspace packages, with no build step), use its `default` export or else its `config` export, and IF neither exists or the import throws THEN fail with error `config-load-failed`.
 4. IF no config file exists at the resolved path THEN THE SYSTEM SHALL fail with error `config-not-found`; IF `--config`, `--out` or `--report` resolves outside `--cwd`, or an option is unknown or lacks its value, THEN THE SYSTEM SHALL fail with error `usage`.
 5. WHEN the build succeeds THE SYSTEM SHALL write both files atomically (temporary file in the same directory, then rename) and print one summary line per file to stdout; WHEN it fails THE SYSTEM SHALL leave existing files untouched.
 6. WHEN `--check` is given THE SYSTEM SHALL build in memory, write nothing, and compare the bytes with the existing files.
@@ -248,7 +248,7 @@ Glossary:
 
 **User Story:** As the crew, I want the build's guarantees covered by fast-check properties, so that a regression is caught before a deck is committed.
 
-Each property runs over `buildFromRecords` with configs from `arbAppConfig` and records from `arbRecord` (`@swiperkit/schema/testing`), 0–300 records, both modes.
+Each property runs over `buildFromRecords` with configs from `arbAppConfig` and records from `arbRecordFor(config)` (`@swiperkit/schema/testing`, swiper-schema Requirement 16), 0–300 records, both modes.
 
 #### Acceptance Criteria
 
@@ -262,7 +262,7 @@ Each property runs over `buildFromRecords` with configs from `arbAppConfig` and 
 
 | Id | Requirement |
 |---|---|
-| N1 | THE SYSTEM SHALL run on Node 26 with no network access and no dependency beyond `@swiperkit/schema`, `@swiperkit/core` and Node built-ins. |
+| N1 | THE SYSTEM SHALL run on Node 26 with no network access and no runtime dependency beyond `@swiperkit/schema`, `@swiperkit/core` and Node built-ins; `tsx` (root devDependency) is only the loader that runs the CLI. |
 | N2 | THE SYSTEM SHALL build a 100 000-record NDJSON input in under 30 s on a developer laptop, holding only candidates (not all raw records) in memory (one benchmark-style test with a generated file and a generous bound). |
 | N3 | THE SYSTEM SHALL keep the pure pipeline (`src/pipeline/`) free of Node built-ins so it is testable without the file system. |
 | N4 | THE SYSTEM SHALL sum, sort and iterate in fixed orders only (record order, code-point key order); no iteration over `Set`/`Map` insertion order from hash-dependent sources. |

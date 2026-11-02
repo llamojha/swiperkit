@@ -2,6 +2,8 @@
 
 Implements ADR 0002 (stages 1–5 as data) for `@swiperkit/schema`. The public API below is the **contract**: changes go through the Spec Architect and need Producer approval (`crew.md`).
 
+> **Amendment 2026-11-02** (Producer-approved; see "Amendment 2026-11-02" at the end). Adds `stringifyCanonical`, the deck-config checks `records-at-format` and `catalog-balance-by-expected`, the `catalog.input` wording, and `arbRecordFor(config)`. Groups 1–2 are unchanged.
+
 ## Overview
 
 ```text
@@ -29,6 +31,7 @@ localStorage ─────► SessionSnapshotSchema ─► core.restore
 | `src/card.ts` | `CardSchema`, `CatalogItemSchema`, `DeckSchema` |
 | `src/app-config.ts` | `TraitDefSchema`, `TraitsSchema`, `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, `AppConfigSchema` |
 | `src/session.ts` | `SessionStateSchema`, `SessionSnapshotSchema`, `OutcomeSchema` |
+| `src/canonical.ts` | `stringifyCanonical` (amendment 2026-11-02) |
 | `src/api.ts` | `parse*`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `stringifyDeck`, `define*`, `formatPath` |
 | `src/index.ts` | re-exports the above; nothing else is public |
 | `src/testing.ts` | fast-check arbitraries, exported as subpath `@swiperkit/schema/testing` (dev only) |
@@ -190,10 +193,17 @@ export const DeckConfigSchema = z.strictObject({
   map: CardMapSchema,
   select: SelectSchema,
   catalog: z.strictObject({ input: InputSchema, map: CatalogMapSchema, select: SelectSchema.partial({ size: true, seed: true }).optional() }).optional(),
-});
+}).superRefine(deckConfigChecks);                        // records-at-format, catalog-balance-by-expected (Req 7.10, 7.11)
 export type DeckConfig = z.output<typeof DeckConfigSchema>;
 export type DeckConfigInput = z.input<typeof DeckConfigSchema>;
 ```
+
+`deckConfigChecks` (amendment 2026-11-02) runs inside `DeckConfigSchema`, so both `parseDeckConfig` and `parseAppConfig` (path prefix `deck`) report it:
+
+| Code | Check | Req |
+|---|---|---|
+| `records-at-format` | `input.recordsAt` and `catalog.input.recordsAt` only with `format: "json"`; issue at that `recordsAt` path | 7.10 |
+| `catalog-balance-by-expected` | `catalog.select.balanceBy !== "expected"`; issue at `["catalog", "select", "balanceBy"]` | 7.11 |
 
 The mapping algorithm, readers, filter, balance, dedupe, seeded sample and `deck.report.json` belong to the `swiper-data` spec. This spec fixes only their config types.
 
@@ -390,7 +400,8 @@ export function parseDeck(input: unknown): ParseResult<Deck>;
 export function parseSessionSnapshot(input: unknown): ParseResult<SessionSnapshot>;
 export function checkDeckAgainstConfig(deck: Deck, config: AppConfig): Issue[];
 export function collectFunctionRefs(config: AppConfig): { effects: string[]; selectors: string[]; results: string[] };
-export function stringifyDeck(deck: Deck): string;
+export function stringifyCanonical(value: JsonValue): string;      // amendment 2026-11-02 (Req 13.4)
+export function stringifyDeck(deck: Deck): string;                 // = stringifyCanonical(deck)
 export function formatPath(path: Issue["path"]): string;              // ["cards", 2, "id"] -> "cards[2].id"
 export function defineAppConfig<const T extends AppConfigInput>(config: T): T;
 export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T;
@@ -399,7 +410,7 @@ export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T;
 - `parse*` wrap `safeParse` in `try/catch` so even a throwing getter or cycle yields `{ ok: false, issues: [{ code: "unparseable", path: [] }] }` (Requirement 2.4).
 - Zod issue codes map to `Issue.code`: custom refinements use the codes in the table above; built-in Zod failures use `invalid-type`, `invalid-value`, `too-small`, `too-big`, `unrecognized-key`, `invalid-format`.
 - `checkDeckAgainstConfig` codes: `unknown-action`, `missing-expected`, `unplayable-expected`, `unknown-trait`, `missing-catalog`, `deck-id-mismatch`.
-- `stringifyDeck`: recursive key sort by code point, `JSON.stringify(sorted, null, 2) + "\n"`. Parsed decks have defaults applied, so the build must stringify the **parsed** deck to keep output canonical.
+- `stringifyCanonical`: recursive key sort by code point, `JSON.stringify(sorted, null, 2) + "\n"`; arrays keep their order. `stringifyDeck(d)` is `stringifyCanonical(d)`. Parsed decks have defaults applied, so the build must stringify the **parsed** deck to keep output canonical. `@swiperkit/data` uses `stringifyCanonical` for `deck.report.json` and for `dedupeBy` equality; core's `serialize` may reuse it.
 
 ## Testing strategy
 
@@ -407,12 +418,13 @@ export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T;
 |---|---|
 | Fixtures | `test/fixtures/valid/*.json` (one classification, one preference, empty deck) parse; `test/fixtures/invalid/*.json` each fail with one named code and path |
 | Property | `arbAppConfig()` generates only valid configs: `parseAppConfig` accepts 100% (proves arbitraries and refinements agree) |
-| Property | `stringifyDeck` round trip and deep-equal ⇒ identical string (Req 13) |
+| Property | `stringifyDeck` / `stringifyCanonical` round trip and deep-equal ⇒ identical string (Req 13) |
+| Property | `arbRecordFor(config)`: plain JSON objects; over a fixed-seed run every read path is both present and absent at least once (Req 16) |
 | Property | `parse*` never throws on `fc.anything()` (Req 2.4) |
 | Type | `expectTypeOf<Rule>().toEqualTypeOf<z.output<typeof RuleSchema>>()` if `Rule` is hand-written |
 | Static | scan `src/` for `eval(`, `new Function`, `Function(` (N2) |
 
-`@swiperkit/schema/testing` exports `arbAppConfig({ mode? })`, `arbDeckFor(config, { min: 1, max: 50 })`, `arbRule({ maxDepth })`, `arbRecord()`, `arbActionSequence(config, deck)` (includes unknown ids and actions after completion). Core property tests reuse them (testing.md: 1–50 cards, 2–4 actions, both modes). This needs a `"./testing"` entry in `packages/schema/package.json` `exports` (Engine-owned file); `fast-check` is already a root devDependency.
+`@swiperkit/schema/testing` exports `arbAppConfig({ mode? })`, `arbDeckFor(config, { min: 1, max: 50 })`, `arbRule({ maxDepth })`, `arbRecord()`, `arbRecordFor(config, { section? })` (amendment 2026-11-02, Req 16), `arbActionSequence(config, deck)` (includes unknown ids and actions after completion). Core property tests reuse them (testing.md: 1–50 cards, 2–4 actions, both modes). This needs a `"./testing"` entry in `packages/schema/package.json` `exports` (Engine-owned file); `fast-check` is already a root devDependency.
 
 ## Resolved decisions
 
@@ -439,3 +451,15 @@ Both are open in ADR 0002 itself. The contract already supports every answer, so
 |---|---|---|
 | Q8 | Third or fourth action direction in the MVP? | Schema allows 2–4 actions; the apps use 2 |
 | Q9 | Hotlink or self-host images? | `image.src` is any string, so both work; the curator decides per licence; `glyph` covers the emoji fallback |
+
+## Amendment 2026-11-02
+
+Raised by the swiper-data draft (its D2, D4, D5, D6), approved by the Producer on 2026-11-02. Additive: no field is added, removed or retyped, so `SCHEMA_VERSION` stays `0.1.0` (nothing is released yet). Groups 1–2 of the tasks are unchanged; the work lands in groups 3 and 5.
+
+| # | Change | Requirement | Task |
+|---|---|---|---|
+| D2 | Export `stringifyCanonical(value)`; `stringifyDeck` is defined through it; swiper-data uses it for the report and dedupe keys | 13.4, 13.5 | 3.5, 3.7, 5.5 |
+| D4 | `DeckConfigSchema` cross-field codes `records-at-format` and `catalog-balance-by-expected`, so the app-definition hook catches them before a build | 7.10, 7.11 | 3.6, 3.7 |
+| D5 | Requirement 7.8 names `catalog.input` (its own `Input`) and the optional `size` / `seed` of `catalog.select`, matching this design | 7.8 | 3.1 |
+| D6 | `arbRecordFor(config, { section? })` in `@swiperkit/schema/testing`: records over the config's own read paths | 16.1, 16.2 | 5.6, 5.7 |
+
