@@ -31,17 +31,17 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
 
 - [ ] 3. Deck config, catalog and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1; data 1–4 (CLI, catalog, report, `--check`).
-  - [ ] 3.1 `[Curator]` Write `deck.config.ts`: map with scaled traits and `meta`, select balanced by `meta.lead`, size 24, seed, dedupe; catalog map.
+  - [x] 3.1 `[Curator]` Write `deck.config.ts`: map with scaled traits and `meta`, select balanced by `meta.lead`, size 24, seed, dedupe; catalog map.
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 4.2_
   - [x] 3.2 `[AppBuilder]` Write the `swiper.config.ts` base: `app`, `mode: "preference"`, `traits` with `prior: 1`, actions, effects; import the deck config.
     - _Requirements: 6.1, 6.2, 6.3_
-  - [ ] 3.3 `[Curator]` Run `pnpm deck:build`, iterate until 24 cards, 4 per lead trait, catalog 12–18, no shortfall; commit `deck.json` and `deck.report.json`.
+  - [x] 3.3 `[Curator]` Run `pnpm deck:build`, iterate until 24 cards, 4 per lead trait, catalog 12–18, no shortfall; commit `deck.json` and `deck.report.json`.
     - _Requirements: 5.6, 15.2, N1_
-  - [ ] 3.4 `[Curator]` Complete `ATTRIBUTION.md` "changes made" and per-item source links.
+  - [x] 3.4 `[Curator]` Complete `ATTRIBUTION.md` "changes made" and per-item source links.
     - _Requirements: 14.2, 14.4_
   - [ ] 3.5 `[AppBuilder]` Add `traveltaste.test.ts`: config and deck parse, compatibility `[]`, counts, weight values, source URLs, and the worked example (75/70/63%).
     - _Requirements: 6.6, 6.7, 17.1, 17.2_
-  - [ ] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
+  - [x] 3.6 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. Theme, Haunted variant, scene kit and icons (PR 4)
   - Depends on: group 3 (selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`). Can run in parallel with fs 4.
