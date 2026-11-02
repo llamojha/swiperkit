@@ -15,6 +15,8 @@ Glossary:
 | Transition | The result of dispatching an event: a new state plus an outcome, or an error with the state unchanged |
 | Outcome | What one answer did: correctness, points, trait changes, explanation; used by the UI for feedback and announcements |
 | Profile / exposure | Per-trait raw sum of applied trait effects / per-trait sum of card weights over answered cards |
+| Prior | `config.traits.prior`: a neutral pseudo-exposure added to the score denominator so one card cannot decide a trait (default 1) |
+| Seen | A trait with `exposure[t] > 0`; an unseen trait is shown as "not seen yet", not as a percentage |
 | Registry | The app's named functions: custom effects, selectors and results |
 
 ## Requirements
@@ -129,9 +131,15 @@ Glossary:
 
 #### Acceptance Criteria
 
-1. THE SYSTEM SHALL compute `score[t] = clamp01(0.5 + 0.5 × profile[t] / exposure[t])` when `exposure[t] > 0`, and `score[t] = 0.5` when `exposure[t] = 0` (ADR 0002 normalisation, denominator = Σ weight over answered cards carrying `t`).
-2. THE SYSTEM SHALL provide `engine.traitScores(state)` at any phase, returning one entry per declared trait in declaration order with `raw`, `exposure`, `score` and `percent = round(100 × score)`.
+1. THE SYSTEM SHALL compute `score[t] = clamp01(0.5 + 0.5 × profile[t] / (exposure[t] + prior))` when `exposure[t] > 0`, where `exposure[t]` is Σ weight[t] over answered cards carrying `t` and `prior` is `config.traits.prior` (ADR 0002 normalisation).
+2. THE SYSTEM SHALL provide `engine.traitScores(state)` at any phase, returning one entry per declared trait in declaration order with `raw`, `exposure`, `seen`, `score` and `percent = round(100 × score)`.
 3. THE SYSTEM SHALL keep `score[t]` in `[0, 1]` and `profile[t]` in `[-exposure[t], exposure[t]]` in every reachable state (invariant 5).
+4. WHEN `exposure[t] = 0` THE SYSTEM SHALL report `seen: false`, `score: 0.5` and `percent: 50` for `t`, for every `prior` including `0`; the UI SHALL show "not seen yet" for an unseen trait instead of the percentage. WHEN `exposure[t] > 0` THE SYSTEM SHALL report `seen: true`.
+5. WHEN the first answered card carrying `t` has weight 1 and is loved (effect coefficient `+1`) with `prior = 1` THE SYSTEM SHALL report `score: 0.75` (`percent: 75`) for `t`; WHEN five such cards are loved in a row THE SYSTEM SHALL report `score: 11/12` (`percent: 92`).
+6. WHEN `prior = 0` THE SYSTEM SHALL compute exactly `clamp01(0.5 + 0.5 × profile[t] / exposure[t])` for seen traits (the pre-prior formula).
+7. WHEN `prior > 0` THE SYSTEM SHALL keep every seen trait's score strictly inside `(0, 1)`, so no finite sequence of answers reaches 0% or 100% before rounding.
+8. WHEN an answer applies a summed `traits` coefficient `c` to a card with weight `w > 0` on `t` THE SYSTEM SHALL move `score[t]` toward `0.5 + 0.5 × c` and never past it: the new score lies between the old score and `0.5 + 0.5 × c`, inclusive (the new ratio is the exposure-weighted mean of the old ratio and `c`).
+9. WHEN `profile[t]` is higher and `exposure[t]` and `prior` are equal THE SYSTEM SHALL report a score that is not lower (the score is non-decreasing in the profile).
 
 ### Requirement 11: Result strategies
 
@@ -213,7 +221,7 @@ Each criterion is covered by a fast-check property in `packages/core`, named exa
 2. **Invariant 2** — WHEN an action in `availableActions(state)` is dispatched in phase `answering` THE SYSTEM SHALL return `ok: true`. PBT: `every declared action resolves to a valid transition`.
 3. **Invariant 3** — THE SYSTEM SHALL keep `progress.answered <= progress.total` after any sequence, valid or not. PBT: `progress never exceeds deck length`.
 4. **Invariant 4** — WHEN a session reaches `complete` THE SYSTEM SHALL return a non-null result with one section per strategy. PBT: `a completed deck always produces a result`.
-5. **Invariant 5** — THE SYSTEM SHALL keep every trait score in `[0, 1]` and every raw profile value in `[-exposure, exposure]`. PBT: `preference scores stay inside their declared range`.
+5. **Invariant 5** — THE SYSTEM SHALL keep every trait score in `[0, 1]` (strictly inside `(0, 1)` for seen traits when `prior > 0`) and every raw profile value in `[-exposure, exposure]`. PBT: `preference scores stay inside their declared range`, generated over `prior` in `{0} ∪ (0, 10]`.
 6. **Invariant 6** — WHEN two engines with equal config, deck and seed receive the same event sequence THE SYSTEM SHALL produce deep-equal states, outcomes and results. PBT: `the same input sequence produces the same result`.
 7. **Invariant 7** — WHEN any reachable state is serialized and restored THE SYSTEM SHALL return a deep-equal state. PBT: `serialize then restore is lossless`.
 8. **Invariant 8** — WHEN any rule is evaluated over any value THE SYSTEM SHALL return a boolean without throwing, and a missing field SHALL never match a non-`exists` condition. PBT: `rule evaluation is total`.

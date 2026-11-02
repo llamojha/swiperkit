@@ -27,7 +27,7 @@ localStorage ─────► SessionSnapshotSchema ─► core.restore
 | `src/effect.ts` | `EffectSchema`, `EFFECT_PRIMITIVES` |
 | `src/deck-config.ts` | `ValueSourceSchema`, `TraitSourceSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `InputSchema`, `DeckConfigSchema` |
 | `src/card.ts` | `CardSchema`, `CatalogItemSchema`, `DeckSchema` |
-| `src/app-config.ts` | `TraitDefSchema`, `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, `AppConfigSchema` |
+| `src/app-config.ts` | `TraitDefSchema`, `TraitsSchema`, `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, `AppConfigSchema` |
 | `src/session.ts` | `SessionStateSchema`, `SessionSnapshotSchema`, `OutcomeSchema` |
 | `src/api.ts` | `parse*`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `stringifyDeck`, `define*`, `formatPath` |
 | `src/index.ts` | re-exports the above; nothing else is public |
@@ -237,6 +237,12 @@ export type Deck = z.output<typeof DeckSchema>;
 
 ```ts
 export const TraitDefSchema = z.strictObject({ id: TraitIdSchema, label: z.string().min(1).max(40), description: z.string().max(200).optional() });
+// prior: neutral pseudo-exposure in the trait score (ADR 0002 normalisation, swiper-core Req 10).
+// z.number() already rejects NaN and ±Infinity in Zod 4; the explicit check keeps that a tested guarantee.
+const PriorSchema = z.number().min(0).refine(Number.isFinite).default(1);
+const traitsSchema = (min: 0 | 1) =>
+  z.strictObject({ prior: PriorSchema, items: z.array(TraitDefSchema).min(min).max(24) });
+export const TraitsSchema = traitsSchema(1);
 
 export const ExpectedRuleSchema = z.strictObject({ when: RuleSchema, action: ActionIdSchema });
 export const ExpectedSchema = z.union([
@@ -288,14 +294,14 @@ const Base = {
 const ClassificationConfigSchema = z.strictObject({
   ...Base,
   mode: z.literal("classification"),
-  traits: z.array(TraitDefSchema).max(24).optional(),
+  traits: traitsSchema(0).optional(),                       // no prior applies when omitted: no traits to score
   expected: ExpectedSchema,
   effects: z.strictObject({ onCorrect: EffectListSchema, onWrong: EffectListSchema }),
 });
 const PreferenceConfigSchema = z.strictObject({
   ...Base,
   mode: z.literal("preference"),
-  traits: z.array(TraitDefSchema).min(1).max(24),
+  traits: TraitsSchema,
   effects: z.record(ActionIdSchema, EffectListSchema),      // keys == action ids (superRefine)
 });
 export const AppConfigSchema = z
@@ -311,6 +317,7 @@ export type Expected = z.output<typeof ExpectedSchema>;
 export type OrderConfig = z.output<typeof OrderSchema>;
 export type ResultStrategyConfig = z.output<typeof ResultStrategySchema>;
 export type TraitDef = z.output<typeof TraitDefSchema>;
+export type Traits = z.output<typeof TraitsSchema>;  // { prior: number; items: TraitDef[] }, prior defaulted
 export type ThemeRef = z.output<typeof ThemeRefSchema>;
 ```
 
@@ -326,11 +333,11 @@ export type ThemeRef = z.output<typeof ThemeRefSchema>;
 | `missing-expected-map` | `expected.from === "card"` requires `deck.map.expected` | 6.3 |
 | `unknown-trait` | `deck.map.traits` / `deck.catalog.map.traits` keys are declared trait ids | 7.5 |
 | `balance-by-expected` | `select.balanceBy === "expected"` only in classification | 7.7 |
-| `duplicate-trait` | unique trait ids | 11.5 |
+| `duplicate-trait` | unique ids in `traits.items` | 11.5 |
 | `duplicate-strategy` | each non-`custom` result strategy at most once | 10.2 |
 | `strategy-mode-mismatch` | score-summary, category-breakdown: classification only; trait-profile, recommend: preference only | 10.3 |
 | `missing-tally` | category-breakdown `by` has a matching `{ tally: by }` effect | 10.4 |
-| `archetype-coverage` / `bad-blend-key` | archetypes keyed by every trait; blend `a+b` has both declared and `a` before `b` | 10.5 |
+| `archetype-coverage` / `bad-blend-key` | archetypes keyed by every id in `traits.items`; blend `a+b` has both declared and `a` before `b` | 10.5 |
 | `missing-catalog-map` | recommend requires `deck.catalog` | 9.5 |
 | `duplicate-variant` | unique theme variant ids | 11.2 |
 
@@ -417,3 +424,4 @@ export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T;
 | Q7 | ADR allows `{ traits: +1 }` with no bound; a coefficient above 1 breaks `score ∈ [0,1]` without clamping. | Restrict each coefficient, and the sum per effect list, to `[-1, 1]` in the schema (Req 4.5, core design C2). |
 | Q8 | Is `up` / `down` (3–4 actions) in the MVP? (ADR open question) | Schema allows 2–4; the apps use 2. Same as ADR. |
 | Q9 | Images: hotlink or self-host? (ADR open question) | `image.src` is any string, so both work; the curator decides per licence. `glyph` covers the emoji fallback. |
+| Q10 | ADR 0002 names the prior `traits.prior`, but the config declared `traits` as an array, which cannot carry it. | `traits` becomes `{ prior, items }` (Req 11.5–11.7). Alternative considered: a top-level `traitPrior` keeps the array but diverges from the ADR name. No code exists yet, so the reshape costs only spec edits. |

@@ -62,7 +62,7 @@ Glossary:
 
 1. THE SYSTEM SHALL require `mode` to be `classification` or `preference` and SHALL discriminate the app config on it.
 2. WHEN `mode` is `classification` THE SYSTEM SHALL require `expected` and `effects: { onCorrect, onWrong }`.
-3. WHEN `mode` is `preference` THE SYSTEM SHALL require a non-empty `traits` declaration and `effects` as a record whose keys are exactly the declared action ids; IF a declared action has no entry or an entry names an undeclared action THEN THE SYSTEM SHALL return an issue.
+3. WHEN `mode` is `preference` THE SYSTEM SHALL require a `traits` declaration with a non-empty `traits.items` list and `effects` as a record whose keys are exactly the declared action ids; IF a declared action has no entry or an entry names an undeclared action THEN THE SYSTEM SHALL return an issue.
 4. THE SYSTEM SHALL accept as effects only these single-key objects: `{ score: number }`, `{ streak: "increment" | "reset" }`, `{ tally: FieldPath }`, `{ review: true }`, `{ traits: number }`, `{ flag: string }`, `{ custom: FunctionName, args?: JsonValue }`.
 5. IF a `traits` coefficient is outside `[-1, 1]`, or the sum of `traits` coefficients within one effect list is outside `[-1, 1]`, THEN THE SYSTEM SHALL return an issue (code `traits-sum-out-of-range` for the sum; keeps the ADR 0002 normalisation inside 0..1; see swiper-core design C2).
 6. IF an effect object has zero keys, more than one primitive key, or an unknown key THEN THE SYSTEM SHALL return an issue.
@@ -100,7 +100,7 @@ Glossary:
 2. THE SYSTEM SHALL require `map.id` (a field path), `map.title` (a value source) and `map.source` (`{ dataset, idField, url? }`), and SHALL accept optional `description`, `explanation`, `image: { src, alt }`, `glyph`, `category`, `tags`, `traits`, `meta` and `expected`.
 3. THE SYSTEM SHALL define a value source as a field path, `{ template: string }` with `{path}` placeholders, or `{ const: JsonPrimitive }`.
 4. THE SYSTEM SHALL define a trait source as `{ field: FieldPath, scale: [min, max] }` with finite `min < max`, or `{ const: number }` in `[0, 1]`.
-5. IF `map.traits` names a trait not declared in the app config's `traits` THEN THE SYSTEM SHALL return an issue at that key.
+5. IF `map.traits` names a trait not declared in the app config's `traits.items` THEN THE SYSTEM SHALL return an issue at that key.
 6. THE SYSTEM SHALL define `select` as `{ filter?: Rule, balanceBy?: "expected" | FieldPath, size: integer 1..1000, seed: integer 0..2^32-1, dedupeBy?: FieldPath }`.
 7. IF `select.balanceBy` is `"expected"` and the mode is not `classification` THEN THE SYSTEM SHALL return an issue.
 8. THE SYSTEM SHALL accept an optional `catalog: { map: CatalogMap, select?: Select }` for recommendation items, where `CatalogMap` requires `id`, `title`, `source` and a non-empty `traits`.
@@ -128,7 +128,7 @@ Glossary:
 1. THE SYSTEM SHALL export `checkDeckAgainstConfig(deck, config): Issue[]`, returning `[]` when compatible.
 2. IF a card's `actions` names an undeclared action THEN THE SYSTEM SHALL return an issue at that card (supports invariant 1).
 3. WHEN `mode` is `classification` and a card has no `expected`, or its `expected` is not among the card's available actions, THE SYSTEM SHALL return an issue at that card (supports invariant 2).
-4. IF a card or catalog item carries a trait not declared in `config.traits` THEN THE SYSTEM SHALL return an issue.
+4. IF a card or catalog item carries a trait not declared in `config.traits.items` THEN THE SYSTEM SHALL return an issue.
 5. WHEN `config.result` includes `recommend` and the deck has no non-empty `catalog` THE SYSTEM SHALL return an issue.
 6. IF `deck.id` differs from `config.deck.id` THEN THE SYSTEM SHALL return an issue.
 
@@ -155,7 +155,9 @@ Glossary:
 2. THE SYSTEM SHALL require `theme: { id, variants? }` where each variant is `{ id, label }` with unique ids; the theme tokens themselves live in the app's `theme.css`, not in the schema.
 3. THE SYSTEM SHALL require `app: { id, name, instruction, description? }`, where `instruction` is the one-line "what to do" text on the first screen.
 4. THE SYSTEM SHALL accept an optional `copy: Record<string, string>` whose keys are defined by the swiper-ui spec.
-5. THE SYSTEM SHALL require each declared trait to be `{ id, label, description? }` with unique ids matching the action-id pattern, 1 to 24 traits.
+5. THE SYSTEM SHALL accept `traits` as `{ prior?, items }` and require each entry of `traits.items` to be `{ id, label, description? }` with unique ids matching the action-id pattern, 1 to 24 entries in preference and 0 to 24 in classification (where `traits` itself is optional).
+6. THE SYSTEM SHALL accept `traits.prior` as a finite number `>= 0` and, WHEN it is omitted, SHALL default it to `1` (the neutral pseudo-exposure of the ADR 0002 trait score; semantics in swiper-core Requirement 10).
+7. IF `traits.prior` is negative, `NaN`, infinite or not a number THEN THE SYSTEM SHALL return an issue at path `["traits", "prior"]`.
 
 ### Requirement 12: Named-function references
 
@@ -214,6 +216,6 @@ The property tests live in `packages/core` (see swiper-core Requirement 17). Thi
 |---|---|---|
 | 1. Every card has at least one valid action | `actions` default is all declared (2..4); a card subset is non-empty and declared | 3.1, 8.3, 9.2 |
 | 2. Every declared action resolves to a valid transition | preference effects cover every action; classification cards carry a playable `expected` | 4.3, 9.3 |
-| 5. Preference scores stay in range | card weights in [0,1], coefficients in [-1,1] | 4.5, 8.2 |
+| 5. Preference scores stay in range | card weights in [0,1], coefficients in [-1,1], `traits.prior` finite and >= 0 | 4.5, 8.2, 11.6, 11.7 |
 | 8. Rule evaluation is total | rules are bounded plain data with safe paths | 5.1–5.5 |
 | 9. Deck build is deterministic | canonical `stringifyDeck` | 13.1–13.3 |

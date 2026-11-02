@@ -41,8 +41,8 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
   - [ ] 3.5 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. App config, compatibility and function refs (PR 4)
-  - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
-    - _Requirements: 1.2, 3.1, 4.1, 4.2, 4.3, 6.1, 6.4, 10.1, 10.2, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5_
+  - [ ] 4.1 `[Engine]` Add `src/app-config.ts`: `TraitDefSchema`, `TraitsSchema` (`{ prior, items }`, prior default 1), `ExpectedSchema`, `FeedbackSchema`, `OrderSchema`, `ResultStrategySchema`, `ThemeRefSchema`, the two mode schemas and `AppConfigSchema` discriminated on `mode`.
+    - _Requirements: 1.2, 3.1, 4.1, 4.2, 4.3, 6.1, 6.4, 10.1, 10.2, 10.6, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6_
   - [ ] 4.2 `[Engine]` Implement `crossFieldChecks` with every code in the design table, and `applyModeDefaults` for `feedback.timing`.
     - _Requirements: 3.3, 3.4, 4.3, 4.5, 6.2, 6.3, 7.5, 7.7, 10.2, 10.3, 10.4, 10.5, 11.1, 11.2, 11.5_
   - [ ] 4.3 `[Engine]` Add `parseAppConfig`, `checkDeckAgainstConfig`, `collectFunctionRefs`, `defineAppConfig`, `defineDeckConfig`.
@@ -51,12 +51,14 @@ Owner of every task: `[Engine]`. Each numbered group is one reviewable PR into `
     - _Requirements: 2.3, 9.2, 9.3, 9.4, 9.5, 9.6, 10.3, 10.4, 10.5_
   - [ ] 4.5 `[Engine]` Valid fixtures: a generic classification config with expected rules, a generic preference config with trait-profile and recommend, and matching decks. Domain-free names only (`alpha`, `beta`, …).
     - _Requirements: 2.2, N4_
-  - [ ] 4.6 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [ ] 4.6 `[Engine]` Unit tests for `traits.prior`: omitted parses to `1`; `0` and `2.5` are accepted unchanged; `-0.1`, `NaN`, `Infinity`, `-Infinity` and `"1"` each fail with one issue at `["traits", "prior"]`; a classification config without `traits` still parses.
+    - _Requirements: 11.6, 11.7, 2.3_
+  - [ ] 4.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 5. Session snapshot, arbitraries and schema property tests (PR 5)
   - [ ] 5.1 `[Engine]` Add `src/session.ts`: `OutcomeSchema`, `SessionStateSchema`, `SessionSnapshotSchema`, `parseSessionSnapshot`.
     - _Requirements: 1.2, 15.1, 15.2, 2.1_
-  - [ ] 5.2 `[Engine]` Add `src/testing.ts` with `arbAppConfig`, `arbDeckFor`, `arbRule`, `arbRecord`, `arbActionSequence`; add the `./testing` subpath to `packages/schema/package.json` `exports`.
+  - [ ] 5.2 `[Engine]` Add `src/testing.ts` with `arbAppConfig` (draws `traits.prior` from omitted, `0` and finite values in `(0, 10]`), `arbDeckFor`, `arbRule`, `arbRecord`, `arbActionSequence`; add the `./testing` subpath to `packages/schema/package.json` `exports`.
     - _Requirements: 14.1 (supports swiper-core 17)_
   - [ ] 5.3 `[Engine]` Property test `generated configs always parse`: every `arbAppConfig()` value and every `arbDeckFor` deck parse, and `checkDeckAgainstConfig` returns `[]`.
     - _Requirements: 2.2, 9.1_

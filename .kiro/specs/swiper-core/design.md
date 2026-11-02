@@ -74,7 +74,8 @@ export type SessionEvent =
   | { type: "restart"; seed: number };
 export type Transition = Result<{ state: SessionState; outcome: Outcome | null }>;
 export type Progress = { answered: number; total: number; position: number; fraction: number };
-export type TraitScore = { trait: TraitId; label: string; raw: number; exposure: number; score: number; percent: number };
+export type TraitScore = { trait: TraitId; label: string; raw: number; exposure: number; seen: boolean; score: number; percent: number };
+// seen = exposure > 0. Unseen traits carry score 0.5 / percent 50 so vectors stay numeric; the UI shows "not seen yet".
 
 export interface EngineInput {
   config: AppConfig;                         // parsed by parseAppConfig
@@ -251,11 +252,26 @@ Adaptive and balanced are pure functions of deck, seed and state, so they are de
 ## Trait scores and archetype
 
 ```text
-score[t]   = exposure[t] > 0 ? clamp01(0.5 + 0.5 × profile[t] / exposure[t]) : 0.5
+prior      = config.traits.prior                      // schema default 1, finite, >= 0
+seen[t]    = exposure[t] > 0
+score[t]   = seen[t] ? clamp01(0.5 + 0.5 × profile[t] / (exposure[t] + prior)) : 0.5
 percent[t] = round(100 × score[t])
 ```
 
-Because card weights are in `[0, 1]` and the per-list sum of `traits` coefficients is in `[-1, 1]` (see Open questions C2), `|profile[t]| <= exposure[t]`, so the clamp only guards rounding (invariant 5). 50% is neutral; 100% means every answered card carrying `t` received the full positive coefficient.
+`traits` is the declared list `config.traits.items`; "declaration order" means its order.
+
+**Range (invariant 5).** Card weights are in `[0, 1]` and the per-list sum of `traits` coefficients is in `[-1, 1]` (Open questions C2), so each answer changes `profile[t]` by at most the weight it adds to `exposure[t]`, and by induction `|profile[t]| <= exposure[t]`.
+- `prior > 0`: `|profile[t]| <= exposure[t] < exposure[t] + prior`, so `|ratio| < 1` and `score` is strictly inside `(0, 1)` without the clamp (Req 10.7).
+- `prior = 0`, seen: `|ratio| <= 1`, so `score` is in `[0, 1]`; 100% means every answered card carrying `t` received the full positive coefficient (Req 10.6).
+- Unseen: the division is skipped, so `prior = 0` never divides by zero (Req 10.4).
+
+The clamp stays only as a guard against float rounding.
+
+**Movement (Req 10.8).** Write `D = exposure[t] + prior` and `r = profile[t] / D`. An answer with summed coefficient `c` on a card of weight `w` gives `r' = (profile[t] + c·w) / (D + w) = (D·r + w·c) / (D + w)`, the weighted mean of `r` and `c`. So the score moves toward `0.5 + 0.5·c` and never overshoots it. A full Love (`c = 1`) never lowers a score; a full-weight Pass with `c = −0.5` pulls the score toward 25% from either side. The prior acts as `prior` units of neutral evidence (`r = 0`) present before the first card.
+
+With `prior = 1` and full-weight loves: 1 card → 75%, 2 → 83%, 3 → 88%, 4 → 90%, 5 → 92% (`0.5 + 0.5·n/(n+1)`).
+
+50% is neutral. A seen trait at exactly 50% and an unseen trait both report `score: 0.5`; `seen` is what tells them apart.
 
 Archetype (Req 11.4): sort traits by `score` desc, ties by declaration order → `top`, `second`.
 1. If `top.score <= 0.5` → `{ kind: "fallback", traits: [], name: fallback }`.
@@ -311,7 +327,7 @@ map: { id: "code", title: "product_name", category: "group",
        source: { dataset: "open-dataset", idField: "code" } },
 select: { size: 3, seed: 2026, balanceBy: "expected" }
 // swiper.config.ts (excerpt)
-mode: "classification", traits: [{ id: "sugar", label: "Sugar" }],
+mode: "classification", traits: { items: [{ id: "sugar", label: "Sugar" }] },
 actions: [{ id: "occasional", label: "Occasional", direction: "left",  key: "ArrowLeft" },
           { id: "everyday",   label: "Healthy",    direction: "right", key: "ArrowRight" }],
 expected: { rules: [{ when: { field: "traits.sugar", gt: 0.45 }, action: "occasional" },
@@ -356,14 +372,16 @@ Result:
 
 ```ts
 mode: "preference",
-traits: [{ id: "adventure", label: "Adventure" }, { id: "culture", label: "Culture" },
-         { id: "food", label: "Food" }, { id: "nature", label: "Nature" }],
+traits: { prior: 1,  // the schema default, written out for the example
+          items: [{ id: "adventure", label: "Adventure" }, { id: "culture", label: "Culture" },
+                  { id: "food", label: "Food" }, { id: "nature", label: "Nature" }] },
 actions: [{ id: "pass", label: "Not for me", direction: "left",  key: "ArrowLeft" },
           { id: "love", label: "Love it",    direction: "right", key: "ArrowRight" }],
 effects: { love: [{ traits: 1 }], pass: [{ traits: -0.5 }] },
 feedback: { timing: "inline" }, order: { strategy: "sequential" },
 result: [{ strategy: "trait-profile", fallback: "The Open Mind", blendGap: 0.1,
-           archetypes: { adventure: "The Trailblazer", culture: "The Scholar", food: "The Taster", nature: "The Wanderer" } },
+           archetypes: { adventure: "The Trailblazer", culture: "The Scholar", food: "The Taster", nature: "The Wanderer" },
+           blends: { "adventure+nature": "The Explorer" } },
          { strategy: "recommend", topN: 3 }]
 ```
 
@@ -375,22 +393,26 @@ result: [{ strategy: "trait-profile", fallback: "The Open Mind", blendGap: 0.1,
 | Sea kayak (adv 0.6, nat 0.9) | love | 1.5, −0.05, 0.9, 1.7 |
 | Beach resort (nat 0.5, food 0.3) | pass | 1.5, −0.05, 0.75, 1.45 |
 
-| Trait | profile | exposure | score | percent |
-|---|---|---|---|---|
-| adventure | 1.5 | 1.5 | 1.000 | 100 |
-| culture | −0.05 | 1.3 | 0.481 | 48 |
-| food | 0.75 | 1.2 | 0.813 | 81 |
-| nature | 1.45 | 2.2 | 0.830 | 83 |
+Scores with `prior = 1`, so `score = 0.5 + 0.5 × profile / (exposure + 1)`:
 
-Archetype: top adventure 1.000, second nature 0.830, gap 0.170 ≥ 0.1 → `{ kind: "single", traits: ["adventure"], name: "The Trailblazer" }`.
+| Trait | profile | exposure | seen | score | percent | (prior 0) |
+|---|---|---|---|---|---|---|
+| adventure | 1.5 | 1.5 | true | 0.800 | 80 | 100 |
+| culture | −0.05 | 1.3 | true | 0.489 | 49 | 48 |
+| food | 0.75 | 1.2 | true | 0.670 | 67 | 81 |
+| nature | 1.45 | 2.2 | true | 0.727 | 73 | 83 |
 
-Recommend over a 3-item catalog (`u = [1.000, 0.481, 0.813, 0.830]`):
+The last column is the same session with `prior: 0`; it reproduces the pre-prior numbers. Adventure, carried by two loved cards, now reads 80% instead of 100%.
+
+Archetype: top adventure 0.800, second nature 0.727, gap 0.073 < 0.1 and `blends["adventure+nature"]` exists → `{ kind: "blend", traits: ["adventure", "nature"], name: "The Explorer" }`. (With `prior: 0` the gap is 0.170 and the result is the single "The Trailblazer".)
+
+Recommend over a 3-item catalog (`u = [0.800, 0.489, 0.670, 0.727]`):
 
 | Item (adv, cul, food, nat) | cosine | percent | rank |
 |---|---|---|---|
-| Fjord trek (0.8, 0.1, 0.2, 0.9) | 0.893 | 89 | 1 |
-| Harbour old town (0.2, 0.5, 0.9, 0.2) | 0.780 | 78 | 2 |
-| Gallery city (0.1, 0.9, 0.6, 0.1) | 0.630 | 63 | 3 |
+| Fjord trek (0.8, 0.1, 0.2, 0.9) | 0.885 | 89 | 1 |
+| Harbour old town (0.2, 0.5, 0.9, 0.2) | 0.793 | 79 | 2 |
+| Gallery city (0.1, 0.9, 0.6, 0.1) | 0.670 | 67 | 3 |
 
 ## Testing strategy
 
@@ -400,7 +422,8 @@ Recommend over a 3-item catalog (`u = [1.000, 0.481, 0.813, 0.830]`):
 | `every declared action resolves to a valid transition` | same | each available action → `ok` |
 | `progress never exceeds deck length` | config, deck, arbitrary event sequence (unknown ids, post-complete actions, stray `advance`) | `answered <= total`; failed transitions return the same reference |
 | `a completed deck always produces a result` | sequences that answer every card | `getResult` non-null, sections match config |
-| `preference scores stay inside their declared range` | preference configs, any sequence | `0 <= score <= 1`, `|profile| <= exposure` |
+| `preference scores stay inside their declared range` | preference configs with `prior` in `{0} ∪ (0, 10]`, any sequence | `0 <= score <= 1`, `|profile| <= exposure`; `0 < score < 1` for seen traits when `prior > 0` |
+| `trait scores move toward the answer and never reach 1 with a prior` | preference configs, `prior` in `{0} ∪ (0, 10]`, any sequence | per trait and step: new score between old score and `0.5 + 0.5·c` (Req 10.8); score non-decreasing in `profile` at fixed exposure and prior (10.9); `seen` iff `exposure > 0` with unseen → 0.5 (10.4); `prior > 0` ⇒ seen scores strictly inside `(0, 1)` even after 1000 full loves (10.7); `prior = 0` equals the raw formula (10.6) |
 | `the same input sequence produces the same result` | two engines, same inputs | deep-equal states, outcomes, results |
 | `serialize then restore is lossless` | any reachable state | `restore(serialize(s))` deep-equals `s` |
 | `rule evaluation is total` | `arbRule`, `fc.anything()` plus `arbRecord` | boolean, no throw; missing field ⇒ false for non-`exists` |
@@ -413,7 +436,7 @@ Unit tests: one per effect primitive, each strategy's tie-breaks, archetype bran
 
 | # | Question | Proposed answer |
 |---|---|---|
-| C1 | ADR: "`Σ|weight[t]|` over cards **shown**". Shown or answered? The current card is shown but has no effect yet. | **Answered** cards. Exposure moves in the same transition as the profile, so the live meter never dips when a card appears. |
+| C1 | Earlier ADR text said exposure is summed over cards **shown**. Shown or answered? The current card is shown but has no effect yet. | **Answered** cards. Exposure moves in the same transition as the profile, so the live meter never dips when a card appears. The ADR now says "answered" (commit 96bca84). |
 | C2 | Two `traits` effects in one list (`[{traits: 1}, {traits: 0.5}]`) can push `|profile|` past `exposure`. | Schema adds a cross-field check: the sum of `traits` coefficients in one effect list is in `[-1, 1]` (code `traits-sum-out-of-range`). Added to swiper-schema Req 4.5. |
 | C3 | Designer PoC meters start at **0%** and say "100% means you loved all of it", with pass = "Nothing added". ADR normalisation is centred: start at **50%**, pass lowers the score. | Keep the ADR formula. The Designer updates the meter copy ("50% is neutral"; show "not seen yet" when `exposure = 0`). An app that wants "pass adds nothing" sets `pass: []`; the all-pass fallback ("The Open Mind") still works because no score rises above 0.5. |
 | C4 | Designer copy defines "% match" as "the average of your scores for what the place is known for"; ADR says cosine. | Keep cosine for the contract (ADR). Recommend the ADR change in R2 below; it would be an additive `similarity` option, not a breaking change. |
@@ -427,8 +450,10 @@ Unit tests: one per effect primitive, each strategy's tie-breaks, archetype bran
 | # | Change | Why |
 |---|---|---|
 | R1 | Fix the expected-rule example to `field: "meta.nutriscore"` and add `map.meta` and `map.category` to the map example. | The rule runs over the mapped card; `nutriscore` is not a card field (schema Q2, Q4). |
-| R2 | Consider defining "match" as the weighted mean `Σ w[t]·score[t] / Σ w[t]` instead of cosine. | It matches the designer's explanation word for word, is easier to explain in the UI, and stays in [0, 1]. In the example above it gives 88%, 74%, 65% instead of 89%, 78%, 63%; the ranking is the same. |
+| R2 | Consider defining "match" as the weighted mean `Σ w[t]·score[t] / Σ w[t]` instead of cosine. Still open. | It matches the designer's explanation word for word, is easier to explain in the UI, and stays in [0, 1]. In the example above (prior 1) it gives 74%, 64%, 59% instead of cosine's 89%, 79%, 67%; the ranking is the same. The prior compresses scores toward 50%, which pulls the weighted mean down while cosine barely moves, because cosine ignores vector length. |
 | R3 | State that `select.filter` sees the raw record and `balanceBy`/`dedupeBy` see the mapped card. | Removes the stage-order ambiguity (schema Q1). |
-| R4 | Say "over cards answered" in the normalisation formula and bound the `traits` coefficient (and per-list sum) to `[-1, 1]`. | Makes the "stays in range" invariant provable without relying on a clamp (C1, C2). |
+| R4 | Bound the `traits` coefficient (and per-list sum) to `[-1, 1]` in the ADR. ("Over cards answered" is in the ADR as of 96bca84.) | The ADR's invariant-5 argument (`|profile| ≤ exposure`) depends on this bound, which the ADR does not state (C2). |
+| R7 | Name `traits.prior` against the config shape: `traits` is `{ prior, items }` (swiper-schema Q10). | The ADR names `traits.prior`, but no ADR example shows the trait declaration. |
+| R8 | The stage-4 preference example `effects: { love, pass, skip: [] }` has a `skip` key with no `skip` action. | Schema Req 4.3 requires the effect keys to equal the action ids exactly, so the example as written is rejected. Either add a `skip` action or drop the key. |
 | R5 | Drop the separate quiz mode from PRD FR-04 or define it as classification + `pause` feedback. | Keeps two modes in the engine (schema Q5). |
 | R6 | Add `deck.catalog` as the source of recommendation items. | The ADR doesn't say where `recommend` gets its catalog (schema Q6). |
