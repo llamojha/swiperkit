@@ -55,27 +55,27 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 11.2_
   - [x] 4.3 `[Designer]` Draw one original flat SVG per selected card in `art/` (basic shapes, 2–3 colour roles, no text, no emoji, nothing traced), plus the mark, ghost, Score/Streak/Left icons and state icons; export `FOOD_ART`.
     - _Requirements: 8.2, 8.5, 11.4, N3, N4_
-  - [ ] 4.4 `[AppBuilder]` Add the contrast test and the art-coverage test to `foodsense.test.ts`.
+  - [x] 4.4 `[AppBuilder]` Add the contrast test and the art-coverage test to `foodsense.test.ts`.
     - _Requirements: 12.2, 17.5, 8.6, 17.2_
   - [x] 4.5 `[Designer]` Check 390×844 and 320×568 in both variants (Playwright MCP screenshots into the PR).
     - _Requirements: 12.3, N6_
   - [x] 4.6 `[Designer]` Checkpoint: `pnpm check` passes.
 
-- [ ] 5. Game config, slots, copy and results (PR 5)
+- [x] 5. Game config, slots, copy and results (PR 5)
   - Depends on: groups 3–4; core 2–5 (engine, effects, order, results, persistence); ui 1–5 (`<SwipeSession>`, slots, copy, variants, results slot).
-  - [ ] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: effects, `feedback: { timing: "inline" }`, balanced order by category, results, theme with the Haunted variant.
+  - [x] 5.1 `[AppBuilder]` Finish `swiper.config.ts`: effects, `feedback: { timing: "inline" }`, balanced order by category, results, theme with the Haunted variant.
     - _Requirements: 7.2, 7.3, 7.4, 7.5, 11.1_
-  - [ ] 5.2 `[AppBuilder]` Set the copy table from design "Copy" on the swiper-ui copy keys (design Q5), including `variants.haunted.*`; confirm no engine terms and no emoji.
+  - [x] 5.2 `[AppBuilder]` Set the copy table from design "Copy" on the swiper-ui copy keys (design Q5), including `variants.haunted.*`; confirm no engine terms and no emoji.
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 11.3, 13.1, N3_
-  - [ ] 5.3 `[AppBuilder]` Implement `slots/CardFace.tsx`, `CardBack.tsx`, `StatIcon.tsx`, `StateIcon.tsx` using `art/`; illustrations `aria-hidden`.
+  - [x] 5.3 `[AppBuilder]` Implement `slots/CardFace.tsx`, `CardBack.tsx`, `StatIcon.tsx`, `StateIcon.tsx` using `art/`; illustrations `aria-hidden`.
     - _Requirements: 8.1, 8.4, 8.5_
-  - [ ] 5.4 `[AppBuilder]` Implement `slots/Results.tsx`: score, headline band, longest streak line, review list with art and reason, perfect-round line; numbers only from `SessionResult`.
+  - [x] 5.4 `[AppBuilder]` Implement `slots/Results.tsx`: score, headline band, longest streak line, review list with art and reason, perfect-round line; numbers only from `SessionResult`.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
-  - [ ] 5.5 `[AppBuilder]` Wire the Haunted toggle, `?theme=haunted` and the remembered choice (the template's `useThemeVariant` in `app/Game.tsx`, design Q6); wire resume through `<SwipeSession>`.
+  - [x] 5.5 `[AppBuilder]` Wire the Haunted toggle, `?theme=haunted` and the remembered choice (the template's `useThemeVariant` in `app/Game.tsx`, design Q6); wire resume through `<SwipeSession>`.
     - _Requirements: 11.5, 13.2_
-  - [ ] 5.6 `[AppBuilder]` Add the footer data credit linking to the attribution.
+  - [x] 5.6 `[AppBuilder]` Add the footer data credit linking to the attribution.
     - _Requirements: 14.4, 14.5_
-  - [ ] 5.7 `[AppBuilder]` Checkpoint: `pnpm check` passes, `pnpm --filter foodsense-app build` produces `out/`, and `git diff --stat main -- packages/` is empty.
+  - [x] 5.7 `[AppBuilder]` Checkpoint: `pnpm check` passes, `pnpm --filter foodsense-app build` produces `out/`, and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.4, 1.5, 15.3_
 
 - [ ] 6. Deploy (PR 6)
