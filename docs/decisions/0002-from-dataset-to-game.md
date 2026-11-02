@@ -37,7 +37,8 @@ map: {
 }
 ```
 
-- Field paths are dotted strings. `scale: [min, max]` normalises numbers into 0..1 and clamps them.
+- Field paths are dotted strings. `scale: [from, to]` maps `from` to 0 and `to` to 1, linearly, and clamps to 0..1. `from > to` is allowed: the weight falls as the field rises.
+- A trait weight reads one field, or combines several numeric fields before scaling: `{ fields: [a, b], combine: "difference", scale }` (a − b) or `{ fields: [a, b, ...], combine: "mean", scale }` (2 to 8 fields). If any field is missing or not a finite number, that card simply has no weight for the trait. There is no expression language. (Added 2026-11-03: two generator test briefs stopped with `core-gap` because a trait could read only one field and only rise with it; see `docs/demo/generator-tests.md`.)
 - A record missing a required field is **dropped and counted** in the build report, never guessed.
 - Each card keeps its source id for attribution.
 
