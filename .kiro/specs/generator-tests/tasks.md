@@ -30,11 +30,11 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
 
 - [ ] 2. Success corpus (PR 2)
   - Depends on: none (briefs are the Curator's). Can run in parallel with group 1.
-  - [ ] 2.1 `[Curator]` Choose three real public datasets that meet Requirement 2 (a preference brief with numeric traits and a CSV sample; a classification brief with a JSONL sample; a third of your choice, recommended preference with a `recommend` result; domains outside food, travel, recycling and instruments; at least two of CC0, CC BY, CC BY-SA, ODbL, OGL). Open each URL, read each licence page, and note the checks in each brief's Dataset section. Replace any dataset that fails.
+  - [x] 2.1 `[Curator]` Choose three real public datasets that meet Requirement 2 (a preference brief with numeric traits and a CSV sample; a classification brief with a JSONL sample; a third of your choice, recommended preference with a `recommend` result; domains outside food, travel, recycling and instruments; at least two of CC0, CC BY, CC BY-SA, ODbL, OGL). Open each URL, read each licence page, and note the checks in each brief's Dataset section. Replace any dataset that fails.
     - _Requirements: 2.2, 2.3, 2.4, 2.5, N6_
-  - [ ] 2.2 `[Curator]` Commit `briefs/<name>/BRIEF.md` and the sample for each, with at least 40 records each, unmodified from the source, the Dataset section holding URL, licence name with version and link, and retrieval date, in the voice of `briefs/recycle/BRIEF.md`, with a Decision table of 2 to 4 actions. Name the folders after the subject. Give QA the answers for the manifest: file names, app id (add an `App id:` line when the folder is not the game's name), licence, domain, mode, and the list of domain words for each brief.
+  - [x] 2.2 `[Curator]` Commit `briefs/<name>/BRIEF.md` and the sample for each, with at least 40 records each, unmodified from the source, the Dataset section holding URL, licence name with version and link, and retrieval date, in the voice of `briefs/recycle/BRIEF.md`, with a Decision table of 2 to 4 actions. Name the folders after the subject. Give QA the answers for the manifest: file names, app id (add an `App id:` line when the folder is not the game's name), licence, domain, mode, and the list of domain words for each brief.
     - _Requirements: 2.1, 2.6, 1.2_
-  - [ ] 2.3 `[Curator]` Checkpoint: `pnpm check` passes (briefs are data; boundaries unaffected).
+  - [x] 2.3 `[Curator]` Checkpoint: `pnpm check` passes (briefs are data; boundaries unaffected).
     - _Requirements: N2_
 
 - [ ] 3. Failure corpus (PR 3)
