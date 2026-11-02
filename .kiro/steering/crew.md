@@ -27,7 +27,8 @@ Builders tick the task checkboxes in specs for their own tasks. That is the one 
 - Only start building from a spec marked `Status: approved` at the top of its `requirements.md`.
 - Write only inside the paths you own. For anything else, ask the owner, and give the exact change you need.
 - The schema and the core's public API are the **contract**. Changes go through the Spec Architect and need the Producer's approval.
-- Work on your own branch `crew/<mate>/<topic>`. Only the Producer merges into `main`. Never push `main`.
+- Work on your own branch `crew/<mate>/<topic>`, cut from the **current phase branch** `phase/<n>-<slug>`, not from `main`. Only the Producer merges crew branches into the phase branch, and only a reviewed phase PR merges into `main` (production). Never push `main` or a phase branch yourself.
+- Every push to a phase branch deploys a Vercel preview for each app. Check your work there when your task changes what an app shows. See `docs/decisions/0001-stack.md` § Branches and environments.
 - Dependencies and root files (`package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `tsconfig*.json`) go through the Producer.
 - Before handing off: `pnpm check` passes, your tasks are ticked, and the PR lists the requirement ids covered. QA reviews it before the merge.
 - If unsure who owns something, it belongs to the Producer.

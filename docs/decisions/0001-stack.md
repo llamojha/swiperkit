@@ -27,6 +27,13 @@ Nothing else at runtime: no state library, no CSS framework, no animation librar
 - `@swiperkit/ui` depends on React only, not on Next. Apps own the Next.js shell.
 - Each app deploys independently and gets its own public URL, as the rules require.
 
-## To verify
+## Verified (2026-11-02)
 
-- [ ] Vercel's supported Node.js versions include 26.x. If not, pin the Vercel project to the newest supported version and keep local development on 26. Static output doesn't depend on the build Node version.
+- Vercel's project settings offer Node up to `24.x`, not 26. Vercel projects are pinned to `24.x`; local development stays on Node 26 (`.nvmrc`). `engines.node` is `>=24` so both are valid. Nothing in the code may rely on a Node 25/26-only API.
+
+## Branches and environments
+
+- **Production:** `main`. Each app's Vercel project deploys `main` to its production URL.
+- **One preview branch per phase:** `phase/<n>-<slug>` (e.g. `phase/1-foundation`). Mates' `crew/<mate>/<topic>` branches merge into the current phase branch, never into `main`. Every push to a phase branch gets a Vercel preview URL per app.
+- **Phase exit:** QA checks the preview, then the phase branch merges into `main` through a GitHub PR, which promotes it to production. The next phase branch is cut from the updated `main`.
+- **Vercel projects:** `swiperkit-foodsense` (root `foodsense-app/`) and `swiperkit-traveltaste` (root `traveltaste-app/`), framework Next.js, Node 24. An ignored-build step skips a build until the app folder has a Next.js config, and unaffected-project skipping avoids rebuilding an app no change touched. A generated third app gets its own project the same way.
