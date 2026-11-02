@@ -1,0 +1,79 @@
+/* TravelTaste theme: adults. Dark, muted, one serif family, gliding motion.
+   Palette: deep slate page, slightly lighter card, warm paper ink, one gold accent, sage and clay for right and wrong.
+   Custom properties only. Load after @swiperkit/ui tokens/base.css and before tokens/haunted.css. */
+[data-app="traveltaste"] {
+  --sk-color-bg: #141b22;
+  --sk-color-text: #ece6d8;
+  --sk-color-muted: #a9b3bb;
+  --sk-color-surface: #232f3a;
+  --sk-color-on-surface: #ece6d8;
+  --sk-color-surface-muted: #a9b3bb;
+  --sk-color-accent: #d9a94a;
+  --sk-color-on-accent: #1a1405;
+  --sk-color-good: #7fc8a0;
+  --sk-color-bad: #e8917b;
+  --sk-color-track: #5f6e7b;
+  --sk-color-gauge: #5f6e7b;
+  --sk-color-wash: #2b3945;
+  --sk-color-focus: #8ec5ff;
+
+  --sk-art-bg: #39546a;
+  --sk-art-1: #5e7f92;
+  --sk-art-2: #22333f;
+  --sk-art-3: #e2b65c;
+
+  --sk-font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sk-leading: 1.55;
+  --sk-weight-title: 600;
+  --sk-caps: 0.18em;
+  --sk-text-xs: 0.75rem;
+  --sk-text-sm: 0.8125rem;
+  --sk-text-base: 0.9375rem;
+  --sk-text-lg: 1.125rem;
+  --sk-text-xl: 1.75rem;
+  --sk-text-2xl: 2.75rem;
+  --sk-text-3xl: 3.5rem;
+
+  --sk-radius-card: 6px;
+  --sk-shadow-card: 0 26px 34px -22px rgb(0 0 0 / 0.75);
+  --sk-card-ratio: 1.3;
+  --sk-app-width: 560px;
+  --sk-stats-gap: 0px;
+
+  --sk-motion-fly: 520ms;
+  --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-return: 380ms;
+  --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-flip: 520ms;
+  --sk-motion-pulse: 640ms;
+  --sk-motion-feedback: 420ms;
+  --sk-tilt-max: 6deg;
+
+  /* Scene palettes: one per illustration subject. Roles: bg, 1, 2, 3. */
+  --sk-scene-huts-bg: #39546a;    --sk-scene-huts-1: #5e7f92;    --sk-scene-huts-2: #22333f;    --sk-scene-huts-3: #e2b65c;
+  --sk-scene-market-bg: #2b2431;  --sk-scene-market-1: #8a4440;  --sk-scene-market-2: #4a3a47;  --sk-scene-market-3: #e8c27a;
+  --sk-scene-villa-bg: #284f5c;   --sk-scene-villa-1: #d9be8c;   --sk-scene-villa-2: #3f7f86;   --sk-scene-villa-3: #f0e4c8;
+  --sk-scene-museum-bg: #3b3752;  --sk-scene-museum-1: #8f849a;  --sk-scene-museum-2: #55506b;  --sk-scene-museum-3: #e6dcc6;
+  --sk-scene-camper-bg: #1e3442;  --sk-scene-camper-1: #496b6b;  --sk-scene-camper-2: #2a4040;  --sk-scene-camper-3: #e6b95e;
+  --sk-scene-rooftop-bg: #2a2346; --sk-scene-rooftop-1: #43386e; --sk-scene-rooftop-2: #1b1631; --sk-scene-rooftop-3: #e6709b;
+  --sk-scene-spa-bg: #3a5a6e;     --sk-scene-spa-1: #6c93a0;     --sk-scene-spa-2: #284656;     --sk-scene-spa-3: #e7efef;
+  --sk-scene-cooking-bg: #5b4636; --sk-scene-cooking-1: #b5573a; --sk-scene-cooking-2: #3b2d24; --sk-scene-cooking-3: #e8c77a;
+}
+
+/* Haunted values for this app: scenes collapse to deep purples with the one orange detail. Palette comes from tokens/haunted.css. */
+[data-theme-variant="haunted"] [data-app="traveltaste"],
+[data-app="traveltaste"][data-theme-variant="haunted"] {
+  --sk-art-bg: #241c33;
+  --sk-art-1: #3d3258;
+  --sk-art-2: #171220;
+  --sk-art-3: #ff8a3d;
+
+  --sk-scene-huts-bg: var(--sk-art-bg);    --sk-scene-huts-1: var(--sk-art-1);    --sk-scene-huts-2: var(--sk-art-2);    --sk-scene-huts-3: var(--sk-art-3);
+  --sk-scene-market-bg: var(--sk-art-bg);  --sk-scene-market-1: var(--sk-art-1);  --sk-scene-market-2: var(--sk-art-2);  --sk-scene-market-3: var(--sk-art-3);
+  --sk-scene-villa-bg: var(--sk-art-bg);   --sk-scene-villa-1: var(--sk-art-1);   --sk-scene-villa-2: var(--sk-art-2);   --sk-scene-villa-3: var(--sk-art-3);
+  --sk-scene-museum-bg: var(--sk-art-bg);  --sk-scene-museum-1: var(--sk-art-1);  --sk-scene-museum-2: var(--sk-art-2);  --sk-scene-museum-3: var(--sk-art-3);
+  --sk-scene-camper-bg: var(--sk-art-bg);  --sk-scene-camper-1: var(--sk-art-1);  --sk-scene-camper-2: var(--sk-art-2);  --sk-scene-camper-3: var(--sk-art-3);
+  --sk-scene-rooftop-bg: var(--sk-art-bg); --sk-scene-rooftop-1: var(--sk-art-1); --sk-scene-rooftop-2: var(--sk-art-2); --sk-scene-rooftop-3: var(--sk-art-3);
+  --sk-scene-spa-bg: var(--sk-art-bg);     --sk-scene-spa-1: var(--sk-art-1);     --sk-scene-spa-2: var(--sk-art-2);     --sk-scene-spa-3: var(--sk-art-3);
+  --sk-scene-cooking-bg: var(--sk-art-bg); --sk-scene-cooking-1: var(--sk-art-1); --sk-scene-cooking-2: var(--sk-art-2); --sk-scene-cooking-3: var(--sk-art-3);
+}

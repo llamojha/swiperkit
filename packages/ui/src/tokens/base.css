@@ -1,0 +1,131 @@
+/* @swiperkit/ui token contract.
+   Every custom property that components read is declared here, with a neutral default.
+   Components read these tokens only. Apps override them in their own theme.css and add nothing else.
+   Only exception: scene palettes, `--sk-scene-<key>-bg|1|2|3`, which an app may define freely
+   (see README.md). Colour roles come in pairs: every background token has a foreground token. */
+
+:root {
+  /* Colour: page. `text` and `muted` sit on `bg`. */
+  --sk-color-bg: #fbfaf7;
+  --sk-color-text: #1c1c1c;
+  --sk-color-muted: #555555;
+  /* Colour: card. `on-surface` and `surface-muted` sit on `surface`. */
+  --sk-color-surface: #ffffff;
+  --sk-color-on-surface: #1c1c1c;
+  --sk-color-surface-muted: #5a5a5a;
+  /* Colour: accent. `on-accent` is the label on an accent-filled control. `accent` is also the icon colour on the page. */
+  --sk-color-accent: #1f4fd1;
+  --sk-color-on-accent: #ffffff;
+  /* Colour: right and wrong. Text and icons on both the page and the card. */
+  --sk-color-good: #1b6e3a;
+  --sk-color-bad: #a8321b;
+  /* Colour: structure. `track` is decorative (progress line, hairlines). `gauge` is the empty part of a gauge and must reach 3:1 on the page. `wash` is a flat tint behind an illustration. */
+  --sk-color-track: #e4e1da;
+  --sk-color-gauge: #8a8a82;
+  --sk-color-wash: #f1eee8;
+  /* Colour: keyboard focus ring. Must reach 3:1 on the page and the card. */
+  --sk-color-focus: #1d4ed8;
+
+  /* Illustration roles. A picture uses `art-bg` for its scene background and `art-1` to `art-3` for shapes. No text lives in a picture. */
+  --sk-art-bg: var(--sk-color-wash);
+  --sk-art-1: #4a6fa5;
+  --sk-art-2: #8fb0d9;
+  --sk-art-3: #e0a458;
+
+  /* Type: one family per app. Hierarchy comes from size, weight and tracking. */
+  --sk-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sk-leading: 1.45;
+  --sk-weight-title: 700;
+  --sk-caps: 0.12em;
+  --sk-label-size: var(--sk-text-xs);
+  --sk-label-track: 0.04em;
+  --sk-text-xs: 0.75rem;
+  --sk-text-sm: 0.875rem;
+  --sk-text-base: 1rem;
+  --sk-text-lg: 1.25rem;
+  --sk-text-xl: 1.75rem;
+  --sk-text-2xl: 2.5rem;
+  --sk-text-3xl: 4rem;
+
+  /* Spacing: a base unit and a short scale built from it. */
+  --sk-space-unit: 4px;
+  --sk-space-1: calc(var(--sk-space-unit) * 1);
+  --sk-space-2: calc(var(--sk-space-unit) * 2);
+  --sk-space-3: calc(var(--sk-space-unit) * 3);
+  --sk-space-4: calc(var(--sk-space-unit) * 4);
+  --sk-space-6: calc(var(--sk-space-unit) * 6);
+  --sk-space-8: calc(var(--sk-space-unit) * 8);
+
+  /* Radius */
+  --sk-radius-card: 16px;
+  --sk-radius-control: 12px;
+  --sk-radius-key: 4px;
+  --sk-radius-pill: 999px;
+
+  /* Shadow: the one soft shadow, under the card. Nothing else casts one. */
+  --sk-shadow-card: 0 18px 28px -18px rgb(0 0 0 / 0.35);
+
+  /* Lines and focus */
+  --sk-hairline: 1px;
+  --sk-focus-width: 2px;
+  --sk-focus-offset: 3px;
+  --sk-opacity-dim: 0.45;
+
+  /* Layout. The design is checked at a 320px phone and a 390px phone.
+     Media queries cannot read variables, so the two breakpoints are mirrored in the comments:
+     compact layout below 360px (max-width: 359px), roomy layout from 720px (min-width: 720px). */
+  --sk-viewport-min: 320px;
+  --sk-viewport-ref: 390px;
+  --sk-breakpoint-narrow: 360px;
+  --sk-breakpoint-wide: 720px;
+  --sk-app-width: 520px;
+  --sk-app-pad-x: 16px;
+  --sk-card-ratio: 1.25; /* card height divided by width */
+  --sk-card-max: 340px;  /* card width cap */
+  --sk-stats-gap: 20px;
+  --sk-touch-target: 44px; /* minimum width and height of anything pressable */
+
+  /* Motion. Durations are read by the swipe code, so they must be real times. */
+  --sk-motion-fly: 360ms;          /* card leaves after a swipe */
+  --sk-motion-ease-fly: ease-in;
+  --sk-motion-return: 280ms;       /* card springs back */
+  --sk-motion-ease-return: ease-out;
+  --sk-motion-flip: 420ms;         /* next card flips in */
+  --sk-motion-pulse: 420ms;        /* stat icon pulse after a change */
+  --sk-motion-feedback: 240ms;     /* gauge fills, feedback line rises */
+  --sk-motion-fade: 160ms;         /* quick fades */
+  --sk-motion-fast: 140ms;         /* hover and preview opacity */
+  --sk-motion-delta-hold: 1700ms;  /* how long a "+12" change stays visible. Not shortened by reduced motion. */
+  --sk-tilt-max: 10deg;            /* card tilt at full drag */
+
+  /* Layers */
+  --sk-z-base: 0;
+  --sk-z-card: 1;
+  --sk-z-card-leaving: 2;
+  --sk-z-label: 2;      /* choice label on the card */
+  --sk-z-popover: 5;
+  --sk-z-overlay: 10;
+
+  /* Motif hooks. The default look shows the app mark and the state icons. A variant layer flips these. */
+  --sk-motif-back-mark-display: block;
+  --sk-motif-back-ghost-display: none;
+  --sk-motif-state-icon-display: block;
+  --sk-motif-state-ghost-display: none;
+}
+
+/* Reduced motion: every duration goes to zero and the card stops tilting.
+   Doubled selectors (specificity 0,2,0) so this wins over an app theme whatever the load order. */
+@media (prefers-reduced-motion: reduce) {
+  :root:root,
+  [data-app][data-app],
+  [data-theme-variant][data-theme-variant] {
+    --sk-motion-fly: 0ms;
+    --sk-motion-return: 0ms;
+    --sk-motion-flip: 0ms;
+    --sk-motion-pulse: 0ms;
+    --sk-motion-feedback: 0ms;
+    --sk-motion-fade: 0ms;
+    --sk-motion-fast: 0ms;
+    --sk-tilt-max: 0deg;
+  }
+}

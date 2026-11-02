@@ -1,0 +1,20 @@
+{
+  "comment": "Colour pairs that must meet WCAG AA in the base defaults, every app theme and every app theme with the variant layer. kind text needs 4.5:1, kind ui needs 3:1. fg and bg are token names without the --sk-color- prefix.",
+  "minimum": { "text": 4.5, "ui": 3 },
+  "pairs": [
+    { "fg": "text", "bg": "bg", "kind": "text", "use": "body text on the page" },
+    { "fg": "muted", "bg": "bg", "kind": "text", "use": "secondary text on the page" },
+    { "fg": "on-surface", "bg": "surface", "kind": "text", "use": "text on the card" },
+    { "fg": "surface-muted", "bg": "surface", "kind": "text", "use": "secondary text on the card" },
+    { "fg": "on-accent", "bg": "accent", "kind": "text", "use": "label on an accent-filled button" },
+    { "fg": "surface", "bg": "on-surface", "kind": "text", "use": "choice label on the card (card colour on ink)" },
+    { "fg": "good", "bg": "bg", "kind": "text", "use": "right-answer text and icon on the page" },
+    { "fg": "good", "bg": "surface", "kind": "text", "use": "right-answer text and icon on the card" },
+    { "fg": "bad", "bg": "bg", "kind": "text", "use": "wrong-answer text and icon on the page" },
+    { "fg": "bad", "bg": "surface", "kind": "text", "use": "wrong-answer text and icon on the card" },
+    { "fg": "accent", "bg": "bg", "kind": "ui", "use": "accent icons and gauge fill on the page" },
+    { "fg": "gauge", "bg": "bg", "kind": "ui", "use": "empty part of a gauge on the page" },
+    { "fg": "focus", "bg": "bg", "kind": "ui", "use": "focus ring on the page" },
+    { "fg": "focus", "bg": "surface", "kind": "ui", "use": "focus ring on the card" }
+  ]
+}

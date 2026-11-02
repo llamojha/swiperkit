@@ -1,0 +1,37 @@
+/* Haunted layer: a palette swap plus motif hook tokens. It works on top of ANY app theme.
+   Custom properties only. No component selectors, no mist, cobwebs, flicker or glow.
+   Load order: base.css, the app theme.css, then this file.
+   Activate it by putting data-theme-variant="haunted" on the app root or any ancestor of it.
+   Illustration colours are app-specific, so each app theme remaps its own art and scene values for this variant. */
+[data-theme-variant="haunted"],
+[data-theme-variant="haunted"] [data-app],
+[data-app][data-theme-variant="haunted"] {
+  --sk-color-bg: #110e18;
+  --sk-color-text: #ede7f6;
+  --sk-color-muted: #b5aacb;
+  --sk-color-surface: #1c1727;
+  --sk-color-on-surface: #ede7f6;
+  --sk-color-surface-muted: #b5aacb;
+  --sk-color-accent: #ff8a3d;
+  --sk-color-on-accent: #1a0b00;
+  --sk-color-good: #7ee0a8;
+  --sk-color-bad: #ff9393;
+  --sk-color-track: #6f6390;
+  --sk-color-gauge: #6f6390;
+  --sk-color-wash: #2a2238;
+  --sk-color-focus: #9fd0ff;
+
+  --sk-shadow-card: 0 22px 30px -20px rgb(0 0 0 / 0.85);
+
+  /* Default illustration roles: purples plus the one orange accent. An app theme may refine them. */
+  --sk-art-bg: #241c33;
+  --sk-art-1: #3d3258;
+  --sk-art-2: #cfc4e6;
+  --sk-art-3: #ff8a3d;
+
+  /* The one quiet motif: a small ghost replaces the app mark on the card back and the state icons. */
+  --sk-motif-back-mark-display: none;
+  --sk-motif-back-ghost-display: block;
+  --sk-motif-state-icon-display: none;
+  --sk-motif-state-ghost-display: block;
+}
