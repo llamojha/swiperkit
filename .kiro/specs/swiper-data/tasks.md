@@ -67,17 +67,17 @@ Decisions D1–D11 are resolved (design "Resolved decisions"): `tsx` runs the CL
     - _Requirements: 17.1, 17.2, 17.3, 17.4, 17.5_
   - [x] 3.8 `[Engine]` Golden test: `test/fixtures/alpha/` (domain-free classification config + 40 JSONL records) builds to the committed `expected.deck.json` and `expected.report.json` byte for byte; a preference fixture with a CSV catalog does the same.
     - _Requirements: 16.3, 17.2, 15.1_
-  - [ ] 3.9 `[Engine]` Property test `deck build is deterministic`, including a config with shuffled object key order.
+  - [x] 3.9 `[Engine]` Property test `deck build is deterministic`, including a config with shuffled object key order.
     - _Requirements: 20.1, 16.3, N4_
-  - [ ] 3.10 `[Engine]` Property test `balanced selection differs by at most one per group`.
+  - [x] 3.10 `[Engine]` Property test `balanced selection differs by at most one per group`.
     - _Requirements: 20.2, 14.4_
-  - [ ] 3.11 `[Engine]` Property test `cards no rule decides are dropped`.
+  - [x] 3.11 `[Engine]` Property test `cards no rule decides are dropped`.
     - _Requirements: 20.5, 12.1, 12.2_
-  - [ ] 3.12 `[Engine]` Property test `no record invents fields` (records from `arbRecordFor(config)`; moved from group 2 because it needs schema group 5).
+  - [x] 3.12 `[Engine]` Property test `no record invents fields` (records from `arbRecordFor(config)`; moved from group 2 because it needs schema group 5).
     - _Requirements: 20.3, 11.1, 11.4_
-  - [ ] 3.13 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`; `arbRecordFor` records mixed with `fc.anything()`).
+  - [x] 3.13 `[Engine]` Property test `filter is total and every record is accounted for` (real core `evaluateRule`; `arbRecordFor` records mixed with `fc.anything()`).
     - _Requirements: 20.4, 10.4, 1.3_
-  - [ ] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 3.14 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. File build, `deck:build` CLI and performance (PR 4)
   - [ ] 4.1 `[Engine]` Add `src/build-deck.ts` `buildDeck({ config, appDir })`: streams both inputs through the collectors, returns `BuildResult`, never throws.
