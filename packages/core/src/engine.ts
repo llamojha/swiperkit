@@ -6,6 +6,10 @@ import { deckFingerprint } from "./persist.js";
 import type { Registry } from "./registry.js";
 import { err, ok } from "./result.js";
 import type { EngineError, Result } from "./result.js";
+import { computeResult } from "./results.js";
+import type { SessionResult } from "./results.js";
+import { traitScores as computeTraitScores } from "./scores.js";
+import type { TraitScore } from "./scores.js";
 
 export type SessionEvent =
   | { type: "action"; actionId: string }
@@ -35,6 +39,9 @@ export interface Engine {
   currentCard(state: SessionState): Card | null;
   availableActions(state: SessionState): readonly Action[];
   progress(state: SessionState): Progress;
+  traitScores(state: SessionState): readonly TraitScore[];
+  /** `null` until the session is complete (Req 11.1). */
+  getResult(state: SessionState): SessionResult | null;
 }
 
 type Kind = "effect" | "selector" | "result";
@@ -147,6 +154,13 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     };
   };
 
+  const traitScores = (state: SessionState): readonly TraitScore[] => computeTraitScores(config, state);
+
+  const getResult = (state: SessionState): SessionResult | null =>
+    state.phase !== "complete" || state.appId !== config.app.id || state.deckId !== deck.id
+      ? null
+      : computeResult({ config, deck, registry, state, scores: traitScores(state) });
+
   const applyAction = (state: SessionState, actionId: unknown): Transition => {
     if (typeof actionId !== "string") return fail("invalid-event", "An action event needs an actionId string.");
     if (state.phase === "complete") return fail("session-complete", "The session is complete.");
@@ -230,6 +244,8 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     currentCard,
     availableActions,
     progress,
+    traitScores,
+    getResult,
   };
   return ok(engine);
 }

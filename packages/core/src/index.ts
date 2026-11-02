@@ -9,3 +9,6 @@ export type { Registry, CustomEffect, CustomSelector, CustomResult } from "./reg
 export { createEngine } from "./engine.js";
 export type { Engine, EngineInput, SessionEvent, Transition, Progress } from "./engine.js";
 export { deckFingerprint } from "./persist.js";
+export { selectArchetype } from "./scores.js";
+export type { TraitScore, Archetype } from "./scores.js";
+export type { SessionResult, ResultSection, CategoryCount } from "./results.js";
