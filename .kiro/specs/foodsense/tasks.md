@@ -55,7 +55,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
     - _Requirements: 11.2_
   - [x] 4.3 `[Designer]` Draw one original flat SVG per selected card in `art/` (basic shapes, 2–3 colour roles, no text, no emoji, nothing traced), plus the mark, ghost, Score/Streak/Left icons and state icons; export `FOOD_ART`.
     - _Requirements: 8.2, 8.5, 11.4, N3, N4_
-  - [ ] 4.4 `[AppBuilder]` Add the contrast test and the art-coverage test to `foodsense.test.ts`.
+  - [x] 4.4 `[AppBuilder]` Add the contrast test and the art-coverage test to `foodsense.test.ts`.
     - _Requirements: 12.2, 17.5, 8.6, 17.2_
   - [x] 4.5 `[Designer]` Check 390×844 and 320×568 in both variants (Playwright MCP screenshots into the PR).
     - _Requirements: 12.3, N6_
