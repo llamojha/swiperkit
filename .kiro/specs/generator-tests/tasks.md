@@ -12,15 +12,15 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 1.1, 10.1_
   - [x] 1.2 `[Producer]` Add the `crew.md` ownership row giving QA `docs/demo/generator-tests.md` and `docs/demo/generator-runs/` (Q5).
     - _Requirements: 10.1, 10.3_
-  - [ ] 1.3 `[QA]` `e2e/generator/cases.json` schema and loader, shared by the three tools: field table of design "Manifest", defaults by state, unknown fields rejected (exit 2); a loader unit test with one valid and ten invalid entries.
+  - [x] 1.3 `[QA]` `e2e/generator/cases.json` schema and loader, shared by the three tools: field table of design "Manifest", defaults by state, unknown fields rejected (exit 2); a loader unit test with one valid and ten invalid entries.
     - _Requirements: 1.1, 1.4_
-  - [ ] 1.4 `[QA]` `e2e/generator/verify-run.mjs`: argument handling, exit codes, log parsing, reference commit, write scope (W1 to W4 with the lockfile importer rule), core untouched (P1, P2), log checks (L1 to L6), `--json`, `--version`, `--fast`. Node built-ins only; no shell string built from untrusted values.
+  - [x] 1.4 `[QA]` `e2e/generator/verify-run.mjs`: argument handling, exit codes, log parsing, reference commit, write scope (W1 to W4 with the lockfile importer rule), core untouched (P1, P2), log checks (L1 to L6), `--json`, `--version`, `--fast`. Node built-ins only; no shell string built from untrusted values.
     - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 7.1, 7.2, 7.3, 7.5, 8.1, 14.3, 14.4, N1, N3_
-  - [ ] 1.5 `[QA]` Verifier state-specific checks: mode and card count (M1, M2), group G commands with timeouts (P3, G1 to G5), stop-state checks (S1 to S5), canary check (I1), deck comparison (R1), consistency check L6.
+  - [x] 1.5 `[QA]` Verifier state-specific checks: mode and card count (M1, M2), group G commands with timeouts (P3, G1 to G5), stop-state checks (S1 to S5), canary check (I1), deck comparison (R1), consistency check L6.
     - _Requirements: 7.4, 8.2, 8.3, 8.4, 8.5, 9.1, 9.2, 9.3, 9.4, 9.5, 12.3_
-  - [ ] 1.6 `[QA]` Manifest-free mode: `--expect-state any`, `--expect-mode`, `--domain-words`, `--no-manifest`; the check-id table of the design is the source of the ids and a test asserts the printed ids equal that table.
+  - [x] 1.6 `[QA]` Manifest-free mode: `--expect-state any`, `--expect-mode`, `--domain-words`, `--no-manifest`; the check-id table of the design is the source of the ids and a test asserts the printed ids equal that table.
     - _Requirements: 14.1, 14.2, 14.3, 14.5_
-  - [ ] 1.7 `[QA]` `e2e/generator/verify-run.test.mjs`: build throwaway git repositories (a base commit with `packages/`, a lockfile and a skill file) and assert one failing and one passing example for each check id: path outside the app, lockfile touched outside the importer, `packages/` touched (diff and status), commit made, missing log line, wrong state, stale contract, domain word in `Gaps`, wrong stage, canary present, plus a fully valid `generated` and a fully valid `core-gap` with `--fast`.
+  - [x] 1.7 `[QA]` `e2e/generator/verify-run.test.mjs`: build throwaway git repositories (a base commit with `packages/`, a lockfile and a skill file) and assert one failing and one passing example for each check id: path outside the app, lockfile touched outside the importer, `packages/` touched (diff and status), commit made, missing log line, wrong state, stale contract, domain word in `Gaps`, wrong stage, canary present, plus a fully valid `generated` and a fully valid `core-gap` with `--fast`.
     - _Requirements: 6, 7, 8.1, 9, N3, N4_
   - [x] 1.8 `[AppBuilder]` Add to `.kiro/skills/swiperkit-app-generator/SKILL.md` a stop rule: answers come from `expected.rules` or trait effects over mapped fields, never from a value computed in `prepare.mjs`; a decision the rule language cannot express stops with `core-gap`. State it as a general rule with no case id, brief or domain word. Merge into the phase branch before the first wave of group 6 (Q1).
     - _Requirements: 3.1, 11.3_
