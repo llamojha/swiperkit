@@ -345,7 +345,7 @@ export function SwipeSession(props: SwipeSessionProps) {
       const position = state.phase === "feedback" ? progress.answered : progress.position;
       const hint = hintLine({ answered: progress.answered, total: progress.total, position, previewLine: preview.line, copy });
       body = (
-        <div className="sk-main">
+        <div className="sk-main" data-sk-phase={state.phase === "feedback" ? "feedback" : undefined}>
           <Progress
             answered={progress.answered}
             total={progress.total}
