@@ -1,0 +1,310 @@
+{
+  "build": {
+    "seed": 2026,
+    "size": 20
+  },
+  "cards": [
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-01",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-01"
+      },
+      "tags": [],
+      "title": "Example item 1",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-02",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-02"
+      },
+      "tags": [],
+      "title": "Example item 2",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-03",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-03"
+      },
+      "tags": [],
+      "title": "Example item 3",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-04",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-04"
+      },
+      "tags": [],
+      "title": "Example item 4",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-05",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-05"
+      },
+      "tags": [],
+      "title": "Example item 5",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-06",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-06"
+      },
+      "tags": [],
+      "title": "Example item 6",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-07",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-07"
+      },
+      "tags": [],
+      "title": "Example item 7",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-08",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-08"
+      },
+      "tags": [],
+      "title": "Example item 8",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-09",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-09"
+      },
+      "tags": [],
+      "title": "Example item 9",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-10",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-10"
+      },
+      "tags": [],
+      "title": "Example item 10",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-11",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-11"
+      },
+      "tags": [],
+      "title": "Example item 11",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-12",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-12"
+      },
+      "tags": [],
+      "title": "Example item 12",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-13",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-13"
+      },
+      "tags": [],
+      "title": "Example item 13",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-14",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-14"
+      },
+      "tags": [],
+      "title": "Example item 14",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-15",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-15"
+      },
+      "tags": [],
+      "title": "Example item 15",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-16",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-16"
+      },
+      "tags": [],
+      "title": "Example item 16",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-17",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-17"
+      },
+      "tags": [],
+      "title": "Example item 17",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-18",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-18"
+      },
+      "tags": [],
+      "title": "Example item 18",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the left.",
+      "expected": "left-choice",
+      "id": "item-19",
+      "meta": {
+        "kind": "a"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-19"
+      },
+      "tags": [],
+      "title": "Example item 19",
+      "traits": {}
+    },
+    {
+      "description": "A placeholder record that belongs on the right.",
+      "expected": "right-choice",
+      "id": "item-20",
+      "meta": {
+        "kind": "b"
+      },
+      "source": {
+        "dataset": "placeholder-sample",
+        "id": "item-20"
+      },
+      "tags": [],
+      "title": "Example item 20",
+      "traits": {}
+    }
+  ],
+  "id": "foodsense",
+  "schemaVersion": "0.1.0"
+}

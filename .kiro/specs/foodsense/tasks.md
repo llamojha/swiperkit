@@ -4,15 +4,15 @@ Each numbered group is one reviewable PR into `main`, ending in a `pnpm check` c
 
 Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-core group N, `data N` = swiper-data group N, `ui N` = swiper-ui group N, `gen N` = app-generator group N.
 
-- [ ] 1. App folder from the template (PR 1)
+- [x] 1. App folder from the template (PR 1)
   - Depends on: gen 1 (template and `create-app.mjs`). Producer P1 is done (2026-11-02).
-  - [ ] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs foodsense`; set `package.json` name, scripts and dependencies; set `next.config.ts` (`output: "export"`, `transpilePackages`).
+  - [x] 1.1 `[AppBuilder]` Run `node templates/next-app/create-app.mjs foodsense`; set `package.json` name, scripts and dependencies; set `next.config.ts` (`output: "export"`, `transpilePackages`).
     - _Requirements: 1.1, 1.2, 15.1, 15.3_
-  - [ ] 1.2 `[AppBuilder]` Keep the template's placeholder deck and config so the app builds; add the thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx`.
+  - [x] 1.2 `[AppBuilder]` Keep the template's placeholder deck and config so the app builds; add the thin `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx`.
     - _Requirements: 1.3, 1.4_
-  - [ ] 1.3 `[AppBuilder]` README skeleton: audience, purpose, run steps from a clean clone.
+  - [x] 1.3 `[AppBuilder]` README skeleton: audience, purpose, run steps from a clean clone.
     - _Requirements: 15.5_
-  - [ ] 1.4 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
+  - [x] 1.4 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.5_
 
 - [x] 2. Open Food Facts subset and overlay (PR 2)
