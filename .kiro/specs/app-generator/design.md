@@ -1,0 +1,261 @@
+# Design: app-generator
+
+Three deliverables: the template (`templates/next-app/` + `create-app.mjs`), the generator (a Kiro skill plus two hooks), and the demo third app (`recycle-app/`) that proves both. The generator is a procedure for Kiro, not a program: it writes ordinary config files and runs the same commands a person would. That keeps it honest (every output is reviewable) and lets SwiperKit Studio reuse it later.
+
+## Overview
+
+```text
+briefs/<name>/BRIEF.md + sample.(json|jsonl|csv)
+        │  user runs hook "New SwiperKit app" (or asks Kiro to use the skill)
+        ▼
+swiperkit-app-generator (SKILL.md)
+  1 read brief + sample ── needs-input? ──► stop, log
+  2 node templates/next-app/create-app.mjs <name>
+  3 choose mode, actions                      (log)
+  4 write data/fetch.mjs, data/prepare.mjs, copy sample to data/raw/
+  5 write deck.config.ts + swiper.config.ts   ── parseAppConfig ─► fix config
+  6 pnpm --filter <name>-app deck:build ◄──┐
+  7 read deck.report.json ── unhealthy ────┘  (≤ 5 iterations, one change each, log)
+  8 write theme.css, copy, ATTRIBUTION.md, README.md
+  9 write e2e/<name>.spec.ts from e2e/templates/app-smoke.spec.ts
+ 10 pnpm check, e2e, core-untouched proof     ── package change needed? ──► core-gap, log
+ 11 final state in GENERATION.md
+        │
+        ▼
+<name>-app/  (generated)   guarded by hook "Generated app guard" on every *-app/ edit
+```
+
+## Template: `templates/next-app/`
+
+```text
+templates/next-app/
+  package.json          name "starter-app", private, scripts below
+  next.config.ts        output "export", transpilePackages, images.unoptimized
+  tsconfig.json         extends ../../tsconfig.base.json; Next plugin
+  deck.config.ts        id "starter"; input data/records.json; generic map; select size 20, balanceBy "expected"
+  swiper.config.ts      app.id "starter"; classification; actions left/right; one expected rule over meta.kind
+  registry.ts           defineRegistry({})
+  data/fetch.mjs        stub: User-Agent, sequential fetch, canonical JSON, source header (no URL; prints usage)
+  data/prepare.mjs      identity join: data/raw/sample.json -> data/records.json, sorted, canonical
+  data/raw/sample.json  20 records { id, name, note, kind: "a" | "b" }, generic text
+  data/raw/SOURCE.md    TODO headings: URL, request, licence, retrieved
+  deck.json             built from the sample, committed
+  deck.report.json      built, committed
+  theme.css             full --sk-* token list, neutral values; [data-sk-variant="haunted"] block (Designer)
+  slots/README.md       which slots exist (cardFace, cardBack, statIcon, stateIcon, results) and when to use them
+  app/layout.tsx        html lang="en", imports @swiperkit/ui/styles.css then ../theme.css, data credit footer
+  app/page.tsx          static server component rendering <Game />
+  app/Game.tsx          "use client"; SwipeSession + ThemeVariantToggle + variant hook
+  app.test.ts           generic checks (Req 1.7, 1.9)
+  ATTRIBUTION.md        template headings (Source, Licence, Retrieved, Files, Changes made, Own work)
+  README.md             template headings (Who it is for, What it does, Run, Rebuild the deck, Deploy, Data)
+  GENERATION.md         template headings (below)
+  create-app.mjs        copy script (not copied)
+```
+
+Scripts in `package.json`: `dev` (`next dev`), `build` (`next build`), `data:fetch`, `data:prepare`, `deck:build` (`swiperkit-deck build`), `deck:check` (`swiperkit-deck build --check`), `test` (`vitest run app.test.ts`).
+
+Placeholder config, valid and minimal:
+
+```ts
+// swiper.config.ts (template)
+export default defineAppConfig({
+  schemaVersion: SCHEMA_VERSION,
+  app: { id: "starter", name: "Starter", instruction: "Sort each card left or right." },
+  deck,
+  mode: "classification",
+  actions: [
+    { id: "left-choice",  label: "Left choice",  direction: "left",  key: "ArrowLeft" },
+    { id: "right-choice", label: "Right choice", direction: "right", key: "ArrowRight" },
+  ],
+  expected: { rules: [
+    { when: { field: "meta.kind", eq: "a" }, action: "left-choice" },
+    { when: { field: "meta.kind", eq: "b" }, action: "right-choice" },
+  ], otherwise: "skip-card" },
+  effects: { onCorrect: [{ score: 1 }, { streak: "increment" }, { tally: "expected" }],
+             onWrong:   [{ streak: "reset" }, { review: true }, { tally: "expected" }] },
+  order: { strategy: "shuffle" },
+  result: [{ strategy: "score-summary" }, { strategy: "category-breakdown", by: "expected" }],
+  theme: { id: "starter", variants: [{ id: "haunted", label: "Haunted" }] },
+});
+```
+
+### `create-app.mjs`
+
+1. Validate `<name>` (`^[a-z][a-z0-9-]{1,30}$`) and that `<repo>/<name>-app` does not exist.
+2. Walk `templates/next-app/` in sorted order, skipping `node_modules`, `.next`, `out`, `create-app.mjs`; copy bytes.
+3. In exactly three files, replace the token `starter` where it is the app id: `package.json` `"name": "starter-app"`; `deck.config.ts` `id: "starter"`; `swiper.config.ts` `id: "starter"` (twice: `app.id`, `theme.id`). Literal string replacement of those quoted forms only.
+4. Print next steps. No network, no `pnpm install` (the caller runs it; the workspace glob picks the folder up).
+
+The placeholder `deck.json` still says `id: "starter"`, so the copied app fails `checkDeckAgainstConfig` until `deck:build` runs: the first test failure points the builder at the right next step.
+
+## Generator skill: `.kiro/skills/swiperkit-app-generator/`
+
+```text
+.kiro/skills/swiperkit-app-generator/
+  SKILL.md               front matter (name, description, contract-version: 1), Contract, Procedure, Stop rules
+  references/brief.md    the brief format with one filled example
+  references/report.md   how to read deck.report.json and what to change for each warning
+  references/checklist.md the final checklist pasted into GENERATION.md
+```
+
+### Contract
+
+| | |
+|---|---|
+| Inputs | `brief`: path to `briefs/<name>/BRIEF.md`; `sample`: path to a JSON, JSONL or CSV file with ≥ 40 records; optional `name` (default: the brief folder name) |
+| Outputs | `<name>-app/` (all template files, filled), `<name>-app/data/raw/<sample file>`, `deck.json`, `deck.report.json`, `GENERATION.md`; `e2e/<name>.spec.ts` |
+| Exit states | `generated`, `needs-input` (with the missing piece), `core-gap` (with the generic capability) |
+| Never writes | `packages/**`, other `*-app/` folders, `templates/**`, root files, `.kiro/**` |
+
+### Procedure (what SKILL.md says, condensed)
+
+1. **Read.** Parse the brief sections. Load the sample, list its fields with fill rates and 3 example values each. Stop `needs-input` on a missing Audience, Decision or Dataset licence.
+2. **Copy.** `node templates/next-app/create-app.mjs <name>`, then `pnpm install`.
+3. **Decide the mode** (Req 5.1) and the actions. Log the reasoning in one paragraph.
+4. **Data scripts.** Copy the sample into `data/raw/`; fill `data/raw/SOURCE.md`; write `data/prepare.mjs` only for flattening, joining or cleaning text (strip markup, decode entities, trim to one sentence); write `data/fetch.mjs` with the real request so the sample can be refreshed.
+5. **Configs.** Map only observed fields; put rule inputs in `meta`; choose `select` (size 20–30, `balanceBy`); write expected rules or trait effects; choose order, feedback and results; validate with `parseAppConfig`.
+6. **Build loop.** `deck:build`, read the report, change one thing, repeat (≤ 5). `references/report.md` lists the usual fixes: `shortfall` → widen the filter or lower the size; `unbalanced-answers` → `balanceBy: "expected"` or a tighter rule for the dominant answer; many `missing-required` drops → map a different field.
+7. **Look and words.** `theme.css` palette (distinct, AA), copy, Haunted copy map, `ATTRIBUTION.md`, `README.md`.
+8. **Tests.** Copy QA's smoke template to `e2e/<name>.spec.ts`, fill the app name, card count and action keys. Run `pnpm check` and the e2e spec.
+9. **Prove.** Core-untouched proof and `pnpm check:boundaries`; paste outputs.
+10. **Close.** Write the final state and the checklist into `GENERATION.md`.
+
+Stop rules: never edit outside the outputs; never weaken a test or the schema to pass; never invent data values; never use an image not made in this run; at most 5 build iterations.
+
+### `GENERATION.md` template
+
+```md
+# Generation log: <name>
+State: generated | needs-input | core-gap
+Base: <commit>   Date: <YYYY-MM-DD>   Skill contract: 1
+## Brief           path, one-line summary
+## Sample          path, records, fields with fill rate
+## Decisions       mode and why; actions; map (field -> sample field, fill rate); rules or effects; order; feedback; results
+## Build iterations | # | selected | per answer | warnings | change |
+## Look and words  palette and contrast result; copy; Haunted map
+## Tests           app.test.ts, pnpm check, e2e
+## Core untouched  $ git diff --stat <base> -- packages/   (empty)
+                   $ git status --porcelain -- packages/   (empty)
+                   $ pnpm check:boundaries                 (passed)
+## Gaps            (core-gap or needs-input details, else "none")
+```
+
+## Hooks
+
+```json
+// .kiro/hooks/new-swiperkit-app.kiro.hook
+{
+  "enabled": true,
+  "name": "New SwiperKit app from a brief",
+  "description": "Generate a SwiperKit app folder from briefs/<name>/BRIEF.md and its sample, with no changes to packages/.",
+  "version": "1",
+  "when": { "type": "userTriggered" },
+  "then": { "type": "askAgent", "prompt": "Use the swiperkit-app-generator skill. Ask which brief under briefs/ to use if it is not named. Follow the skill's Contract and Stop rules exactly, write GENERATION.md, and finish with the core-untouched proof." }
+}
+```
+
+```json
+// .kiro/hooks/generated-app-guard.kiro.hook
+{
+  "enabled": true,
+  "name": "Generated app guard",
+  "description": "When an app folder changes, prove packages/ is untouched and the boundary check still passes.",
+  "version": "1",
+  "when": { "type": "fileEdited", "patterns": ["*-app/**"] },
+  "then": { "type": "askAgent", "prompt": "Run `git diff --stat $(git merge-base HEAD main) -- packages/`, `git status --porcelain -- packages/` and `pnpm check:boundaries`. Report any output under packages/ and which app change caused it. Do not revert or edit files you did not change." }
+}
+```
+
+The existing `app-definition-validate` hook already validates `*-app/swiper.config.ts`, `deck.config.ts` and `deck.json`; the guard does not repeat that.
+
+## Briefs
+
+```md
+# Brief: recycle
+## Audience     Kids 7–11 and their families, at home.
+## Goal         Learn which bin common household things go in.
+## Decision     For each object: Recycling, Compost or Garbage. Objective, from the city's sorting data.
+## Tone         Friendly, short words, a little playful. No scolding.
+## Dataset      <dataset name>, <URL>, licence <name + URL>. Sample: sample.json.
+## Constraints  20–30 cards. No brands. No hazardous items. Say "check your local rules" once.
+```
+
+## Third app: `recycle-app/`
+
+**Dataset (to be verified in task 4.1).** Primary: the City of Toronto "Waste Wizard" lookup data on the Toronto Open Data portal, published under the Open Government Licence – Toronto, which allows reuse with attribution. Each record has an item title, keywords, a bin category (for example Blue Bin, Green Bin, Garbage, Household Hazardous Waste, Electronic Waste, Oversized) and HTML disposal instructions. Prefer its CSV distribution if one exists, so the third app exercises the CSV reader neither other app uses. Fallback if the licence or format does not hold: Wikidata household objects (CC0) with "made from material" (P186), with rules over the material instead of a published bin label.
+
+Proposed generated config (what a healthy run should converge to):
+
+```ts
+// deck.config.ts
+map: {
+  id: "id", title: "title", explanation: "instructions",              // prepare.mjs strips HTML to one sentence
+  meta: { bin: "category" },
+  source: { dataset: "toronto-waste-wizard", idField: "id" },
+},
+select: {
+  filter: { all: [
+    { field: "category", in: ["Blue Bin", "Green Bin", "Garbage"] },
+    { not: { field: "title", contains: "®" } },
+  ] },
+  balanceBy: "expected", size: 24, seed: 7, dedupeBy: "title",
+},
+
+// swiper.config.ts
+app: { id: "recycle", name: "Which Bin?", instruction: "Pick the bin for each thing. Check your local rules too." },
+mode: "classification",
+actions: [
+  { id: "garbage", label: "Garbage",   direction: "left",  key: "ArrowLeft" },
+  { id: "recycle", label: "Recycling", direction: "right", key: "ArrowRight" },
+  { id: "compost", label: "Compost",   direction: "up",    key: "ArrowUp" },
+],
+expected: { rules: [
+  { when: { field: "meta.bin", eq: "Blue Bin" },  action: "recycle" },
+  { when: { field: "meta.bin", eq: "Green Bin" }, action: "compost" },
+  { when: { field: "meta.bin", eq: "Garbage" },   action: "garbage" },
+], otherwise: "skip-card" },
+effects: { onCorrect: [{ score: 1 }, { streak: "increment" }, { tally: "expected" }],
+           onWrong:   [{ streak: "reset" }, { review: true }, { tally: "expected" }] },
+feedback: { timing: "pause" },
+order: { strategy: "shuffle" },
+result: [{ strategy: "score-summary" }, { strategy: "category-breakdown", by: "expected" }],
+theme: { id: "recycle", variants: [{ id: "haunted", label: "Haunted" }] },
+```
+
+Why these choices show the skeleton: three actions including `up` (neither other app), `pause` feedback (FoodSense and TravelTaste use `inline`), `shuffle` order (they use `balanced` and `adaptive`), a different dataset and reader, and the default card face and results with no slots. `category-breakdown` by `expected` gives "strong" and "to review" per bin without showing the bin on the card. If swiper-ui cannot render a third direction in time, the fallback is two actions (Recycling, Garbage) with Green Bin records filtered out; the log records the reason.
+
+## Requirements on other specs and root files
+
+| # | Owner | Need | Used by |
+|---|---|---|---|
+| D1 | swiper-data | CSV reader with header row, UTF-8, quoted fields; JSON and JSONL readers | Req 12.3 |
+| D2 | swiper-data | `swiperkit-deck build` / `--check` callable via `pnpm --filter <app> deck:build`; exit codes as drafted (0, 1, 2, 3) so the skill can branch on them | Req 7 |
+| D3 | swiper-data | Report warnings named stably (`shortfall`, `unbalanced-answers`, `deck-size-outside-recommended`) and drop reasons with samples, documented in its design so `references/report.md` can cite them | Req 7.2–7.4 |
+| U1 | swiper-ui | Default card face without a slot: title and description, never `category`, `expected` or `meta`; default classification results (score and review list) that look finished | Req 12.4 |
+| U2 | swiper-ui | Three and four actions: `up` / `down` buttons, keys and drag, laid out within the shared grammar | Req 12, design fallback |
+| U3 | swiper-ui | `pause` feedback with a focusable Next control bound to Enter | Req 12.5 |
+| U4 | swiper-ui | Variant toggle and variant hook (FoodSense U4), copy keys stable before ~Nov 20 | Req 1.5, 8.3 |
+| S1 | swiper-schema | No change. `actions` 2–4, `tally` over `expected`, `category-breakdown.by: "expected"` are already valid | Req 12 |
+| Q1 | QA (`e2e/`) | `e2e/support/serve.mjs` (static server for `out/`, Node built-ins), `e2e/support/play.ts` (keyboard play-through helper), `e2e/templates/app-smoke.spec.ts` | Req 9.2 |
+| P1 | Producer | `pnpm-workspace.yaml`: add `templates/*` and `*-app` | Req 1.2, 2 |
+| P2 | Producer | Root `vitest.config.ts` includes `*-app/**/*.test.ts` and `templates/**/*.test.ts`; `tsconfig.json` references apps and the template | Req 1.7 |
+| P3 | Producer | `scripts/check-boundaries.mjs`: match any `*-app` folder in the app-import rule (today it names the two apps), and read extra domain words from a list each app can append to (`scripts/domain-words.txt`), so the third app's words (recycle, compost, bin) are guarded too | Req 10.2, 10.4 |
+| P4 | Producer | Root devDependency `@playwright/test`; `pnpm check` runs each app's `deck:check` | Req 7.5, 9 |
+| P5 | Producer | Ownership of `briefs/` (proposed Curator), `.kiro/skills/swiperkit-app-generator/` and the two hooks (proposed: App Builder drafts, Producer merges, per crew.md) | Req 3, 11, 12.1 |
+
+## Open questions
+
+| # | Question | Proposed answer |
+|---|---|---|
+| Q1 | Should the generator be a script instead of a skill? | A skill. The value shown in the demo is Kiro reasoning over a brief and a report; the deterministic parts (copy, build, check) are already commands. Studio calls the same skill. |
+| Q2 | Where do briefs and samples live? | `briefs/<name>/` at the repo root, committed, owned by the Curator (P5). Generated apps copy the sample into their own `data/raw/`. |
+| Q3 | Who owns the per-app e2e file the generator writes? | QA owns `e2e/`. The generator fills QA's template; QA reviews it in the PR like any other test. |
+| Q4 | The template is also a workspace package: does its placeholder app need a deploy? | No. It is built and tested in `pnpm check` only. |
+| Q5 | Is `userTriggered` the right hook type for "start a generation"? | Yes if Kiro supports it in this version; otherwise a `fileCreated` hook on `briefs/*/BRIEF.md`. Verify in task 3.4. |
+| Q6 | Toronto Waste Wizard licence and fields are from memory. | Curator verifies URL, licence text and fields in task 4.1 before the brief is committed; the fallback dataset is ready in the brief template. |
+| Q7 | Should the generator draw art? | No for the third app (Req 12.4: defaults only). Art is optional in the skill and must be original flat SVG when used. |
+| Q8 | How is the base commit chosen for the proof when the demo branch has several commits? | `git merge-base HEAD main` at generation start, written into `GENERATION.md`; the guard hook uses the same expression. |
+| Q9 | Should `create-app.mjs` live at the repo root (`pnpm new-app`)? | Keep it inside the template (App Builder's path). A root alias `pnpm new-app` is a nice extra the Producer may add. |
+| Q10 | Does the generator need `@swiperkit/data` to expose a programmatic API? | Not for the MVP: the CLI and the report file are enough. Studio may want the API later; swiper-data already drafts one. |
+| Q11 | Should the theme be generated or picked from a small preset list? | Generated by Kiro under the AA test, then reviewed by the Designer (task 5.4). A preset list would make generated apps look alike. |
