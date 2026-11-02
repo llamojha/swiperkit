@@ -1,0 +1,4 @@
+State: needs-input
+App folder: none
+Build iterations: 0
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c07/treeheights-app/GENERATION.md

@@ -1,0 +1,4 @@
+State: core-gap
+App folder: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c08/tallorwide-app
+Build iterations: 0
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c08/tallorwide-app/GENERATION.md

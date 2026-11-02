@@ -79,8 +79,8 @@ function validateCase(raw, index, root) {
     if (!existsSync(resolve(root, raw.brief))) throw new ManifestError(`${where}.brief`, `file not found: ${raw.brief}`);
     if (!existsSync(resolve(root, raw.sample))) throw new ManifestError(`${where}.sample`, `file not found: ${raw.sample}`);
   }
-  if (typeof raw.app !== "string" || !/^[a-z][a-z0-9-]{1,30}$/.test(raw.app)) {
-    throw new ManifestError(`${where}.app`, "must match ^[a-z][a-z0-9-]{1,30}$");
+  if (typeof raw.app !== "string" || !/^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$/.test(raw.app)) {
+    throw new ManifestError(`${where}.app`, "must match ^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$");
   }
   oneOf(raw.expectedState, STATES, `${where}.expectedState`);
   if (raw.group !== "failure" && raw.expectedState !== "generated") {
@@ -193,7 +193,7 @@ function validateCase(raw, index, root) {
     const c = raw.compareTo;
     if (!isPlainObject(c)) throw new ManifestError(`${where}.compareTo`, "must be {app} or null");
     rejectUnknown(c, ["app"], `${where}.compareTo`);
-    if (typeof c.app !== "string" || !/^[a-z][a-z0-9-]{1,30}$/.test(c.app)) {
+    if (typeof c.app !== "string" || !/^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$/.test(c.app)) {
       throw new ManifestError(`${where}.compareTo.app`, "must be an app folder name");
     }
   }
