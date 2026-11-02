@@ -46,7 +46,12 @@ export default function SharePoster({ type, leadTraits, traits, place, say }: Sh
       <div className="tt-poster-body" aria-hidden="true">
         <small>{say("result.share")}</small>
         <p className="tt-poster-type">{type}</p>
-        <p className="tt-poster-traits">{top.map((t) => `${t.label} ${t.percent}%`).join(" · ")}</p>
+        <p className="tt-poster-traits">{top.map((t, i) => (
+            <span key={t.label}>
+              {i > 0 ? " · " : null}
+              <span className="tt-nowrap">{`${t.label} ${t.percent}%`}</span>
+            </span>
+          ))}</p>
         {place !== null ? <p className="tt-poster-try">{say("result.try", { place: place.title })}</p> : null}
         <p className="tt-poster-foot">
           <span className="tt-poster-brand">

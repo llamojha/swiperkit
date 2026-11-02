@@ -15,7 +15,16 @@ export default function CardFace({ card }: CardFaceProps) {
       <div className="tt-cap">
         {kicker !== "" ? <p className="tt-kicker">{kicker}</p> : null}
         <h2 className="tt-title">{card.title}</h2>
-        {card.description ? <p className="tt-line">{card.description}</p> : null}
+        {card.description ? (
+          <p className="tt-line">
+            {card.description.split(" · ").map((piece, i) => (
+              <span key={piece}>
+                {i > 0 ? " · " : null}
+                <span className="tt-nowrap">{piece}</span>
+              </span>
+            ))}
+          </p>
+        ) : null}
       </div>
     </div>
   );

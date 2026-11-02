@@ -28,6 +28,8 @@
 [data-app="traveltaste"] .tt-kicker { margin: 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-surface-muted); }
 [data-app="traveltaste"] .tt-title { margin: 4px 0 0; font-size: clamp(1.1rem, 4.8cqh, 1.5rem); line-height: 1.2; font-weight: var(--sk-weight-title); }
 [data-app="traveltaste"] .tt-line { margin: 6px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
+[data-app="traveltaste"] .tt-nowrap { white-space: nowrap; }
+[data-app="traveltaste"] .tt-line, [data-app="traveltaste"] .tt-poster-traits { text-wrap: balance; }
 @container (max-height: 430px) { [data-app="traveltaste"] .tt-line { display: none; } }
 
 /* footer: the data credit on the left, the Haunted toggle on the right */
