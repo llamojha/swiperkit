@@ -61,8 +61,8 @@
     /* no preview(): the stat row must not hint at the answer */
     evaluate: function (c, side, ans) {
       var ok = side === c.answer, t = tally(ans), grp = groupOf(c.answer);
-      return { kind: ok ? 'good' : 'bad', icon: ok ? 'check' : 'cross', title: ok ? 'Correct' : 'Not quite',
-        text: E(c.name) + ' is ' + article(c.answer) + '<b>' + grp + '</b>.', why: E(c.why),
+      return { kind: ok ? 'good' : 'bad', icon: ok ? 'check' : 'cross', subject: c.name, title: ok ? 'Correct' : 'Not quite',
+        text: 'It is ' + article(c.answer) + '<b>' + grp + '</b>.', why: E(c.why),
         announce: c.name + ': ' + (ok ? 'correct' : 'not quite') + '. ' + c.name + ' is ' + article(c.answer) + grp + '. Score ' + t.score + '. Streak ' + t.streak + ' in a row. Press the Why button to hear why.' };
     },
     renderResults: function (ans, T) {

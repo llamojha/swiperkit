@@ -150,7 +150,9 @@
     function showFeedback(res) {
       var fb = q('[data-feedback]'), kind = res.kind || 'neutral';
       fb.className = 'sk-feedback sk-fb--' + kind;
-      fb.innerHTML = '<div class="sk-fb-row">' + icon(res.icon || (kind === 'bad' ? 'cross' : 'check'), 'sk-fb-ic') + '<span class="sk-fb-text"><b class="sk-fb-title">' + esc(res.title) + '</b> ' + res.text + '</span>' +
+      /* the line describes the card that was just answered, so it starts with that card's short name ("Quiet villa: ...") */
+      fb.innerHTML = '<div class="sk-fb-row">' + icon(res.icon || (kind === 'bad' ? 'cross' : 'check'), 'sk-fb-ic') + '<span class="sk-fb-text">' +
+        (res.subject ? '<b class="sk-fb-subject">' + esc(res.subject) + '</b> ' : '') + (res.title ? '<b class="sk-fb-title">' + esc(res.title) + '</b> ' : '') + res.text + '</span>' +
         (res.why ? '<button type="button" class="sk-why" data-why aria-expanded="false" aria-controls="sk-why-p">Why?</button>' : '') + '</div>' +
         (res.why ? '<p class="sk-why-text" id="sk-why-p" hidden>' + res.why + '</p>' : '');
       fb.style.animation = 'none'; void fb.offsetWidth; fb.style.animation = '';
@@ -172,7 +174,7 @@
 
     function tags(c) { return { l: c.querySelector('.sk-tag--left'), r: c.querySelector('.sk-tag--right') }; }
     function bindDrag(c, card) {
-      var lastDir = null;
+      var lastDir = null, faded = false;
       /* preview: the app marks the affected stats; a live line replaces the faint hint above the card and is announced */
       function preview(dir) {
         if (dir === lastDir) return; lastDir = dir;
@@ -187,9 +189,19 @@
       c.addEventListener('pointermove', function (e) {
         if (!drag) return;
         var w = c.offsetWidth, dx = e.clientX - drag.x, dy = (e.clientY - drag.y) * 0.25; drag.dx = dx;
-        var rot = reduced() ? 0 : dx / (w / 2) * parseFloat(tok('--sk-tilt-max'));
-        c.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)';
-        var p = Math.min(1, Math.abs(dx) / threshold(c) * 2.5), t = tags(c);
+        var tilt = parseFloat(tok('--sk-tilt-max')), t = tags(c), vis = dx;
+        function place(x) { c.style.transform = 'translate(' + x + 'px,' + dy + 'px) rotate(' + (reduced() ? 0 : x / (w / 2) * tilt) + 'deg)'; }
+        place(vis);
+        /* keep the choice label inside the viewport: if the label (on the inner edge) would cross it, shorten the visual drag.
+           The answer still uses the raw dx, so the commit threshold does not change. */
+        var tg = dx > 0 ? t.r : t.l, vw = doc.documentElement.clientWidth, m = 12;
+        for (var i = 0; i < 3 && Math.abs(dx) > 10; i++) {
+          var r = tg.getBoundingClientRect(), over = r.right > vw - m ? r.right - (vw - m) : r.left < m ? r.left - m : 0;
+          if (!over) break; vis -= over; place(vis);
+        }
+        /* the feedback line is about the previous card: fade it as soon as this one is dragged */
+        if (!faded && Math.abs(dx) > 6) { faded = true; var fb = q('[data-feedback]'); if (fb) fb.classList.add('is-fading'); }
+        var p = Math.min(1, Math.abs(dx) / threshold(c) * 2.5);
         t.r.style.opacity = dx > 0 ? p : 0; t.l.style.opacity = dx < 0 ? p : 0;
         preview(dx > 10 ? 'right' : dx < -10 ? 'left' : null);
       });

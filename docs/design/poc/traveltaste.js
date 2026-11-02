@@ -2,13 +2,18 @@
    Trait maths follows the engine formula (ADR 0002, stage 5):
      profile[t]  += +1 * w   for Love it,  -0.5 * w  for Not for me   (w = the card's weight for t)
      exposure[t]  = sum of w over the cards answered so far
-     score[t]     = clamp01(0.5 + 0.5 * profile[t] / exposure[t])      (50% = neutral; unseen traits stay unseen)
+     score[t]     = clamp01(0.5 + 0.5 * profile[t] / (exposure[t] + prior))   (50% = neutral; unseen traits stay unseen)
+   prior is a neutral pseudo-exposure from the app config (CONFIG.traits.prior, default 1, ADR 0002). One full-weight Love gives 75%, not 100%.
+   Card weights are written 1 to 3 for the drag arrows; the maths uses w / 3, so a weight of 3 is a full-weight signal (1.0).
    Place match = sum(w * score) / sum(w) over the place's trait weights.
    The stat row is six trait gauges, each with its name and value always visible. While a card is dragged, an arrow above each
    trait the card will move shows the direction (up for Love it, down for Not for me; bigger or doubled by weight) and a live
    line names them. Release or button press then fills or drains those gauges with a pulse and a "+12" / "-6" change. */
 (function () {
   var E = SwipeKit.esc, A = TravelArt;
+  /* TravelTaste config (not engine code). traits.prior is a number >= 0; 0 gives the raw formula. */
+  var CONFIG = { traits: { prior: 1 } };
+  var WMAX = 3;
   var traits = [
     { k: 'adventure', name: 'Adventure', what: 'You like challenge, effort and the outdoors.' },
     { k: 'culture', name: 'Culture', what: 'You like history, museums and local stories.' },
@@ -18,14 +23,14 @@
     { k: 'relaxation', name: 'Relaxation', what: 'You want slow days and real rest.' }
   ];
   var cards = [
-    { id: 'huts', title: 'Hiking between mountain huts', kicker: 'Alps \u00b7 3 days', line: 'A bunk each night, soup at sunset, a ridge at sunrise.', w: { adventure: 3, nature: 2 } },
-    { id: 'market', title: 'A night market, one stall at a time', kicker: 'Street food \u00b7 after dark', line: 'Smoke, noodles and strangers sharing a bench.', w: { food: 3, nightlife: 2, culture: 1, adventure: 1 } },
-    { id: 'villa', title: 'A quiet villa above the beach', kicker: 'Coast \u00b7 5 days', line: 'No plans, a hammock and the sound of waves.', w: { relaxation: 3, nature: 1 } },
-    { id: 'museum', title: 'A day lost in an old-town museum', kicker: 'City \u00b7 rainy day', line: 'Painted ceilings, a long lunch, a bookshop on the way home.', w: { culture: 3, food: 1 } },
-    { id: 'camper', title: 'A camper van on empty northern roads', kicker: 'Road trip \u00b7 10 days', line: 'Cold mornings, wide skies, the next town is 200 km away.', w: { adventure: 2, nature: 3, relaxation: 1 } },
-    { id: 'rooftop', title: 'Rooftop bars and late city streets', kicker: 'City break \u00b7 weekend', line: 'Live music, neon and an unplanned breakfast at 3 am.', w: { nightlife: 3, culture: 1, food: 1 } },
-    { id: 'spa', title: 'Thermal pools and a slow spa day', kicker: 'Mountains \u00b7 steam and snow', line: 'Warm water, cold air, a book you finally finish.', w: { relaxation: 3, nature: 1 } },
-    { id: 'cooking', title: 'A cooking class in a hill village', kicker: 'Countryside \u00b7 1 day', line: 'Knead, chop, taste, then eat what you made with the family.', w: { food: 3, culture: 2, relaxation: 1 } }
+    { id: 'huts', short: 'Mountain huts', title: 'Hiking between mountain huts', kicker: 'Alps \u00b7 3 days', line: 'A bunk each night, soup at sunset, a ridge at sunrise.', w: { adventure: 3, nature: 2 } },
+    { id: 'market', short: 'Night market', title: 'A night market, one stall at a time', kicker: 'Street food \u00b7 after dark', line: 'Smoke, noodles and strangers sharing a bench.', w: { food: 3, nightlife: 2, culture: 1, adventure: 1 } },
+    { id: 'villa', short: 'Quiet villa', title: 'A quiet villa above the beach', kicker: 'Coast \u00b7 5 days', line: 'No plans, a hammock and the sound of waves.', w: { relaxation: 3, nature: 1 } },
+    { id: 'museum', short: 'Old-town museum', title: 'A day lost in an old-town museum', kicker: 'City \u00b7 rainy day', line: 'Painted ceilings, a long lunch, a bookshop on the way home.', w: { culture: 3, food: 1 } },
+    { id: 'camper', short: 'Camper van', title: 'A camper van on empty northern roads', kicker: 'Road trip \u00b7 10 days', line: 'Cold mornings, wide skies, the next town is 200 km away.', w: { adventure: 2, nature: 3, relaxation: 1 } },
+    { id: 'rooftop', short: 'Rooftop bars', title: 'Rooftop bars and late city streets', kicker: 'City break \u00b7 weekend', line: 'Live music, neon and an unplanned breakfast at 3 am.', w: { nightlife: 3, culture: 1, food: 1 } },
+    { id: 'spa', short: 'Thermal spa', title: 'Thermal pools and a slow spa day', kicker: 'Mountains \u00b7 steam and snow', line: 'Warm water, cold air, a book you finally finish.', w: { relaxation: 3, nature: 1 } },
+    { id: 'cooking', short: 'Cooking class', title: 'A cooking class in a hill village', kicker: 'Countryside \u00b7 1 day', line: 'Knead, chop, taste, then eat what you made with the family.', w: { food: 3, culture: 2, relaxation: 1 } }
   ];
   var places = [
     { n: 'Madeira', why: 'Cliff trails, warm evenings and quiet coves.', w: { nature: 3, adventure: 2, relaxation: 2 } },
@@ -46,9 +51,9 @@
     traits.forEach(function (t) { profile[t.k] = 0; exposure[t.k] = 0; });
     ans.forEach(function (a) {
       var w = byId[a.id].w;
-      for (var k in w) { exposure[k] += w[k]; profile[k] += (a.side === 'right' ? 1 : -0.5) * w[k]; }
+      for (var k in w) { var x = w[k] / WMAX; exposure[k] += x; profile[k] += (a.side === 'right' ? 1 : -0.5) * x; }
     });
-    traits.forEach(function (t) { s[t.k] = exposure[t.k] === 0 ? null : clamp01(0.5 + 0.5 * profile[t.k] / exposure[t.k]); });
+    traits.forEach(function (t) { s[t.k] = exposure[t.k] === 0 ? null : clamp01(0.5 + 0.5 * profile[t.k] / (exposure[t.k] + CONFIG.traits.prior)); });
     return s;
   }
   function pct(v) { return Math.round(v * 100); }
@@ -141,8 +146,8 @@
     renderStats: renderStats, updateStats: updateStats, preview: preview, previewLine: previewLine,
     evaluate: function (c, side, ans) {
       var ks = Object.keys(c.w), names = list(ks.map(nameOf)), d = deltas(ans, c);
-      if (side === 'right') return { kind: 'neutral', icon: 'up', title: 'Loved it', text: 'Your ' + names + ' went up.', up: ks, down: [], deltas: d, announce: c.title + ': loved. ' + spoken(d) + '.' };
-      return { kind: 'neutral', icon: 'down', title: 'Passed', text: 'Your ' + names + ' went down a little.', up: [], down: ks, deltas: d, announce: c.title + ': not for me. ' + spoken(d) + '.' };
+      if (side === 'right') return { kind: 'neutral', icon: 'up', subject: c.short, text: names + ' went up.', up: ks, down: [], deltas: d, announce: c.title + ': loved. ' + spoken(d) + '.' };
+      return { kind: 'neutral', icon: 'down', subject: c.short, text: names + ' went down a little.', up: [], down: ks, deltas: d, announce: c.title + ': not for me. ' + spoken(d) + '.' };
     },
     renderResults: function (ans, T) {
       var s = scores(ans), top = ranked(s), best = s[top[0].k], open = best == null || best <= 0.5;

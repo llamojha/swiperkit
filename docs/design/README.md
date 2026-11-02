@@ -1,6 +1,6 @@
 # SwiperKit design direction
 
-Status: proof of concept by the Designer, round 3 (visual redesign). A clickable prototype lives in [`poc/`](poc/README.md). Screens and states are in [`flows.md`](flows.md).
+Status: proof of concept by the Designer, round 5 (trait prior, visible drag label, clear previous-card feedback). A clickable prototype lives in [`poc/`](poc/README.md). Screens and states are in [`flows.md`](flows.md).
 
 **Thesis.** One swipe skeleton (stat row, prompt, card stack, drag, tilt, choice label, quiet buttons, keys, live announcements, progress, states) with every visual decision read from tokens. The look is slick and minimal, in the spirit of card-swiping kingdom games: one card in the centre, a few icons along the top, flat art, a small palette, a lot of calm space. This is the feel only. The art, icons, type and layout here are original.
 
@@ -32,11 +32,11 @@ The shared grammar is the skeleton story. FoodSense and TravelTaste differ in pa
         muted sublabel                    muted sublabel
 ```
 
-- **Choice label.** While dragging, a small pill with the action name appears ON the card in the top corner on the side you tilt toward (right drag, top right). It fades in with distance.
+- **Choice label.** While dragging, a small pill with the action name appears ON the card, pinned to its inner edge, the edge facing the screen centre (right drag: top left of the card; left drag: top right). It fades in with distance. The visual drag is also clamped so the label always stays fully inside the viewport, even when the card slides toward the edge. The answer threshold uses the raw pointer distance and does not change.
 - **Stat row.** Never an icon alone. Every stat is a column of three things, always visible (never only on hover or focus): the icon, its current value, and a short text label under it. FoodSense: **Score**, **Streak**, **Left** (icon and number side by side, the label in small caps under them). TravelTaste: six trait gauges with the value (`62%`, or `--` when unseen) and the trait name under each (below). Labels never change with the theme; Haunted only swaps the colours. The hover tip is gone because the words are already on screen. Screen readers get one full sentence per stat ("Score: 3 foods sorted right"), and the visible pieces are hidden from them so nothing is read twice.
 - **First-run line.** Before the first swipe the faint line under the prompt is one sentence that explains the stat row: TravelTaste "Each trait starts at 50%. Love a place to raise its traits."; FoodSense "Sort each food. Get it right to grow your streak." After the first swipe it becomes the quiet "2 / 8".
 - **Buttons.** Quiet text buttons, left and right, each with a key cap, the action label and one muted line. They stay visible at all times and are at least 44px tall.
-- **Feedback.** One line in a reserved slot between card and buttons, so nothing jumps. "Why?" opens a short explanation over the lower card edge. It never blocks the next card.
+- **Feedback.** One line in a reserved slot between card and buttons, so nothing jumps. "Why?" opens a short explanation over the lower card edge. It never blocks the next card. The line describes the card that was just answered, so it starts with that card's short name ("Quiet villa: Relaxation and Nature went up." / "Broccoli: Correct. It is an Everyday food."), and it fades out (160ms) as soon as the user starts dragging the next card.
 
 ### TravelTaste trait gauges and preview
 
@@ -82,7 +82,7 @@ FoodSense is springy (overshoot on snap-back, 12° tilt, bigger pulse). TravelTa
 | Type | One serif family (Iowan Old Style, Palatino, Georgia). Small-caps style labels for kickers and section titles. |
 | Card | Portrait 10:13, 6px radius. A full-width flat scene on top, kicker, serif title and an optional line below. |
 | Illustration subject | One travel scene per card (mountain huts, night market, beach villa, museum, camper van, rooftop city, thermal pools, cooking class). Scenes use a sky or background colour plus three shape colours. |
-| Feedback | One line: "Loved it. Your Nature and Adventure went up." with a small up or down triangle. The gauges carry the detail. |
+| Feedback | One line that starts with the previous card's short name: "Quiet villa: Relaxation and Nature went up." (or "went down a little") with a small up or down triangle. The gauges carry the detail. |
 | Result | Left-aligned and editorial. The traveller type as a large title, a 3×2 grid of trait gauges with percentages, three places with match percentages, then a flat 4:5 share poster (one scene, type, top three traits, one place, wordmark). The poster is a preview only. |
 
 ## Haunted theme layer
