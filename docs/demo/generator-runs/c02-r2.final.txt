@@ -1,0 +1,4 @@
+State: generated
+App folder: treeheights-app
+Build iterations: 2
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c02-r2/treeheights-app/GENERATION.md
