@@ -21,24 +21,24 @@ Dependencies on the contract specs:
 | 4. `<SwipeSession>` wiring | swiper-core 2 (engine), 5 (persistence) for the swap | **typed stub**: `test/stub-engine.ts` plus a stub of the persist functions; swap to real core in 4.9 |
 | 5. Results and full play-through | swiper-core 4 (results), 5 | none: needs the real engine |
 
-- [ ] 1. Package setup, copy and pure view logic (PR 1)
-  - [ ] 1.1 `[UI]` Update `packages/ui/package.json` (`exports` for `.`, `./styles.css`, `./tokens.css`; peers `react`/`react-dom` ^19) and add `packages/ui/tsconfig.json` (`jsx: react-jsx`, references schema and core). Add `"use client"` to `src/index.ts`.
+- [x] 1. Package setup, copy and pure view logic (PR 1)
+  - [x] 1.1 `[UI]` Update `packages/ui/package.json` (`exports` for `.`, `./styles.css`, `./tokens.css`; peers `react`/`react-dom` ^19) and add `packages/ui/tsconfig.json` (`jsx: react-jsx`, references schema and core). Add `"use client"` to `src/index.ts`.
     - _Requirements: 1.1, 1.3, 20.3_
-  - [ ] 1.2 `[UI]` Add `test/stub-engine.ts`: a typed implementation of the swiper-core `Engine` interface (sequential order, both modes, `pause`/`inline`/`end`/`none` timing, `traitScores` with the prior), and `test/fixtures.ts` with domain-free configs and decks.
+  - [x] 1.2 `[UI]` Add `test/stub-engine.ts`: a typed implementation of the swiper-core `Engine` interface (sequential order, both modes, `pause`/`inline`/`end`/`none` timing, `traitScores` with the prior), and `test/fixtures.ts` with domain-free configs and decks.
     - _Requirements: 23.1, 23.6_
-  - [ ] 1.3 `[UI]` Add `src/copy/defaults.ts` (`defaultCopy`, every key in design "Copy keys") and `src/copy/copy.ts` (`resolveCopy` precedence, `formatCopy`, `joinList`).
+  - [x] 1.3 `[UI]` Add `src/copy/defaults.ts` (`defaultCopy`, every key in design "Copy keys") and `src/copy/copy.ts` (`resolveCopy` precedence, `formatCopy`, `joinList`).
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5_
-  - [ ] 1.4 `[UI]` Add `src/gesture/math.ts`: `dragFrame`, `clampToViewport`, `isTap`, `releaseOutcome` per design "Gesture model".
+  - [x] 1.4 `[UI]` Add `src/gesture/math.ts`: `dragFrame`, `clampToViewport`, `isTap`, `releaseOutcome` per design "Gesture model".
     - _Requirements: 6.2, 6.3, 6.4, 6.5, 6.6, 6.8, 7.2, 7.3_
-  - [ ] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, the feedback subject (`cardSubject` or title), and announcement text.
+  - [x] 1.5 `[UI]` Add `src/views/stats.ts`, `preview.ts`, `deltas.ts`, `feedback.ts` per design "Views", including default stats by mode, unseen traits, strength buckets, preview line order, deltas from unseen as 50, the feedback subject (`cardSubject` or title), and announcement text.
     - _Requirements: 11.2, 11.3, 11.4, 11.7, 12.1, 12.2, 12.3, 12.6, 12.7, 13.1, 13.3, 14.2, 14.6, 14.8, 15.2, 15.3, 15.6_
-  - [ ] 1.6 `[UI]` Add `src/session/controller.ts`: the pure `UiState` reducer with every row of design "Session controller".
+  - [x] 1.6 `[UI]` Add `src/session/controller.ts`: the pure `UiState` reducer with every row of design "Session controller".
     - _Requirements: 2.8, 3.1, 3.2, 3.3, 3.4, 3.5, 4.4_
-  - [ ] 1.7 `[UI]` Unit tests for 1.3–1.6 (tables in design "Testing strategy").
+  - [x] 1.7 `[UI]` Unit tests for 1.3–1.6 (tables in design "Testing strategy").
     - _Requirements: 23.1, 6.4, 12.2, 13.1, 21.2_
-  - [ ] 1.8 `[UI]` Static test: no `next` import, no deep `@swiperkit/*/src` import, no emoji code points, `"use client"` first in every `.tsx` and `src/index.ts`, no domain words; `package.json` lists only the allowed dependencies and peers.
+  - [x] 1.8 `[UI]` Static test: no `next` import, no deep `@swiperkit/*/src` import, no emoji code points, `"use client"` first in every `.tsx` and `src/index.ts`, no domain words; `package.json` lists only the allowed dependencies and peers.
     - _Requirements: 1.1, 1.2, 1.3, 1.5, 1.6, N4_
-  - [ ] 1.9 `[UI]` Checkpoint: `pnpm check` passes (includes the boundary check).
+  - [x] 1.9 `[UI]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: 1.2_
 
 - [ ] 2. Presentational components and accessible names (PR 2)
