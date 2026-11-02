@@ -50,6 +50,8 @@ export const defaultCopy = {
   "announce.last": "That was the last card.",
 
   "results.title": "Results",
+  // Variables: {answered} {total} always; {correct} {points} with a score-summary section;
+  // {archetype} (name) with a trait-profile section. Absent ones render empty. See resultsAnnounceVars.
   "results.announce": "Results are ready.",
   "results.restart": "Play again",
   "results.exit": "All games",

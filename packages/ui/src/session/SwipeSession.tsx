@@ -19,6 +19,7 @@ import {
   subjectOf,
 } from "../views/feedback";
 import { hintLine } from "../views/hint";
+import { resultsAnnounceVars } from "../views/results";
 import { NO_PREVIEW, previewFor } from "../views/preview";
 import { buildStats, decorateStats, defaultStats, type StatSpec } from "../views/stats";
 import type { AnswerVia, SwipeSlots, SwipeUiEvent } from "./types";
@@ -262,7 +263,11 @@ export function SwipeSession(props: SwipeSessionProps) {
   // results announcement, once when results open after play (Req 15.4)
   const resultsFresh = ui.screen === "results" && ui.fresh;
   useEffect(() => {
-    if (resultsFresh) announce(copyRef.current("results.announce"));
+    if (!resultsFresh || engine === null) return;
+    const result =
+      engine.getResult(ui.state) ?? { answered: ui.state.answers.length, total: engine.progress(ui.state).total, sections: [] };
+    announce(copyRef.current("results.announce", resultsAnnounceVars(result)));
+    // deliberately keyed on resultsFresh alone: the announcement fires once when results open
   }, [resultsFresh, announce]);
 
   // ---- screens ----------------------------------------------------------------------
