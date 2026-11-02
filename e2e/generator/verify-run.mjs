@@ -252,25 +252,38 @@ export function importerRange(lockText, appDir) {
   return { lo, hi: end + 1 };
 }
 
-/** First problem with a `git diff -U0` of the lockfile, given the allowed range, or null. */
-export function lockfileDiffProblem(diff, range) {
-  let newLine = 0;
-  for (const line of diff.split("\n")) {
-    const hunk = /^@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/.exec(line);
-    if (hunk) {
-      newLine = Number(hunk[2]);
-      continue;
-    }
-    if (line.startsWith("+++") || line.startsWith("---") || !newLine) continue;
-    if (line.startsWith("-")) return `removed line: ${line.slice(1).trim()}`;
-    if (line.startsWith("+")) {
-      if (!range || newLine < range.lo || newLine > range.hi) {
-        return `added line ${newLine} outside the importer entry: ${line.slice(1).trim()}`;
-      }
-      newLine++;
-    }
-  }
-  return null;
+/**
+ * First problem with the new lockfile relative to the old one, or null. The new file must equal the
+ * old one except for exactly one added `importers:` block keyed `appDir` and its separating blank
+ * line. Decided structurally: diff line positions are unreliable because git aligns repeated lines
+ * of the previous importer.
+ */
+export function lockfileStructuralProblem(oldText, newText, appDir) {
+  if (oldText === null || oldText === undefined) return "the reference commit has no pnpm-lock.yaml to compare with";
+  if (newText === null || newText === undefined) return "pnpm-lock.yaml was deleted";
+  const oldLines = oldText.split("\n");
+  const newLines = newText.split("\n");
+  if (importerRange(oldText, appDir)) return `the ${appDir} importer entry already existed in the base lockfile`;
+  const range = importerRange(newText, appDir);
+  if (!range) return `no ${appDir} importer entry was added`;
+  // Block = from the key line to the last non-blank line before the next key or section.
+  const imp = newLines.findIndex((l) => /^importers:\s*$/.test(l));
+  let start = range.lo - 1;
+  if (newLines[start] === "") start++;
+  let end = range.hi - 1;
+  while (end > start && newLines[end] === "") end--;
+  const before = newLines.slice(0, start);
+  const after = newLines.slice(end + 1);
+  if (start <= imp) return `${appDir} entry is not inside importers:`;
+  const candidates = [];
+  if (after[0] === "") candidates.push(before.concat(after.slice(1)));
+  if (before.length && before[before.length - 1] === "") candidates.push(before.slice(0, -1).concat(after));
+  if (candidates.some((c) => c.join("\n") === oldText)) return null;
+  const rest = before.concat(after);
+  let i = 0;
+  while (i < rest.length && i < oldLines.length && rest[i] === oldLines[i]) i++;
+  const where = i < oldLines.length ? `base line ${i + 1}: ${oldLines[i].trim()}` : "end of file";
+  return `lockfile differs from the base outside the ${appDir} importer entry (first difference at ${where})`;
 }
 
 // ---------------------------------------------------------------------------------------------- stage parsing
@@ -495,7 +508,8 @@ export async function verify(opts) {
     if (!touched) add("W2", "PASS", "lockfile unchanged");
     else if (lockfileRule === "forbidden") add("W2", "FAIL", `lockfile changed but this case forbids it: ${firstLines(diff.stdout.split("\n").filter((l) => /^[+-][^+-]/.test(l)).join("\n"), 3)}`);
     else {
-      const problem = lockfileDiffProblem(diff.stdout, range);
+      const old = git(["show", `${R}:pnpm-lock.yaml`]);
+      const problem = lockfileStructuralProblem(old.status === 0 ? old.stdout : null, lockText, A);
       add("W2", problem ? "FAIL" : "PASS", problem ?? `only the ${A} importer entry changed`);
     }
   }
