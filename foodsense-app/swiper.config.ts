@@ -16,11 +16,30 @@ export default defineAppConfig({
     { id: "sometimes", label: "Sometimes food", direction: "left", key: "ArrowLeft" },
     { id: "everyday", label: "Everyday food", direction: "right", key: "ArrowRight" },
   ],
-  // PLACEHOLDER (Curator, task 3.3): replace with the nutrition rules from design "Expected rules".
+  // Curator-owned (design Q3). Thresholds: UK front-of-pack "high" per 100 g
+  // (DHSC 2016) plus Nutri-Score grades from Open Food Facts. First match wins.
   expected: {
     rules: [
-      { when: { field: "meta.kind", eq: "a" }, action: "sometimes" },
-      { when: { field: "meta.kind", eq: "b" }, action: "everyday" },
+      {
+        when: {
+          any: [
+            { field: "meta.nutriscore", in: ["d", "e"] },
+            { field: "meta.sugar", gt: 22.5 },
+            { field: "meta.satfat", gt: 5 },
+            { field: "meta.salt", gt: 1.5 },
+          ],
+        },
+        action: "sometimes",
+      },
+      {
+        when: {
+          all: [
+            { field: "meta.nutriscore", in: ["a", "b"] },
+            { not: { field: "meta.sugar", gt: 12.5 } },
+          ],
+        },
+        action: "everyday",
+      },
     ],
     otherwise: "skip-card",
   },
