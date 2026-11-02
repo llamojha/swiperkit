@@ -17,7 +17,7 @@ Breaking one of these can disqualify the submission. Source: `docs/hackathon/rul
 ## Always
 
 - Keep each app runnable from a clean clone using the README steps.
-- Keep each app deployable as a static site at its own public URL. Judges must be able to use it free until Jan 29, 2027.
+- Keep each app deployable as a static site at its own public URL (its own path on the shared site counts). Judges must be able to use it free, without a login, until Jan 29, 2027.
 - Put dataset attribution in the app's `ATTRIBUTION.md` and respect the license (ODbL, CC BY-SA, CC0).
 - Write all user-facing text, docs and the demo in English.
 - Keep the two apps in their own top-level folders: `foodsense-app/` and `traveltaste-app/`.
