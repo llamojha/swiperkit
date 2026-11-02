@@ -13,11 +13,11 @@ Ten Kiro Crew mates build this repo, and the work is spec-first. The full plan i
 | `docs/plan.md`, `docs/crew-plan.md`, `docs/hackathon/`, `.kiro/steering/`, `.kiro/hooks/`, root config files | Producer |
 | `.kiro/specs/**` (requirements, design, task text) | Spec Architect |
 | `docs/design/`, `*-app/theme.css`, `packages/ui/src/tokens/` | Designer |
-| `*-app/deck.config.ts`, `*-app/data/`, `*-app/deck.json`, `*-app/deck.report.json`, `*-app/ATTRIBUTION.md` | Curator |
+| `*-app/deck.config.ts`, `*-app/data/`, `*-app/deck.json`, `*-app/deck.report.json`, `*-app/ATTRIBUTION.md`, `*-app/boundary-words.json`, the `expected` rules block in `*-app/swiper.config.ts`, `briefs/` | Curator |
 | `packages/schema/`, `packages/core/`, `packages/data/` | Engine |
 | `packages/ui/` (except tokens) | UI |
-| `templates/next-app/`, rest of `foodsense-app/`, `traveltaste-app/`, generated apps | App Builder |
-| `e2e/` | QA |
+| `templates/next-app/`, rest of `*-app/` (including generated apps), `.kiro/skills/swiperkit-app-generator/`, the generator's own hooks in `.kiro/hooks/` | App Builder |
+| `e2e/`, `*-app/e2e/` | QA |
 | `docs/kiro-usage.md`, `docs/launch/` | Storyteller |
 
 Builders tick the task checkboxes in specs for their own tasks. That is the one write any builder makes outside their own paths.
