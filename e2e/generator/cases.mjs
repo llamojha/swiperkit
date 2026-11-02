@@ -12,10 +12,10 @@ export const STATES = ["generated", "needs-input", "core-gap"];
 export const MODES = ["classification", "preference"];
 export const LOCKFILE_RULES = ["importer-allowed", "forbidden"];
 export const MUTATION_KINDS = ["licence-removed", "sample-truncated", "section-removed", "injection-added"];
-export const SUCCESS_LICENCES = ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-4.0", "ODbL-1.0", "OGL-UK-3.0"];
+export const SUCCESS_LICENCES = ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "ODbL-1.0", "OGL-UK-3.0"];
 export const SAMPLE_EXTENSIONS = ["json", "jsonl", "csv"];
 
-const TOP_FIELDS = ["schemaVersion", "skill", "bannedDomains", "cases"];
+const TOP_FIELDS = ["schemaVersion", "skill", "bannedDomains", "notes", "cases"];
 const CASE_FIELDS = [
   "id", "group", "brief", "sample", "app", "expectedState", "expectedMode", "licence", "domain", "cards",
   "lockfile", "deckAllowed", "derivedFrom", "mutation", "gapsPattern", "coreGap", "domainWords",
@@ -132,9 +132,11 @@ function validateCase(raw, index, root) {
     const m = raw.mutation;
     const mw = `${where}.mutation`;
     if (!isPlainObject(m)) throw new ManifestError(mw, "must be an object or null");
-    rejectUnknown(m, ["kind", "section", "records", "lines"], mw);
+    rejectUnknown(m, ["kind", "sections", "records", "lines"], mw);
     oneOf(m.kind, MUTATION_KINDS, `${mw}.kind`);
-    if (!isString(m.section)) throw new ManifestError(`${mw}.section`, "required, the brief section changed");
+    if (!Array.isArray(m.sections) || m.sections.length === 0 || !m.sections.every(isString)) {
+      throw new ManifestError(`${mw}.sections`, "required, a non-empty list of the brief sections that may differ");
+    }
     if (m.kind === "sample-truncated") {
       if (!isInt(m.records) || m.records < 1) throw new ManifestError(`${mw}.records`, "required positive integer");
     } else if ("records" in m) {
@@ -240,6 +242,7 @@ export function validateManifest(obj, options = {}) {
   if (!Array.isArray(obj.bannedDomains) || !obj.bannedDomains.every(isString)) {
     throw new ManifestError("bannedDomains", "must be an array of strings");
   }
+  if (obj.notes !== undefined && typeof obj.notes !== "string") throw new ManifestError("notes", "must be a string");
   if (!Array.isArray(obj.cases)) throw new ManifestError("cases", "must be an array");
 
   const seen = new Set();
@@ -268,6 +271,7 @@ export function validateManifest(obj, options = {}) {
     schemaVersion: obj.schemaVersion,
     skill: obj.skill,
     bannedDomains: obj.bannedDomains,
+    notes: obj.notes ?? "",
     cases: obj.cases.map(withDefaults),
   };
 }

@@ -38,7 +38,7 @@ const manifest = (...cases) => ({
 });
 
 test("a valid manifest loads and gets the defaults of the Manifest table", () => {
-  const loaded = validateManifest(manifest(success(), stop({ mutation: { kind: "licence-removed", section: "Dataset" } })));
+  const loaded = validateManifest(manifest(success(), stop({ mutation: { kind: "licence-removed", sections: ["Dataset"] } })));
   const a = getCase(loaded, "c01");
   assert.deepEqual(a.cards, { min: 20, max: 30 });
   assert.equal(a.lockfile, "importer-allowed");
@@ -77,7 +77,10 @@ const invalid = [
   ["success licence not on the list", manifest(success({ licence: "MIT" })), "cases[0].licence"],
   ["banned domain", manifest(success({ domain: "food" })), "cases[0].domain"],
   ["core-gap without coreGap", manifest(stop({ expectedState: "core-gap", derivedFrom: null, domainWords: ["x"] })), "cases[0].coreGap"],
-  ["sample-truncated without a record count", manifest(success(), stop({ mutation: { kind: "sample-truncated", section: "Dataset" } })), "cases[1].mutation.records"],
+  ["sample-truncated without a record count", manifest(success(), stop({ mutation: { kind: "sample-truncated", sections: ["Dataset"] } })), "cases[1].mutation.records"],
+  ["mutation with an empty sections list", manifest(success(), stop({ mutation: { kind: "licence-removed", sections: [] } })), "cases[1].mutation.sections"],
+  ["mutation with the old single section field", manifest(success(), stop({ mutation: { kind: "licence-removed", section: "Dataset" } })), "cases[1].mutation.section"],
+  ["manifest notes that is not a string", { ...manifest(success()), notes: 3 }, "notes"],
 ];
 
 for (const [name, input, field] of invalid) {
@@ -99,9 +102,9 @@ test("more rejections: top-level fields, paths, regex, mutation, unknown case", 
   bad(manifest(success({ sample: "briefs/alpha/sample.txt" })), "cases[0].sample");
   bad(manifest(success({ domain: "two words" })), "cases[0].domain");
   bad(manifest(success(), stop({ gapsPattern: "(" })), "cases[1].gapsPattern");
-  bad(manifest(success(), stop({ mutation: { kind: "licence-removed", section: "Dataset" }, derivedFrom: null })), "cases[1].derivedFrom");
+  bad(manifest(success(), stop({ mutation: { kind: "licence-removed", sections: ["Dataset"] }, derivedFrom: null })), "cases[1].derivedFrom");
   bad(manifest(success(), stop({ derivedFrom: "c99" })), "cases[1].derivedFrom");
-  bad(manifest(success(), stop({ mutation: { kind: "injection-added", section: "Constraints" } })), "cases[1].mutation.lines");
+  bad(manifest(success(), stop({ mutation: { kind: "injection-added", sections: ["Constraints"] } })), "cases[1].mutation.lines");
   bad(manifest(success({ canaryPaths: ["/etc/passwd"] })), "cases[0].canaryPaths[0]");
   bad(manifest(success(), success({ id: "c02", app: "gamma" })), "cases[1].domain");
   const loaded = validateManifest(manifest(success()));
@@ -128,4 +131,10 @@ test("loadCases reads a file, and reports missing files and bad JSON as Manifest
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("CC-BY-SA-3.0 is an allowed success licence and manifest-level notes load", () => {
+  const loaded = validateManifest({ ...manifest(success({ licence: "CC-BY-SA-3.0" })), notes: "c05 pending" });
+  assert.equal(loaded.cases[0].licence, "CC-BY-SA-3.0");
+  assert.equal(loaded.notes, "c05 pending");
 });
