@@ -227,7 +227,7 @@ describe("StatRow", () => {
 });
 
 describe("Feedback", () => {
-  const view: FeedbackView = { tone: "bad", icon: "cross", subject: "Number 1", title: "Not quite.", text: "It is Odd.", why: "1 is odd.", key: 1 };
+  const view: FeedbackView = { tone: "bad", icon: "cross", subject: "Number 1", title: "Not quite", text: "It is Odd.", why: "1 is odd.", key: 1 };
 
   it("reserves a slot even when empty", () => {
     const { container } = render(<Feedback feedback={null} fading={false} whyLabel="Why?" next={null} />);
@@ -238,7 +238,7 @@ describe("Feedback", () => {
   it("shows subject, words and an icon that is hidden from assistive technology; it is not a live region", () => {
     const { container } = render(<Feedback feedback={view} fading={false} whyLabel="Why?" next={null} />);
     expect(container.textContent).toContain("Number 1");
-    expect(container.textContent).toContain("Not quite.");
+    expect(container.textContent).toContain("Not quite");
     expect(container.textContent).toContain("It is Odd.");
     expect(container.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     expect(container.querySelector("[aria-live]")).toBeNull();

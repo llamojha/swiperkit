@@ -29,8 +29,9 @@ export const defaultCopy = {
   "preview.up": "{action}: {traits} go up",
   "preview.down": "{action}: {traits} go down",
 
-  "feedback.correct": "Correct.",
-  "feedback.wrong": "Not quite.",
+  // The feedback title gets its full stop from CSS (.sk-fb-title::after), so these end without one.
+  "feedback.correct": "Correct",
+  "feedback.wrong": "Not quite",
   "feedback.answer": "It is {answer}.",
   "feedback.up": "{traits} went up.",
   "feedback.down": "{traits} went down a little.",
