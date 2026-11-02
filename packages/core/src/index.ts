@@ -4,3 +4,8 @@ export { ok, err } from "./result.js";
 export type { Result, EngineError, EngineErrorCode } from "./result.js";
 export { createRng, shuffle } from "./random.js";
 export { resolvePath, evaluateRule, resolveExpected } from "./rules.js";
+export { defineRegistry } from "./registry.js";
+export type { Registry, CustomEffect, CustomSelector, CustomResult } from "./registry.js";
+export { createEngine } from "./engine.js";
+export type { Engine, EngineInput, SessionEvent, Transition, Progress } from "./engine.js";
+export { deckFingerprint } from "./persist.js";
