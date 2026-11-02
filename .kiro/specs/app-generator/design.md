@@ -37,23 +37,29 @@ templates/next-app/
   registry.ts           defineRegistry({})
   data/fetch.mjs        stub: User-Agent, sequential fetch, canonical JSON, source header (no URL; prints usage)
   data/prepare.mjs      identity join: data/raw/sample.json -> data/records.json, sorted, canonical
+  data/records.json     deck input written by prepare.mjs, committed (deck.config.ts reads it)
   data/raw/sample.json  20 records { id, name, note, kind: "a" | "b" }, generic text
   data/raw/SOURCE.md    TODO headings: URL, request, licence, retrieved
   deck.json             built from the sample, committed
   deck.report.json      built, committed
-  theme.css             full --sk-* token list, neutral values; [data-sk-variant="haunted"] block (Designer)
+  theme.css             full --sk-* token list, neutral values, scoped [data-app="starter"]; [data-theme-variant="haunted"] [data-app="starter"] block remaps illustration roles (Designer)
   slots/README.md       which slots exist (cardFace, cardBack, statIcon, stateIcon, results) and when to use them
-  app/layout.tsx        html lang="en", imports @swiperkit/ui/styles.css then ../theme.css, data credit footer
+  app/layout.tsx        html lang="en", imports @swiperkit/ui/styles.css, ../theme.css, then @swiperkit/ui/haunted.css
   app/page.tsx          static server component rendering <Game />
-  app/Game.tsx          "use client"; SwipeSession + ThemeVariantToggle + useThemeVariant (local hook, swiper-ui U7)
+  app/Game.tsx          "use client"; app root <div data-app data-theme-variant> wrapping SwipeSession and a footer row (data credit, ThemeVariantToggle); useThemeVariant (local hook, swiper-ui U7)
   app.test.ts           generic checks (Req 1.7, 1.9)
+  vitest.config.ts      local config: include app.test.ts, node environment, so `pnpm test` here ignores the root config
   ATTRIBUTION.md        template headings (Source, Licence, Retrieved, Files, Changes made, Own work)
   README.md             template headings (Who it is for, What it does, Run, Rebuild the deck, Deploy, Data)
   GENERATION.md         template headings (below)
   create-app.mjs        copy script (not copied)
 ```
 
-Scripts in `package.json`: `dev` (`next dev`), `build` (`next build`), `data:fetch`, `data:prepare`, `deck:build` (`tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build`), `deck:check` (the same with `--check`; swiper-data Req 18.1, decision D1), `test` (`vitest run app.test.ts`). `@swiperkit/data` is a devDependency (`workspace:*`). `useThemeVariant(id, storageKey)` in `app/Game.tsx` reads `?theme=<id>` after mount, else the remembered choice in `localStorage`, and returns `[variant | undefined, set]`.
+Scripts in `package.json`: `dev` (`next dev --webpack`), `build` (`next build --webpack`, ADR 0001: Turbopack does not map the packages' `.js` import suffixes to `.ts`), `data:fetch`, `data:prepare`, `deck:build` (`tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build`), `deck:check` (the same with `--check`; swiper-data Req 18.1, decision D1), `test` (`vitest run app.test.ts`, using the local `vitest.config.ts`). `@swiperkit/data` is a devDependency (`workspace:*`). **Theme scoping.** The app shell owns the variant attribute. `Game.tsx` renders `<div data-app="<app id>" data-theme-variant={variant}>` as the app root, so the variant covers the whole page, footer toggle and data credit included. `SwipeSession` also sets `data-sk-variant` on its own root, but only as a state hook (variant copy, tests); no theme CSS selects on it. `theme.css` scopes the neutral tokens to `[data-app="starter"]` and the Haunted illustration remap to `[data-theme-variant="haunted"] [data-app="starter"]`. `@swiperkit/ui/haunted.css` (palette swap, motif hooks) loads after `theme.css`. The data credit and the variant toggle sit in a footer row below the session inside `Game.tsx`, not in `layout.tsx`.
+
+**Placeholder scope.** `theme.css` keeps `[data-app="starter"]` after `create-app.mjs` copies it (the script rewrites only the three files above), and `app.test.ts` fails with "rename the scope in theme.css to your app id" until the generator rewrites the scope to the app id (procedure step 7).
+
+`useThemeVariant(id, storageKey)` in `app/Game.tsx` reads `?theme=<id>` after mount, else the remembered choice in `localStorage`, and returns `[variant | undefined, set]`.
 
 Placeholder config, valid and minimal:
 
@@ -83,7 +89,7 @@ export default defineAppConfig({
 ### `create-app.mjs`
 
 1. Validate `<name>` (`^[a-z][a-z0-9-]{1,30}$`) and that `<repo>/<name>-app` does not exist.
-2. Walk `templates/next-app/` in sorted order, skipping `node_modules`, `.next`, `out`, `create-app.mjs`; copy bytes.
+2. Walk `templates/next-app/` in sorted order, skipping `node_modules`, `.next`, `out`, `create-app.mjs` and `create-app.test.ts` (the `EXCLUDED` set); copy bytes.
 3. In exactly three files, replace the token `starter` where it is the app id: `package.json` `"name": "starter-app"`; `deck.config.ts` `id: "starter"`; `swiper.config.ts` `id: "starter"` (twice: `app.id`, `theme.id`). Literal string replacement of those quoted forms only.
 4. Print next steps. No network, no `pnpm install` (the caller runs it; the workspace glob picks the folder up).
 
@@ -270,6 +276,7 @@ All decided on 2026-11-02. Q3, Q5, Q6 and the Curator's expected-rules block are
 | Q9 | Should `create-app.mjs` live at the repo root? | Keep it inside the template. A root alias `pnpm new-app` is optional for the Producer. | 2026-11-02 |
 | Q10 | Does the generator need a programmatic `@swiperkit/data` API? | Not for the MVP: the CLI and the report file are enough. | 2026-11-02 |
 | Q11 | Generated theme or preset list? | Generated under the AA test, reviewed by the Designer (task 5.4). | 2026-11-02 |
+| Q12 | Which attribute scopes the theme CSS: `data-sk-variant` on the session root, or `data-theme-variant` on the app root? | `data-theme-variant` set by the app shell on the app root (Producer, 2026-11-02, after the Designer's `haunted.css` and the three `theme.css` files shipped). The variant must cover the footer toggle and data credit, which sit outside the session root. `data-sk-variant` stays on the session root as swiper-ui's state hook. | 2026-11-02 |
 | G1 | A generation run writes files that `crew.md` gives to other mates in a generated app (`deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json` and the `expected` block: Curator; `theme.css`: Designer; `e2e/`: QA). | The App Builder runs the generator, which writes the whole folder in one run (task 5.1). Each owner reviews their files in that PR (Curator 5.3, Designer 5.4, QA 6.1) and asks for changes through a re-run, not hand edits, except typos. | 2026-11-02 |
 
 No open questions remain.

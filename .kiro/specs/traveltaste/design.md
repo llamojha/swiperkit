@@ -188,7 +188,7 @@ Keys starting with `result.` are read by the app's own results slot; the others 
 
 ## Theme
 
-`theme.css` takes the TravelTaste and Haunted token columns of `docs/design/README.md`, scene colour roles per scene (`.scene--huts { --c0: sky; --c1..--c3 }`), gauge styles and the poster layout from `poc/theme-traveltaste.css`, and the Haunted remap from `poc/haunted.css`.
+`theme.css` takes the TravelTaste and Haunted token columns of `docs/design/README.md`, scene colour roles per scene (`.scene--huts { --c0: sky; --c1..--c3 }`), gauge styles and the poster layout from `poc/theme-traveltaste.css`, and the Haunted remap from `poc/haunted.css`. Base tokens sit under `[data-app="traveltaste"]` and the Haunted scene remap under `[data-theme-variant="haunted"] [data-app="traveltaste"]`; the palette comes from `@swiperkit/ui/haunted.css`. The app shell sets `data-theme-variant` on the app root; `SwipeSession` keeps `data-sk-variant` on the session root as a state hook only.
 
 ## Testing
 
@@ -234,5 +234,6 @@ All decided on 2026-11-02. Q3 (scene kit) and Q5 (README formula as a Designer t
 | Q9 | Should passing a card lower its traits (`−0.5`) or add nothing? | `−0.5`, matching the PoC, flows.md and the core worked example. | 2026-11-02 |
 | Q10 | Destinations repeat card places? | Allowed; the Curator avoids a card and a destination with the same QID. | 2026-11-02 |
 | Q11 | Cards whose Wikidata item has no single current country (multi-country trails, territories) | Optional `overlay.cards[qid].country` overrides P17; `prepare.mjs` fails when neither exists (written after the Curator's code) | 2026-11-02 |
+| Q12 | Which attribute scopes the Haunted CSS? | `data-theme-variant` set by the app shell on the app root, so the footer toggle and data credit are covered (Producer decision; swiper-ui U13). `data-sk-variant` stays on the session root as a state hook. | 2026-11-02 |
 
 No open questions remain.

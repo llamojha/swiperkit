@@ -98,7 +98,7 @@ export interface Engine {
   availableActions(state: SessionState): readonly Action[];
   progress(state: SessionState): Progress;
   traitScores(state: SessionState): readonly TraitScore[];
-  getResult(state: SessionState): SessionResult | null;
+  getResult(state: SessionState): SessionResult | null;   // null unless phase is "complete" and state.appId/deckId match this engine's config and deck
   serialize(state: SessionState): string;
   restore(raw: string): Result<SessionState>;
 }
@@ -140,9 +140,9 @@ export function createWebStore(storage: StorageLike): KeyValueStore;   // method
 export function sessionKey(appId: string, deckId: string): string;     // "swiperkit:v1:<appId>:<deckId>"
 export function deckFingerprint(deck: Deck): string;                   // FNV-1a 32 of stringifyDeck(deck), 8 hex
 export function saveSession(store: KeyValueStore, engine: Engine, state: SessionState): Result<void>;
-export function loadSession(store: KeyValueStore, engine: Engine): Result<SessionState | null>;
+export function loadSession(store: KeyValueStore, engine: Engine, onDiagnostic?: (d: EngineError) => void): Result<SessionState | null>;
 export function clearSession(store: KeyValueStore, engine: Engine): Result<void>;
-export function recordCompleted(store: KeyValueStore, engine: Engine, state: SessionState, at: number): Result<void>;
+export function recordCompleted(store: KeyValueStore, engine: Engine, state: SessionState, at: number): Result<void>;   // wrong-phase, nothing written, when getResult(state) is null
 export function listCompleted(store: KeyValueStore, engine: Engine): CompletedSummary[];
 ```
 
@@ -290,7 +290,7 @@ Archetype (Req 11.4): sort traits by `score` desc, ties by declaration order →
 | `category-breakdown` | keys = values at `by` over deck cards, first-appearance order, kept if `tallies[by][key]` exists or a review card has that key; `correct = tallies[by][key].correct ?? 0`; `review` = review cards with that key; `strong`: `correct > 0 && review == 0`; `toReview`: `review > 0` |
 | `trait-profile` | `traitScores(state)` + archetype |
 | `recommend` | for each item `i` in `deck.catalog`: `T_i` = declared traits with `item.traits[t]` defined; `W = Σ_{t∈T_i} w[t]`; `match = W > 0 ? clamp01(Σ_{t∈T_i} w[t]·score[t] / W) : 0` with `score` from `traitScores` (unseen = 0.5); sums in trait declaration order (N1); sort `match` desc, then id asc by code point; first `topN`; `percent = round(100 × match)` |
-| `custom` | `registry.results[name]({ state, deck, config, args })`, validated as JSON; failure → `data: null, error` |
+| `custom` | `registry.results[name]({ state, deck, config, args })` on copies of its inputs, output validated as JSON and cloned; a throw, non-JSON output or unregistered name → a `custom` section with `data: null` and `error: { code: "custom-function-failed", message, details: { result: name } }`; the other sections are unaffected |
 
 **Why `match` stays in `[0, 1]` (Req 11.8).** `match` is a convex combination of trait scores, each in `[0, 1]`, so it lies between the item's lowest and highest trait score. With one positive-weight trait it equals that score; with equal weights it is the plain average. The UI explains it in one sentence: "the average of your scores for what this item is known for, weighted by how much it is known for each". The clamp only guards float rounding.
 
@@ -300,11 +300,18 @@ Cosine similarity was the earlier proposal. It is not in the contract; it may be
 
 ## Serialization and persistence
 
-- `serialize(state)` = `JSON.stringify({ kind: "swiperkit-session", schemaVersion: SCHEMA_VERSION, fingerprint, state })` with sorted keys (same canonicaliser as `stringifyDeck`).
-- `restore(raw)`: `JSON.parse` in `try/catch` → `parseSessionSnapshot` → version check → fingerprint and ids → partition check, unknown card ids, and `phase`/`current` consistency → `ok(state)`.
+- `serialize(state)` = `stringifyCanonical({ kind: "swiperkit-session", schemaVersion: SCHEMA_VERSION, fingerprint, state })`: pretty-printed, keys sorted by code point, trailing newline (the same canonicaliser as `stringifyDeck`).
+- `restore(raw)` checks in this order and returns the first failure:
+  1. `JSON.parse` in `try/catch`; failure → `invalid-serialized-state`.
+  2. `parseSessionSnapshot`; an `unsupported-schema-version` issue → `unsupported-schema-version`, any other issue → `invalid-serialized-state`.
+  3. Snapshot `fingerprint` differs from the engine's → `stale-session`.
+  4. `state.appId` / `state.deckId` differ from the config and deck → `stale-session`.
+  5. Structural check (`checkState`), each failure → `invalid-serialized-state`: a card id in `answers`, `current`, `queue`, `review` or `flags` that is not in the deck; answers, current card (when answering) and queue not covering each deck card exactly once; an answer with an undeclared action; `complete` with a current card or a non-empty queue; `answering` without a current card; `feedback` without `pause` feedback timing, or whose current card is not the last answered card; `profile` or `exposure` keys different from the declared traits.
+  6. `ok(state)`.
 - Lossless (invariant 7) holds because the state is plain JSON with finite numbers and no `-0` (N7), and doubles round-trip exactly through `JSON`.
 - `saveSession` writes `serialize(state)` to `sessionKey(...)`; the UI calls it after every transition (designer flow: "progress is saved on this device after every card"). Writes never block rendering: they are synchronous and small, and failures return `storage-unavailable`.
-- `loadSession` returns `ok(null)` when nothing is stored; on `invalid-serialized-state` / `stale-session` / `unsupported-schema-version` it removes the key, calls `onDiagnostic`, and returns `ok(null)`.
+- `loadSession(store, engine, onDiagnostic?)` returns `ok(null)` when nothing is stored; on `invalid-serialized-state` / `stale-session` / `unsupported-schema-version` it removes the key, calls the optional `onDiagnostic` argument, and returns `ok(null)`. The callback is a third parameter because `Engine` does not expose the `onDiagnostic` passed to `createEngine`. A throwing store gives `storage-unavailable`.
+- `recordCompleted` calls `engine.getResult(state)`; when that is `null` (the state is not complete, or belongs to another app or deck) it returns `wrong-phase` and writes nothing.
 - Completed list: key `sessionKey(...) + ":completed"`, JSON array, newest last, max 20. Entries failing a structural check (`at`, `seed`, `answered`, `total` finite numbers, `result` an object) are dropped on read.
 - FR-10 mapping: deck position (`queue`, `current`), decisions (`answers`), score (`points`, `streak`, `bestStreak`), preference model (`profile`, `exposure`), completed sessions (completed list).
 
@@ -318,7 +325,7 @@ Cosine similarity was the earlier proposal. It is not in the contract; it may be
 | `wrong-phase` / `session-complete` | `dispatch` | Req 3.5, 4.2 |
 | `invalid-event` | `dispatch` | unknown `event.type`; `restart` with a non-finite or non-number `seed`; `action` with a non-string `actionId` |
 | `stale-session` | `dispatch`, `restore` | ids or fingerprint differ; on `dispatch` of an `action`, `state.current` names a card id not in the deck |
-| `custom-function-failed` | `dispatch` | custom effect threw or returned non-JSON |
+| `custom-function-failed` | `dispatch`; `getResult` (as the `error` of a `custom` section) | custom effect or result threw, returned non-JSON, or (result) is not registered |
 | `invalid-selection` | diagnostic only | custom selector failed; engine used `queue[0]` |
 | `invalid-serialized-state` / `unsupported-schema-version` | `restore` | Req 12.4 |
 | `storage-unavailable` | persist functions | store threw |
@@ -458,6 +465,7 @@ Unit tests: one per effect primitive, each strategy's tie-breaks, archetype bran
 | C7 | `tally` only in `onCorrect` gives no wrong counts | The category breakdown derives misses from `review` cards (Req 11.3) | 2026-11-02 |
 | C8 | Who picks the session seed? | The app shell, persisted in the state; `order.seed` pins it for demos; core never generates seeds (Req 16.3) | 2026-11-02 |
 | C9 | Implementation findings recorded after code (no silent drift): stale `current` card, `src/own.ts`, `invalid-event` cases, `Outcome.review`, `traitDeltas`, clone of custom I/O, partial `persist.ts` | Written into Module layout, Transitions, Effects and Error model above. Reasons: a session saved against an older deck must fail typed, not crash; data keys like `__proto__` must act as plain keys; bad event payloads must return `invalid-event` instead of corrupting state; `review` reports that the effect ran; `traitDeltas` reports net movement so the UI never shows `+0`; a custom function must not alias engine state; the engine needs `deckFingerprint` in group 2 | 2026-11-02 |
+| C10 | Implementation findings from groups 4-5 recorded after code: `getResult` returns `null` also for a state of another app or deck; a failing custom result becomes a section with `error`, not a failed result; `loadSession` takes `onDiagnostic` as a third parameter; `recordCompleted` refuses an incomplete state; `serialize` is canonical text; `restore` has a fixed check order | Written into Public API, Result strategies and Serialization and persistence above. Reasons: a stale state must not produce a result for the wrong deck; one failing custom result must not hide the others; `Engine` does not expose `createEngine`'s `onDiagnostic`; the completed list must hold only finished sessions; a stable serialization diffs and compares as text; the first failing check decides the error code the UI shows | 2026-11-02 |
 | R1–R8 | ADR 0002 changes recommended by this spec (`meta.nutriscore`, `map.category`/`map.meta`, filter on raw records, coefficient bound, `traits` shape, effect keys = action ids, quiz = classification + pause, `deck.catalog`) | All applied in ADR 0002 (commit 2f2e9f1) | 2026-11-02 |
 
 ## Open questions
