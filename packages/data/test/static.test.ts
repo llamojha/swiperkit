@@ -53,6 +53,19 @@ describe("data source is deterministic, offline and contract-bound (Req 1.2, 1.4
     }
   });
 
+  it("serialises only through stringifyCanonical / stringifyDeck: no JSON.stringify( in src/pipeline (Req 1.3, 13.2, 17.1)", () => {
+    for (const { name, text } of sources.filter((s) => s.name.startsWith("pipeline/"))) {
+      expect(/\bJSON\s*\.\s*stringify\s*\(/.test(text), `${name} calls JSON.stringify(`).toBe(false);
+    }
+  });
+
+  it("scans the group 3 modules", () => {
+    const names = sources.map((s) => s.name);
+    expect(names).toEqual(
+      expect.arrayContaining(["pipeline/select.ts", "pipeline/build.ts", "pipeline/report.ts"]),
+    );
+  });
+
   it("keeps src/pipeline free of node: imports", () => {
     for (const { name, text } of sources.filter((s) => s.name.startsWith("pipeline/"))) {
       expect(/["']node:/.test(text), `${name} imports a node: module`).toBe(false);
