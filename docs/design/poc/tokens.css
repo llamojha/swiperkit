@@ -1,0 +1,40 @@
+/* SwiperKit design tokens (PoC, round 3). Neutral defaults only.
+   Each app overrides them in theme-<app>.css; haunted.css swaps the colours on top.
+   Component rules in skeleton.css read ONLY these variables.
+   A theme is: 1 background, 1 card, 1 ink, 1 accent, plus good / bad. Everything else is derived. */
+:root {
+  /* colour. "on-surface" is the ink on a card; the rest sit on the page background. */
+  --sk-color-bg: #fbfaf7;           --sk-color-text: #1c1c1c;
+  --sk-color-muted: #555555;        /* secondary text on the page */
+  --sk-color-surface: #ffffff;      --sk-color-on-surface: #1c1c1c;
+  --sk-color-surface-muted: #5a5a5a;/* secondary text on a card */
+  --sk-color-accent: #1f4fd1;       --sk-color-on-accent: #ffffff;
+  --sk-color-good: #1b6e3a;         --sk-color-bad: #a8321b;   /* text and icons on page and card */
+  --sk-color-track: #e4e1da;        /* empty part of a gauge or progress line */
+  --sk-color-wash: #f1eee8;         /* flat tint behind an illustration */
+  --sk-color-focus: #1d4ed8;
+
+  /* type: ONE family per app */
+  --sk-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sk-leading: 1.45;
+  --sk-weight-title: 700;
+  --sk-caps: 0.12em;                /* letter-spacing for small-caps labels */
+  --sk-text-xs: 0.75rem;   --sk-text-sm: 0.875rem;  --sk-text-base: 1rem;
+  --sk-text-lg: 1.25rem;   --sk-text-xl: 1.75rem;   --sk-text-2xl: 2.5rem;  --sk-text-3xl: 4rem;
+
+  /* shape and space */
+  --sk-space-unit: 4px;
+  --sk-radius-card: 16px;
+  --sk-shadow-card: 0 18px 28px -18px rgb(0 0 0 / 0.35);   /* the one shadow */
+  --sk-card-ratio: 1.25;            /* card height / width */
+  --sk-card-max: 340px;
+  --sk-app-width: 520px;
+
+  /* motion (durations are read by swipe.js) */
+  --sk-motion-fly: 360ms;      --sk-motion-ease-fly: ease-in;
+  --sk-motion-return: 280ms;   --sk-motion-ease-return: ease-out;
+  --sk-motion-flip: 420ms;
+  --sk-motion-pulse: 420ms;
+  --sk-motion-feedback: 240ms;
+  --sk-tilt-max: 10deg;
+}

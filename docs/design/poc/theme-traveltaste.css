@@ -1,0 +1,100 @@
+/* TravelTaste: adults. Dark, muted, one serif family, gliding motion, left-aligned editorial results.
+   Palette: deep slate page, slightly lighter card, warm paper ink, one gold accent, plus sage / clay for right / wrong. */
+[data-app="traveltaste"] {
+  --sk-color-bg: #141B22;          --sk-color-text: #ECE6D8;
+  --sk-color-muted: #A9B3BB;
+  --sk-color-surface: #232F3A;     --sk-color-on-surface: #ECE6D8;
+  --sk-color-surface-muted: #A9B3BB;
+  --sk-color-accent: #D9A94A;      --sk-color-on-accent: #1A1405;
+  --sk-color-good: #7FC8A0;        --sk-color-bad: #E8917B;
+  --sk-color-track: #5F6E7B;       --sk-color-wash: #2B3945;
+  --sk-color-focus: #8EC5FF;
+
+  --sk-font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sk-leading: 1.55;
+  --sk-weight-title: 600;
+  --sk-caps: 0.18em;
+  --sk-text-xs: 0.75rem; --sk-text-sm: 0.8125rem; --sk-text-base: 0.9375rem;
+  --sk-text-lg: 1.125rem; --sk-text-xl: 1.75rem; --sk-text-2xl: 2.75rem; --sk-text-3xl: 3.5rem;
+
+  --sk-radius-card: 6px;
+  --sk-shadow-card: 0 26px 34px -22px rgb(0 0 0 / 0.75);
+  --sk-card-ratio: 1.3;
+  --sk-app-width: 560px;
+  --sk-stats-gap: 0px;
+
+  --sk-motion-fly: 520ms;      --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-return: 380ms;   --sk-motion-ease-return: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --sk-motion-flip: 520ms;     --sk-motion-pulse: 640ms;
+  --sk-motion-feedback: 420ms;
+  --sk-tilt-max: 6deg;
+}
+/* scene colour roles: f0 sky or background, f1 and f2 shapes, f3 the one bright detail */
+.ill--huts    { --c0: #39546A; --c1: #5E7F92; --c2: #22333F; --c3: #E2B65C; }
+.ill--market  { --c0: #2B2431; --c1: #8A4440; --c2: #4A3A47; --c3: #E8C27A; }
+.ill--villa   { --c0: #284F5C; --c1: #D9BE8C; --c2: #3F7F86; --c3: #F0E4C8; }
+.ill--museum  { --c0: #3B3752; --c1: #8F849A; --c2: #55506B; --c3: #E6DCC6; }
+.ill--camper  { --c0: #1E3442; --c1: #496B6B; --c2: #2A4040; --c3: #E6B95E; }
+.ill--rooftop { --c0: #2A2346; --c1: #43386E; --c2: #1B1631; --c3: #E6709B; }
+.ill--spa     { --c0: #3A5A6E; --c1: #6C93A0; --c2: #284656; --c3: #E7EFEF; }
+.ill--cooking { --c0: #5B4636; --c1: #B5573A; --c2: #3B2D24; --c3: #E8C77A; }
+
+/* stat row: six trait icons that fill from the bottom like gauges */
+.tt-gauge { position: relative; display: block; width: 30px; height: 30px; }
+.tt-gauge svg { display: block; width: 100%; height: 100%; }
+.tt-g-base, .tt-g-fill { position: absolute; inset: 0; display: block; }
+.tt-g-base { color: var(--sk-color-track); }
+.tt-g-fill { color: var(--sk-color-accent); clip-path: inset(calc((22 - var(--v) * 0.2) / 24 * 100%) 0 0 0); transition: clip-path var(--sk-motion-feedback) ease; }
+.is-unseen .tt-g-fill { visibility: hidden; }
+
+/* six stats share the width equally. Name sits under the value in small, lightly spaced type so "Relaxation" fits a 390px phone.
+   Below 360px the six drop into two rows of three, each icon beside its value and name. */
+.tt-stat { flex: 1 1 0; min-width: 0; padding-top: 16px; }
+.tt-stat .sk-val { font-size: var(--sk-text-sm); font-weight: 600; color: var(--sk-color-text); }
+.tt-stat.is-unseen .sk-val { color: var(--sk-color-muted); }
+.tt-stat .sk-lab { letter-spacing: 0; }
+.sk-stats { margin-inline: -6px; }
+@media (max-width: 359px) {
+  .sk-stats { flex-wrap: wrap; margin-inline: 0; }
+  .tt-stat { flex: 1 1 33%; grid-template-columns: auto auto; grid-template-areas: "ico val" "ico lab"; column-gap: 8px; justify-content: center; justify-items: start; align-content: center; padding-top: 14px; }
+  .tt-stat .sk-ico { grid-area: ico; align-self: center; } .tt-stat .sk-val { grid-area: val; align-self: end; } .tt-stat .sk-lab { grid-area: lab; align-self: start; }
+  .tt-stat .tt-gauge { width: 26px; height: 26px; }
+}
+
+/* card: a flat scene on top, small-caps kicker and a serif title below */
+.tt-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.tt-art { min-height: 0; overflow: hidden; }
+.tt-art svg { display: block; width: 100%; height: 100%; }
+.tt-cap { padding: 14px 18px 20px; }
+.tt-kicker { margin: 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-surface-muted); }
+.tt-title { margin: 4px 0 0; font-size: clamp(1.1rem, 4.8cqh, 1.5rem); line-height: 1.2; font-weight: 600; }
+.tt-line { margin: 6px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
+@container (max-height: 430px) { .tt-line { display: none; } }
+
+/* result: editorial, left-aligned. Type as the title, gauges, three places, a flat poster */
+.tt-result { display: grid; gap: 32px; padding-top: 12px; }
+.tt-eyebrow { margin: 0; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-accent); }
+.tt-type { margin: 6px 0 8px; font-size: clamp(2.2rem, 10vw, var(--sk-text-2xl)); line-height: 1.05; font-weight: 500; letter-spacing: -0.01em; }
+.tt-lead { margin: 0; color: var(--sk-color-muted); }
+.tt-result h3 { margin: 0 0 6px; font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; font-weight: 600; color: var(--sk-color-muted); }
+.tt-note { margin: 0 0 16px; color: var(--sk-color-muted); font-size: var(--sk-text-sm); }
+.tt-gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px 8px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.tt-gauges li { display: grid; justify-items: center; gap: 4px; }
+.tt-gauges .tt-gauge { width: 44px; height: 44px; }
+.tt-gauges b { font-size: var(--sk-text-lg); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.tt-gauges li > span:last-child { font-size: var(--sk-text-xs); letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+.tt-places { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: p; }
+.tt-places li { display: grid; grid-template-columns: 28px 1fr auto; gap: 0 12px; align-items: baseline; counter-increment: p; }
+.tt-places li::before { content: counter(p); grid-row: span 2; color: var(--sk-color-accent); font-size: var(--sk-text-lg); }
+.tt-places b { font-size: var(--sk-text-lg); font-weight: 500; }
+.tt-places em { font-style: normal; font-size: var(--sk-text-sm); color: var(--sk-color-muted); font-variant-numeric: tabular-nums; }
+.tt-places p { grid-column: 2 / 4; margin: 2px 0 0; color: var(--sk-color-muted); font-size: var(--sk-text-sm); }
+.tt-poster { width: min(100%, 300px); aspect-ratio: 4 / 5; display: grid; grid-template-rows: 54% 1fr; overflow: hidden; border-radius: var(--sk-radius-card); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); }
+.tt-poster svg.ill { display: block; width: 100%; height: 100%; }
+.tt-poster-body { display: flex; flex-direction: column; gap: 4px; min-height: 0; padding: 14px 18px 12px; }
+.tt-poster small { font-size: 0.6875rem; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-surface-muted); }
+.tt-poster-type { margin: 0; font-size: 1.65rem; line-height: 1.05; font-weight: 500; }
+.tt-poster-traits { margin: 2px 0 0; font-size: var(--sk-text-sm); color: var(--sk-color-surface-muted); }
+.tt-poster-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--sk-text-sm); }
+.tt-poster-brand { display: inline-flex; align-items: center; gap: 6px; letter-spacing: 0.04em; font-weight: 600; }
+.tt-poster-brand svg { width: 16px; height: 16px; }
