@@ -2,6 +2,7 @@ import { checkDeckAgainstConfig, collectFunctionRefs } from "@swiperkit/schema";
 import type { Action, ActionId, AppConfig, Card, Deck, Outcome, SessionState } from "@swiperkit/schema";
 import { applyEffects } from "./effects.js";
 import { readOwn } from "./own.js";
+import { createOrder } from "./order.js";
 import { deckFingerprint } from "./persist.js";
 import type { Registry } from "./registry.js";
 import { err, ok } from "./result.js";
@@ -88,9 +89,8 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
   const traitIds = (config.traits?.items ?? []).map((t) => t.id);
   const fingerprint = deckFingerprint(deck);
 
-  // Group 2 presents cards in deck order. `order.ts` (group 3) replaces these two functions.
-  const baseOrder = (): string[] => deck.cards.map((c) => c.id);
-  const pick = (state: SessionState): string | undefined => state.queue[0];
+  const order = createOrder({ config, deck, registry, onDiagnostic: input.onDiagnostic });
+  const pick = order.pick;
 
   /** Moves to the next card, or to `complete` when the queue is empty (design `selectNext`). */
   const selectNext = (state: SessionState): SessionState => {
@@ -109,7 +109,7 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
       deckId: deck.id,
       seed: seed >>> 0,
       phase: "answering",
-      queue: baseOrder(),
+      queue: order.baseOrder(seed >>> 0),
       current: null,
       answers: [],
       points: 0,

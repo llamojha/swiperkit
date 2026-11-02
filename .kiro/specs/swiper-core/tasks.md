@@ -51,17 +51,17 @@ Groups 3, 4 and 5 can be built at the same time by different people; each wires 
   - [x] 2.9 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Order strategies (PR 3)
-  - [ ] 3.1 `[Engine]` Add `src/order.ts` with `baseOrder` / `pick` for `sequential` and `shuffle` (`order.seed ?? state.seed`).
+  - [x] 3.1 `[Engine]` Add `src/order.ts` with `baseOrder` / `pick` for `sequential` and `shuffle` (`order.seed ?? state.seed`).
     - _Requirements: 8.1, 8.2_
-  - [ ] 3.2 `[Engine]` Implement `balanced` (algorithm B) and unit-test the no-adjacent-repeat property on hand-made decks and its tie-breaks.
+  - [x] 3.2 `[Engine]` Implement `balanced` (algorithm B) and unit-test the no-adjacent-repeat property on hand-made decks and its tie-breaks.
     - _Requirements: 8.3_
-  - [ ] 3.3 `[Engine]` Implement `adaptive` (algorithm A, both modes) with unit tests for each tie-break.
+  - [x] 3.3 `[Engine]` Implement `adaptive` (algorithm A, both modes) with unit tests for each tie-break.
     - _Requirements: 8.4_
-  - [ ] 3.4 `[Engine]` Implement `custom` selectors with the `queue[0]` fallback and `invalid-selection` diagnostic.
+  - [x] 3.4 `[Engine]` Implement `custom` selectors with the `queue[0]` fallback and `invalid-selection` diagnostic.
     - _Requirements: 8.5, 14.2, 14.3_
-  - [ ] 3.5 `[Engine]` Property test `every strategy presents each card once`.
+  - [x] 3.5 `[Engine]` Property test `every strategy presents each card once`.
     - _Requirements: 8.6_
-  - [ ] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 4. Trait scores and result strategies (PR 4)
   - [ ] 4.1 `[Engine]` Add `src/scores.ts`: `traitScores` with the ADR 0002 normalisation over `exposure + config.traits.prior`, the `seen` flag (unseen → `score 0.5`, no division), plus archetype selection (fallback, blend, single).
