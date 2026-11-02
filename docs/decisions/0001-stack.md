@@ -26,6 +26,7 @@ Nothing else at runtime: no state library, no CSS framework, no animation librar
 - `@swiperkit/schema` and `@swiperkit/core` stay framework-free (no React, no Next imports), so they run in Node scripts, tests and the browser alike.
 - `@swiperkit/ui` depends on React only, not on Next. Apps own the Next.js shell.
 - Each app deploys independently and gets its own public URL, as the rules require.
+- Apps build with `next build --webpack`, not Turbopack (Next 16's default). The packages are consumed as TypeScript source and use `.js` import suffixes (NodeNext style), and Turbopack does not map `./x.js` to `./x.ts` inside transpiled packages. Each app's `next.config.ts` sets webpack `resolve.extensionAlias` (`.js` → `.ts`, `.tsx`, `.js`). Revisit if Turbopack gains extension aliasing.
 
 ## Verified (2026-11-02)
 
