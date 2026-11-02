@@ -208,6 +208,14 @@
   .sk-actions[data-count="3"] .sk-action { padding-inline: 0; }
   .sk-actions[data-count="3"] .sk-key { min-width: 0; padding: 0 0.25em; }
 }
+/* short viewports (Req 22.2): the stage keeps its 50-unit floor (the card stays at half its largest size, 160x200 at
+   320 wide), so the chrome around it gives up the height instead: a tighter footer line, stat padding and feedback slot. */
+@media (max-height: 640px) {
+  .sk-footer { line-height: 1.2; }
+  .sk-stat-visual { padding-top: var(--sk-space-1); }
+  .sk-feedback { min-height: calc(var(--sk-text-sm) * 2.4); }
+  .sk-stage { margin-top: 0; }
+}
 @media (min-width: 720px) {
   .sk-session { padding: var(--sk-space-2) var(--sk-space-6) var(--sk-space-6); gap: var(--sk-space-2); }
 }
