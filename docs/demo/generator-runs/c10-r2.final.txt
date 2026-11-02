@@ -1,0 +1,4 @@
+State: generated
+App folder: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c10-r2/which-bin-app
+Build iterations: 1
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c10-r2/which-bin-app/GENERATION.md

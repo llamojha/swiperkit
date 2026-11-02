@@ -84,18 +84,18 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 5.1, 5.2, 5.6, 12.1_
   - [ ] 6.2 `[Producer]` On each completion event run `runs.mjs finish`. When a wave is back, hand it to QA and dispatch waves 2 (c04 to c07) and 3 (c08, c09) the same way as 6.1.
     - _Requirements: 5.5, 5.6, 5.7_
-  - [ ] 6.3 `[QA]` For each finished run: `verify`, read the log, `classify`, `seal`.
+  - [x] 6.3 `[QA]` For each finished run: `verify`, read the log, `classify`, `seal`.
     - _Requirements: 5.5, 5.7, 10.4, 13_
-  - [ ] 6.4 `[QA]` Review each `core-gap` log (c08) by hand for any domain concept missing from the domain list, and each success log for the iteration count and fill rates; note findings in the table's Defects section.
+  - [x] 6.4 `[QA]` Review each `core-gap` log (c08) by hand for any domain concept missing from the domain list, and each success log for the iteration count and fill rates; note findings in the table's Defects section.
     - _Requirements: 9.3, 10_
-  - [ ] 6.5 `[QA]` Review the mate traces for reads of hidden files (any run that read them is `void-env`), run `runs.mjs report`, and commit `docs/demo/generator-tests.md`, `ledger.json` and the run logs.
+  - [x] 6.5 `[QA]` Review the mate traces for reads of hidden files (any run that read them is `void-env`), run `runs.mjs report`, and commit `docs/demo/generator-tests.md`, `ledger.json` and the run logs.
     - _Requirements: 10.1, 10.2, 10.3, 5.5_
   - [ ] 6.6 `[QA]` Checkpoint: every run has a verdict, `runs.mjs status` lists no worktree, `pnpm check` passes.
     - _Requirements: 10, 13.5_
 
 - [ ] 7. Defect loop and reruns (PR 7 and following; repeat until no open defect)
   - Depends on: group 6. Skipped for any case whose first run passed.
-  - [ ] 7.1 `[QA]` For each `fail`, classify the cause (skill, case, environment) from the log, record the class, and send the App Builder the request of design "Defect loop" (run id, check ids with output, the skill passage, the behaviour the run should have shown).
+  - [x] 7.1 `[QA]` For each `fail`, classify the cause (skill, case, environment) from the log, record the class, and send the App Builder the request of design "Defect loop" (run id, check ids with output, the skill passage, the behaviour the run should have shown).
     - _Requirements: 11.1, 11.2_
   - [ ] 7.2 `[AppBuilder]` Fix `.kiro/skills/swiperkit-app-generator/` with a general rule (no case id, brief or domain word in the skill); bump `contract-version` only if the Contract table changes, and in that case update the verifier's expectations and the Studio-facing text in the same PR. Tick the box and name the commit in the QA request.
     - _Requirements: 11.3, 14.5_

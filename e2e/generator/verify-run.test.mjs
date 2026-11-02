@@ -488,6 +488,9 @@ test("exit 2: usage and input errors", () => {
     ["unknown flag", ["--bogus"]],
     ["worktree missing", ["--worktree", join(SCRATCH, "nope"), "--app", "x-y"]],
     ["bad app name", ["--app", "Bad_Name"]],
+    ["trailing hyphen", ["--app", "which-bin-"]],
+    ["doubled hyphen", ["--app", "which--bin"]],
+    ["leading hyphen", ["--app", "-bin"]],
     ["unreachable cut", ["--app", "new", "--cut", "f".repeat(40)]],
     ["case with no-manifest", ["--case", "c01", "--no-manifest", "--cases", CASES_PATH]],
     ["bad expect-state", ["--app", "new", "--expect-state", "maybe"]],
@@ -580,6 +583,8 @@ test("stage and word helpers", () => {
   assert.deepEqual(stagesNamed("ADR 0002 stages 1 and 4, also the map stage"), [1, 4]);
   assert.deepEqual(stagesNamed("As a result nothing"), []);
   assert.deepEqual(stagesNamed("stage 2 (select)"), [2]);
+  assert.deepEqual(stagesNamed("ADR 0002 stage: 4, effects"), [4]);
+  assert.deepEqual(stagesNamed("ADR 0002 stage: effects"), [4]);
   assert.equal(domainWordHit("two Oranges here", ["orange"]), "Oranges");
   assert.equal(domainWordHit("orangeade", ["orange"]), null);
 });

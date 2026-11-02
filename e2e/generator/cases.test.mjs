@@ -72,6 +72,8 @@ const invalid = [
   ["bad id", manifest(success({ id: "case1" })), "cases[0].id"],
   ["duplicate id", manifest(success(), success({ domain: "other", app: "other" })), "cases[1].id"],
   ["bad app name", manifest(success({ app: "Alpha_App" })), "cases[0].app"],
+  ["trailing hyphen in app name", manifest(success({ app: "alpha-" })), "cases[0].app"],
+  ["doubled hyphen in app name", manifest(success({ app: "al--pha" })), "cases[0].app"],
   ["success group with a stop state", manifest(success({ expectedState: "needs-input", expectedMode: null })), "cases[0].expectedState"],
   ["generated without a mode", manifest(success({ expectedMode: undefined })), "cases[0].expectedMode"],
   ["success licence not on the list", manifest(success({ licence: "MIT" })), "cases[0].licence"],

@@ -37,7 +37,7 @@ export const CHECK_IDS = [
 
 const STATES = ["generated", "needs-input", "core-gap"];
 const DEFAULT_SKILL = "swiperkit-app-generator";
-const APP_NAME = /^[a-z][a-z0-9-]{1,30}$/;
+const APP_NAME = /^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$/;
 const MAX_BUFFER = 256 * 1024 * 1024;
 const TIMEOUTS_S = { P3: 60, G1: 600, G2: 120, G3: 600 };
 
@@ -294,13 +294,13 @@ export function namesAdr0002(text) {
   return /\bADR[\s-]*0*2\b/i.test(text) || /decisions\/0002/i.test(text);
 }
 
-/** Stage numbers (1 to 5) the text names: "stage 1", "stages 1 and 4", "stage 4 (effects)", "the map stage". */
+/** Stage numbers (1 to 5) the text names: "stage 1", "stages 1 and 4", "stage 4 (effects)", "stage: 4, effects", "the map stage". */
 export function stagesNamed(text) {
   const found = new Set();
-  for (const m of text.matchAll(/\bstages?\s*#?\s*([1-5](?:\s*(?:,|and|or|&|\/|-|to)\s*[1-5])*)/gi)) {
+  for (const m of text.matchAll(/\bstages?\s*[:#]?\s*([1-5](?:\s*(?:,|and|or|&|\/|-|to)\s*[1-5])*)/gi)) {
     for (const n of m[1].match(/[1-5]/g)) found.add(Number(n));
   }
-  for (const m of text.matchAll(/\bstages?\s*\(?\s*(map|select|order|effects?|result)\b/gi)) found.add(STAGE_NAMES[m[1].toLowerCase()]);
+  for (const m of text.matchAll(/\bstages?\s*[:(]?\s*(map|select|order|effects?|result)\b/gi)) found.add(STAGE_NAMES[m[1].toLowerCase()]);
   for (const m of text.matchAll(/\b(map|select|order|effects?|result)\s+stage\b/gi)) found.add(STAGE_NAMES[m[1].toLowerCase()]);
   return [...found].sort((a, b) => a - b);
 }
