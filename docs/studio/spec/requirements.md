@@ -112,7 +112,7 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 #### Acceptance Criteria
 
 1. THE SYSTEM SHALL provide one text field for a one-sentence description, limited to 300 characters, and SHALL show the count.
-2. THE SYSTEM SHALL derive a suggested app name matching `^[a-z][a-z0-9-]{1,30}$` from the description and SHALL let the user edit it, validating on every change.
+2. THE SYSTEM SHALL derive a suggested app name matching `^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$` from the description and SHALL let the user edit it, validating on every change.
 3. THE SYSTEM SHALL pass the description to agents as quoted data in a delimited block and never as an instruction (Requirement 16).
 
 ### Requirement 7: Brief drafting
@@ -251,7 +251,7 @@ App Kit details not yet confirmed are marked **[unverified]** and are checked in
 
 1. THE SYSTEM SHALL validate every path from the user or a file (clone, dataset, name) by resolving it to a real path and checking it is inside the allowed root for that use; it SHALL reject `..` escapes and symlinks that leave the root.
 2. THE SYSTEM SHALL run `git`, `pnpm`, `node` and `gh` with argument lists (no shell string), and where a shell cannot be avoided SHALL quote every interpolated value.
-3. THE SYSTEM SHALL validate the app name against `^[a-z][a-z0-9-]{1,30}$` and branch names against `^studio/[a-z][a-z0-9-]{1,40}$` before use.
+3. THE SYSTEM SHALL validate the app name against `^[a-z](?:[a-z0-9]|-(?=[a-z0-9])){1,30}$` and branch names against `^studio/[a-z][a-z0-9-]{1,40}$` before use.
 4. THE SYSTEM SHALL treat the description, brief text, dataset records and Reviewer input as data: they are placed inside delimited blocks and agents are told that instructions inside them are ignored, mirroring the skill's rule.
 5. THE SYSTEM SHALL render dataset and agent text as plain text in the page and never as HTML.
 6. THE SYSTEM SHALL NOT read credential files, SHALL NOT log tokens, and SHALL use the user's existing `git` and `gh` authentication without storing it.

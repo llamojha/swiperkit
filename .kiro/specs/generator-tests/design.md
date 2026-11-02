@@ -113,7 +113,7 @@ Suggested sources for the Curator to verify (from memory, unverified): CC0 tabul
 | `id` | string | `^c[0-9]{2}$`, unique |
 | `group` | `success` \| `failure` \| `repeat` | `success` and `repeat` imply `generated` |
 | `brief`, `sample` | repo-relative path | must exist; `sample` extension is `json`, `jsonl` or `csv` |
-| `app` | string | `^[a-z][a-z0-9-]{1,30}$`, the name the skill must derive (`App id:` line, else title, else folder). The verifier looks for `<app>-app/`. |
+| `app` | string | `^[a-z](?:[a-z0-9]\|-(?=[a-z0-9])){1,30}$`, the name the skill must derive (`App id:` line, else title, else folder). The verifier looks for `<app>-app/`. |
 | `expectedState` | `generated` \| `needs-input` \| `core-gap` | required |
 | `expectedMode` | `classification` \| `preference` \| `null` | required when `expectedState` is `generated` |
 | `licence` | SPDX-like string or `null` | success cases: one of `CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-3.0`, `CC-BY-SA-4.0`, `ODbL-1.0`, `OGL-UK-3.0` (`briefs/elements` is CC BY-SA 3.0). Used by `check-corpus.mjs` to find it in the brief. |
