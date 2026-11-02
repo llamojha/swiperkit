@@ -1,0 +1,608 @@
+{
+  "Q515": {
+    "label": "city",
+    "weights": {
+      "culture": 1,
+      "food": 1
+    }
+  },
+  "Q3957": {
+    "label": "town",
+    "weights": {
+      "culture": 1
+    }
+  },
+  "Q5119": {
+    "label": "capital city",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q6256": {
+    "label": "country",
+    "weights": {}
+  },
+  "Q8502": {
+    "label": "mountain",
+    "weights": {
+      "adventure": 2,
+      "nature": 3
+    }
+  },
+  "Q16560": {
+    "label": "palace",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q16970": {
+    "label": "church building",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q32815": {
+    "label": "mosque",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q33506": {
+    "label": "museum",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q33837": {
+    "label": "archipelago",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  "Q39594": {
+    "label": "bay",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  "Q41176": {
+    "label": "building",
+    "weights": {}
+  },
+  "Q46169": {
+    "label": "national park",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  },
+  "Q56061": {
+    "label": "administrative territorial entity",
+    "weights": {}
+  },
+  "Q79007": {
+    "label": "street",
+    "weights": {}
+  },
+  "Q82794": {
+    "label": "region",
+    "weights": {}
+  },
+  "Q112099": {
+    "label": "island country",
+    "weights": {}
+  },
+  "Q120560": {
+    "label": "minor basilica",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q123705": {
+    "label": "neighborhood",
+    "weights": {}
+  },
+  "Q131668": {
+    "label": "acropolis",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q132510": {
+    "label": "market",
+    "weights": {
+      "food": 3
+    }
+  },
+  "Q133442": {
+    "label": "city-state",
+    "weights": {}
+  },
+  "Q163740": {
+    "label": "nonprofit organization",
+    "weights": {}
+  },
+  "Q174782": {
+    "label": "square",
+    "weights": {
+      "culture": 1,
+      "nightlife": 1
+    }
+  },
+  "Q174844": {
+    "label": "megacity",
+    "weights": {
+      "culture": 2,
+      "food": 1,
+      "nightlife": 1
+    }
+  },
+  "Q177380": {
+    "label": "hot spring",
+    "weights": {
+      "nature": 1,
+      "relaxation": 3
+    }
+  },
+  "Q192611": {
+    "label": "electoral unit",
+    "weights": {}
+  },
+  "Q200250": {
+    "label": "metropolis",
+    "weights": {
+      "culture": 2,
+      "nightlife": 1
+    }
+  },
+  "Q207694": {
+    "label": "art museum",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q211302": {
+    "label": "glacial lake",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  "Q219760": {
+    "label": "bazaar",
+    "weights": {
+      "culture": 2,
+      "food": 2
+    }
+  },
+  "Q257391": {
+    "label": "federal capital",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q473972": {
+    "label": "protected area",
+    "weights": {
+      "nature": 3
+    }
+  },
+  "Q494721": {
+    "label": "city of Japan",
+    "weights": {}
+  },
+  "Q557904": {
+    "label": "service street",
+    "weights": {}
+  },
+  "Q570116": {
+    "label": "tourist attraction",
+    "weights": {}
+  },
+  "Q628179": {
+    "label": "trail",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  "Q702492": {
+    "label": "urban area",
+    "weights": {}
+  },
+  "Q707813": {
+    "label": "Hanseatic city",
+    "weights": {
+      "culture": 1
+    }
+  },
+  "Q747074": {
+    "label": "comune of Italy",
+    "weights": {}
+  },
+  "Q785952": {
+    "label": "bathhouse",
+    "weights": {
+      "relaxation": 3
+    }
+  },
+  "Q811979": {
+    "label": "built structure",
+    "weights": {}
+  },
+  "Q839954": {
+    "label": "archaeological site",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q1004887": {
+    "label": "thermal bath",
+    "weights": {
+      "relaxation": 3
+    }
+  },
+  "Q1059478": {
+    "label": "town of Japan",
+    "weights": {}
+  },
+  "Q1061151": {
+    "label": "massif",
+    "weights": {
+      "adventure": 2,
+      "nature": 3
+    }
+  },
+  "Q1066984": {
+    "label": "financial center",
+    "weights": {}
+  },
+  "Q1107656": {
+    "label": "garden",
+    "weights": {
+      "nature": 2,
+      "relaxation": 2
+    }
+  },
+  "Q1187811": {
+    "label": "college town",
+    "weights": {
+      "culture": 1,
+      "nightlife": 1
+    }
+  },
+  "Q1200957": {
+    "label": "tourist destination",
+    "weights": {}
+  },
+  "Q1210300": {
+    "label": "Mkhare",
+    "weights": {}
+  },
+  "Q1221156": {
+    "label": "federated state of Germany",
+    "weights": {}
+  },
+  "Q1307779": {
+    "label": "integrated municipality",
+    "weights": {}
+  },
+  "Q1325302": {
+    "label": "dormant volcano",
+    "weights": {
+      "adventure": 2,
+      "nature": 3
+    }
+  },
+  "Q1341387": {
+    "label": "spa",
+    "weights": {
+      "relaxation": 3
+    }
+  },
+  "Q1402592": {
+    "label": "island group",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  "Q1486662": {
+    "label": "GR",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  "Q1497375": {
+    "label": "architectural ensemble",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q1522620": {
+    "label": "farmers' market",
+    "weights": {
+      "food": 3
+    }
+  },
+  "Q1549591": {
+    "label": "big city",
+    "weights": {
+      "culture": 2,
+      "food": 1,
+      "nightlife": 1
+    }
+  },
+  "Q1749269": {
+    "label": "city designated by government ordinance",
+    "weights": {}
+  },
+  "Q1896949": {
+    "label": "national park of Canada",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  },
+  "Q1901835": {
+    "label": "seat of government",
+    "weights": {}
+  },
+  "Q2065736": {
+    "label": "cultural property",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q2080521": {
+    "label": "market hall",
+    "weights": {
+      "culture": 1,
+      "food": 3
+    }
+  },
+  "Q2143825": {
+    "label": "hiking trail",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  "Q2264924": {
+    "label": "port city",
+    "weights": {
+      "food": 1
+    }
+  },
+  "Q2716259": {
+    "label": "metropolitan municipality in Turkey",
+    "weights": {}
+  },
+  "Q2912558": {
+    "label": "hypersaline lake",
+    "weights": {
+      "nature": 2,
+      "relaxation": 2
+    }
+  },
+  "Q2914565": {
+    "label": "autonomous region of Portugal",
+    "weights": {}
+  },
+  "Q3329412": {
+    "label": "archaeological museum",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q3624078": {
+    "label": "sovereign state",
+    "weights": {}
+  },
+  "Q3775649": {
+    "label": "subregion of Portugal",
+    "weights": {}
+  },
+  "Q4115680": {
+    "label": "Italian city-state",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q5004679": {
+    "label": "path",
+    "weights": {
+      "adventure": 1
+    }
+  },
+  "Q9019918": {
+    "label": "endorheic lake",
+    "weights": {
+      "nature": 2,
+      "relaxation": 1
+    }
+  },
+  "Q10864048": {
+    "label": "first-level administrative division",
+    "weights": {}
+  },
+  "Q11396960": {
+    "label": "production company",
+    "weights": {}
+  },
+  "Q11422368": {
+    "label": "city for international conferences and tourism",
+    "weights": {}
+  },
+  "Q13033698": {
+    "label": "market square",
+    "weights": {
+      "culture": 1,
+      "food": 2
+    }
+  },
+  "Q13405588": {
+    "label": "long-distance trail",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  "Q15141632": {
+    "label": "thesaban nakhon",
+    "weights": {}
+  },
+  "Q15243209": {
+    "label": "historic district",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q15634695": {
+    "label": "special administrative area of Thailand",
+    "weights": {}
+  },
+  "Q15647906": {
+    "label": "city of Portugal",
+    "weights": {}
+  },
+  "Q15661340": {
+    "label": "ancient city",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q15974307": {
+    "label": "Unitary municipality in Germany",
+    "weights": {}
+  },
+  "Q17431399": {
+    "label": "national museum",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q20202352": {
+    "label": "locality of Mexico",
+    "weights": {}
+  },
+  "Q20537078": {
+    "label": "national park of Croatia",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  },
+  "Q20856087": {
+    "label": "NRHP district",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q24699794": {
+    "label": "museum building",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q26934845": {
+    "label": "integral overseas territory",
+    "weights": {}
+  },
+  "Q27554677": {
+    "label": "former capital",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q28142754": {
+    "label": "food market",
+    "weights": {
+      "culture": 1,
+      "food": 3
+    }
+  },
+  "Q35112127": {
+    "label": "historic building",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q42744322": {
+    "label": "urban municipality in Germany",
+    "weights": {}
+  },
+  "Q51929311": {
+    "label": "largest city",
+    "weights": {}
+  },
+  "Q61760621": {
+    "label": "group of monuments",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q65589340": {
+    "label": "prefectural capital of Japan",
+    "weights": {}
+  },
+  "Q67123843": {
+    "label": "town divided by border",
+    "weights": {}
+  },
+  "Q93342462": {
+    "label": "Ancient Greek archaeological site",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q96371632": {
+    "label": "secularized church",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q96440023": {
+    "label": "secularized mosque",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q97588309": {
+    "label": "former cathedral",
+    "weights": {
+      "culture": 3
+    }
+  },
+  "Q108178728": {
+    "label": "national capital",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q114401982": {
+    "label": "independent city in Berlin",
+    "weights": {}
+  },
+  "Q129268952": {
+    "label": "former national capital",
+    "weights": {
+      "culture": 2
+    }
+  },
+  "Q129676344": {
+    "label": "large city",
+    "weights": {}
+  },
+  "Q140892892": {
+    "label": "country sometimes considered transcontinental",
+    "weights": {}
+  },
+  "Q141223668": {
+    "label": "self-governing city of Georgia",
+    "weights": {}
+  }
+}

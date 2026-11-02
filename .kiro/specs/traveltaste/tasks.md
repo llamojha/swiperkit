@@ -13,21 +13,21 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
   - [ ] 1.3 `[AppBuilder]` Checkpoint: `pnpm check` passes and `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.4_
 
-- [ ] 2. Wikidata subset, class table and overlay (PR 2)
+- [x] 2. Wikidata subset, class table and overlay (PR 2)
   - Depends on: nothing in packages. Parallel with group 1.
-  - [ ] 2.1 `[Curator]` Pin 30–36 card QIDs and 12–18 destination QIDs in `data/sources.json`.
+  - [x] 2.1 `[Curator]` Pin 30–36 card QIDs and 12–18 destination QIDs in `data/sources.json`.
     - _Requirements: 2.1_
-  - [ ] 2.2 `[Curator]` Write `data/fetch.mjs`: entity data per QID, batched label lookup, kept fields only, descriptive `User-Agent`, sequential, skip-and-report, no images, canonical sorted JSON with `source` header; `data/raw/SOURCE.md`. Run and commit.
+  - [x] 2.2 `[Curator]` Write `data/fetch.mjs`: entity data per QID, batched label lookup, kept fields only, descriptive `User-Agent`, sequential, skip-and-report, no images, canonical sorted JSON with `source` header; `data/raw/SOURCE.md`. Run and commit.
     - _Requirements: 2.2, 2.3, 2.4, 2.6, 2.7_
-  - [ ] 2.3 `[Curator]` Write `data/traits-by-class.json` for every P31 class in the raw subset.
+  - [x] 2.3 `[Curator]` Write `data/traits-by-class.json` for every P31 class in the raw subset.
     - _Requirements: 3.1, 3.3_
-  - [ ] 2.4 `[Curator]` Write `data/overlay.json`: card `title`, `short`, `kind`, `line`, `art`; destination `why`; weight overrides with reasons. Original text, no brand names, no quoted Wikivoyage text unless marked.
+  - [x] 2.4 `[Curator]` Write `data/overlay.json`: card `title`, `short`, `kind`, `line`, `art`; destination `why`; weight overrides with reasons. Original text, no brand names, no quoted Wikivoyage text unless marked.
     - _Requirements: 3.2, 4.1, 4.3, 4.4, 2.5_
-  - [ ] 2.5 `[Curator]` Write `data/prepare.mjs` (class-table weights, overrides, lead trait, validation, deterministic) and commit `data/records.json` and `data/destinations.json`.
+  - [x] 2.5 `[Curator]` Write `data/prepare.mjs` (class-table weights, overrides, lead trait, validation, deterministic) and commit `data/records.json` and `data/destinations.json`.
     - _Requirements: 3.4, 3.5_
-  - [ ] 2.6 `[Curator]` Draft `ATTRIBUTION.md`: Wikidata CC0, Wikivoyage CC BY-SA, date, request template, files, editorial-weights statement.
+  - [x] 2.6 `[Curator]` Draft `ATTRIBUTION.md`: Wikidata CC0, Wikivoyage CC BY-SA, date, request template, files, editorial-weights statement.
     - _Requirements: 14.1, 3.6_
-  - [ ] 2.7 `[Curator]` Checkpoint: `pnpm check` passes.
+  - [x] 2.7 `[Curator]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Deck config, catalog and deck build (PR 3)
   - Depends on: groups 1–2; schema 1–4; core 1; data 1–4 (CLI, catalog, report, `--check`).

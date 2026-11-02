@@ -1,0 +1,184 @@
+[
+  {
+    "qid": "Q101625",
+    "title": "Marrakech",
+    "url": "https://en.wikivoyage.org/wiki/Marrakech",
+    "weights": {
+      "culture": 2,
+      "food": 2,
+      "relaxation": 1
+    },
+    "why": "Spice stalls, walled gardens and quiet courtyards in a rose-red old city."
+  },
+  {
+    "qid": "Q131429",
+    "title": "Oaxaca de Juárez",
+    "url": "https://en.wikivoyage.org/wiki/Oaxaca_(city)",
+    "weights": {
+      "culture": 2,
+      "food": 3,
+      "nature": 1
+    },
+    "why": "Mole, mezcal and busy markets in a colourful southern city."
+  },
+  {
+    "qid": "Q1861",
+    "title": "Bangkok",
+    "url": "https://en.wikivoyage.org/wiki/Bangkok",
+    "weights": {
+      "culture": 2,
+      "food": 3,
+      "nightlife": 3
+    },
+    "why": "Street food on every corner, golden temples and nights that run late."
+  },
+  {
+    "qid": "Q189",
+    "title": "Iceland",
+    "url": "https://en.wikivoyage.org/wiki/Iceland",
+    "weights": {
+      "adventure": 2,
+      "nature": 3,
+      "relaxation": 1
+    },
+    "why": "Glaciers, waterfalls and steaming lagoons on a road around an island."
+  },
+  {
+    "qid": "Q1891",
+    "title": "Bologna",
+    "url": "https://en.wikivoyage.org/wiki/Bologna",
+    "weights": {
+      "culture": 2,
+      "food": 3
+    },
+    "why": "Fresh pasta, long arcades and one of Italy's best food scenes."
+  },
+  {
+    "qid": "Q2044",
+    "title": "Florence",
+    "url": "https://en.wikivoyage.org/wiki/Florence",
+    "weights": {
+      "culture": 3,
+      "food": 2
+    },
+    "why": "Renaissance art, stone bridges and long lunches in the heart of Tuscany."
+  },
+  {
+    "qid": "Q210654",
+    "title": "Ubud",
+    "url": "https://en.wikivoyage.org/wiki/Ubud",
+    "weights": {
+      "culture": 2,
+      "food": 1,
+      "nature": 2,
+      "relaxation": 3
+    },
+    "why": "Rice terraces, art studios and slow mornings in the Balinese hills."
+  },
+  {
+    "qid": "Q26253",
+    "title": "Madeira",
+    "url": "https://en.wikivoyage.org/wiki/Madeira",
+    "weights": {
+      "adventure": 2,
+      "nature": 3,
+      "relaxation": 2
+    },
+    "why": "Green cliffs, flower-lined paths and gentle sun in the Atlantic."
+  },
+  {
+    "qid": "Q34600",
+    "title": "Kyoto",
+    "url": "https://en.wikivoyage.org/wiki/Kyoto",
+    "weights": {
+      "culture": 3,
+      "food": 1,
+      "nature": 1,
+      "relaxation": 2
+    },
+    "why": "Quiet temples, moss gardens and tea houses in an old capital."
+  },
+  {
+    "qid": "Q406",
+    "title": "Istanbul",
+    "url": "https://en.wikivoyage.org/wiki/Istanbul",
+    "weights": {
+      "culture": 3,
+      "food": 2,
+      "nightlife": 1,
+      "relaxation": 1
+    },
+    "why": "Domes on two continents, ferry rides and bazaars full of spice and tea."
+  },
+  {
+    "qid": "Q52028",
+    "title": "Chiang Mai",
+    "url": "https://en.wikivoyage.org/wiki/Chiang_Mai",
+    "weights": {
+      "adventure": 1,
+      "culture": 2,
+      "food": 2,
+      "nature": 2,
+      "relaxation": 1
+    },
+    "why": "Mountain temples, night markets and noodle bowls in northern Thailand."
+  },
+  {
+    "qid": "Q5582862",
+    "title": "Cusco",
+    "url": "https://en.wikivoyage.org/wiki/Cuzco",
+    "weights": {
+      "adventure": 2,
+      "culture": 3,
+      "food": 1
+    },
+    "why": "Stone streets high in the Andes and the gateway to old Inca roads."
+  },
+  {
+    "qid": "Q597",
+    "title": "Lisbon",
+    "url": "https://en.wikivoyage.org/wiki/Lisbon",
+    "weights": {
+      "culture": 2,
+      "food": 2,
+      "nightlife": 2,
+      "relaxation": 1
+    },
+    "why": "Tiled hills, custard tarts and late nights in tiny bars."
+  },
+  {
+    "qid": "Q613602",
+    "title": "Queenstown",
+    "url": "https://en.wikivoyage.org/wiki/Queenstown_(New_Zealand)",
+    "weights": {
+      "adventure": 3,
+      "food": 1,
+      "nature": 2,
+      "nightlife": 1
+    },
+    "why": "Lakes, ski slopes and every kind of leap or ride in the New Zealand Alps."
+  },
+  {
+    "qid": "Q64",
+    "title": "Berlin",
+    "url": "https://en.wikivoyage.org/wiki/Berlin",
+    "weights": {
+      "culture": 2,
+      "food": 1,
+      "nightlife": 3
+    },
+    "why": "Big museums by day, live music and club queues until sunrise."
+  },
+  {
+    "qid": "Q994",
+    "title": "Tbilisi",
+    "url": "https://en.wikivoyage.org/wiki/Tbilisi",
+    "weights": {
+      "culture": 2,
+      "food": 2,
+      "nature": 1,
+      "nightlife": 2
+    },
+    "why": "Sulphur baths, wine cellars and lively courtyards in a hillside capital."
+  }
+]
