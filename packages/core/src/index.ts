@@ -3,4 +3,4 @@
 export { ok, err } from "./result.js";
 export type { Result, EngineError, EngineErrorCode } from "./result.js";
 export { createRng, shuffle } from "./random.js";
-export { resolvePath, evaluateRule } from "./rules.js";
+export { resolvePath, evaluateRule, resolveExpected } from "./rules.js";
