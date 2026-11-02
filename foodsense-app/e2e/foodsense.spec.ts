@@ -100,7 +100,8 @@ test(`${APP_NAME}: every stat has a name and the card group is named "Card {n} o
   const items = stats.locator("[data-stat]");
   await expect(items).toHaveCount(3);
   // Score, Streak and Cards left: each stat is a focusable item whose spoken sentence is not empty.
-  await expect(items.nth(0)).toHaveText(/^Score: \d+/);
+  // Shipped stat copy: "Score: {value} sorted right" (no "foods"; one sentence for every value).
+  await expect(items.nth(0)).toHaveText(/^Score: 0 sorted right/);
   await expect(items.nth(1)).toHaveText(/^Streak: \d+/);
   await expect(items.nth(2)).toHaveText(/^Cards left: 20/);
 
@@ -138,10 +139,11 @@ test(`${APP_NAME}: after one answer the live region names the card and says corr
   expect(await liveText(page)).toMatch(/correct|not quite/i);
 });
 
-test(`${APP_NAME}: the results announcement says what it says today`, async ({ page }) => {
+test(`${APP_NAME}: the results announcement carries the score shown on screen (Req 10.5)`, async ({ page }) => {
   await playThrough(page, { cardCount: CARD_COUNT, keys: KEYS });
-  // GAP (Req 9 / 10): results.announce carries no numbers yet (UI change in progress). Assert today's copy only.
-  await expect.poll(() => liveText(page)).toBe("Your results are ready.");
+  const shown = /^(\d+) \/ 20$/.exec((await page.getByText(/^\d+ \/ 20$/).textContent()) ?? "");
+  expect(shown, "the results screen shows the score as N / 20").not.toBeNull();
+  await expect.poll(() => liveText(page)).toBe(`Results. You sorted ${Number(shown![1])} of ${CARD_COUNT} foods right.`);
 });
 
 test(`${APP_NAME}: ?theme=haunted sets both variant attributes and the Haunted prompt, labels unchanged`, async ({ page }) => {
