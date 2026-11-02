@@ -183,21 +183,21 @@ The existing `app-definition-validate` hook already validates `*-app/swiper.conf
 
 ## Third app: `recycle-app/`
 
-**Dataset (to be verified in task 4.1).** Primary: the City of Toronto "Waste Wizard" lookup data on the Toronto Open Data portal, published under the Open Government Licence – Toronto, which allows reuse with attribution. Each record has an item title, keywords, a bin category (for example Blue Bin, Green Bin, Garbage, Household Hazardous Waste, Electronic Waste, Oversized) and HTML disposal instructions. Prefer its CSV distribution if one exists, so the third app exercises the CSV reader neither other app uses. Fallback if the licence or format does not hold: Wikidata household objects (CC0) with "made from material" (P186), with rules over the material instead of a published bin label.
+**Dataset (to be verified in task 4.1).** Primary: the City of Toronto "Waste Wizard" lookup data on the Toronto Open Data portal, published under the Open Government Licence – Toronto, which allows reuse with attribution. Verified in task 4.1 (`briefs/recycle/BRIEF.md`): the portal publishes JSON and XLSX, **no CSV**, so the third app reads the JSON file and the CSV reader is not exercised by it (Req 12.3 is still met by a dataset neither other app uses). Each record has `id`, `item` (the name), `category` (the bin), `instructions` (an array of plain sentences, no HTML), plus `image`, `popular` and `find_out`, which are not used. Reason: the design was written from memory and the brief records what the file contains. Fallback if the licence or format does not hold: Wikidata household objects (CC0) with "made from material" (P186), with rules over the material instead of a published bin label.
 
 Proposed generated config (what a healthy run should converge to):
 
 ```ts
 // deck.config.ts
 map: {
-  id: "id", title: "title", explanation: "instructions",              // prepare.mjs strips HTML to one sentence
+  id: "id", title: "item", explanation: "instructions",               // prepare.mjs joins the sentences with a space (see below)
   meta: { bin: "category" },
   source: { dataset: "toronto-waste-wizard", idField: "id" },
 },
 select: {
   filter: { all: [
-    { field: "category", in: ["Blue Bin", "Green Bin", "Garbage"] },
-    { not: { field: "title", contains: "®" } },
+    { field: "category", in: ["Blue Bin", "Green Bin", "Garbage Bin"] },
+    { not: { field: "item", contains: "®" } },
   ] },
   balanceBy: "expected", size: 24, seed: 7, dedupeBy: "title",
 },
@@ -213,7 +213,7 @@ actions: [
 expected: { rules: [
   { when: { field: "meta.bin", eq: "Blue Bin" },  action: "recycle" },
   { when: { field: "meta.bin", eq: "Green Bin" }, action: "compost" },
-  { when: { field: "meta.bin", eq: "Garbage" },   action: "garbage" },
+  { when: { field: "meta.bin", eq: "Garbage Bin" }, action: "garbage" },
 ], otherwise: "skip-card" },
 effects: { onCorrect: [{ score: 1 }, { streak: "increment" }, { tally: "expected" }],
            onWrong:   [{ streak: "reset" }, { review: true }, { tally: "expected" }] },
@@ -222,6 +222,15 @@ order: { strategy: "shuffle" },
 result: [{ strategy: "score-summary" }, { strategy: "category-breakdown", by: "expected" }],
 theme: { id: "recycle", variants: [{ id: "haunted", label: "Haunted" }] },
 ```
+
+Findings from the verified dataset (reasons in brackets):
+
+- The bin value is `Garbage Bin`, not `Garbage`, in `select.filter` and `expected.rules` [the file uses `Garbage Bin` for 783 records; `Garbage` is 2 other records].
+- `select.filter` reads raw record fields, so it uses `item` and `category`; `map.title` reads `item`; `meta.bin` reads `category` [field names in the file]. `dedupeBy: "title"` still names the mapped card field.
+- `instructions` is an array, and the swiper-data map defines text coercion only for `tags` (array to list), not for `explanation`. So `data/prepare.mjs` (app code) joins the sentences with a single space and replaces U+00A0 with a normal space; `map.explanation` then reads a string [no `map` change, no new operator].
+- `category` has spelling variants in the full file (`Garbage`, `Oversized item`, `Not accepted`, `Not Accepted ` with a trailing space). All are non-target, and `in` is exact, so they are dropped with the other categories and shown as filter drops in the report [no normalisation needed; do not trim or lower-case `category`].
+
+Rehearsal brief (`briefs/rehearsal/`, Wikidata instrument families, CC0): the rule language has no starts-with test, so the Hornbostel-Sachs first digit cannot be read directly. The generator lists the exact `hs` values from the sample under `in` in each `expected.rules` entry. This is the accepted approach; no operator is added [the language stays small, and the sample is the closed set the deck is built from].
 
 Why these choices show the skeleton: three actions including `up` (neither other app), `pause` feedback (FoodSense and TravelTaste use `inline`), `shuffle` order (they use `balanced` and `adaptive`), a different dataset and reader, and the default card face and results with no slots. `category-breakdown` by `expected` gives "strong" and "to review" per bin without showing the bin on the card. If swiper-ui cannot render a third direction in time, the fallback is two actions (Recycling, Garbage) with Green Bin records filtered out; the log records the reason.
 

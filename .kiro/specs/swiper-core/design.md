@@ -38,10 +38,11 @@ seed ──createSession──► SessionState ──dispatch(event)──► { 
 | `src/rules.ts` | `resolvePath`, `evaluateRule`, `resolveExpected` |
 | `src/engine.ts` | `createEngine`, `Engine`, transition logic |
 | `src/effects.ts` | primitive effects, custom effect call |
+| `src/own.ts` | internal: `readOwn`, `setOwn`, `ensureOwn`. Own-property reads and `defineProperty` writes, so data keys such as `__proto__` and `constructor` cannot corrupt `tallies`, `flags`, `profile`, `exposure` or `custom`. Not re-exported. |
 | `src/order.ts` | the four strategies + custom selector |
 | `src/scores.ts` | `traitScores`, archetype |
 | `src/results.ts` | result strategies |
-| `src/persist.ts` | `KeyValueStore`, stores, `sessionKey`, save/load/completed, `deckFingerprint` |
+| `src/persist.ts` | `KeyValueStore`, stores, `sessionKey`, save/load/completed, `deckFingerprint`. Group 2 ships only `fnv1a32` and `deckFingerprint` (the engine needs the fingerprint); the rest arrives in group 5. |
 | `src/registry.ts` | registry types, `defineRegistry` |
 | `src/index.ts` | public re-exports only |
 
@@ -178,11 +179,14 @@ Partition invariant (Req 2.3): `answers.cardId ∪ {current if not yet answered}
 ```text
 dispatch(state, event):
   if state.appId/deckId differ from engine            -> err stale-session
+  (an "action" whose state.current names a card id not in the deck -> err stale-session)
   switch event.type
-  "restart": return ok(createSession({ seed: event.seed }), null)
+  "restart": if seed is not a finite number          -> err invalid-event
+             return ok(createSession({ seed: event.seed }), null)
   "advance": if phase != feedback                    -> err wrong-phase
              return ok(selectNext(state), null)
-  "action":  if phase == complete                    -> err session-complete
+  "action":  if actionId is not a string            -> err invalid-event
+             if phase == complete                    -> err session-complete
              if phase == feedback                    -> err wrong-phase
              if actionId not declared                -> err unknown-action
              if actionId not in card.actions ?? all  -> err action-not-allowed
@@ -216,10 +220,10 @@ Applied left to right on a working copy; the input state is never touched. Sums 
 | `{ streak: "increment" }` | `streak += 1; bestStreak = max(bestStreak, streak)` | `streak` |
 | `{ streak: "reset" }` | `streak = 0` | `streak` |
 | `{ tally: p }` | `v = resolvePath(card, p)`; for each `x` in (`Array.isArray(v) ? v : [v]`) that is a string or finite number: `tallies[p][String(x)][key] += 1`; missing: no-op | none |
-| `{ review: true }` | append `card.id` to `review` if absent | `review = true` |
-| `{ traits: c }` | for each declared `t` with `card.traits[t]` defined: `profile[t] += c × card.traits[t]` | `traitDeltas` |
+| `{ review: true }` | append `card.id` to `review` if absent | `review = true` whenever the effect ran, even if the card was already listed |
+| `{ traits: c }` | for each declared `t` with `card.traits[t]` defined: `profile[t] += c × card.traits[t]` | `traitDeltas`: per trait, the net delta over the whole effect list, in trait declaration order; traits whose net is 0 are omitted |
 | `{ flag: f }` | append `card.id` to `flags[f]` if absent | none |
-| `{ custom: n, args }` | `v = registry.effects[n]({ prev: state.custom[n], card, actionId, correct, args, state })`; require `JsonValueSchema` to accept `v`; `custom[n] = v` | none |
+| `{ custom: n, args }` | `v = registry.effects[n]({ prev: state.custom[n], card, actionId, correct, args, state })`; require `JsonValueSchema` to accept `v`; `custom[n] = structuredClone(v)` (the function receives `structuredClone`d inputs and cannot alias engine state; the stored value never aliases an object the function still holds) | none |
 
 `-0` is normalised to `0` after each addition (N7). `exposure` is updated after the effect list, for every answered card, whatever the action (Req 5.3).
 
@@ -312,8 +316,8 @@ Cosine similarity was the earlier proposal. It is not in the contract; it may be
 | `unknown-function` | `createEngine` | a referenced name is missing; `details: { kind, name }` |
 | `unknown-action` / `action-not-allowed` | `dispatch` | Req 3.5 |
 | `wrong-phase` / `session-complete` | `dispatch` | Req 3.5, 4.2 |
-| `invalid-event` | `dispatch` | unknown `event.type` |
-| `stale-session` | `dispatch`, `restore` | ids or fingerprint differ |
+| `invalid-event` | `dispatch` | unknown `event.type`; `restart` with a non-finite or non-number `seed`; `action` with a non-string `actionId` |
+| `stale-session` | `dispatch`, `restore` | ids or fingerprint differ; on `dispatch` of an `action`, `state.current` names a card id not in the deck |
 | `custom-function-failed` | `dispatch` | custom effect threw or returned non-JSON |
 | `invalid-selection` | diagnostic only | custom selector failed; engine used `queue[0]` |
 | `invalid-serialized-state` / `unsupported-schema-version` | `restore` | Req 12.4 |
@@ -453,6 +457,7 @@ Unit tests: one per effect primitive, each strategy's tie-breaks, archetype bran
 | C6 | Re-evaluate expected rules at run time? | No; the build writes `card.expected`, the engine trusts the validated deck (Req 7.4) | 2026-11-02 |
 | C7 | `tally` only in `onCorrect` gives no wrong counts | The category breakdown derives misses from `review` cards (Req 11.3) | 2026-11-02 |
 | C8 | Who picks the session seed? | The app shell, persisted in the state; `order.seed` pins it for demos; core never generates seeds (Req 16.3) | 2026-11-02 |
+| C9 | Implementation findings recorded after code (no silent drift): stale `current` card, `src/own.ts`, `invalid-event` cases, `Outcome.review`, `traitDeltas`, clone of custom I/O, partial `persist.ts` | Written into Module layout, Transitions, Effects and Error model above. Reasons: a session saved against an older deck must fail typed, not crash; data keys like `__proto__` must act as plain keys; bad event payloads must return `invalid-event` instead of corrupting state; `review` reports that the effect ran; `traitDeltas` reports net movement so the UI never shows `+0`; a custom function must not alias engine state; the engine needs `deckFingerprint` in group 2 | 2026-11-02 |
 | R1–R8 | ADR 0002 changes recommended by this spec (`meta.nutriscore`, `map.category`/`map.meta`, filter on raw records, coefficient bound, `traits` shape, effect keys = action ids, quiz = classification + pause, `deck.catalog`) | All applied in ADR 0002 (commit 2f2e9f1) | 2026-11-02 |
 
 ## Open questions
