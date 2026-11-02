@@ -1,0 +1,370 @@
+{
+  "build": {
+    "seed": 2026,
+    "size": 24
+  },
+  "cards": [
+    {
+      "expected": "recycle",
+      "explanation": "Place this empty, rinsed item, with lid on, in the Blue Bin.",
+      "id": "A0012",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0012"
+      },
+      "tags": [],
+      "title": "baby food glass jar",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Place this empty item, with lid on, in the Blue Bin (recycling).",
+      "id": "A0022",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0022"
+      },
+      "tags": [],
+      "title": "mint metal tins",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Remove any plastic/foil liners or windows and place those in the Garbage Bin. Flatten box and place in the Blue Bin.",
+      "id": "A0031",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0031"
+      },
+      "tags": [],
+      "title": "cereal boxes",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Remove plastic straw and place it in the Garbage Bin. Place this empty item in the Blue Bin.",
+      "id": "A0095",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0095"
+      },
+      "tags": [],
+      "title": "juice boxes",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Place any black or compostable plastic in the Garbage Bin. Place this empty, rinsed item, with lid on, in the Blue Bin.",
+      "id": "A0187",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0187"
+      },
+      "tags": [],
+      "title": "plastic bottles",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Place empty, flattened box in the Blue Bin.",
+      "id": "A0226",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0226"
+      },
+      "tags": [],
+      "title": "shoe boxes",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Place this empty, rinsed item in the Blue Bin.",
+      "id": "A0272",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0272"
+      },
+      "tags": [],
+      "title": "aluminum bottles",
+      "traits": {}
+    },
+    {
+      "expected": "recycle",
+      "explanation": "Remove any plastic wrapping/bag and place plastic and paper items separately in the Blue Bin.",
+      "id": "A0311",
+      "meta": {
+        "bin": "Blue Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0311"
+      },
+      "tags": [],
+      "title": "newspapers",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A0399",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0399"
+      },
+      "tags": [],
+      "title": "banana",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A0605",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0605"
+      },
+      "tags": [],
+      "title": "aluminum foil",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A0725",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0725"
+      },
+      "tags": [],
+      "title": "duct tape",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A0800",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0800"
+      },
+      "tags": [],
+      "title": "hot drink paper cup",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A0866",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0866"
+      },
+      "tags": [],
+      "title": "paintbrush",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A0919",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A0919"
+      },
+      "tags": [],
+      "title": "plastic straw",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A1007",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1007"
+      },
+      "tags": [],
+      "title": "toothbrushes (manual)",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A1054",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1054"
+      },
+      "tags": [],
+      "title": "yogurt tube",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1319",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1319"
+      },
+      "tags": [],
+      "title": "bread",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1344",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1344"
+      },
+      "tags": [],
+      "title": "coffee grounds",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1392",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1392"
+      },
+      "tags": [],
+      "title": "fruit peels",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1453",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1453"
+      },
+      "tags": [],
+      "title": "pencil shavings",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1460",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1460"
+      },
+      "tags": [],
+      "title": "pizza",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Remove any plastic pieces and place those in the Garbage Bin. Place this item in the Green Bin.",
+      "id": "A1461",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1461"
+      },
+      "tags": [],
+      "title": "pizza boxes (food-soiled)",
+      "traits": {}
+    },
+    {
+      "expected": "compost",
+      "explanation": "Place this item in the Green Bin.",
+      "id": "A1505",
+      "meta": {
+        "bin": "Green Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A1505"
+      },
+      "tags": [],
+      "title": "paper tea bags",
+      "traits": {}
+    },
+    {
+      "expected": "garbage",
+      "explanation": "Place this item in the Garbage Bin.",
+      "id": "A2133",
+      "meta": {
+        "bin": "Garbage Bin"
+      },
+      "source": {
+        "dataset": "toronto-waste-wizard",
+        "id": "A2133"
+      },
+      "tags": [],
+      "title": "bicycle tire",
+      "traits": {}
+    }
+  ],
+  "id": "recycle",
+  "schemaVersion": "0.1.0"
+}
