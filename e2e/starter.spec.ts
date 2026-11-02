@@ -2,7 +2,7 @@
 // It proves the template plays end to end. Build first: pnpm --filter starter-app build
 // Run: pnpm exec playwright test -c e2e/playwright.config.ts e2e/starter.spec.ts
 import { expect, test } from "@playwright/test";
-import { assertActionNames, assertVariantToggle, playThrough, serveApp, type ActionSpec } from "./support/play.ts";
+import { assertActionNames, assertCardOnScreen, assertVariantToggle, playThrough, serveApp, VIEWPORTS, waitForPlaying, type ActionSpec } from "./support/play.ts";
 
 // ---- CONFIG: from templates/next-app/swiper.config.ts and deck.json ----------------------------
 const APP_DIR = "templates/next-app";
@@ -44,3 +44,18 @@ test(`${APP_NAME}: the variant toggle has a name and switches the look`, async (
   test.skip(VARIANT === null, "the app declares no theme variant");
   await assertVariantToggle(page, { label: VARIANT!.label, variantId: VARIANT!.id, appId: APP_ID });
 });
+
+for (const viewport of VIEWPORTS) {
+  test.describe(`${viewport.name} viewport`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height } });
+
+    test(`${APP_NAME}: the card and the action buttons are on screen`, async ({ page }) => {
+      await waitForPlaying(page, CARD_COUNT);
+      await assertCardOnScreen(page, { index: 0 });
+    });
+
+    test(`${APP_NAME}: plays every card with the card on screen`, async ({ page }) => {
+      await playThrough(page, { cardCount: CARD_COUNT, keys: ACTIONS.map((a) => a.key) });
+    });
+  });
+}
