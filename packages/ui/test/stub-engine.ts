@@ -14,12 +14,14 @@ import type {
   Progress,
   Result,
   SessionEvent,
+  SessionResult,
   SessionState,
   TraitScore,
   Transition,
 } from "../src/contract-stub";
 
 const err = (code: EngineError["code"], message: string): Transition => ({ ok: false, error: { code, message } });
+const SNAPSHOT_KIND = "swiperkit-session";
 const norm = (n: number): number => (Object.is(n, -0) ? 0 : n);
 
 function resolveTally(card: Card, path: string): unknown {
@@ -181,6 +183,40 @@ export function createStubEngine(input: EngineInput): Result<Engine, EngineError
         position: state.phase === "complete" ? total : Math.min(answered + 1, total),
         fraction: total ? answered / total : 1,
       };
+    },
+
+    // Group 4 members: getResult / serialize / restore. Results are minimal until swiper-core lands.
+    getResult(state): SessionResult | null {
+      if (state.phase !== "complete") return null;
+      const answered = state.answers.length;
+      const correct = state.answers.filter((a) => a.correct === true).length;
+      return {
+        answered,
+        total,
+        sections:
+          config.mode === "classification"
+            ? [{ kind: "score-summary", points: state.points, correct, wrong: answered - correct, answered, total, accuracy: answered ? correct / answered : 0, bestStreak: state.bestStreak }]
+            : [{ kind: "trait-profile", traits: [...engine.traitScores(state)], archetype: { kind: "fallback", traits: [], name: "Balanced" } }],
+      };
+    },
+
+    serialize: (state) => JSON.stringify({ kind: SNAPSHOT_KIND, fingerprint: engine.fingerprint, state }),
+
+    restore(raw): Result<SessionState> {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(raw);
+      } catch {
+        return { ok: false, error: { code: "invalid-serialized-state", message: "not json" } };
+      }
+      const snap = parsed as { kind?: unknown; fingerprint?: unknown; state?: SessionState } | null;
+      if (snap === null || typeof snap !== "object" || snap.kind !== SNAPSHOT_KIND || snap.state === undefined) {
+        return { ok: false, error: { code: "invalid-serialized-state", message: "not a session" } };
+      }
+      if (snap.fingerprint !== engine.fingerprint || snap.state.appId !== config.app.id || snap.state.deckId !== deck.id) {
+        return { ok: false, error: { code: "stale-session", message: "stale session" } };
+      }
+      return { ok: true, value: snap.state };
     },
 
     traitScores(state): readonly TraitScore[] {

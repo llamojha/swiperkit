@@ -25,10 +25,10 @@ export type UiEvent =
   /** Mount, or Try again: any screen to loading with the next attempt number. */
   | { type: "load-start" }
   /** A load attempt finished. `attempt` must match the current loading attempt or it is ignored. */
+  | { type: "load-failed"; attempt: number }
   | {
       type: "loaded";
       attempt: number;
-      failed: boolean;
       cardCount: number;
       /** The state read from storage, if any. */
       stored: SessionState | null;
@@ -38,8 +38,8 @@ export type UiEvent =
   | { type: "keep-going" }
   /** Start over (resume screen) or Play again (results screen), with the new session's state. */
   | { type: "restart"; state: SessionState }
-  /** An answer the engine accepted. */
-  | { type: "commit"; state: SessionState; outcome: Outcome | null; exit: Exit; before: readonly TraitScore[] | null }
+  /** An answer the engine accepted. `exit` is null when the card stays put (pause timing). */
+  | { type: "commit"; state: SessionState; outcome: Outcome | null; exit: Exit | null; before: readonly TraitScore[] | null }
   /** The engine rejected the input: nothing changes (the caller reports a diagnostic). */
   | { type: "commit-failed" }
   /** Pause timing: the Next button moved on. `exit` is the answered card flying away, if any. */
@@ -58,9 +58,11 @@ export function uiReducer(ui: UiState, event: UiEvent): UiState {
     case "load-start":
       return { screen: "loading", attempt: "attempt" in ui ? ui.attempt + 1 : 1 };
 
+    case "load-failed":
+      return ui.screen === "loading" && ui.attempt === event.attempt ? { screen: "error", attempt: ui.attempt } : ui;
+
     case "loaded": {
       if (ui.screen !== "loading" || ui.attempt !== event.attempt) return ui; // stale loader
-      if (event.failed) return { screen: "error", attempt: ui.attempt };
       if (event.cardCount === 0) return { screen: "empty" };
       const { stored } = event;
       if (stored !== null && stored.phase === "complete") return { screen: "results", state: stored, fresh: false };
@@ -76,6 +78,8 @@ export function uiReducer(ui: UiState, event: UiEvent): UiState {
 
     case "commit": {
       if (ui.screen !== "playing") return ui;
+      // Nothing is flying away, so there is no animation to wait for: go straight to results.
+      if (event.state.phase === "complete" && event.exit === null) return { screen: "results", state: event.state, fresh: true };
       return {
         screen: "playing",
         state: event.state,
@@ -91,6 +95,7 @@ export function uiReducer(ui: UiState, event: UiEvent): UiState {
 
     case "advance": {
       if (ui.screen !== "playing") return ui;
+      if (event.state.phase === "complete" && (event.exit ?? null) === null) return { screen: "results", state: event.state, fresh: true };
       return {
         screen: "playing",
         state: event.state,
