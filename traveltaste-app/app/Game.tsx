@@ -3,10 +3,12 @@ import { SwipeSession, ThemeVariantToggle } from "@swiperkit/ui";
 import { useCallback, useEffect, useState } from "react";
 import deck from "../deck.json";
 import registry from "../registry";
+import { slots } from "../slots";
 import config from "../swiper.config";
 
-/** Data credit shown under the game. Replace it with the dataset name and licence (see ATTRIBUTION.md). */
-const DATA_CREDIT = "Placeholder example data. No real source.";
+/** Visible data credit under the game. It links to ATTRIBUTION.md, which names the sources, licences and changes. */
+const DATA_CREDIT = "Places from Wikidata (CC0) and Wikivoyage (CC BY-SA)";
+const ATTRIBUTION_URL = "https://github.com/llamojha/kiroween2026/blob/main/traveltaste-app/ATTRIBUTION.md";
 
 type VariantRef = { id: string; label: string };
 const themeRef: { id: string; variants?: readonly VariantRef[] } = config.theme;
@@ -55,32 +57,31 @@ function useThemeVariant(id: string | undefined, storageKey: string): [string | 
 export default function Game() {
   const [variant, setVariant] = useThemeVariant(variantDef?.id, `${config.app.id}:theme`);
 
+  const toggle =
+    variantDef !== undefined ? (
+      <ThemeVariantToggle label={variantDef.label} pressed={variant === variantDef.id} onPressedChange={setVariant} />
+    ) : null;
+
   return (
     <div data-app={config.app.id} data-theme-variant={variant} style={{ background: "var(--sk-color-bg)" }}>
-      <SwipeSession config={config} deck={deck} registry={registry} variant={variant} />
-      <footer
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "var(--sk-space-4)",
-          maxWidth: "var(--sk-app-width)",
-          margin: "0 auto",
-          padding: "var(--sk-space-2) var(--sk-app-pad-x)",
-          fontFamily: "var(--sk-font)",
-          fontSize: "var(--sk-text-xs)",
-          color: "var(--sk-color-muted)",
-        }}
-      >
-        <small>{DATA_CREDIT}</small>
-        {variantDef !== undefined ? (
-          <ThemeVariantToggle
-            label={variantDef.label}
-            pressed={variant === variantDef.id}
-            onPressedChange={setVariant}
-          />
-        ) : null}
-      </footer>
+      <SwipeSession
+        config={config}
+        deck={deck}
+        registry={registry}
+        variant={variant}
+        slots={slots}
+        cardSubject={(c) => String(c.meta["short"] ?? c.title)}
+        footer={
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--sk-space-4)" }}>
+            <small>
+              <a href={ATTRIBUTION_URL} target="_blank" rel="noopener noreferrer">
+                {DATA_CREDIT}
+              </a>
+            </small>
+            {toggle}
+          </div>
+        }
+      />
     </div>
   );
 }

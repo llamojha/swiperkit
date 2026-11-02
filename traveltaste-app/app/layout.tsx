@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "@swiperkit/ui/styles.css";
 import "../theme.css";
 import "@swiperkit/ui/haunted.css";
+import "../slots/slots.css";
 import config from "../swiper.config";
 
 export const metadata: Metadata = {
