@@ -20,20 +20,20 @@ Amendment 2026-11-02 (requirements.md note, design "Amendment 2026-11-02"): new 
   - [x] 1.6 `[Engine]` Checkpoint: `pnpm check` passes (includes the boundary check).
     - _Requirements: N1_
 
-- [ ] 2. Rule language, actions and effects (PR 2). Depends on: group 1.
-  - [ ] 2.1 `[Engine]` Add `src/rule.ts`: `ConditionSchema` (seven strict variants), recursive `RuleSchema` with `MAX_RULE_DEPTH = 8` and 32-child limit (`rule-too-complex`).
+- [x] 2. Rule language, actions and effects (PR 2). Depends on: group 1.
+  - [x] 2.1 `[Engine]` Add `src/rule.ts`: `ConditionSchema` (seven strict variants), recursive `RuleSchema` with `MAX_RULE_DEPTH = 8` and 32-child limit (`rule-too-complex`).
     - _Requirements: 5.1, 5.2, 5.3, 5.5_
-  - [ ] 2.2 `[Engine]` If `Rule` cannot be inferred, add the hand-written type and a type-level equality test.
+  - [x] 2.2 `[Engine]` If `Rule` cannot be inferred, add the hand-written type and a type-level equality test.
     - _Requirements: 14.1_
-  - [ ] 2.3 `[Engine]` Add `src/action.ts`: `DirectionSchema`, `ActionSchema`, `RESERVED_KEYS`.
+  - [x] 2.3 `[Engine]` Add `src/action.ts`: `DirectionSchema`, `ActionSchema`, `RESERVED_KEYS`.
     - _Requirements: 3.2, 3.4, 3.5_
-  - [ ] 2.4 `[Engine]` Add `src/effect.ts`: `EffectSchema` (seven single-key strict variants, `traits` in [-1, 1]), `EFFECT_PRIMITIVES`.
+  - [x] 2.4 `[Engine]` Add `src/effect.ts`: `EffectSchema` (seven single-key strict variants, `traits` in [-1, 1]), `EFFECT_PRIMITIVES`.
     - _Requirements: 4.4, 4.5, 4.6, 12.3_
-  - [ ] 2.5 `[Engine]` Unit tests: one valid and one invalid case per operator and per effect primitive, each asserting the issue path.
+  - [x] 2.5 `[Engine]` Unit tests: one valid and one invalid case per operator and per effect primitive, each asserting the issue path.
     - _Requirements: 4.4, 4.6, 5.1, 5.2_
-  - [ ] 2.6 `[Engine]` Start `src/testing.ts` with `arbRule({ maxDepth })` and `arbRecord()`, and add the `./testing` subpath to `packages/schema/package.json` `exports`, so swiper-core group 1 can property-test the evaluator before groups 3–5 land.
+  - [x] 2.6 `[Engine]` Start `src/testing.ts` with `arbRule({ maxDepth })` and `arbRecord()`, and add the `./testing` subpath to `packages/schema/package.json` `exports`, so swiper-core group 1 can property-test the evaluator before groups 3–5 land.
     - _Requirements: 5.1, 5.2, 5.3 (supports swiper-core 17.8)_
-  - [ ] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 2.7 `[Engine]` Checkpoint: `pnpm check` passes.
 
 - [ ] 3. Deck config, cards and deck.json (PR 3). Depends on: groups 1–2.
   - [ ] 3.1 `[Engine]` Add `src/deck-config.ts`: `ValueSourceSchema`, `TraitSourceSchema`, `InputSchema`, `CardMapSchema`, `CatalogMapSchema`, `SelectSchema`, `DeckConfigSchema`.

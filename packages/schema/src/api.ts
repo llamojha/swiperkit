@@ -45,37 +45,39 @@ function readCode(issue: z.core.$ZodIssue): string {
   }
 }
 
-function flatten(issue: z.core.$ZodIssue): Issue[] {
+// Issues nested inside `invalid_union.errors` carry paths relative to the union, so `prefix`
+// is the absolute path of the enclosing union (empty at the top level).
+function flatten(issue: z.core.$ZodIssue, prefix: (string | number)[] = []): Issue[] {
+  const path = [...prefix, ...toPath(issue.path)];
   if (issue.code === "unrecognized_keys") {
     return issue.keys.map((key) => ({
       code: "unrecognized-key",
-      path: [...toPath(issue.path), key],
+      path: [...path, key],
       message: `Unrecognized key "${key}".`,
     }));
   }
   if (issue.code === "invalid_union") {
-    // Report the branch that is closest to matching. When no branch is clearly
+    // Report the branch that is closest to matching: the one whose issues reach deepest
+    // into the value, then the one with the fewest issues. When no branch is clearly
     // closest, report one issue at the union itself.
-    const branches = issue.errors.map((list) => list.flatMap(flatten));
-    const sizes = branches.map((b) => b.length).filter((n) => n > 0);
-    const min = Math.min(...sizes);
-    const best = branches.filter((b) => b.length === min);
+    const branches = issue.errors
+      .map((list) => list.flatMap((i) => flatten(i, path)))
+      .filter((b) => b.length > 0)
+      .map((b) => ({ issues: b, depth: Math.max(...b.map((i) => i.path.length)) }));
+    const bestDepth = Math.max(...branches.map((b) => b.depth));
+    const deepest = branches.filter((b) => b.depth === bestDepth);
+    const fewest = Math.min(...deepest.map((b) => b.issues.length));
+    const best = deepest.filter((b) => b.issues.length === fewest);
     const only = best[0];
-    if (best.length === 1 && only !== undefined) return only;
-    return [
-      {
-        code: "invalid-value",
-        path: toPath(issue.path),
-        message: "Value does not match any allowed shape.",
-      },
-    ];
+    if (best.length === 1 && only !== undefined) return only.issues;
+    return [{ code: "invalid-value", path, message: "Value does not match any allowed shape." }];
   }
-  return [{ code: readCode(issue), path: toPath(issue.path), message: issue.message }];
+  return [{ code: readCode(issue), path, message: issue.message }];
 }
 
 /** Maps Zod issues to `Issue`. Always returns at least one issue. */
 export function toIssues(zodIssues: readonly z.core.$ZodIssue[]): Issue[] {
-  const issues = zodIssues.flatMap(flatten);
+  const issues = zodIssues.flatMap((i) => flatten(i));
   if (issues.length > 0) return issues;
   return [{ code: "invalid-value", path: [], message: "Invalid input." }];
 }
