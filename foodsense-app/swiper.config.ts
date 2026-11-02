@@ -12,15 +12,11 @@ const COPY = {
   "action.sometimes.sub": "not every day",
   "action.everyday.sub": "most days",
 
-  // swiper-ui draws the full stop after the feedback title itself, so these two carry none.
-  "feedback.correct": "Correct",
-  "feedback.wrong": "Not quite",
-
-  "stat.points.sentence": "Score: {value} foods sorted right",
+  "stat.points.sentence": "Score: {value} sorted right",
   "stat.streak.sentence": "Streak: {value} right in a row",
   "stat.remaining.sentence": "Cards left: {value}",
 
-  "results.announce": "Your results are ready.",
+  "results.announce": "Results. You sorted {correct} of {total} foods right.",
   "results.score.title": "Your score",
   "results.score.caption": "Foods sorted into the right group.",
   "results.score.streak": "Longest streak: {bestStreak} in a row.",
