@@ -30,6 +30,8 @@ map: {
   description: { template: "{brands} · {quantity}" },
   image: "image_small_url",          // optional
   tags: "categories_tags",
+  category: "pnns_groups_1",         // optional; used by tally, balanced order, category breakdown
+  meta: { nutriscore: "nutriscore_grade" },  // any extra value a rule needs, read as meta.<key>
   traits: { sugar: { field: "nutriments.sugars_100g", scale: [0, 50] } },
   source: { dataset: "open-food-facts", idField: "code" },
 }
@@ -51,6 +53,7 @@ select: {
 }
 ```
 
+- `filter` reads the **raw record**; `balanceBy` and `dedupeBy` read the **mapped card**.
 - Filters use a small JSON rule language: `eq`, `in`, `lt`, `gt`, `between`, `exists`, `contains`, combined with `all` / `any` / `not`. There is no `eval` and no code strings, so rules are safe to generate with Kiro and easy to property-test.
 - `balanceBy` prevents a deck that is 90% one answer.
 - A seeded sample makes the same config and the same data produce the same deck every time.
@@ -78,7 +81,7 @@ actions: [
 ],
 expected: { rules: [
   { when: { field: "traits.sugar", gt: 0.45 }, action: "occasional" },
-  { when: { field: "nutriscore", in: ["a", "b"] }, action: "everyday" },
+  { when: { field: "meta.nutriscore", in: ["a", "b"] }, action: "everyday" },
 ], otherwise: "skip-card" },
 effects: {
   onCorrect: [{ score: 1 }, { streak: "increment" }, { tally: "category" }],
@@ -86,14 +89,14 @@ effects: {
 }
 ```
 
-- **Classification and quiz:** the expected action comes from per-card data, or from **rules over the mapped fields**. Rules are what let a brand-new dataset work without hand-labelling every card. A card that no rule decides is dropped at build time (`otherwise: "skip-card"`), never shown with a guessed answer.
+- **Classification** (quiz is classification with `feedback.timing: "pause"`, not a separate mode): the expected action comes from per-card data, or from **rules over the mapped fields**. Rules are what let a brand-new dataset work without hand-labelling every card. A card that no rule decides is dropped at build time (`otherwise: "skip-card"`), never shown with a guessed answer.
 - **Preference:** there is no expected action. Effects move a trait vector:
 
   ```ts
-  effects: { love: [{ traits: +1 }], pass: [{ traits: -0.5 }], skip: [] }
+  effects: { love: [{ traits: +1 }], pass: [{ traits: -0.5 }] }
   ```
 
-  The trait update is `profile[t] += sign × weight[t]` for each trait the card carries.
+  Effect keys are action ids; every key must name a declared action. The trait update is `profile[t] += c × weight[t]` for each trait the card carries, where `c` is the action's summed `traits` coefficient. Each coefficient, and their sum per effect list, must lie in `[-1, 1]`; card weights lie in `[0, 1]`. That bound is what makes `|profile[t]| ≤ exposure[t]` hold.
 - Primitives: `score`, `streak`, `tally`, `review`, `traits`, `flag`. Anything else is a named custom effect the app registers.
 
 ### Stage 5: result (what the player gets at the end)
@@ -105,7 +108,7 @@ A named **result strategy** over the session state:
 | `score-summary` | points, accuracy, best streak |
 | `category-breakdown` | strong vs to-review categories, from `tally` + `review` |
 | `trait-profile` | normalised trait scores + an archetype from thresholds |
-| `recommend` | the top-N items from a catalog, ranked by cosine similarity to the profile |
+| `recommend` | the top-N items from `deck.catalog` (built from `deckConfig.catalog`), ranked by match |
 
 **Normalisation rule.** The design PoC showed three traits at 100% after 8 cards, which isn't believable. The fix:
 - **Trait score:** `score[t] = clamp01(0.5 + 0.5 × profile[t] / (exposure[t] + prior))`.
@@ -114,7 +117,7 @@ A named **result strategy** over the session state:
   - Neutral is 50%. A trait with `exposure[t] = 0` is shown as "not seen yet", not as 50%.
   - Because `|profile[t]| ≤ exposure[t]`, the score stays inside 0..1 without relying on the clamp (invariant 5).
 - **Archetype:** taken from the top trait and the gap to the second. A near-tie gives a blended name.
-- **Recommendation match:** cosine similarity reported as a percentage, with "match" explained in the UI. *(Pending: the specs propose a weighted mean `Σ w·score / Σ w` instead; the decision is open with the spec approval.)*
+- **Recommendation match:** the weighted mean of the player's trait scores using the item's trait weights, `match = Σ w[t]·score[t] / Σ w[t]`, reported as a percentage with one sentence in the UI explaining it. Chosen over cosine (2026-11-02) because it can be explained in one sentence and matches the design PoC. Cosine may be added later as an option without breaking the contract.
 
 ## How a third app is made (the skeleton proof)
 
