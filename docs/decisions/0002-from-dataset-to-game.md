@@ -108,9 +108,13 @@ A named **result strategy** over the session state:
 | `recommend` | the top-N items from a catalog, ranked by cosine similarity to the profile |
 
 **Normalisation rule.** The design PoC showed three traits at 100% after 8 cards, which isn't believable. The fix:
-- **Trait score:** `score[t] = clamp01(0.5 + 0.5 × profile[t] / Σ|weight[t]| over cards shown)`. Neutral is 50%, and 100% needs every card carrying that trait to be loved.
+- **Trait score:** `score[t] = clamp01(0.5 + 0.5 × profile[t] / (exposure[t] + prior))`.
+  - `exposure[t]` is Σ weight[t] over **answered** cards carrying `t`.
+  - `prior` is a neutral pseudo-exposure, configurable per app (`traits.prior`, a number ≥ 0, default `1`). It stops one card from deciding a trait: the first full-weight Love moves a trait from 50% to 75%, not to 100%. Five loved full-weight cards in a row give about 92%. Setting `prior: 0` gives the raw formula.
+  - Neutral is 50%. A trait with `exposure[t] = 0` is shown as "not seen yet", not as 50%.
+  - Because `|profile[t]| ≤ exposure[t]`, the score stays inside 0..1 without relying on the clamp (invariant 5).
 - **Archetype:** taken from the top trait and the gap to the second. A near-tie gives a blended name.
-- **Recommendation match:** cosine similarity reported as a percentage, with "match" explained in the UI.
+- **Recommendation match:** cosine similarity reported as a percentage, with "match" explained in the UI. *(Pending: the specs propose a weighted mean `Σ w·score / Σ w` instead; the decision is open with the spec approval.)*
 
 ## How a third app is made (the skeleton proof)
 
