@@ -1,6 +1,6 @@
 # The brief format
 
-A brief is `briefs/<name>/BRIEF.md` plus a sample next to it (`sample.json`, `sample.jsonl` or `sample.csv`, at least 40 records). The Curator writes and commits briefs; the generator only reads them. The folder name is the default app name (`^[a-z][a-z0-9-]{1,30}$`).
+A brief is `briefs/<name>/BRIEF.md` plus a sample next to it (`sample.json`, `sample.jsonl` or `sample.csv`, at least 40 records). The Curator writes and commits briefs; the generator only reads them. The app name comes from an optional `App id: <name>` line directly under the `# Brief: <title>` heading, else from the title; the folder name is only the last fallback (`^[a-z][a-z0-9-]{1,30}$`). Add `App id:` when the folder is not the game's name (for example `briefs/rehearsal/`).
 
 ## Sections
 
