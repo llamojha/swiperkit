@@ -39,6 +39,8 @@
   --sk-card-ratio: 1.3;
   --sk-app-width: 560px;
   --sk-stats-gap: 0px;
+  --sk-label-size: 0.6875rem;
+  --sk-label-track: 0;
 
   --sk-motion-fly: 520ms;
   --sk-motion-ease-fly: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -58,9 +60,11 @@
   --sk-scene-rooftop-bg: #2a2346; --sk-scene-rooftop-1: #43386e; --sk-scene-rooftop-2: #1b1631; --sk-scene-rooftop-3: #e6709b;
   --sk-scene-spa-bg: #3a5a6e;     --sk-scene-spa-1: #6c93a0;     --sk-scene-spa-2: #284656;     --sk-scene-spa-3: #e7efef;
   --sk-scene-cooking-bg: #5b4636; --sk-scene-cooking-1: #b5573a; --sk-scene-cooking-2: #3b2d24; --sk-scene-cooking-3: #e8c77a;
+  --sk-scene-lake-bg: #2f5560;    --sk-scene-lake-1: #4f8a84;    --sk-scene-lake-2: #1f3a42;    --sk-scene-lake-3: #8fd3c4;
+  --sk-scene-horizon-bg: #3a4a63; --sk-scene-horizon-1: #6b7f99; --sk-scene-horizon-2: #1f2b3b; --sk-scene-horizon-3: #e9b866;
 }
 
-/* Haunted values for this app: scenes collapse to deep purples with the one orange detail. Palette comes from tokens/haunted.css. */
+/* Haunted values for this app: scenes collapse to deep purples with the one orange detail. Values are literal because tokens/haunted.css loads later and resets --sk-art-2 on the same element. */
 [data-theme-variant="haunted"] [data-app="traveltaste"],
 [data-app="traveltaste"][data-theme-variant="haunted"] {
   --sk-art-bg: #241c33;
@@ -68,12 +72,14 @@
   --sk-art-2: #171220;
   --sk-art-3: #ff8a3d;
 
-  --sk-scene-huts-bg: var(--sk-art-bg);    --sk-scene-huts-1: var(--sk-art-1);    --sk-scene-huts-2: var(--sk-art-2);    --sk-scene-huts-3: var(--sk-art-3);
-  --sk-scene-market-bg: var(--sk-art-bg);  --sk-scene-market-1: var(--sk-art-1);  --sk-scene-market-2: var(--sk-art-2);  --sk-scene-market-3: var(--sk-art-3);
-  --sk-scene-villa-bg: var(--sk-art-bg);   --sk-scene-villa-1: var(--sk-art-1);   --sk-scene-villa-2: var(--sk-art-2);   --sk-scene-villa-3: var(--sk-art-3);
-  --sk-scene-museum-bg: var(--sk-art-bg);  --sk-scene-museum-1: var(--sk-art-1);  --sk-scene-museum-2: var(--sk-art-2);  --sk-scene-museum-3: var(--sk-art-3);
-  --sk-scene-camper-bg: var(--sk-art-bg);  --sk-scene-camper-1: var(--sk-art-1);  --sk-scene-camper-2: var(--sk-art-2);  --sk-scene-camper-3: var(--sk-art-3);
-  --sk-scene-rooftop-bg: var(--sk-art-bg); --sk-scene-rooftop-1: var(--sk-art-1); --sk-scene-rooftop-2: var(--sk-art-2); --sk-scene-rooftop-3: var(--sk-art-3);
-  --sk-scene-spa-bg: var(--sk-art-bg);     --sk-scene-spa-1: var(--sk-art-1);     --sk-scene-spa-2: var(--sk-art-2);     --sk-scene-spa-3: var(--sk-art-3);
-  --sk-scene-cooking-bg: var(--sk-art-bg); --sk-scene-cooking-1: var(--sk-art-1); --sk-scene-cooking-2: var(--sk-art-2); --sk-scene-cooking-3: var(--sk-art-3);
+  --sk-scene-huts-bg: #241c33;    --sk-scene-huts-1: #3d3258;    --sk-scene-huts-2: #171220;    --sk-scene-huts-3: #ff8a3d;
+  --sk-scene-market-bg: #241c33;  --sk-scene-market-1: #3d3258;  --sk-scene-market-2: #171220;  --sk-scene-market-3: #ff8a3d;
+  --sk-scene-villa-bg: #241c33;   --sk-scene-villa-1: #3d3258;   --sk-scene-villa-2: #171220;   --sk-scene-villa-3: #ff8a3d;
+  --sk-scene-museum-bg: #241c33;  --sk-scene-museum-1: #3d3258;  --sk-scene-museum-2: #171220;  --sk-scene-museum-3: #ff8a3d;
+  --sk-scene-camper-bg: #241c33;  --sk-scene-camper-1: #3d3258;  --sk-scene-camper-2: #171220;  --sk-scene-camper-3: #ff8a3d;
+  --sk-scene-rooftop-bg: #241c33; --sk-scene-rooftop-1: #3d3258; --sk-scene-rooftop-2: #171220; --sk-scene-rooftop-3: #ff8a3d;
+  --sk-scene-spa-bg: #241c33;     --sk-scene-spa-1: #3d3258;     --sk-scene-spa-2: #171220;     --sk-scene-spa-3: #ff8a3d;
+  --sk-scene-cooking-bg: #241c33; --sk-scene-cooking-1: #3d3258; --sk-scene-cooking-2: #171220; --sk-scene-cooking-3: #ff8a3d;
+  --sk-scene-lake-bg: #241c33;    --sk-scene-lake-1: #3d3258;    --sk-scene-lake-2: #171220;    --sk-scene-lake-3: #ff8a3d;
+  --sk-scene-horizon-bg: #241c33; --sk-scene-horizon-1: #3d3258; --sk-scene-horizon-2: #171220; --sk-scene-horizon-3: #ff8a3d;
 }
