@@ -5,6 +5,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 ```md
 - [ ] Brief read: Audience, Decision and Dataset present; licence allows reuse with attribution
 - [ ] Sample has at least 40 records; every map entry is logged with its sample field and fill rate
+- [ ] App name source logged (caller `name`, `App id:` line, brief title, or folder name as fallback)
 - [ ] Mode, action ids, labels (plain words, no emoji), directions and keys logged with the reason
 - [ ] `deck.config.ts` and `swiper.config.ts` pass `parseAppConfig`; no custom function (or it is justified in the log)
 - [ ] Rule inputs are in `meta`; `select.size` is 20 to 30; `balanceBy` is set
@@ -17,6 +18,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] `ATTRIBUTION.md` has every section filled (source, licence with link, retrieval date, files, changes, own work); no `TODO`
 - [ ] `README.md` has no `TODO`; `app/Game.tsx` shows the real data credit; `package.json` description is the app's own
 - [ ] `grep -rIn TODO <name>-app --exclude-dir=node_modules --exclude-dir=out --exclude-dir=.next` matches only `app.test.ts` (and `GENERATION.md` before it is written)
+- [ ] Odd or misleading source descriptions kept (and listed under Gaps) or dropped by a rule or filter, with the counter named
 - [ ] No image or asset that was not made in this run
 - [ ] `pnpm --filter <name>-app test` passes (config, deck, compatibility, 20 to 30 cards, sources, contrast, no emoji, documents)
 - [ ] `<name>-app/e2e/<name>.spec.ts` built from `e2e/templates/app-smoke.spec.ts` (only the CONFIG block changed) and passes against `out/`, including 390x844 and 320x568
@@ -24,7 +26,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] `<name>-app/boundary-words.json` written; no generic code word in it; `pnpm check:boundaries` passes
 - [ ] `git diff --stat <base> -- packages/` printed nothing
 - [ ] `git status --porcelain -- packages/` printed nothing
-- [ ] Nothing was written outside `<name>-app/`
+- [ ] Nothing was written outside `<name>-app/`, except the `pnpm-lock.yaml` importer entry for the new app (recorded in the log)
 - [ ] Base commit and date recorded in `GENERATION.md` (not in `deck.json`)
 - [ ] Final state written: generated | needs-input | core-gap
 ```

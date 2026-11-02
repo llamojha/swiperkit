@@ -16,18 +16,18 @@ Read the three reference files when a step names them: `references/brief.md` (br
 
 | | |
 |---|---|
-| Inputs | `brief`: path to `briefs/<name>/BRIEF.md`. `sample`: path to a JSON, JSONL or CSV file with at least 40 records. Optional `name`: default is the brief's folder name; it must match `^[a-z][a-z0-9-]{1,30}$`. |
+| Inputs | `brief`: path to `briefs/<name>/BRIEF.md`. `sample`: path to a JSON, JSONL or CSV file with at least 40 records. Optional `name`. If absent, take the first that gives a valid name: the brief's `App id:` line, then the brief's title (`# Brief: <title>`, lowercased, runs of other characters turned into one `-`), then the brief's folder name as the last fallback. It must match `^[a-z][a-z0-9-]{1,30}$`; log which source you used. |
 | Outputs | `<name>-app/` with every template file filled; `<name>-app/data/raw/<sample file>`; `deck.json`; `deck.report.json`; `boundary-words.json`; `GENERATION.md`; `e2e/<name>.spec.ts`. All of them inside `<name>-app/`. |
 | Exit states | `generated`, `needs-input` (the missing piece is named), `core-gap` (the missing generic capability is described). Exactly one is written in `GENERATION.md` on every run. |
-| Never writes | `packages/**`, any other `*-app/`, `templates/**`, `briefs/**` (read only), root `e2e/`, root files, `.kiro/**`. |
+| Never writes | `packages/**`, any other `*-app/`, `templates/**`, `briefs/**` (read only), root `e2e/`, `.kiro/**`, and root files, with one exception: the root `pnpm-lock.yaml` may gain the new app's importer entry from `pnpm install` (step 2). Record that change in the log; no other root file changes. |
 
 Studio and other callers detect changes to this contract through `contract-version` in the front matter above.
 
-If a step would write outside `<name>-app/`, do not do it. Stop with `core-gap` (a generic capability is missing) or `needs-input` (a person must supply something), and write the reason in the log.
+If a step would write outside `<name>-app/` (other than the `pnpm-lock.yaml` importer entry above), do not do it. Stop with `core-gap` (a generic capability is missing) or `needs-input` (a person must supply something), and write the reason in the log.
 
 ## Stop rules
 
-1. Never edit outside the outputs listed in the Contract.
+1. Never edit outside the outputs listed in the Contract (the lockfile importer entry from step 2 is the only exception).
 2. Never weaken a test, a check or the schema to make something pass. Fix the app's content.
 3. Never invent data values. Every title, label and explanation comes from the sample, or is your own wording of copy (prompt, hints, result lines). Mark which is which in the log.
 4. Never use an image you did not make in this run. The default card face needs none. Art is optional and must be original flat SVG or CSS shapes.
@@ -80,13 +80,15 @@ Use `feedback: { timing: "pause" }` when the brief wants the player to read why 
 3. Choose the input path. The test: does every value you will map already have the right shape? A card `id` must match `^[A-Za-z0-9._:-]{1,128}$` (no `/`, spaces or `#`: a URI such as `http://www.wikidata.org/entity/Q6607` is rejected as `invalid-card` at path `id`), text fields must be strings, and text must be clean.
    - **Direct** (the sample is already one record per item and every mapped value has the right shape): set `input.path` in `deck.config.ts` to `data/raw/<file>` with `format` `json`, `jsonl` or `csv` (`recordsAt` for a JSON object that wraps the array). Delete `data/prepare.mjs` and `data/records.json`, remove the `data:prepare` script from `package.json`, and remove the `data:prepare` line from the README's "Rebuild the deck".
    - **Prepared** (an id with unsafe characters, an array that has to become one string, markup to strip, entities to decode, non-breaking spaces, a sentence to trim): rewrite `data/prepare.mjs` to read `data/raw/<file>` and write `data/records.json` sorted by the id field, in canonical JSON as the template does; add or overwrite only the fields the cleaning needs (for example an `id` made from the last segment of a URI). Run `pnpm --filter <name>-app data:prepare`. `deck.config.ts` keeps reading `data/records.json` and maps the prepared fields. Keep the original field (for example the URI) in the record if you want it as `source.url`.
-4. Replace the stub `data/fetch.mjs` `FILES` list with the real request so the sample can be refreshed (its `file` name must differ from the Curator's `sample.json` in `data/raw/`: fetching must never overwrite the Curator's file, so use a name such as `fetched.json`), or, if the sample cannot be fetched by a plain GET (SPARQL, login), keep the stub, and write the manual step in `SOURCE.md`. Do not run it.
+4. `data/fetch.mjs` refreshes the sample. If a plain GET can fetch it, replace the stub `FILES` list with the real request; its `file` name must differ from the Curator's `sample.json` in `data/raw/` (fetching must never overwrite the Curator's file), so use a name such as `fetched.json`. If it cannot (SPARQL, login), keep the stub and write the manual step in `SOURCE.md`. Do not run it.
 
 ### 5. Configs
 
 Write `deck.config.ts` (input, map, select, optional catalog) and `swiper.config.ts` (mode, actions, expected rules or trait effects, feedback, order, result, theme, copy) with `defineDeckConfig` and `defineAppConfig`, starting from the template files. Rules:
 
 - **Observed fields only.** Map only fields that exist in the sample. For each `map` entry write in the log: the sample field it reads and the share of records that have it.
+- **Explanation from a lowercase fragment.** Some sources give descriptions that are fragments, not sentences (Wikidata: "percussion musical instrument"), and `map` cannot capitalise. When the field you map to `explanation` is lowercase or lacks a sentence start, map it with a template that adds a fixed lead-in, for example `{ template: "From Wikidata: {description}" }`; the lead-in is your copy, mark it so in the log. Do not change the source's own words otherwise: no rewording, trimming or capitalising of the value, since the text is still the source's (stop rule 3). Prepared data (step 4) may clean markup, but not reword.
+- **Odd source descriptions.** If a source text is misleading or strange for the player (clarinet in Wikidata: "any unspecified or undetermined member of the clarinet family"), do not rewrite it. Default: keep the card, and list the record id, the text and the reason under "Gaps" in `GENERATION.md` so the Curator decides. Drop the card only when the text would give a wrong answer or show the answer on the card face: do it with a rule or `select.filter` (not by hand-editing `deck.json`), so the drop is counted in `deck.counts.filteredOut` (filter) or `deck.drops['no-rule-matched']` (rules), and name the counter and the reason in the log. A text that exceeds the schema limit is a build error (`invalid-card`), not a judgement call: see `references/report.md`.
 - **Ids.** Card ids match `^[A-Za-z0-9._:-]{1,128}$`. Action ids match `^[a-z][a-z0-9-]{0,31}$`. App, deck and theme ids match `^[a-z][a-z0-9-]{0,63}$`.
 - **`map`.** `id` is the unique id field. `title` is the thing the player judges; it must not contain the answer. `description` is optional and must never reveal the answer. `explanation` is shown after the answer (the "why"). `source: { dataset: "<dataset-id>", idField: "<id field>" }` is required. A value source is a dotted field path, `{ template: "{a} {b}" }` or `{ const: ... }`. `map` has no operator to join an array: if a field is an array, use the prepared path in step 4.
 - **Rule inputs live in `meta`.** `expected.rules` run on the MAPPED card, not on the raw record. A field a rule reads must be mapped first, usually `meta: { bin: "category" }`, and the rule reads `meta.bin`. A rule that names a raw field only silently matches nothing.
