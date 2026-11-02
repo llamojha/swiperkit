@@ -1,569 +1,783 @@
 {
   "build": {
-    "seed": 2026,
-    "size": 20
+    "seed": 1031,
+    "size": 24
   },
   "cards": [
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-01",
+      "description": "Bare feet, bright pools and a view over the whole valley.",
+      "id": "Q105893254",
       "meta": {
-        "kind": "a"
+        "art": "white-terraces",
+        "kicker": "Turkey · A slow day",
+        "lead": "relaxation",
+        "place": "Pamukkale",
+        "short": "White spring terraces"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-01"
+        "dataset": "wikidata",
+        "id": "Q105893254",
+        "url": "https://www.wikidata.org/wiki/Q105893254"
       },
       "tags": [],
-      "title": "Example item 1",
+      "title": "Wading through white terraces of warm water",
       "traits": {
-        "adventure": 1
+        "nature": 0.3333,
+        "relaxation": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-02",
+      "description": "Walk up marble steps to columns older than most cities.",
+      "id": "Q131013",
       "meta": {
-        "kind": "b"
+        "art": "hilltop-temples",
+        "kicker": "Greece · Half a day",
+        "lead": "culture",
+        "place": "Acropolis of Athens",
+        "short": "Hilltop temples"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-02"
+        "dataset": "wikidata",
+        "id": "Q131013",
+        "url": "https://www.wikidata.org/wiki/Q131013"
       },
       "tags": [],
-      "title": "Example item 2",
+      "title": "Climbing a hilltop of ancient temples",
       "traits": {
-        "adventure": 1
+        "culture": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-03",
+      "description": "Flowers, fresh seafood and street music above the water.",
+      "id": "Q1373418",
       "meta": {
-        "kind": "a"
+        "art": "harbour-market",
+        "kicker": "United States · A morning",
+        "lead": "food",
+        "place": "Pike Place Market",
+        "short": "Harbour market"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-03"
+        "dataset": "wikidata",
+        "id": "Q1373418",
+        "url": "https://www.wikidata.org/wiki/Q1373418"
       },
       "tags": [],
-      "title": "Example item 3",
+      "title": "Watching fish fly at a harbour-side market",
       "traits": {
-        "adventure": 1
+        "culture": 0.3333,
+        "food": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-04",
+      "description": "Rope up, rise before dawn and stand on a ridge above the clouds.",
+      "id": "Q1374",
       "meta": {
-        "kind": "b"
+        "art": "pointed-peak",
+        "kicker": "Switzerland · 2 days",
+        "lead": "adventure",
+        "place": "Matterhorn",
+        "short": "Pointed-peak climb"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-04"
+        "dataset": "wikidata",
+        "id": "Q1374",
+        "url": "https://www.wikidata.org/wiki/Q1374"
       },
       "tags": [],
-      "title": "Example item 4",
+      "title": "Climbing a pointed peak on the Swiss border",
       "traits": {
-        "adventure": 1
+        "adventure": 1,
+        "nature": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-05",
+      "description": "Ferries, coffee by the water and mountains fading into haze.",
+      "id": "Q15523",
       "meta": {
-        "kind": "a"
+        "art": "lakeside-villas",
+        "kicker": "Italy · A long weekend",
+        "lead": "relaxation",
+        "place": "Lake Como",
+        "short": "Lakeside villas"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-05"
+        "dataset": "wikidata",
+        "id": "Q15523",
+        "url": "https://www.wikidata.org/wiki/Q15523"
       },
       "tags": [],
-      "title": "Example item 5",
+      "title": "Idling on a lake with villas and gardens",
       "traits": {
-        "adventure": 1
+        "nature": 0.6667,
+        "relaxation": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-06",
+      "description": "Sixteen lakes linked by waterfalls, with wooden paths just above the water.",
+      "id": "Q189849",
       "meta": {
-        "kind": "b"
+        "art": "turquoise-lakes",
+        "kicker": "Croatia · A full day",
+        "lead": "nature",
+        "place": "Plitvice Lakes National Park",
+        "short": "Turquoise lakes"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-06"
+        "dataset": "wikidata",
+        "id": "Q189849",
+        "url": "https://www.wikidata.org/wiki/Q189849"
       },
       "tags": [],
-      "title": "Example item 6",
+      "title": "Following boardwalks between turquoise lakes",
       "traits": {
-        "adventure": 1
+        "adventure": 0.3333,
+        "nature": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-07",
+      "description": "Glide by thousands of rocky islands in the morning mist.",
+      "id": "Q190128",
       "meta": {
-        "kind": "a"
+        "art": "limestone-bay",
+        "kicker": "Vietnam · 2 days",
+        "lead": "nature",
+        "place": "Ha Long Bay",
+        "short": "Limestone bay"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-07"
+        "dataset": "wikidata",
+        "id": "Q190128",
+        "url": "https://www.wikidata.org/wiki/Q190128"
       },
       "tags": [],
-      "title": "Example item 7",
+      "title": "Drifting past limestone towers in a green bay",
       "traits": {
-        "adventure": 1
+        "nature": 1,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-08",
+      "description": "Warm water, snow in the air and chess boards on floating tables.",
+      "id": "Q194783",
       "meta": {
-        "kind": "b"
+        "art": "steaming-pools",
+        "kicker": "Hungary · An afternoon",
+        "lead": "relaxation",
+        "place": "Széchenyi thermal bath",
+        "short": "Steaming pools"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-08"
+        "dataset": "wikidata",
+        "id": "Q194783",
+        "url": "https://www.wikidata.org/wiki/Q194783"
       },
       "tags": [],
-      "title": "Example item 8",
+      "title": "Soaking in steaming outdoor pools in winter",
       "traits": {
-        "adventure": 1
+        "relaxation": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-09",
+      "description": "Lose an afternoon among paintings and statues from every age.",
+      "id": "Q19675",
       "meta": {
-        "kind": "a"
+        "art": "palace-gallery",
+        "kicker": "France · A full day",
+        "lead": "culture",
+        "place": "Louvre Museum",
+        "short": "Palace museum"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-09"
+        "dataset": "wikidata",
+        "id": "Q19675",
+        "url": "https://www.wikidata.org/wiki/Q19675"
       },
       "tags": [],
-      "title": "Example item 9",
+      "title": "Wandering a former palace full of art",
       "traits": {
-        "adventure": 1
+        "culture": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-10",
+      "description": "Cross three countries on foot, sleeping in mountain huts.",
+      "id": "Q24777",
       "meta": {
-        "kind": "b"
+        "art": "mont-blanc-loop",
+        "kicker": "France, Italy, Switzerland · 10 days",
+        "lead": "adventure",
+        "place": "Tour du Mont-Blanc",
+        "short": "Mont Blanc loop"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-10"
+        "dataset": "wikidata",
+        "id": "Q24777",
+        "url": "https://www.wikidata.org/wiki/Q24777"
       },
       "tags": [],
-      "title": "Example item 10",
+      "title": "Walking around the highest peak in the Alps",
       "traits": {
-        "adventure": 1
+        "adventure": 1,
+        "nature": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-11",
+      "description": "Smoke, spice and lantern light over long tables of grilled food.",
+      "id": "Q258348",
       "meta": {
-        "kind": "a"
+        "art": "dusk-food-square",
+        "kicker": "Morocco · After sunset",
+        "lead": "food",
+        "place": "Jemaa el-Fnaa",
+        "short": "Night food stalls"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-11"
+        "dataset": "wikidata",
+        "id": "Q258348",
+        "url": "https://www.wikidata.org/wiki/Q258348"
       },
       "tags": [],
-      "title": "Example item 11",
+      "title": "Dining in a square that fills with food stalls at dusk",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 1,
+        "nightlife": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-12",
+      "description": "Rooftop drinks, crowded steps and the skyline lit up at midnight.",
+      "id": "Q3124270",
       "meta": {
-        "kind": "b"
+        "art": "bar-lined-lane",
+        "kicker": "Hong Kong · After dark",
+        "lead": "nightlife",
+        "place": "Lan Kwai Fong",
+        "short": "Bar-lined lane"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-12"
+        "dataset": "wikidata",
+        "id": "Q3124270",
+        "url": "https://www.wikidata.org/wiki/Q3124270"
       },
       "tags": [],
-      "title": "Example item 12",
+      "title": "Bar-hopping through a lively city lane",
       "traits": {
-        "adventure": 1
+        "food": 0.3333,
+        "nightlife": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-13",
+      "description": "Tea-house stays, thin air and a white wall of peaks on the horizon.",
+      "id": "Q381683",
       "meta": {
-        "kind": "a"
+        "art": "himalayan-pass",
+        "kicker": "Nepal · 2 weeks",
+        "lead": "adventure",
+        "place": "Annapurna Circuit",
+        "short": "Himalayan pass"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-13"
+        "dataset": "wikidata",
+        "id": "Q381683",
+        "url": "https://www.wikidata.org/wiki/Q381683"
       },
       "tags": [],
-      "title": "Example item 13",
+      "title": "Crossing a high Himalayan pass on foot",
       "traits": {
-        "adventure": 1
+        "adventure": 1,
+        "nature": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-14",
+      "description": "Small stages, late bars and a port city that never seems to sleep.",
+      "id": "Q3976",
       "meta": {
-        "kind": "b"
+        "art": "neon-club-strip",
+        "kicker": "Germany · Until sunrise",
+        "lead": "nightlife",
+        "place": "Reeperbahn",
+        "short": "Neon club strip"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-14"
+        "dataset": "wikidata",
+        "id": "Q3976",
+        "url": "https://www.wikidata.org/wiki/Q3976"
       },
       "tags": [],
-      "title": "Example item 14",
+      "title": "Wandering a neon strip of clubs and live music",
       "traits": {
-        "adventure": 1
+        "culture": 0.3333,
+        "nightlife": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-15",
+      "description": "Sample your way down a street of stalls, then sit down for brunch.",
+      "id": "Q417645",
       "meta": {
-        "kind": "a"
+        "art": "spice-market",
+        "kicker": "Austria · A slow morning",
+        "lead": "food",
+        "place": "Naschmarkt",
+        "short": "Spice and olive market"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-15"
+        "dataset": "wikidata",
+        "id": "Q417645",
+        "url": "https://www.wikidata.org/wiki/Q417645"
       },
       "tags": [],
-      "title": "Example item 15",
+      "title": "Browsing a long market of spices and olives",
       "traits": {
-        "adventure": 1
+        "culture": 0.3333,
+        "food": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-16",
+      "description": "Pine forests, snowy peaks and wildlife on every road.",
+      "id": "Q41858",
       "meta": {
-        "kind": "b"
+        "art": "rockies-lake",
+        "kicker": "Canada · A weekend",
+        "lead": "nature",
+        "place": "Banff National Park",
+        "short": "Rocky Mountain lake"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-16"
+        "dataset": "wikidata",
+        "id": "Q41858",
+        "url": "https://www.wikidata.org/wiki/Q41858"
       },
       "tags": [],
-      "title": "Example item 16",
+      "title": "Paddling a glacier-green lake in the Rockies",
       "traits": {
-        "adventure": 1
+        "adventure": 0.3333,
+        "nature": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-17",
+      "description": "Courtyards, fountains and patterned ceilings above a sunny old town.",
+      "id": "Q47476",
       "meta": {
-        "kind": "a"
+        "art": "carved-arch-palace",
+        "kicker": "Spain · Half a day",
+        "lead": "culture",
+        "place": "Alhambra",
+        "short": "Carved-arch palace"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-17"
+        "dataset": "wikidata",
+        "id": "Q47476",
+        "url": "https://www.wikidata.org/wiki/Q47476"
       },
       "tags": [],
-      "title": "Example item 17",
+      "title": "Exploring a hilltop palace of carved arches",
       "traits": {
-        "adventure": 1
+        "culture": 1,
+        "nature": 0.3333,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-18",
+      "description": "Long corridors, famous faces and a river view through the windows.",
+      "id": "Q51252",
       "meta": {
-        "kind": "b"
+        "art": "renaissance-gallery",
+        "kicker": "Italy · A morning",
+        "lead": "culture",
+        "place": "Uffizi Gallery",
+        "short": "Renaissance gallery"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-18"
+        "dataset": "wikidata",
+        "id": "Q51252",
+        "url": "https://www.wikidata.org/wiki/Q51252"
       },
       "tags": [],
-      "title": "Example item 18",
+      "title": "Spending a morning with Renaissance paintings",
       "traits": {
-        "adventure": 1
+        "culture": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-19",
+      "description": "Brass bands, packed rooms and an art market under string lights.",
+      "id": "Q5502736",
       "meta": {
-        "kind": "a"
+        "art": "jazz-street",
+        "kicker": "United States · After dark",
+        "lead": "nightlife",
+        "place": "Frenchmen Street",
+        "short": "Jazz street"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-19"
+        "dataset": "wikidata",
+        "id": "Q5502736",
+        "url": "https://www.wikidata.org/wiki/Q5502736"
       },
       "tags": [],
-      "title": "Example item 19",
+      "title": "Catching live jazz in a tiny club",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "nightlife": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-20",
+      "description": "Climb ancient steps through cloud forest and arrive at sunrise.",
+      "id": "Q6014019",
       "meta": {
-        "kind": "b"
+        "art": "stone-road-trek",
+        "kicker": "Peru · 4 days",
+        "lead": "adventure",
+        "place": "Inca Trail to Machu Picchu",
+        "short": "Stone-road trek"
       },
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-20"
+        "dataset": "wikidata",
+        "id": "Q6014019",
+        "url": "https://www.wikidata.org/wiki/Q6014019"
       },
       "tags": [],
-      "title": "Example item 20",
+      "title": "Hiking an old stone road to a lost city",
       "traits": {
-        "adventure": 1
+        "adventure": 1,
+        "culture": 0.6667,
+        "nature": 0.3333
+      }
+    },
+    {
+      "description": "Soak in an outdoor bath with a view of Mount Fuji on clear days.",
+      "id": "Q671040",
+      "meta": {
+        "art": "hot-spring-town",
+        "kicker": "Japan · 2 days",
+        "lead": "relaxation",
+        "place": "Hakone",
+        "short": "Hot-spring town"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q671040",
+        "url": "https://www.wikidata.org/wiki/Q671040"
+      },
+      "tags": [],
+      "title": "Resting in a hot-spring town below a volcano",
+      "traits": {
+        "culture": 0.3333,
+        "nature": 0.3333,
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Door after door of guitars, brass and dancing until late.",
+      "id": "Q812917",
+      "meta": {
+        "art": "blues-street",
+        "kicker": "United States · After dark",
+        "lead": "nightlife",
+        "place": "Beale Street",
+        "short": "Blues street"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q812917",
+        "url": "https://www.wikidata.org/wiki/Q812917"
+      },
+      "tags": [],
+      "title": "Following live blues down a neon street",
+      "traits": {
+        "culture": 0.6667,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Cheese, pies and street food under old iron arches.",
+      "id": "Q894072",
+      "meta": {
+        "art": "iron-arch-market",
+        "kicker": "United Kingdom · Lunchtime",
+        "lead": "food",
+        "place": "Borough Market",
+        "short": "London food market"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q894072",
+        "url": "https://www.wikidata.org/wiki/Q894072"
+      },
+      "tags": [],
+      "title": "Eating your way round a London food market",
+      "traits": {
+        "culture": 0.3333,
+        "food": 1
+      }
+    },
+    {
+      "description": "Wind, glaciers and three stone spires over a turquoise lake.",
+      "id": "Q901646",
+      "meta": {
+        "art": "granite-towers",
+        "kicker": "Chile · 5 days",
+        "lead": "nature",
+        "place": "Torres del Paine National Park",
+        "short": "Patagonian towers"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q901646",
+        "url": "https://www.wikidata.org/wiki/Q901646"
+      },
+      "tags": [],
+      "title": "Hiking below granite towers in Patagonia",
+      "traits": {
+        "adventure": 0.3333,
+        "nature": 1
       }
     }
   ],
   "catalog": [
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-01",
+      "description": "Spice stalls, walled gardens and quiet courtyards in a rose-red old city.",
+      "id": "Q101625",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-01"
+        "dataset": "wikivoyage",
+        "id": "Q101625",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech"
       },
-      "title": "Example item 1",
+      "title": "Marrakech",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 0.6667,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-02",
+      "description": "Mole, mezcal and busy markets in a colourful southern city.",
+      "id": "Q131429",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-02"
+        "dataset": "wikivoyage",
+        "id": "Q131429",
+        "url": "https://en.wikivoyage.org/wiki/Oaxaca_(city)"
       },
-      "title": "Example item 2",
+      "title": "Oaxaca de Juárez",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 1,
+        "nature": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-03",
+      "description": "Street food on every corner, golden temples and nights that run late.",
+      "id": "Q1861",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-03"
+        "dataset": "wikivoyage",
+        "id": "Q1861",
+        "url": "https://en.wikivoyage.org/wiki/Bangkok"
       },
-      "title": "Example item 3",
+      "title": "Bangkok",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 1,
+        "nightlife": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-04",
+      "description": "Glaciers, waterfalls and steaming lagoons on a road around an island.",
+      "id": "Q189",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-04"
+        "dataset": "wikivoyage",
+        "id": "Q189",
+        "url": "https://en.wikivoyage.org/wiki/Iceland"
       },
-      "title": "Example item 4",
+      "title": "Iceland",
       "traits": {
-        "adventure": 1
+        "adventure": 0.6667,
+        "nature": 1,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-05",
+      "description": "Fresh pasta, long arcades and one of Italy's best food scenes.",
+      "id": "Q1891",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-05"
+        "dataset": "wikivoyage",
+        "id": "Q1891",
+        "url": "https://en.wikivoyage.org/wiki/Bologna"
       },
-      "title": "Example item 5",
+      "title": "Bologna",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-06",
+      "description": "Renaissance art, stone bridges and long lunches in the heart of Tuscany.",
+      "id": "Q2044",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-06"
+        "dataset": "wikivoyage",
+        "id": "Q2044",
+        "url": "https://en.wikivoyage.org/wiki/Florence"
       },
-      "title": "Example item 6",
+      "title": "Florence",
       "traits": {
-        "adventure": 1
+        "culture": 1,
+        "food": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-07",
+      "description": "Rice terraces, art studios and slow mornings in the Balinese hills.",
+      "id": "Q210654",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-07"
+        "dataset": "wikivoyage",
+        "id": "Q210654",
+        "url": "https://en.wikivoyage.org/wiki/Ubud"
       },
-      "title": "Example item 7",
+      "title": "Ubud",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 0.3333,
+        "nature": 0.6667,
+        "relaxation": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-08",
+      "description": "Green cliffs, flower-lined paths and gentle sun in the Atlantic.",
+      "id": "Q26253",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-08"
+        "dataset": "wikivoyage",
+        "id": "Q26253",
+        "url": "https://en.wikivoyage.org/wiki/Madeira"
       },
-      "title": "Example item 8",
+      "title": "Madeira",
       "traits": {
-        "adventure": 1
+        "adventure": 0.6667,
+        "nature": 1,
+        "relaxation": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-09",
+      "description": "Quiet temples, moss gardens and tea houses in an old capital.",
+      "id": "Q34600",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-09"
+        "dataset": "wikivoyage",
+        "id": "Q34600",
+        "url": "https://en.wikivoyage.org/wiki/Kyoto"
       },
-      "title": "Example item 9",
+      "title": "Kyoto",
       "traits": {
-        "adventure": 1
+        "culture": 1,
+        "food": 0.3333,
+        "nature": 0.3333,
+        "relaxation": 0.6667
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-10",
+      "description": "Domes on two continents, ferry rides and bazaars full of spice and tea.",
+      "id": "Q406",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-10"
+        "dataset": "wikivoyage",
+        "id": "Q406",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul"
       },
-      "title": "Example item 10",
+      "title": "Istanbul",
       "traits": {
-        "adventure": 1
+        "culture": 1,
+        "food": 0.6667,
+        "nightlife": 0.3333,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-11",
+      "description": "Mountain temples, night markets and noodle bowls in northern Thailand.",
+      "id": "Q52028",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-11"
+        "dataset": "wikivoyage",
+        "id": "Q52028",
+        "url": "https://en.wikivoyage.org/wiki/Chiang_Mai"
       },
-      "title": "Example item 11",
+      "title": "Chiang Mai",
       "traits": {
-        "adventure": 1
+        "adventure": 0.3333,
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nature": 0.6667,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-12",
+      "description": "Stone streets high in the Andes and the gateway to old Inca roads.",
+      "id": "Q5582862",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-12"
+        "dataset": "wikivoyage",
+        "id": "Q5582862",
+        "url": "https://en.wikivoyage.org/wiki/Cuzco"
       },
-      "title": "Example item 12",
+      "title": "Cusco",
       "traits": {
-        "adventure": 1
+        "adventure": 0.6667,
+        "culture": 1,
+        "food": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-13",
+      "description": "Tiled hills, custard tarts and late nights in tiny bars.",
+      "id": "Q597",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-13"
+        "dataset": "wikivoyage",
+        "id": "Q597",
+        "url": "https://en.wikivoyage.org/wiki/Lisbon"
       },
-      "title": "Example item 13",
+      "title": "Lisbon",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nightlife": 0.6667,
+        "relaxation": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-14",
+      "description": "Lakes, ski slopes and every kind of leap or ride in the New Zealand Alps.",
+      "id": "Q613602",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-14"
+        "dataset": "wikivoyage",
+        "id": "Q613602",
+        "url": "https://en.wikivoyage.org/wiki/Queenstown_(New_Zealand)"
       },
-      "title": "Example item 14",
+      "title": "Queenstown",
       "traits": {
-        "adventure": 1
+        "adventure": 1,
+        "food": 0.3333,
+        "nature": 0.6667,
+        "nightlife": 0.3333
       }
     },
     {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-15",
+      "description": "Big museums by day, live music and club queues until sunrise.",
+      "id": "Q64",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-15"
+        "dataset": "wikivoyage",
+        "id": "Q64",
+        "url": "https://en.wikivoyage.org/wiki/Berlin"
       },
-      "title": "Example item 15",
+      "title": "Berlin",
       "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 0.3333,
+        "nightlife": 1
       }
     },
     {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-16",
+      "description": "Sulphur baths, wine cellars and lively courtyards in a hillside capital.",
+      "id": "Q994",
       "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-16"
+        "dataset": "wikivoyage",
+        "id": "Q994",
+        "url": "https://en.wikivoyage.org/wiki/Tbilisi"
       },
-      "title": "Example item 16",
+      "title": "Tbilisi",
       "traits": {
-        "adventure": 1
-      }
-    },
-    {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-17",
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-17"
-      },
-      "title": "Example item 17",
-      "traits": {
-        "adventure": 1
-      }
-    },
-    {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-18",
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-18"
-      },
-      "title": "Example item 18",
-      "traits": {
-        "adventure": 1
-      }
-    },
-    {
-      "description": "A placeholder record that belongs on the left.",
-      "id": "item-19",
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-19"
-      },
-      "title": "Example item 19",
-      "traits": {
-        "adventure": 1
-      }
-    },
-    {
-      "description": "A placeholder record that belongs on the right.",
-      "id": "item-20",
-      "source": {
-        "dataset": "placeholder-sample",
-        "id": "item-20"
-      },
-      "title": "Example item 20",
-      "traits": {
-        "adventure": 1
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nature": 0.3333,
+        "nightlife": 0.6667
       }
     }
   ],
