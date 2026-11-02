@@ -1,9 +1,10 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { resolveExpected, resolvePath } from "@swiperkit/core";
-import type { AppConfig, Card, ValueSource } from "@swiperkit/schema";
+import type { AppConfig, Card, TraitSource, ValueSource } from "@swiperkit/schema";
 import { arbAppConfig, arbRecord, arbRecordFor, arbRule } from "@swiperkit/schema/testing";
 import { buildFromRecords } from "../src/index.js";
+import { resolveTrait } from "../src/pipeline/values.js";
 import type { BuildOutput, BuildResult, MalformedLine, SourceRecord } from "../src/index.js";
 
 // The five properties of Requirement 20, over `buildFromRecords` with configs from `arbAppConfig`
@@ -231,13 +232,26 @@ function deriveMeta(source: ValueSource, record: unknown): string | number | boo
   return text(value);
 }
 
-function deriveTrait(source: { field: string; scale: [number, number] } | { const: number }, record: unknown) {
+function deriveTrait(source: TraitSource, record: unknown) {
   const round4 = (n: number) => (Math.round(n * 10000) / 10000 === 0 ? 0 : Math.round(n * 10000) / 10000);
   if ("const" in source) return round4(source.const);
-  const v = resolvePath(record, source.field);
-  if (typeof v !== "number" || !Number.isFinite(v)) return undefined;
-  const [min, max] = source.scale;
-  return round4(Math.min(1, Math.max(0, (v - min) / (max - min))));
+  const read = (path: string) => {
+    const v = resolvePath(record, path);
+    return typeof v === "number" && Number.isFinite(v) ? v : undefined;
+  };
+  const values = ("field" in source ? [source.field] : source.fields).map(read);
+  if (values.some((v) => v === undefined)) return undefined;
+  const nums = values as number[];
+  const v =
+    "field" in source
+      ? (nums[0] as number)
+      : source.combine === "difference"
+        ? (nums[0] as number) - (nums[1] as number)
+        : nums.reduce((sum, n) => sum + n, 0) / nums.length;
+  const [from, to] = source.scale;
+  const w = (v - from) / (to - from);
+  if (!Number.isFinite(v) || !Number.isFinite(w)) return undefined;
+  return round4(Math.min(1, Math.max(0, w)));
 }
 
 function deriveTags(path: string | undefined, record: unknown): string[] {
@@ -409,5 +423,101 @@ describe("filter is total and every record is accounted for", () => {
     );
     expectNotVacuous(stats, 0.3);
     expect(stats.filtered).toBeGreaterThan(0);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------
+// Trait sources (Req 20.6-20.8, 8.8)
+// ---------------------------------------------------------------------------------------------
+
+/** A config, one of its trait sources and a record: config-aware records mixed with `fc.anything()`. */
+const arbSourceAndRecord = arbAppConfig().chain((config) => {
+  const sources = [
+    ...Object.values(config.deck.map.traits ?? {}),
+    ...Object.values(config.deck.catalog?.map.traits ?? {}),
+  ];
+  return fc.record({
+    sources: fc.constant(sources),
+    record: fc.oneof(
+      { weight: 3, arbitrary: arbRecordFor(config) },
+      { weight: 1, arbitrary: fc.anything() },
+      { weight: 1, arbitrary: fc.dictionary(fc.constantFrom("code", "w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8"), fc.oneof(fc.double(), fc.constantFrom(Number.MAX_VALUE, -Number.MAX_VALUE, "3", null))) },
+    ),
+  });
+});
+
+describe("trait weight is in range or omitted, never throws", () => {
+  it("holds for every form over config-aware and arbitrary records", () => {
+    let seen = 0;
+    let omitted = 0;
+    fc.assert(
+      fc.property(arbSourceAndRecord, ({ sources, record }) => {
+        for (const source of sources) {
+          const w = resolveTrait(source, record);
+          seen += 1;
+          if (w === undefined) omitted += 1;
+          else {
+            expect(Number.isFinite(w)).toBe(true);
+            expect(w).toBeGreaterThanOrEqual(0);
+            expect(w).toBeLessThanOrEqual(1);
+            expect(Object.is(w, -0)).toBe(false);
+          }
+          expect(w).toEqual(deriveTrait(source, record));
+        }
+      }),
+    );
+    expect(seen).toBeGreaterThan(0);
+    expect(omitted).toBeGreaterThan(0);
+  });
+
+  it("keeps every emitted card and catalog weight in [0, 1] through buildFromRecords", () => {
+    fc.assert(
+      fc.property(arbCase(arbBuildable), ({ config, records, catalogRecords }) => {
+        const out = mustOk(build(config, records, catalogRecords));
+        if (out === undefined) return;
+        for (const item of [...out.deck.cards, ...(out.deck.catalog ?? [])]) {
+          for (const w of Object.values(item.traits)) {
+            expect(w).toBeGreaterThanOrEqual(0);
+            expect(w).toBeLessThanOrEqual(1);
+          }
+        }
+      }),
+    );
+  });
+});
+
+describe("reversed scale is the complement", () => {
+  it("gives 1 - w within 0.0001 after rounding, and is omitted together with the forward scale", () => {
+    let compared = 0;
+    fc.assert(
+      fc.property(arbSourceAndRecord, ({ sources, record }) => {
+        for (const source of sources) {
+          if ("const" in source) continue;
+          const reversed: TraitSource = { ...source, scale: [source.scale[1], source.scale[0]] } as TraitSource;
+          const w = resolveTrait(source, record);
+          const r = resolveTrait(reversed, record);
+          expect(w === undefined).toBe(r === undefined);
+          if (w !== undefined && r !== undefined) {
+            compared += 1;
+            expect(Math.abs(w + r - 1)).toBeLessThanOrEqual(0.0001 + 1e-12);
+          }
+        }
+      }),
+    );
+    expect(compared).toBeGreaterThan(0);
+  });
+});
+
+describe("trait evaluation is deterministic", () => {
+  it("returns identical results for the same record, a deep copy and a key-reversed copy", () => {
+    fc.assert(
+      fc.property(arbSourceAndRecord, ({ sources, record }) => {
+        const copies = [record, structuredClone(record), reverseKeys(record)];
+        for (const source of sources) {
+          const first = resolveTrait(source, record);
+          for (const copy of [...copies, record]) expect(Object.is(resolveTrait(source, copy), first)).toBe(true);
+        }
+      }),
+    );
   });
 });

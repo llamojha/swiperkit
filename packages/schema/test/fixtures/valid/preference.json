@@ -8,7 +8,11 @@
     "map": {
       "id": "code",
       "title": "name",
-      "traits": { "alpha": { "field": "a", "scale": [0, 10] }, "beta": { "const": 0.5 } },
+      "traits": {
+        "alpha": { "field": "a", "scale": [10, 0] },
+        "beta": { "fields": ["a", "b", "c"], "combine": "mean", "scale": [0, 10] },
+        "gamma": { "fields": ["a", "b"], "combine": "difference", "scale": [-5, 5] }
+      },
       "source": { "dataset": "beta", "idField": "code" }
     },
     "select": { "size": 30, "seed": 11 },

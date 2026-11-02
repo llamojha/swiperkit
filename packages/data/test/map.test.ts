@@ -336,6 +336,18 @@ describe("mapCatalogItem (Req 15.1, 15.2)", () => {
     expect(mapCatalogItem(onlyScaled, { code: "bad id!", name: "Item" })).toMatchObject({ reason: "no-traits" });
   });
 
+  it("drops an item whose only combined traits are omitted, with the same function as the deck", () => {
+    const combined = compiled({
+      ...catalogMap,
+      traits: { warm: { fields: ["t.a", "t.b"], combine: "mean", scale: [0, 10] } },
+    });
+    expect(mapCatalogItem(combined, { code: "i1", name: "Item", t: { a: 1, b: "2" } })).toMatchObject({ reason: "no-traits" });
+    expect(mapCatalogItem(combined, { code: "i1", name: "Item", t: { a: 2, b: 8 } })).toMatchObject({
+      ok: true,
+      item: { traits: { warm: 0.5 } },
+    });
+  });
+
   it("keeps the required-field drop order ahead of no-traits", () => {
     const onlyScaled = compiled({ ...catalogMap, traits: { warm: { field: "t.warm", scale: [0, 100] } } });
     expect(mapCatalogItem(onlyScaled, { name: "Item" })).toMatchObject({ reason: "missing-id" });

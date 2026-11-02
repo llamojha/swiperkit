@@ -4,7 +4,7 @@ import fc from "fast-check";
 import { AppConfigSchema } from "./app-config.js";
 import type { AppConfig, AppConfigInput } from "./app-config.js";
 import type { Card, CatalogItem, Deck } from "./card.js";
-import type { CardMap, CatalogMap, ValueSource } from "./deck-config.js";
+import type { CardMap, CatalogMap, TraitSource, ValueSource } from "./deck-config.js";
 import type { Condition, Rule } from "./rule.js";
 import { MAX_RULE_DEPTH } from "./rule.js";
 import type { JsonPrimitive } from "./primitives.js";
@@ -131,8 +131,25 @@ const arbInput = (name: string): fc.Arbitrary<Json> =>
       : fc.constant({ path: `data/raw/${name}.${format}`, format }),
   );
 
+const TRAIT_FIELDS = ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "code"] as const;
+const arbScale = fc
+  .tuple(fc.integer({ min: -100, max: 100 }), fc.integer({ min: 1, max: 100 }), fc.boolean())
+  .map(([from, span, reversed]): [number, number] => (reversed ? [from + span, from] : [from, from + span]));
+// All four trait source forms (Req 7.4, 7.12-7.17), including a reversed scale and 2 to 8 fields.
 const arbTraitSource = fc.oneof(
-  fc.constantFrom("w1", "code").map((field) => ({ field, scale: [0, 10] as [number, number] })),
+  arbScale.chain((scale) =>
+    fc.constantFrom("w1", "code").map((field) => ({ field, scale })),
+  ),
+  arbScale.chain((scale) =>
+    fc
+      .shuffledSubarray([...TRAIT_FIELDS], { minLength: 2, maxLength: 2 })
+      .map((fields) => ({ fields, combine: "difference", scale })),
+  ),
+  arbScale.chain((scale) =>
+    fc
+      .shuffledSubarray([...TRAIT_FIELDS], { minLength: 2, maxLength: 8 })
+      .map((fields) => ({ fields, combine: "mean", scale })),
+  ),
   fc.constantFrom(0, 0.25, 0.5, 1).map((value) => ({ const: value })),
 );
 
@@ -567,6 +584,11 @@ function sourcePaths(source: ValueSource | undefined, into: Set<string>): void {
   }
 }
 
+function traitSourcePaths(t: TraitSource, into: Set<string>): void {
+  if ("field" in t) into.add(t.field);
+  else if ("fields" in t) for (const f of t.fields) into.add(f);
+}
+
 function ruleFields(rule: Rule, into: Set<string>): void {
   if ("field" in rule) into.add(rule.field);
   else if ("all" in rule) rule.all.forEach((r) => ruleFields(r, into));
@@ -602,7 +624,7 @@ export function recordReadPaths(config: AppConfig, section: "deck" | "catalog" =
   }
   if (loose.tags !== undefined) paths.add(loose.tags);
   for (const v of Object.values(loose.meta ?? {})) sourcePaths(v, paths);
-  for (const t of Object.values(map.traits ?? {})) if ("field" in t) paths.add(t.field);
+  for (const t of Object.values(map.traits ?? {})) traitSourcePaths(t, paths);
   const filter = section === "deck" ? config.deck.select.filter : config.deck.catalog?.select?.filter;
   if (filter !== undefined) ruleFields(filter, paths);
   return [...paths].sort();
@@ -660,7 +682,9 @@ export function arbRecordFor(
   const idPaths = map === undefined ? [] : [...new Set([map.id, map.source.idField])];
   const titlePaths = new Set<string>();
   if (map !== undefined) sourcePaths(map.title, titlePaths);
-  const traitPaths = Object.values(map?.traits ?? {}).flatMap((t) => ("field" in t ? [t.field] : []));
+  const traitPathSet = new Set<string>();
+  for (const t of Object.values(map?.traits ?? {})) traitSourcePaths(t, traitPathSet);
+  const traitPaths = [...traitPathSet];
   // `expected: { from: "card" }` reads the answer straight from the record, so it must be an action id.
   const expectedPath =
     section === "deck" && config.mode === "classification" && "from" in config.expected
