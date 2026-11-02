@@ -83,6 +83,7 @@ export type SwipeSessionProps = {
   variant?: string;                                  // a theme.variants id; sets data-sk-variant (state hook, no tokens) and variant copy
   copy?: CopyOverrides;                              // highest-precedence copy
   slots?: SwipeSlots;
+  footer?: SwipeFooter;                              // extension point: last row of .sk-session on every screen (Req 22.6); renders nothing when unset
   stats?: readonly StatSpec[];                       // default derived from mode (Req 11.2)
   exitHref?: string;                                 // link on results and empty screens
   cardSubject?: (card: Card) => string;              // feedback subject; default card.title (Req 14.8, U2)
@@ -91,6 +92,8 @@ export type SwipeSessionProps = {
 };
 export function SwipeSession(props: SwipeSessionProps): JSX.Element;
 
+// SwipeFooter: the exact type follows the existing slot pattern (settled by the UI mate on
+// crew/ui/footer-slot). It is optional, carries no session props and is not part of SwipeSlots.
 export type SwipeSlots = {
   cardFace?: ComponentType<CardFaceProps>;
   cardBack?: ComponentType<Record<string, never>>;
@@ -410,9 +413,14 @@ Fixed structural sizes that are not theme decisions stay literal in CSS: 1px hai
   1fr   .sk-stage      container-type: size; card width = min(--sk-card-max, 100cqw, 100cqh / --sk-card-ratio)
   auto  .sk-feedback   reserved height: 2 lines of --sk-text-sm
   auto  .sk-actions    two (or up to four) columns, buttons min 44 × 44
+  auto  .sk-footer     only when `footer` is set; last row on every screen, its own height (Req 22.6)
 ```
 
-The stage taking the remaining height is what keeps everything above the fold at 390 × 844 and 320 × 568 (design README "Above the fold"). Card content uses `cqh` units so it scales with the card.
+The stage taking the remaining height is what keeps everything above the fold at 390 × 844 and 320 × 568 (design README "Above the fold").
+
+**Card sizing.** The card is sized from the stage's percentage height, not `cqh`: `height: min(100%, calc(100cqw * var(--sk-card-ratio)), calc(var(--sk-card-max) * var(--sk-card-ratio)))` with `aspect-ratio: 1 / var(--sk-card-ratio)`, so the width follows from the ratio. `cqh` must not size the card because in Chromium a `container-type: size` box whose height comes only from flex growth gives `cqh = 0` to its children, which rendered the card at 0 × 0 in every app (fixed in `d6807e2`, `packages/ui/src/styles/swiperkit.css`). `cqw` is safe because the stage width is definite. Card content still uses `cqh` units to scale with the card, because `.sk-front` is its own size container with a definite height from the card. `.sk-stat` takes an equal share of the stat row (`flex: 1 1 0; min-width: 0`).
+
+**Footer.** When `footer` is set, `.sk-footer` is the last child of `.sk-session` on every screen (loading, error, empty, resume, playing, results). It takes only its own height, so the stage gives up that height and the page stays one viewport tall. It follows `.sk-actions` in the DOM, so the action buttons keep their tab order and the footer's controls come after them. When `footer` is unset nothing is rendered, not even an empty element. App shells use it for the variant toggle and the data credit.
 
 ## Error model
 

@@ -33,8 +33,8 @@ app/Game.tsx ("use client") ─► <SwipeSession …> ─► out/ ─► Vercel 
 | `data/overlay.json` | Curator | `{ "cards": { "<QID>": { title, short, kind, line, art, weights?, reason?, country? } }, "destinations": { "<QID>": { why, weights?, reason? } } }` |
 | `data/prepare.mjs`, `data/records.json`, `data/destinations.json` | Curator | Req 3.4 |
 | `deck.json`, `deck.report.json` | Curator | generated, committed |
-| `theme.css` | Designer | tokens, scene colour roles, Haunted block, card, gauge, result and poster layout |
-| `art/kit.tsx`, `art/scenes.ts`, `art/icons.tsx` | Designer | scene kit primitives, `SCENES: Record<string, SceneSpec>`, trait silhouettes, mark, ghost, state icons |
+| `theme.css` | Designer | `--sk-*` custom properties only: tokens, scene colour roles, Haunted block (enforced by `check:tokens` and `app.test.ts`) |
+| `art/kit.tsx`, `art/scenes.ts`, `art/icons.tsx` | Designer | scene kit primitives, scenes, trait silhouettes, mark, ghost, state icons (exports under "Slots") |
 | `slots/CardFace.tsx`, `CardBack.tsx`, `StatIcon.tsx`, `StateIcon.tsx`, `Results.tsx`, `SharePoster.tsx` | App Builder | slots |
 | `app/layout.tsx`, `app/page.tsx`, `app/Game.tsx` | App Builder | thin shell |
 | `traveltaste.test.ts` | App Builder | Req 17 |
@@ -181,6 +181,20 @@ Keys starting with `result.` are read by the app's own results slot; the others 
 
 ## Slots
 
+Art exports the slots use (verified against `traveltaste-app/art/`):
+
+| Export | File | Shape |
+|---|---|---|
+| `SCENES` | `art/scenes.ts` | `Record<string, SceneSpec>`, one scene per `meta.art` key |
+| `FALLBACK_SCENE` | `art/scenes.ts` | key `"open-horizon"`, used for The Open Mind and any unknown key |
+| `POSTER_SCENE` | `art/scenes.ts` | `Record<TraitId, string>`, the card scene used for each lead trait |
+| `sceneFor(key)` | `art/scenes.ts` | `SceneSpec`; unknown or missing key gives the fallback scene |
+| `TraitIcon` | `art/icons.tsx` | `({ trait: TraitId; value?: number; className? })`, silhouette with a fill from `value` |
+| `StateArt` | `art/icons.tsx` | `({ kind: "loading" \| "empty" \| "error" \| "resume" })` |
+| `BackArt` | `art/icons.tsx` | `()`, the card back |
+
+Also exported: `TraitId`, `TRAIT_IDS`, `TRAIT_PATHS`, `Mark`, `Ghost`, `StateKind`.
+
 - `CardFace`: `SCENES[card.meta.art]` drawn by the kit in `.tt-art`; `card.meta.kicker` in `.tt-kicker`; title `h2.tt-title`; description `.tt-line`.
 - `StatIcon`: the trait silhouette with an inner fill rect clipped to the icon, height `score × 100%`; empty for unseen traits. Decorative.
 - `Results`: reads `trait-profile` (`archetype`, `traits`) and `recommend` (`items`); sorts the six traits by `score` for display only; looks up `why` in `deck.catalog`; renders `SharePoster`.
@@ -188,7 +202,7 @@ Keys starting with `result.` are read by the app's own results slot; the others 
 
 ## Theme
 
-`theme.css` takes the TravelTaste and Haunted token columns of `docs/design/README.md`, scene colour roles per scene (`.scene--huts { --c0: sky; --c1..--c3 }`), gauge styles and the poster layout from `poc/theme-traveltaste.css`, and the Haunted remap from `poc/haunted.css`. Base tokens sit under `[data-app="traveltaste"]` and the Haunted scene remap under `[data-theme-variant="haunted"] [data-app="traveltaste"]`; the palette comes from `@swiperkit/ui/haunted.css`. The app shell sets `data-theme-variant` on the app root; `SwipeSession` keeps `data-sk-variant` on the session root as a state hook only.
+`theme.css` holds `--sk-*` custom properties only (enforced by `check:tokens` and `app.test.ts`). Card, gauge, result and poster layout classes live in the group 5 slot components or an `art/layout.css` imported by `app/layout.tsx` after `theme.css`. `theme.css` takes the TravelTaste and Haunted token columns of `docs/design/README.md`, the scene colour roles (from `poc/theme-traveltaste.css`) and the Haunted remap from `poc/haunted.css`. Base tokens sit under `[data-app="traveltaste"]` and the Haunted scene remap under `[data-theme-variant="haunted"] [data-app="traveltaste"]`; the palette comes from `@swiperkit/ui/haunted.css`. The app shell sets `data-theme-variant` on the app root; `SwipeSession` keeps `data-sk-variant` on the session root as a state hook only.
 
 ## Testing
 

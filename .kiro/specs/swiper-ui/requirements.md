@@ -309,6 +309,7 @@ Glossary:
 3. THE SYSTEM SHALL let the card stage take the remaining height and size the card inside it from `--sk-card-ratio` and `--sk-card-max`.
 4. WHEN the viewport is narrower than 360px and the stat row has more than 4 stats THE SYSTEM SHALL wrap it into rows of at most 3.
 5. THE SYSTEM SHALL work from 320px wide up to desktop with no fixed-width element wider than the viewport.
+6. WHERE the app passes the optional `footer` extension point THE SYSTEM SHALL render it inside the session container as the last row on every screen, sized to its own height, after the action buttons in tab order; WHEN `footer` is not passed THE SYSTEM SHALL render nothing for it. (Producer-approved addition: app shells place the variant toggle and data credit inside the one-viewport layout of 22.2.)
 
 ### Requirement 23: Testing
 

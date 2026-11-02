@@ -49,7 +49,7 @@ Dependency names: `schema N` = swiper-schema task group N, `core N` = swiper-cor
 
 - [ ] 4. Theme, Haunted variant and art (PR 4)
   - Depends on: group 3 (the 20 selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`); design README tokens.
-  - [x] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key, card and result layout classes.
+  - [x] 4.1 `[Designer]` Write `theme.css`: FoodSense token values, rounded type stack, card shape, springy motion, illustration colour roles per art key. `theme.css` holds `--sk-*` custom properties only (`check:tokens`, `app.test.ts`); the card and result layout classes go in `art/layout.css` (imported by `app/layout.tsx` after `theme.css`) or in the group 5 slot components.
     - _Requirements: 12.1, 12.4, 8.3_
   - [x] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="foodsense"]`: the illustration remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.2_

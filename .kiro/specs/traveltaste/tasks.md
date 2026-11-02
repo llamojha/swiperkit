@@ -45,7 +45,7 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
 
 - [ ] 4. Theme, Haunted variant, scene kit and icons (PR 4)
   - Depends on: group 3 (selected art keys); ui 1 (token names), `@swiperkit/ui/haunted.css` (`data-theme-variant`). Can run in parallel with fs 4.
-  - [x] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles, gauge and poster layout.
+  - [x] 4.1 `[Designer]` Write `theme.css`: TravelTaste tokens, serif stack, card shape, gliding motion, scene colour roles. `theme.css` holds `--sk-*` custom properties only (`check:tokens`, `app.test.ts`); the card, gauge, result and poster layout classes go in the group 5 slot components (or an `art/layout.css` imported by `app/layout.tsx` after `theme.css`).
     - _Requirements: 12.1, 12.4, 8.3_
   - [x] 4.2 `[Designer]` Add the Haunted block under `[data-theme-variant="haunted"] [data-app="traveltaste"]`: the scene remap (the Haunted palette comes from `@swiperkit/ui/haunted.css`).
     - _Requirements: 11.1_
