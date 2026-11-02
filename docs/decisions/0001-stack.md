@@ -29,11 +29,11 @@ Nothing else at runtime: no state library, no CSS framework, no animation librar
 
 ## Verified (2026-11-02)
 
-- Vercel's project settings offer Node up to `24.x`, not 26. Vercel projects are pinned to `24.x`; local development stays on Node 26 (`.nvmrc`). `engines.node` is `>=24` so both are valid. Nothing in the code may rely on a Node 25/26-only API.
+- Vercel builds on Node `26.x`: both new projects report `nodeVersion: 26.x` as their default. Local development and Vercel use the same major version (`.nvmrc` 26, `engines.node >=26`).
 
 ## Branches and environments
 
 - **Production:** `main`. Each app's Vercel project deploys `main` to its production URL.
 - **One preview branch per phase:** `phase/<n>-<slug>` (e.g. `phase/1-foundation`). Mates' `crew/<mate>/<topic>` branches merge into the current phase branch, never into `main`. Every push to a phase branch gets a Vercel preview URL per app.
 - **Phase exit:** QA checks the preview, then the phase branch merges into `main` through a GitHub PR, which promotes it to production. The next phase branch is cut from the updated `main`.
-- **Vercel projects:** `swiperkit-foodsense` (root `foodsense-app/`) and `swiperkit-traveltaste` (root `traveltaste-app/`), framework Next.js, Node 24. An ignored-build step skips a build until the app folder has a Next.js config, and unaffected-project skipping avoids rebuilding an app no change touched. A generated third app gets its own project the same way.
+- **Vercel projects:** `swiperkit-foodsense` (root `foodsense-app/`) and `swiperkit-traveltaste` (root `traveltaste-app/`), framework Next.js, Node 26. An ignored-build step skips a build until the app folder has a Next.js config, and unaffected-project skipping avoids rebuilding an app no change touched. A generated third app gets its own project the same way.
