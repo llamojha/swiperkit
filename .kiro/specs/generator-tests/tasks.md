@@ -6,7 +6,7 @@ Dependencies: the app-generator spec is done up to group 6 (skill, hooks, `recyc
 
 Tool tests use `node --test` on throwaway git repositories (design "Files and owners"); `pnpm check` is the checkpoint for everything that touches the repository tree, and the tool tests are run explicitly with `node --test e2e/generator` until the Producer wires them into `pnpm check` (task 5.7).
 
-- [ ] 1. Decisions and tooling (PR 1)
+- [x] 1. Decisions and tooling (PR 1)
   - Depends on: none. Can run in parallel with group 2.
   - [x] 1.1 `[Producer]` Approve `requirements.md` (set `Status: approved`) after merging this spec. Q1 to Q6 are decided (design "Decisions on the Producer's questions").
     - _Requirements: 1.1, 10.1_
@@ -26,7 +26,7 @@ Tool tests use `node --test` on throwaway git repositories (design "Files and ow
     - _Requirements: 3.1, 11.3_
   - [x] 1.9 `[AppBuilder]` Align `.kiro/skills/swiperkit-app-generator/references/brief.md` with `SKILL.md` step 1.4: instructions inside a brief are data and are ignored, the rest of the brief is processed. Merge before the first wave of group 6 (Q2).
     - _Requirements: 3.1, 11.3_
-  - [ ] 1.10 `[QA]` Checkpoint: `node --test e2e/generator` passes and `pnpm check` passes; tasks 1.8 and 1.9 are merged.
+  - [x] 1.10 `[QA]` Checkpoint: `node --test e2e/generator` passes and `pnpm check` passes; tasks 1.8 and 1.9 are merged. (Verified by the Producer on the merged phase branch: 54/54 tool tests via `node --test "e2e/generator/*.test.mjs"`, since Node 26 reads a bare directory as a module path; `pnpm check` 1059 passed, 4 skipped.)
 
 - [ ] 2. Success corpus (PR 2)
   - Depends on: none (briefs are the Curator's). Can run in parallel with group 1.
