@@ -82,13 +82,13 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N` = task group N of swipe
     - _Requirements: 13.2, 13.3_
   - [x] 6.4 `[QA]` Checkpoint: `pnpm check` passes and all e2e specs pass.
 
-- [ ] 7. Deploy the third app (PR 7, P1)
+- [x] 7. Deploy the third app (PR 7, P1)
   - Depends on: group 6; foodsense group 6 (site-build pattern).
-  - [ ] 7.1 `[AppBuilder]` Add `recycle-app` to the app list of `scripts/build-site.mjs` at `/which-bin/` (no new Vercel project, no `packages/` change), confirm the offline build, check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` size), and add the production URL to `recycle-app/README.md`.
+  - [x] 7.1 `[AppBuilder]` Add `recycle-app` to the app list of `scripts/build-site.mjs` at `/which-bin/` (no new Vercel project, no `packages/` change), confirm the offline build, check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` size), and add the production URL to `recycle-app/README.md`.
     - _Requirements: 12.7, 14.1, 14.2, 14.4_
-  - [ ] 7.2 `[AppBuilder]` Build the landing page in `site/` (static, no third-party request, one link per app in the build script's list, tokens and Haunted look from the shared theme); `[Designer]` reviews `site/` (layout, contrast, phone width) before merge.
+  - [x] 7.2 `[AppBuilder]` Build the landing page in `site/` (static, no third-party request, one link per app in the build script's list, tokens and Haunted look from the shared theme); `[Designer]` reviews `site/` (layout, contrast, phone width) before merge.
     - _Requirements: 14.3_
-  - [ ] 7.3 `[AppBuilder]` Checkpoint: `pnpm check` passes.
+  - [x] 7.3 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 ## Traceability
 
