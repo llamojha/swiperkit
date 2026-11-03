@@ -35,7 +35,7 @@ Read `deck.report.json` for dropped records and warnings.
 
 ## Deploy
 
-The app is a static export (`next build` writes `out/`). Create one Vercel project with Root Directory `<name>-app/`. A build never fetches data.
+The app is a static export: `pnpm --filter <name>-app build` writes `<name>-app/out/`. It is served under its own path (`/<name>/`) on the shared site: from the repo root, `pnpm build:site` builds every app with its base path (`SWIPERKIT_BASE_PATH`) and writes `dist/site/`, which the single Vercel project `swiperkit` deploys. A new app is added to the app list in `scripts/build-site.mjs`, with a card on the landing page in `site/index.html`. Pushing a phase branch gives a preview; merging into `main` deploys production. A build never fetches data.
 
 ## Data
 
