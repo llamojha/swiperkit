@@ -39,7 +39,9 @@ pnpm --filter foodsense-app deck:check
 
 ## Deploy
 
-The app is a static export: `pnpm --filter foodsense-app build` writes `foodsense-app/out/`. Create one Vercel project with Root Directory `foodsense-app/`. A build never fetches data.
+Live at [swiperkit-llamojhas-projects.vercel.app/foodsense/](https://swiperkit-llamojhas-projects.vercel.app/foodsense/). No login.
+
+The app is a static export: `pnpm --filter foodsense-app build` writes `foodsense-app/out/`. It is served under `/foodsense/` on the shared site: from the repo root, `pnpm build:site` builds every app with its base path (`SWIPERKIT_BASE_PATH`) and writes `dist/site/`, which the single Vercel project `swiperkit` deploys. Pushing a phase branch gives a preview; merging into `main` deploys production. A build never fetches data.
 
 ## Data
 
