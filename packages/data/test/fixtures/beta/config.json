@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "0.1.0",
+  "app": { "id": "beta-app", "name": "Beta App", "instruction": "Swipe on what you like." },
+  "mode": "preference",
+  "deck": {
+    "id": "beta",
+    "input": { "path": "items.json", "format": "json", "recordsAt": "data.rows" },
+    "map": {
+      "id": "code",
+      "title": { "template": "{name} ({code})" },
+      "category": "kind",
+      "traits": {
+        "warm": { "field": "w1", "scale": [0, 10] },
+        "cool": { "field": "w2", "scale": [0, 10] },
+        "steady": { "const": 0.5 }
+      },
+      "source": { "dataset": "beta-set", "idField": "code" }
+    },
+    "select": { "balanceBy": "category", "size": 24, "seed": 7 },
+    "catalog": {
+      "input": { "path": "catalog.csv", "format": "csv" },
+      "map": {
+        "id": "code",
+        "title": "name",
+        "description": "note",
+        "image": { "src": "pic", "alt": "pic_alt" },
+        "traits": {
+          "warm": { "field": "warm", "scale": [0, 10] },
+          "cool": { "field": "cool", "scale": [0, 10] }
+        },
+        "source": { "dataset": "beta-set", "idField": "code" }
+      },
+      "select": { "size": 5 }
+    }
+  },
+  "actions": [
+    { "id": "like", "label": "Like", "direction": "right", "key": "ArrowRight" },
+    { "id": "pass", "label": "Pass", "direction": "left", "key": "ArrowLeft" }
+  ],
+  "traits": {
+    "items": [
+      { "id": "warm", "label": "Warm" },
+      { "id": "cool", "label": "Cool" },
+      { "id": "steady", "label": "Steady" }
+    ]
+  },
+  "effects": {
+    "like": [{ "traits": 0.3 }],
+    "pass": [{ "traits": -0.1 }]
+  },
+  "order": { "strategy": "shuffle", "seed": 5 },
+  "result": [
+    {
+      "strategy": "trait-profile",
+      "archetypes": { "warm": "The Warm One", "cool": "The Cool One", "steady": "The Steady One" },
+      "fallback": "Balanced"
+    },
+    { "strategy": "recommend", "topN": 3 }
+  ],
+  "theme": { "id": "beta-theme" }
+}

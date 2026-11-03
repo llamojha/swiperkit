@@ -1,0 +1,278 @@
+[
+  {
+    "item": "http://www.wikidata.org/entity/Q6607",
+    "hs": "321.322-5-6",
+    "itemLabel": "guitar",
+    "itemDescription": "fretted string instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8355",
+    "hs": "321.322-71",
+    "itemLabel": "violin",
+    "itemDescription": "bowed string instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8371",
+    "hs": "321.322-71",
+    "itemLabel": "cello",
+    "itemDescription": "musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q302497",
+    "hs": "321.321-6",
+    "itemLabel": "mandolin",
+    "itemDescription": "musical instrument in the lute family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q180733",
+    "hs": "321.321-5",
+    "itemLabel": "lute",
+    "itemDescription": "musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q258896",
+    "hs": "321.322-8",
+    "itemLabel": "banjo",
+    "itemDescription": "stringed musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q61285",
+    "hs": "321.322-5",
+    "itemLabel": "ukulele",
+    "itemDescription": "member of the guitar family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q229205",
+    "hs": "321.321-6",
+    "itemLabel": "sitar",
+    "itemDescription": "plucked stringed instrument used in Hindustani classical music"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q178389",
+    "hs": "321.321",
+    "itemLabel": "balalaika",
+    "itemDescription": "Russian stringed musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q322675",
+    "hs": "321.321",
+    "itemLabel": "bouzouki",
+    "itemDescription": "Greek plucked stringed instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q726306",
+    "hs": "321.313",
+    "itemLabel": "erhu",
+    "itemDescription": "Chinese two-stringed musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q289037",
+    "hs": "312.22-6",
+    "itemLabel": "koto",
+    "itemDescription": "traditional Japanese stringed musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q6685124",
+    "hs": "321.321-5",
+    "itemLabel": "pipa",
+    "itemDescription": "Chinese plucked lute"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q207821",
+    "hs": "321.321-72",
+    "itemLabel": "hurdy-gurdy",
+    "itemDescription": "mechanical stringed musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q11405",
+    "hs": "421",
+    "itemLabel": "flute",
+    "itemDescription": "musical instrument of the woodwind family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8338",
+    "hs": "423.233",
+    "itemLabel": "trumpet",
+    "itemDescription": "musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q9798",
+    "hs": "422.212-71",
+    "itemLabel": "saxophone",
+    "itemDescription": "single-reed woodwind instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8343",
+    "hs": "422.211.2-71",
+    "itemLabel": "clarinet",
+    "itemDescription": "any unspecified or undetermined member of the clarinet family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8350",
+    "hs": "423.22",
+    "itemLabel": "trombone",
+    "itemDescription": "brass musical instrument with a slide"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q8377",
+    "hs": "422.112-71",
+    "itemLabel": "oboe",
+    "itemDescription": "musical instrument of the woodwind family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q131168",
+    "hs": "423.232",
+    "itemLabel": "tuba",
+    "itemDescription": "type of musical instrument of the brass family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q159998",
+    "hs": "422.112-71",
+    "itemLabel": "bassoon",
+    "itemDescription": "woodwind instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q187851",
+    "hs": "421.221.12",
+    "itemLabel": "recorder",
+    "itemDescription": "woodwind musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q83509",
+    "hs": "421.121.12-71",
+    "itemLabel": "piccolo",
+    "itemDescription": "small flute sounding an octave higher than the C concert flute"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q189388",
+    "hs": "423.121.11",
+    "itemLabel": "didgeridoo",
+    "itemDescription": "traditional Australian wind instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q187780",
+    "hs": "421.221.422",
+    "itemLabel": "ocarina",
+    "itemDescription": "small egg-shaped wind instrument with a mouthpiece and finger holes"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q51290",
+    "hs": "412.132",
+    "itemLabel": "harmonica",
+    "itemDescription": "free reed wind musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q48298",
+    "hs": "423.121.2",
+    "itemLabel": "shofar",
+    "itemDescription": "Jewish religious wind instrument made from an animal horn"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q165666",
+    "hs": "111.212",
+    "itemLabel": "xylophone",
+    "itemDescription": "a musical instrument in the percussion family that consists of wooden bars struck by mallets"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q101401",
+    "hs": "111.242",
+    "itemLabel": "bell",
+    "itemDescription": "percussion musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q190172",
+    "hs": "111.142",
+    "itemLabel": "cymbal",
+    "itemDescription": "unpitched percussion instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q208320",
+    "hs": "111.241",
+    "itemLabel": "gong",
+    "itemDescription": "percussion instrument made of metal that produces sound from the vibration of its body"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q201735",
+    "hs": "111.211",
+    "itemLabel": "triangle",
+    "itemDescription": "idiophone type of musical instrument in the percussion family"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q183932",
+    "hs": "111.141",
+    "itemLabel": "castanets",
+    "itemDescription": "percussion instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q220971",
+    "hs": "111.212",
+    "itemLabel": "marimba",
+    "itemDescription": "idiophone of Bantu origin consisting of wooden bars struck by mallets with resonator pipes below each bar; related to the West African balafon, and spread through the African diaspora to Central America and the Pacific coast of Colombia and Ecuador"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q626035",
+    "hs": "111.212",
+    "itemLabel": "glockenspiel",
+    "itemDescription": "mallet percussion instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q213100",
+    "hs": "211.11",
+    "itemLabel": "tabla",
+    "itemDescription": "musical instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q208421",
+    "hs": "211.212.11",
+    "itemLabel": "snare drum",
+    "itemDescription": "type of percussion instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q243998",
+    "hs": "211.251.2",
+    "itemLabel": "bongo",
+    "itemDescription": "type of drum from Cuba"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q537750",
+    "hs": "211.261.1",
+    "itemLabel": "djembe",
+    "itemDescription": "rope-tuned skin-covered goblet drum played with bare hands, originally from West Africa"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q270200",
+    "hs": "211.221.1",
+    "itemLabel": "conga",
+    "itemDescription": "Cuban drum"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q189737",
+    "hs": "211.11-922",
+    "itemLabel": "timpani",
+    "itemDescription": "large percussion musical instrument which produces a definite pitch"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q163829",
+    "hs": "53",
+    "itemLabel": "synthesizer",
+    "itemDescription": "electronic musical instrument capable of producing a wide range of sounds"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q207691",
+    "hs": "531.1",
+    "itemLabel": "theremin",
+    "itemDescription": "electronic music instrument"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q78987",
+    "hs": "513",
+    "itemLabel": "electric guitar",
+    "itemDescription": "electrified guitar; fretted stringed instrument with a neck and body that uses a pickup to convert the vibration of its strings into electrical signals"
+  },
+  {
+    "item": "http://www.wikidata.org/entity/Q105891",
+    "hs": "521",
+    "itemLabel": "Hammond organ",
+    "itemDescription": "electromechanical organ"
+  }
+]

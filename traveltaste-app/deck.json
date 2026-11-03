@@ -1,0 +1,786 @@
+{
+  "build": {
+    "seed": 1031,
+    "size": 24
+  },
+  "cards": [
+    {
+      "description": "Bare feet, bright pools and a view over the whole valley.",
+      "id": "Q105893254",
+      "meta": {
+        "art": "white-terraces",
+        "kicker": "Turkey · A slow day",
+        "lead": "relaxation",
+        "place": "Pamukkale",
+        "short": "White spring terraces"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q105893254",
+        "url": "https://www.wikidata.org/wiki/Q105893254"
+      },
+      "tags": [],
+      "title": "Wading through white terraces of warm water",
+      "traits": {
+        "nature": 0.3333,
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Walk up marble steps to columns older than most cities.",
+      "id": "Q131013",
+      "meta": {
+        "art": "hilltop-temples",
+        "kicker": "Greece · Half a day",
+        "lead": "culture",
+        "place": "Acropolis of Athens",
+        "short": "Hilltop temples"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q131013",
+        "url": "https://www.wikidata.org/wiki/Q131013"
+      },
+      "tags": [],
+      "title": "Climbing a hilltop of ancient temples",
+      "traits": {
+        "culture": 1
+      }
+    },
+    {
+      "description": "Flowers, fresh seafood and street music above the water.",
+      "id": "Q1373418",
+      "meta": {
+        "art": "harbour-market",
+        "kicker": "United States · A morning",
+        "lead": "food",
+        "place": "Pike Place Market",
+        "short": "Harbour market"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q1373418",
+        "url": "https://www.wikidata.org/wiki/Q1373418"
+      },
+      "tags": [],
+      "title": "Watching fish fly at a harbour-side market",
+      "traits": {
+        "culture": 0.3333,
+        "food": 1
+      }
+    },
+    {
+      "description": "Rope up, rise before dawn and stand on a ridge above the clouds.",
+      "id": "Q1374",
+      "meta": {
+        "art": "pointed-peak",
+        "kicker": "Switzerland · 2 days",
+        "lead": "adventure",
+        "place": "Matterhorn",
+        "short": "Pointed-peak climb"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q1374",
+        "url": "https://www.wikidata.org/wiki/Q1374"
+      },
+      "tags": [],
+      "title": "Climbing a pointed peak on the Swiss border",
+      "traits": {
+        "adventure": 1,
+        "nature": 0.6667
+      }
+    },
+    {
+      "description": "Ferries, coffee by the water and mountains fading into haze.",
+      "id": "Q15523",
+      "meta": {
+        "art": "lakeside-villas",
+        "kicker": "Italy · A long weekend",
+        "lead": "relaxation",
+        "place": "Lake Como",
+        "short": "Lakeside villas"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q15523",
+        "url": "https://www.wikidata.org/wiki/Q15523"
+      },
+      "tags": [],
+      "title": "Idling on a lake with villas and gardens",
+      "traits": {
+        "nature": 0.6667,
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Sixteen lakes linked by waterfalls, with wooden paths just above the water.",
+      "id": "Q189849",
+      "meta": {
+        "art": "turquoise-lakes",
+        "kicker": "Croatia · A full day",
+        "lead": "nature",
+        "place": "Plitvice Lakes National Park",
+        "short": "Turquoise lakes"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q189849",
+        "url": "https://www.wikidata.org/wiki/Q189849"
+      },
+      "tags": [],
+      "title": "Following boardwalks between turquoise lakes",
+      "traits": {
+        "adventure": 0.3333,
+        "nature": 1
+      }
+    },
+    {
+      "description": "Glide by thousands of rocky islands in the morning mist.",
+      "id": "Q190128",
+      "meta": {
+        "art": "limestone-bay",
+        "kicker": "Vietnam · 2 days",
+        "lead": "nature",
+        "place": "Ha Long Bay",
+        "short": "Limestone bay"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q190128",
+        "url": "https://www.wikidata.org/wiki/Q190128"
+      },
+      "tags": [],
+      "title": "Drifting past limestone towers in a green bay",
+      "traits": {
+        "nature": 1,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Warm water, snow in the air and chess boards on floating tables.",
+      "id": "Q194783",
+      "meta": {
+        "art": "steaming-pools",
+        "kicker": "Hungary · An afternoon",
+        "lead": "relaxation",
+        "place": "Széchenyi thermal bath",
+        "short": "Steaming pools"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q194783",
+        "url": "https://www.wikidata.org/wiki/Q194783"
+      },
+      "tags": [],
+      "title": "Soaking in steaming outdoor pools in winter",
+      "traits": {
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Lose an afternoon among paintings and statues from every age.",
+      "id": "Q19675",
+      "meta": {
+        "art": "palace-gallery",
+        "kicker": "France · A full day",
+        "lead": "culture",
+        "place": "Louvre Museum",
+        "short": "Palace museum"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q19675",
+        "url": "https://www.wikidata.org/wiki/Q19675"
+      },
+      "tags": [],
+      "title": "Wandering a former palace full of art",
+      "traits": {
+        "culture": 1
+      }
+    },
+    {
+      "description": "Cross three countries on foot, sleeping in mountain huts.",
+      "id": "Q24777",
+      "meta": {
+        "art": "mont-blanc-loop",
+        "kicker": "France, Italy, Switzerland · 10 days",
+        "lead": "adventure",
+        "place": "Tour du Mont-Blanc",
+        "short": "Mont Blanc loop"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q24777",
+        "url": "https://www.wikidata.org/wiki/Q24777"
+      },
+      "tags": [],
+      "title": "Walking around the highest peak in the Alps",
+      "traits": {
+        "adventure": 1,
+        "nature": 0.6667
+      }
+    },
+    {
+      "description": "Smoke, spice and lantern light over long tables of grilled food.",
+      "id": "Q258348",
+      "meta": {
+        "art": "dusk-food-square",
+        "kicker": "Morocco · After sunset",
+        "lead": "food",
+        "place": "Jemaa el-Fnaa",
+        "short": "Night food stalls"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q258348",
+        "url": "https://www.wikidata.org/wiki/Q258348"
+      },
+      "tags": [],
+      "title": "Dining in a square that fills with food stalls at dusk",
+      "traits": {
+        "culture": 0.6667,
+        "food": 1,
+        "nightlife": 0.6667
+      }
+    },
+    {
+      "description": "Rooftop drinks, crowded steps and the skyline lit up at midnight.",
+      "id": "Q3124270",
+      "meta": {
+        "art": "bar-lined-lane",
+        "kicker": "Hong Kong · After dark",
+        "lead": "nightlife",
+        "place": "Lan Kwai Fong",
+        "short": "Bar-lined lane"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q3124270",
+        "url": "https://www.wikidata.org/wiki/Q3124270"
+      },
+      "tags": [],
+      "title": "Bar-hopping through a lively city lane",
+      "traits": {
+        "food": 0.3333,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Tea-house stays, thin air and a white wall of peaks on the horizon.",
+      "id": "Q381683",
+      "meta": {
+        "art": "himalayan-pass",
+        "kicker": "Nepal · 2 weeks",
+        "lead": "adventure",
+        "place": "Annapurna Circuit",
+        "short": "Himalayan pass"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q381683",
+        "url": "https://www.wikidata.org/wiki/Q381683"
+      },
+      "tags": [],
+      "title": "Crossing a high Himalayan pass on foot",
+      "traits": {
+        "adventure": 1,
+        "nature": 0.6667
+      }
+    },
+    {
+      "description": "Small stages, late bars and a port city that never seems to sleep.",
+      "id": "Q3976",
+      "meta": {
+        "art": "neon-club-strip",
+        "kicker": "Germany · Until sunrise",
+        "lead": "nightlife",
+        "place": "Reeperbahn",
+        "short": "Neon club strip"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q3976",
+        "url": "https://www.wikidata.org/wiki/Q3976"
+      },
+      "tags": [],
+      "title": "Wandering a neon strip of clubs and live music",
+      "traits": {
+        "culture": 0.3333,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Sample your way down a street of stalls, then sit down for brunch.",
+      "id": "Q417645",
+      "meta": {
+        "art": "spice-market",
+        "kicker": "Austria · A slow morning",
+        "lead": "food",
+        "place": "Naschmarkt",
+        "short": "Spice and olive market"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q417645",
+        "url": "https://www.wikidata.org/wiki/Q417645"
+      },
+      "tags": [],
+      "title": "Browsing a long market of spices and olives",
+      "traits": {
+        "culture": 0.3333,
+        "food": 0.6667
+      }
+    },
+    {
+      "description": "Pine forests, snowy peaks and wildlife on every road.",
+      "id": "Q41858",
+      "meta": {
+        "art": "rockies-lake",
+        "kicker": "Canada · A weekend",
+        "lead": "nature",
+        "place": "Banff National Park",
+        "short": "Rocky Mountain lake"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q41858",
+        "url": "https://www.wikidata.org/wiki/Q41858"
+      },
+      "tags": [],
+      "title": "Paddling a glacier-green lake in the Rockies",
+      "traits": {
+        "adventure": 0.3333,
+        "nature": 1
+      }
+    },
+    {
+      "description": "Courtyards, fountains and patterned ceilings above a sunny old town.",
+      "id": "Q47476",
+      "meta": {
+        "art": "carved-arch-palace",
+        "kicker": "Spain · Half a day",
+        "lead": "culture",
+        "place": "Alhambra",
+        "short": "Carved-arch palace"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q47476",
+        "url": "https://www.wikidata.org/wiki/Q47476"
+      },
+      "tags": [],
+      "title": "Exploring a hilltop palace of carved arches",
+      "traits": {
+        "culture": 1,
+        "nature": 0.3333,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Long corridors, famous faces and a river view through the windows.",
+      "id": "Q51252",
+      "meta": {
+        "art": "renaissance-gallery",
+        "kicker": "Italy · A morning",
+        "lead": "culture",
+        "place": "Uffizi Gallery",
+        "short": "Renaissance gallery"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q51252",
+        "url": "https://www.wikidata.org/wiki/Q51252"
+      },
+      "tags": [],
+      "title": "Spending a morning with Renaissance paintings",
+      "traits": {
+        "culture": 1
+      }
+    },
+    {
+      "description": "Brass bands, packed rooms and an art market under string lights.",
+      "id": "Q5502736",
+      "meta": {
+        "art": "jazz-street",
+        "kicker": "United States · After dark",
+        "lead": "nightlife",
+        "place": "Frenchmen Street",
+        "short": "Jazz street"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q5502736",
+        "url": "https://www.wikidata.org/wiki/Q5502736"
+      },
+      "tags": [],
+      "title": "Catching live jazz in a tiny club",
+      "traits": {
+        "culture": 0.6667,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Climb ancient steps through cloud forest and arrive at sunrise.",
+      "id": "Q6014019",
+      "meta": {
+        "art": "stone-road-trek",
+        "kicker": "Peru · 4 days",
+        "lead": "adventure",
+        "place": "Inca Trail to Machu Picchu",
+        "short": "Stone-road trek"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q6014019",
+        "url": "https://www.wikidata.org/wiki/Q6014019"
+      },
+      "tags": [],
+      "title": "Hiking an old stone road to a lost city",
+      "traits": {
+        "adventure": 1,
+        "culture": 0.6667,
+        "nature": 0.3333
+      }
+    },
+    {
+      "description": "Soak in an outdoor bath with a view of Mount Fuji on clear days.",
+      "id": "Q671040",
+      "meta": {
+        "art": "hot-spring-town",
+        "kicker": "Japan · 2 days",
+        "lead": "relaxation",
+        "place": "Hakone",
+        "short": "Hot-spring town"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q671040",
+        "url": "https://www.wikidata.org/wiki/Q671040"
+      },
+      "tags": [],
+      "title": "Resting in a hot-spring town below a volcano",
+      "traits": {
+        "culture": 0.3333,
+        "nature": 0.3333,
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Door after door of guitars, brass and dancing until late.",
+      "id": "Q812917",
+      "meta": {
+        "art": "blues-street",
+        "kicker": "United States · After dark",
+        "lead": "nightlife",
+        "place": "Beale Street",
+        "short": "Blues street"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q812917",
+        "url": "https://www.wikidata.org/wiki/Q812917"
+      },
+      "tags": [],
+      "title": "Following live blues down a neon street",
+      "traits": {
+        "culture": 0.6667,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Cheese, pies and street food under old iron arches.",
+      "id": "Q894072",
+      "meta": {
+        "art": "iron-arch-market",
+        "kicker": "United Kingdom · Lunchtime",
+        "lead": "food",
+        "place": "Borough Market",
+        "short": "London food market"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q894072",
+        "url": "https://www.wikidata.org/wiki/Q894072"
+      },
+      "tags": [],
+      "title": "Eating your way round a London food market",
+      "traits": {
+        "culture": 0.3333,
+        "food": 1
+      }
+    },
+    {
+      "description": "Wind, glaciers and three stone spires over a turquoise lake.",
+      "id": "Q901646",
+      "meta": {
+        "art": "granite-towers",
+        "kicker": "Chile · 5 days",
+        "lead": "nature",
+        "place": "Torres del Paine National Park",
+        "short": "Patagonian towers"
+      },
+      "source": {
+        "dataset": "wikidata",
+        "id": "Q901646",
+        "url": "https://www.wikidata.org/wiki/Q901646"
+      },
+      "tags": [],
+      "title": "Hiking below granite towers in Patagonia",
+      "traits": {
+        "adventure": 0.3333,
+        "nature": 1
+      }
+    }
+  ],
+  "catalog": [
+    {
+      "description": "Spice stalls, walled gardens and quiet courtyards in a rose-red old city.",
+      "id": "Q101625",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q101625",
+        "url": "https://en.wikivoyage.org/wiki/Marrakech"
+      },
+      "title": "Marrakech",
+      "traits": {
+        "culture": 0.6667,
+        "food": 0.6667,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Mole, mezcal and busy markets in a colourful southern city.",
+      "id": "Q131429",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q131429",
+        "url": "https://en.wikivoyage.org/wiki/Oaxaca_(city)"
+      },
+      "title": "Oaxaca de Juárez",
+      "traits": {
+        "culture": 0.6667,
+        "food": 1,
+        "nature": 0.3333
+      }
+    },
+    {
+      "description": "Street food on every corner, golden temples and nights that run late.",
+      "id": "Q1861",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q1861",
+        "url": "https://en.wikivoyage.org/wiki/Bangkok"
+      },
+      "title": "Bangkok",
+      "traits": {
+        "culture": 0.6667,
+        "food": 1,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Glaciers, waterfalls and steaming lagoons on a road around an island.",
+      "id": "Q189",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q189",
+        "url": "https://en.wikivoyage.org/wiki/Iceland"
+      },
+      "title": "Iceland",
+      "traits": {
+        "adventure": 0.6667,
+        "nature": 1,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Fresh pasta, long arcades and one of Italy's best food scenes.",
+      "id": "Q1891",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q1891",
+        "url": "https://en.wikivoyage.org/wiki/Bologna"
+      },
+      "title": "Bologna",
+      "traits": {
+        "culture": 0.6667,
+        "food": 1
+      }
+    },
+    {
+      "description": "Renaissance art, stone bridges and long lunches in the heart of Tuscany.",
+      "id": "Q2044",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q2044",
+        "url": "https://en.wikivoyage.org/wiki/Florence"
+      },
+      "title": "Florence",
+      "traits": {
+        "culture": 1,
+        "food": 0.6667
+      }
+    },
+    {
+      "description": "Rice terraces, art studios and slow mornings in the Balinese hills.",
+      "id": "Q210654",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q210654",
+        "url": "https://en.wikivoyage.org/wiki/Ubud"
+      },
+      "title": "Ubud",
+      "traits": {
+        "culture": 0.6667,
+        "food": 0.3333,
+        "nature": 0.6667,
+        "relaxation": 1
+      }
+    },
+    {
+      "description": "Green cliffs, flower-lined paths and gentle sun in the Atlantic.",
+      "id": "Q26253",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q26253",
+        "url": "https://en.wikivoyage.org/wiki/Madeira"
+      },
+      "title": "Madeira",
+      "traits": {
+        "adventure": 0.6667,
+        "nature": 1,
+        "relaxation": 0.6667
+      }
+    },
+    {
+      "description": "Quiet temples, moss gardens and tea houses in an old capital.",
+      "id": "Q34600",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q34600",
+        "url": "https://en.wikivoyage.org/wiki/Kyoto"
+      },
+      "title": "Kyoto",
+      "traits": {
+        "culture": 1,
+        "food": 0.3333,
+        "nature": 0.3333,
+        "relaxation": 0.6667
+      }
+    },
+    {
+      "description": "Domes on two continents, ferry rides and bazaars full of spice and tea.",
+      "id": "Q406",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q406",
+        "url": "https://en.wikivoyage.org/wiki/Istanbul"
+      },
+      "title": "Istanbul",
+      "traits": {
+        "culture": 1,
+        "food": 0.6667,
+        "nightlife": 0.3333,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Mountain temples, night markets and noodle bowls in northern Thailand.",
+      "id": "Q52028",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q52028",
+        "url": "https://en.wikivoyage.org/wiki/Chiang_Mai"
+      },
+      "title": "Chiang Mai",
+      "traits": {
+        "adventure": 0.3333,
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nature": 0.6667,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Stone streets high in the Andes and the gateway to old Inca roads.",
+      "id": "Q5582862",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q5582862",
+        "url": "https://en.wikivoyage.org/wiki/Cuzco"
+      },
+      "title": "Cusco",
+      "traits": {
+        "adventure": 0.6667,
+        "culture": 1,
+        "food": 0.3333
+      }
+    },
+    {
+      "description": "Tiled hills, custard tarts and late nights in tiny bars.",
+      "id": "Q597",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q597",
+        "url": "https://en.wikivoyage.org/wiki/Lisbon"
+      },
+      "title": "Lisbon",
+      "traits": {
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nightlife": 0.6667,
+        "relaxation": 0.3333
+      }
+    },
+    {
+      "description": "Lakes, ski slopes and every kind of leap or ride in the New Zealand Alps.",
+      "id": "Q613602",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q613602",
+        "url": "https://en.wikivoyage.org/wiki/Queenstown_(New_Zealand)"
+      },
+      "title": "Queenstown",
+      "traits": {
+        "adventure": 1,
+        "food": 0.3333,
+        "nature": 0.6667,
+        "nightlife": 0.3333
+      }
+    },
+    {
+      "description": "Big museums by day, live music and club queues until sunrise.",
+      "id": "Q64",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q64",
+        "url": "https://en.wikivoyage.org/wiki/Berlin"
+      },
+      "title": "Berlin",
+      "traits": {
+        "culture": 0.6667,
+        "food": 0.3333,
+        "nightlife": 1
+      }
+    },
+    {
+      "description": "Sulphur baths, wine cellars and lively courtyards in a hillside capital.",
+      "id": "Q994",
+      "source": {
+        "dataset": "wikivoyage",
+        "id": "Q994",
+        "url": "https://en.wikivoyage.org/wiki/Tbilisi"
+      },
+      "title": "Tbilisi",
+      "traits": {
+        "culture": 0.6667,
+        "food": 0.6667,
+        "nature": 0.3333,
+        "nightlife": 0.6667
+      }
+    }
+  ],
+  "id": "traveltaste",
+  "schemaVersion": "0.1.0"
+}

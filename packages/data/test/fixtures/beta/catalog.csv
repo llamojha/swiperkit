@@ -1,0 +1,11 @@
+code,name,warm,cool,note,pic,pic_alt
+c01,Option 01,8,2,"Plain note",https://example.test/c01.png,Picture of option 01
+c02,"Option 02, extended",3,9,"A note with ""quotes"" inside",,
+c03,Option 03,10,0,"Two lines
+in one cell",https://example.test/c03.png,
+c04,Option 04,,,No traits at all,,
+c05,Option 05,5,5,Balanced,https://example.test/c05.png,Picture of option 05
+c06,Option 06,1,7,Cool leaning,,
+c07,Option 07,007,1.50,Leading zeros and decimals,,
+c08,Option 08,6,,Only one trait,,
+c09,Option 09,2,2,Low both,,

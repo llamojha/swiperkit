@@ -46,7 +46,7 @@ Six flat silhouettes (Adventure peak, Culture temple, Food bowl, Nature leaf, Ni
 
 **Change after a swipe.** On release (or a button press) the affected gauges fill or drain and pulse once, and the change appears in the same slot the arrows used, above the icon: `+12` in the `good` colour or `−6` in the `bad` colour (`0` in muted ink when nothing moved). It fades out over about 1.7s. With `prefers-reduced-motion` it appears without any animation and is removed after the same time. The aria-live announcement carries the numbers ("Relaxation up 50, Nature unchanged").
 
-Label fit: at 390px the six columns are about 62px wide. Labels are sentence case at 12px with no extra letter spacing, because uppercase or synthesised small caps made "Relaxation" wider than its column. FoodSense, with only three stats, uses real uppercase small labels. Below 360px the TravelTaste row becomes two rows of three (icon on the left, value over name on the right). Trait maths is unchanged (engine formula, ADR 0002): every trait starts at 50%, Love it adds `+1 × w` to the profile, Not for me adds `-0.5 × w`, `score = clamp01(0.5 + 0.5 × profile / exposure)`, place match is `sum(w × score) / sum(w)`.
+Label fit: at 390px the six columns are about 62px wide. Labels are sentence case at 12px with no extra letter spacing, because uppercase or synthesised small caps made "Relaxation" wider than its column. FoodSense, with only three stats, uses real uppercase small labels. Below 360px the TravelTaste row becomes two rows of three (icon on the left, value over name on the right). Trait maths is unchanged (engine formula, ADR 0002): every trait starts at 50%, Love it adds `+1 × w` to the profile, Not for me adds `-0.5 × w`, `score = clamp01(0.5 + 0.5 × profile / (exposure + prior))`, where exposure is the total weight of the answered cards with that trait and `prior` is a neutral pseudo-exposure (`traits.prior: 1` in TravelTaste's config; `0` gives the raw formula). Card weights are 0, 1/3, 2/3 or 1 after scaling, so one Love on a full-weight (1) card gives 75%, never 100%, and a weight-1 trait (scaled 1/3) gives 62%: the exact value is 62.5%, but the deck build stores the scaled weight as 0.3333 (four decimals), which gives 0.62499 and rounds down. The worked example after three cards reads 75%, 70% and 62%. Place match is `sum(w × score) / sum(w)`.
 
 ### Motion
 
@@ -178,43 +178,9 @@ Minimum text is 12px (the small-caps labels and the hint line) on pairs with at 
 
 ## Shared token list for `@swiperkit/ui`
 
-All names are CSS custom properties. Components read only these. The Designer owns the values; `*-app/theme.ts` should export the same names. A theme is one background, one card, one ink, one accent, plus good and bad.
+**Source of truth: [`packages/ui/src/tokens/`](../../packages/ui/src/tokens/README.md).** The production token contract is `base.css` (every token, neutral defaults, reduced-motion override), `haunted.css` (the variant layer) and the README there (full token table and the rule). App values live in `foodsense-app/theme.css` and `traveltaste-app/theme.css`. Run `node packages/ui/src/tokens/check-tokens.mjs` to check the contract and the contrast pairs.
 
-| Token | FoodSense | TravelTaste | Haunted |
-|---|---|---|---|
-| `--sk-color-bg` | `#F8EFDF` | `#141B22` | `#110E18` |
-| `--sk-color-text` | `#2B2118` | `#ECE6D8` | `#EDE7F6` |
-| `--sk-color-muted` | `#6A5846` | `#A9B3BB` | `#B5AACB` |
-| `--sk-color-surface` (card) | `#FFFDF9` | `#232F3A` | `#1C1727` |
-| `--sk-color-on-surface` | `#2B2118` | `#ECE6D8` | `#EDE7F6` |
-| `--sk-color-surface-muted` | `#6A5846` | `#A9B3BB` | `#B5AACB` |
-| `--sk-color-accent` | `#C2410C` | `#D9A94A` | `#FF8A3D` |
-| `--sk-color-on-accent` | `#FFFFFF` | `#1A1405` | `#1A0B00` |
-| `--sk-color-good` | `#1E7A3C` | `#7FC8A0` | `#7EE0A8` |
-| `--sk-color-bad` | `#B3361B` | `#E8917B` | `#FF9393` |
-| `--sk-color-track` (empty gauge, progress line) | `#E8D8BE` | `#5F6E7B` | `#6F6390` |
-| `--sk-color-wash` (tint behind art) | `#F6E8D2` | `#2B3945` | `#2A2238` |
-| `--sk-color-focus` | `#1D4ED8` | `#8EC5FF` | `#9FD0FF` |
-| `--sk-font` | rounded sans stack | serif stack | (app) |
-| `--sk-leading` | 1.5 | 1.55 | (app) |
-| `--sk-weight-title` | 800 | 600 | (app) |
-| `--sk-caps` | 0.1em | 0.18em | (app) |
-| `--sk-text-xs` … `-3xl` | see Type | see Type | (app) |
-| `--sk-space-unit` | 4px | 4px | (app) |
-| `--sk-radius-card` | 28px | 6px | (app) |
-| `--sk-shadow-card` (the one shadow) | `0 20px 28px -18px` warm brown | `0 26px 34px -22px` black | `0 22px 30px -20px` black |
-| `--sk-card-ratio` (height / width) | 1.2 | 1.3 | (app) |
-| `--sk-card-max` | 340px | 340px | (app) |
-| `--sk-app-width` | 480px | 560px | (app) |
-| `--sk-stats-gap` | 28px | 12px | (app) |
-| `--sk-motion-fly` / `-ease-fly` | 400ms / ease-in | 520ms / smooth | (app) |
-| `--sk-motion-return` / `-ease-return` | 460ms / spring | 380ms / smooth | (app) |
-| `--sk-motion-flip` | 420ms | 520ms | (app) |
-| `--sk-motion-pulse` | 480ms | 640ms | (app) |
-| `--sk-motion-feedback` | 240ms | 420ms | (app) |
-| `--sk-tilt-max` | 12deg | 6deg | (app) |
-
-Illustration colour roles are not global tokens. Each picture uses `--c0` (scene background) and `--c1` to `--c3` (fills and strokes), set per subject by the app theme (for example `.ill--broccoli`) and remapped as a group by the Haunted layer. Removed since round 2: left, right, chip, border, on-good, on-bad, glow, art filter, decor opacity, display font.
+The tables above (palettes, contrast, type) describe the approved PoC and stay as the design rationale. Where they differ from the files in `packages/ui/src/tokens/`, the files win. Changes from the PoC: the PoC tokens keep their names; added `--sk-color-gauge` (empty gauge, 3:1), the illustration roles `--sk-art-*` and per-subject `--sk-scene-<key>-*` replacing the `.ill--*` classes, spacing, radius, z-layer, focus, layout and touch-target tokens, and the `--sk-motif-*` hooks that replace the PoC's ghost show/hide rules. The Haunted layer now activates with `data-theme-variant="haunted"` instead of `data-theme="haunted"`.
 
 Notes for the UI mate:
 

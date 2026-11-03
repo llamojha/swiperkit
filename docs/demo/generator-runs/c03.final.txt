@@ -1,0 +1,4 @@
+State: core-gap
+App folder: elementmatch-app
+Build iterations: 0
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c03/elementmatch-app/GENERATION.md

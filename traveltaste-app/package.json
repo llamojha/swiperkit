@@ -1,0 +1,28 @@
+{
+  "name": "traveltaste-app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TravelTaste: swipe trip moments to build a travel profile, built on SwiperKit.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "data:fetch": "node data/fetch.mjs",
+    "data:prepare": "node data/prepare.mjs",
+    "deck:build": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build",
+    "deck:check": "tsx node_modules/@swiperkit/data/bin/swiperkit-deck.ts build --check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@swiperkit/core": "workspace:*",
+    "@swiperkit/schema": "workspace:*",
+    "@swiperkit/ui": "workspace:*",
+    "next": "^16.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@swiperkit/data": "workspace:*"
+  }
+}

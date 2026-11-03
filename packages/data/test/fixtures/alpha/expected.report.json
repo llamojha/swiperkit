@@ -1,0 +1,154 @@
+{
+  "appId": "alpha-app",
+  "deck": {
+    "balance": {
+      "by": "expected",
+      "groups": [
+        {
+          "available": 16,
+          "key": "no",
+          "selected": 12
+        },
+        {
+          "available": 8,
+          "key": "yes",
+          "selected": 8
+        }
+      ]
+    },
+    "counts": {
+      "candidates": 24,
+      "dropped": 13,
+      "filteredOut": 3,
+      "read": 40,
+      "requested": 20,
+      "selected": 20
+    },
+    "drops": {
+      "duplicate": 1,
+      "duplicate-id": 1,
+      "invalid-card": 1,
+      "malformed-line": 1,
+      "missing-id": 1,
+      "missing-title": 2,
+      "no-rule-matched": 5,
+      "not-an-object": 1
+    },
+    "input": {
+      "format": "jsonl",
+      "path": "items.jsonl"
+    },
+    "samples": {
+      "duplicate": [
+        {
+          "index": 18,
+          "line": 19,
+          "path": "title",
+          "sourceId": "a19"
+        }
+      ],
+      "duplicate-id": [
+        {
+          "index": 13,
+          "line": 14,
+          "sourceId": "a13"
+        }
+      ],
+      "invalid-card": [
+        {
+          "index": 29,
+          "line": 31,
+          "path": "category",
+          "sourceId": "a30"
+        }
+      ],
+      "malformed-line": [
+        {
+          "index": 26,
+          "line": 28
+        }
+      ],
+      "missing-id": [
+        {
+          "index": 35,
+          "line": 37
+        }
+      ],
+      "missing-title": [
+        {
+          "index": 7,
+          "line": 8,
+          "sourceId": "a08"
+        },
+        {
+          "index": 20,
+          "line": 22,
+          "sourceId": "a21"
+        }
+      ],
+      "no-rule-matched": [
+        {
+          "index": 1,
+          "line": 2,
+          "sourceId": "a02"
+        },
+        {
+          "index": 22,
+          "line": 24,
+          "sourceId": "a23"
+        },
+        {
+          "index": 28,
+          "line": 30,
+          "sourceId": "a29"
+        },
+        {
+          "index": 31,
+          "line": 33,
+          "sourceId": "a32"
+        },
+        {
+          "index": 37,
+          "line": 39,
+          "sourceId": "a38"
+        }
+      ],
+      "not-an-object": [
+        {
+          "index": 25,
+          "line": 27
+        }
+      ]
+    }
+  },
+  "deckId": "alpha",
+  "expected": {
+    "rules": [
+      {
+        "action": "yes",
+        "index": 0,
+        "matched": 9
+      },
+      {
+        "action": "no",
+        "index": 1,
+        "matched": 14
+      },
+      {
+        "action": "no",
+        "index": 2,
+        "matched": 3
+      }
+    ],
+    "selectedByAction": {
+      "no": 12,
+      "yes": 8
+    },
+    "undecided": 5
+  },
+  "mode": "classification",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 2026,
+  "warnings": []
+}

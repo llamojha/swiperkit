@@ -1,0 +1,4 @@
+State: needs-input
+App folder: treeheights-app (only GENERATION.md; the brief names no dataset licence)
+Build iterations: 0
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-e9009586/generator-runs/c04/treeheights-app/GENERATION.md

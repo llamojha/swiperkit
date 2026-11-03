@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "alpha-deck",
+  "cards": [
+    { "id": "c1", "title": "First", "category": "g1", "expected": "yes", "source": { "dataset": "alpha", "id": "c1" } },
+    { "id": "c2", "title": "Second", "category": "g2", "expected": "no", "actions": ["yes", "no"], "source": { "dataset": "alpha", "id": "c2" } }
+  ]
+}

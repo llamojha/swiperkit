@@ -7,9 +7,10 @@ inclusion: always
 Decisions: `docs/decisions/0001-stack.md` (stack) and `docs/decisions/0002-from-dataset-to-game.md` (data pipeline, rules, effects, results).
 
 - **Language:** TypeScript, strict mode (`tsconfig.base.json`). No `any` in public APIs.
-- **Runtime:** Node 26 (`.nvmrc`, `engines.node >=26`).
+- **Runtime:** Node 26 locally (`.nvmrc`, `engines.node >=26`) and on Vercel (`26.x`).
+- **Branches:** mates branch from the current `phase/<n>-<slug>` branch; each phase push gets Vercel previews; phase PRs merge into `main` (production). See ADR 0001.
 - **Apps:** Next.js App Router, one Next.js app per application folder (`foodsense-app/`, `traveltaste-app/`, generated apps), created from `templates/next-app/`. Static rendering; the swipe session is a client component. No API routes, database or auth.
-- **Hosting:** Vercel, one project per app with its Root Directory set to the app folder.
+- **Hosting:** Vercel, one project (`swiperkit`) for the whole site. Each app is a static export served under its own path (`/foodsense/`, `/traveltaste/`, ...), built with `SWIPERKIT_BASE_PATH`; a root script assembles the site and a landing page. A new app adds a path, not a project. See ADR 0001.
 - **Workspace:** pnpm workspaces. Packages are `@swiperkit/schema`, `@swiperkit/core`, `@swiperkit/data` (Node-only deck build) and `@swiperkit/ui`. Apps consume them as TypeScript source through `transpilePackages`.
 - **Runtime libraries:** Next.js, React, and Zod (schema package only). Nothing else: no state, CSS or animation libraries. Gestures use Pointer Events, and motion uses CSS transforms in `@swiperkit/ui`.
 - **Schema:** Zod. Types are inferred from schemas (`z.infer`), never duplicated by hand.

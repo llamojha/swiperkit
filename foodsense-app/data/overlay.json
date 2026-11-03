@@ -1,0 +1,247 @@
+{
+  "10001219": {
+    "art": "almonds",
+    "explanation": "Plain almonds have lots of fibre and little sugar or salt, so they are an everyday food.",
+    "facts": "Crunchy · Fibre and good fats",
+    "name": "Almonds",
+    "topic": "Beans and nuts"
+  },
+  "20165079": {
+    "art": "carrot",
+    "explanation": "Carrots are crunchy vegetables with very little fat or salt, so they are an everyday food.",
+    "facts": "Crunchy · Vitamins",
+    "name": "Carrots",
+    "topic": "Vegetables"
+  },
+  "20994945": {
+    "art": "cottage-cheese",
+    "explanation": "Plain cottage cheese is low in sugar and has calcium for strong bones, so it is an everyday food.",
+    "facts": "Soft · Calcium",
+    "name": "Cottage cheese",
+    "topic": "Dairy"
+  },
+  "01146356": {
+    "art": "donut",
+    "explanation": "A jam doughnut has lots of sugar and rich fat, so it is a sometimes food.",
+    "facts": "Soft · Sticky jam",
+    "name": "Jam doughnut",
+    "topic": "Sweets"
+  },
+  "03249659": {
+    "art": "apple",
+    "explanation": "An apple is sweet from fruit sugar and comes with fibre and vitamins, so it is an everyday food.",
+    "facts": "Crunchy · Fibre and vitamins",
+    "name": "Apple",
+    "topic": "Fruit"
+  },
+  "03285725": {
+    "art": "spinach",
+    "explanation": "Spinach is a leafy vegetable with almost no sugar, fat or salt, so it is an everyday food.",
+    "facts": "Leafy · Vitamins",
+    "name": "Baby spinach",
+    "topic": "Vegetables"
+  },
+  "3017620425035": {
+    "art": "spread",
+    "explanation": "More than half of this spread is sugar, so it is a sometimes food.",
+    "facts": "Sweet · Spreads on toast",
+    "name": "Chocolate hazelnut spread",
+    "topic": "Spreads"
+  },
+  "3045140105502": {
+    "art": "chocolate-bar",
+    "explanation": "A chocolate bar is more than half sugar and has a lot of rich fat, so it is a sometimes food.",
+    "facts": "Sweet · Melts in your mouth",
+    "name": "Milk chocolate bar",
+    "topic": "Sweets"
+  },
+  "3178530407396": {
+    "art": "cookie",
+    "explanation": "Cookies have lots of sugar and rich fat, so they are a sometimes food.",
+    "facts": "Crunchy · Chocolatey",
+    "name": "Chocolate chip cookies",
+    "topic": "Snacks"
+  },
+  "4056489008248": {
+    "art": "peas",
+    "explanation": "Peas are full of fibre and have hardly any fat or salt, so they are an everyday food.",
+    "facts": "Green · Fibre and protein",
+    "name": "Garden peas",
+    "topic": "Vegetables"
+  },
+  "4056489321170": {
+    "art": "donut",
+    "explanation": "A donut is very sugary and gives you little else, so it is a sometimes food.",
+    "facts": "Soft · Sugary",
+    "name": "Donut",
+    "topic": "Sweets"
+  },
+  "4056489704997": {
+    "art": "gummies",
+    "explanation": "Jelly sweets are mostly sugar and give you very little else, so they are a sometimes food.",
+    "facts": "Chewy · Very sugary",
+    "name": "Jelly sweets",
+    "topic": "Sweets"
+  },
+  "4088600060941": {
+    "art": "yogurt",
+    "explanation": "Greek yogurt is thick, creamy and low in sugar and fat, so it is an everyday food.",
+    "facts": "Thick · Packed with protein",
+    "name": "Greek yogurt",
+    "topic": "Dairy"
+  },
+  "4088600161143": {
+    "art": "banana",
+    "explanation": "A banana is sweet from fruit sugar and comes with fibre, so it is an everyday food.",
+    "facts": "Sweet · Fibre and energy",
+    "name": "Banana",
+    "topic": "Fruit"
+  },
+  "5000108022152": {
+    "art": "oats",
+    "explanation": "Oats are a whole grain with hardly any sugar. They give you energy that lasts, so they are an everyday food.",
+    "facts": "Whole grain · Slow energy",
+    "name": "Porridge oats",
+    "topic": "Grains"
+  },
+  "5000168198491": {
+    "art": "biscuit",
+    "explanation": "These biscuits have lots of rich fat and quite a lot of sugar, so they are a sometimes food.",
+    "facts": "Crumbly · Buttery",
+    "name": "Sweet biscuits",
+    "topic": "Snacks"
+  },
+  "5000232844217": {
+    "art": "chickpeas",
+    "explanation": "Chickpeas are full of fibre and protein and have almost no sugar, so they are an everyday food.",
+    "facts": "Protein · Fibre",
+    "name": "Chickpeas",
+    "topic": "Beans and nuts"
+  },
+  "5010044000251": {
+    "art": "bread",
+    "explanation": "Wholemeal bread keeps the whole grain, which has lots of fibre and little sugar, so it is an everyday food.",
+    "facts": "Whole grain · Fibre to fill you up",
+    "name": "Wholemeal bread",
+    "topic": "Grains"
+  },
+  "5012035927608": {
+    "art": "gummies",
+    "explanation": "Gummy sweets are mostly sugar and give you very little else, so they are a sometimes food.",
+    "facts": "Chewy · Very sugary",
+    "name": "Gummy sweets",
+    "topic": "Sweets"
+  },
+  "5012262004011": {
+    "art": "ice-cream",
+    "explanation": "Ice cream has a lot of sugar and rich fat, so it is a sometimes food.",
+    "facts": "Cold · Creamy",
+    "name": "Dairy ice cream",
+    "topic": "Sweets"
+  },
+  "5018095011271": {
+    "art": "lentils",
+    "explanation": "Lentils are full of fibre and protein and have almost no sugar or fat, so they are an everyday food.",
+    "facts": "Protein · Fibre",
+    "name": "Lentils",
+    "topic": "Beans and nuts"
+  },
+  "5031021164032": {
+    "art": "tomato",
+    "explanation": "Chopped tomatoes are a vegetable with very little sugar, fat or salt, so they are an everyday food.",
+    "facts": "Juicy · Great in sauces",
+    "name": "Chopped tomatoes",
+    "topic": "Vegetables"
+  },
+  "5036589255598": {
+    "art": "yogurt",
+    "explanation": "Plain yogurt has only a little sugar and lots of goodness for strong bones, so it is an everyday food.",
+    "facts": "Creamy · Calcium for strong bones",
+    "name": "Plain yogurt",
+    "topic": "Dairy"
+  },
+  "5051008067439": {
+    "art": "rice",
+    "explanation": "Wholegrain rice keeps the whole grain and has hardly any sugar, fat or salt, so it is an everyday food.",
+    "facts": "Whole grain · Fibre",
+    "name": "Wholegrain rice",
+    "topic": "Grains"
+  },
+  "5051277822609": {
+    "art": "salami",
+    "explanation": "Salami has a lot of salt and rich fat, so it is a sometimes food.",
+    "facts": "Meaty · Very salty",
+    "name": "Salami",
+    "topic": "Snacks"
+  },
+  "5051898302276": {
+    "art": "sweetcorn",
+    "explanation": "Sweetcorn is a vegetable with fibre and very little fat or salt, so it is an everyday food.",
+    "facts": "Golden · Fibre",
+    "name": "Sweetcorn",
+    "topic": "Vegetables"
+  },
+  "5052320986828": {
+    "art": "sausage-roll",
+    "explanation": "A sausage roll has a lot of rich fat, so it is a sometimes food.",
+    "facts": "Flaky · Savoury",
+    "name": "Sausage roll",
+    "topic": "Ready meals"
+  },
+  "5053990107339": {
+    "art": "crisps",
+    "explanation": "Crisps are a crunchy treat without much goodness, so they are a sometimes food.",
+    "facts": "Crunchy · Salty",
+    "name": "Potato crisps",
+    "topic": "Snacks"
+  },
+  "5060042641406": {
+    "art": "crisps",
+    "explanation": "These crisps have a lot of salt, which is too much for every day, so they are a sometimes food.",
+    "facts": "Crunchy · Very salty",
+    "name": "Salt and vinegar crisps",
+    "topic": "Snacks"
+  },
+  "5449000004840": {
+    "art": "fizzy-orange",
+    "explanation": "Fizzy orange drink has a lot of sugar and little else, so it is a sometimes food.",
+    "facts": "Fizzy · Sweet",
+    "name": "Fizzy orange",
+    "topic": "Drinks"
+  },
+  "5449000054227": {
+    "art": "cola",
+    "explanation": "Cola is a fizzy drink with a lot of sugar and nothing to help you grow, so it is a sometimes food.",
+    "facts": "Fizzy · Sweet",
+    "name": "Cola",
+    "topic": "Drinks"
+  },
+  "8711327370708": {
+    "art": "ice-cream",
+    "explanation": "This ice cream has lots of sugar and rich fat, so it is a sometimes food.",
+    "facts": "Cold · Chocolatey",
+    "name": "Chocolate ice cream",
+    "topic": "Sweets"
+  },
+  "5000157145413": {
+    "art": "baked-beans",
+    "explanation": "Baked beans sit between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Saucy · Beans in tomato sauce",
+    "name": "Baked beans",
+    "topic": "Ready meals"
+  },
+  "5000169661420": {
+    "art": "tomato-soup",
+    "explanation": "Tomato soup sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Warm · Tomatoes and cream",
+    "name": "Tomato soup",
+    "topic": "Ready meals"
+  },
+  "5022313729824": {
+    "art": "orange-juice",
+    "explanation": "Orange juice sits between an everyday food and a sometimes food, so this card is left out of the deck.",
+    "facts": "Sweet · Squeezed oranges",
+    "name": "Orange juice",
+    "topic": "Drinks"
+  }
+}

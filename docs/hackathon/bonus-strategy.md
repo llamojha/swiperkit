@@ -20,13 +20,12 @@ The Crew App, Demo, Blog and Ghost prizes all depend on the main project scoring
 
 A Kiro Crew app built with the Kiro Crew App Kit (`app.json` manifest, dashboard UI page, agent, skill). It lives in its own repo, e.g. `swiperkit-studio`.
 
-**What it does:** you describe a deck in a Kiro Crew dashboard page ("teach kids which household items are recyclable"). A small crew of agents produces a ready SwiperKit app:
-- **Deck author** writes cards, actions and explanations
-- **Fact checker** reviews the claims on each card and flags weak ones
-- **Schema validator** runs the `@swiperkit/schema` validation and loops until the config passes
-- **Theme designer** proposes a theme config
+**What it does:** you pick a licensed open dataset and describe a deck in a Kiro Crew dashboard page ("teach kids which household items are recyclable"). A small crew of agents produces a ready SwiperKit app:
+- **Brief writer** drafts the brief, which you edit and approve
+- **Generator** runs the `swiperkit-app-generator` skill unchanged (it validates against the schema, builds the deck, theme and tests)
+- **Reviewer** checks the explanations and the deck report against the source records and flags weak cards
 
-Then you preview it and export it as a new app folder that runs on the unmodified SwiperKit core.
+No card content is invented: it comes from the dataset. Then you preview it locally, and the generator-tests verifier gates the export: a branch and a PR with the new app folder, which runs on the unmodified SwiperKit core. Spec draft: `docs/studio/spec/`.
 
 **Why it fits:** it is useful on its own, so it scores on value. Multi-agent generation that validates against a schema scores on technical innovation. It also produces the "third app without touching the core" moment for the main demo video. The rules say the Crew app is a separate repo, so the main project must still stand alone without it.
 

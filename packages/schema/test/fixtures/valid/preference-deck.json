@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "beta-deck",
+  "cards": [
+    { "id": "c1", "title": "First", "traits": { "alpha": 0.8, "beta": 0.5 }, "source": { "dataset": "beta", "id": "c1" } },
+    { "id": "c2", "title": "Second", "traits": { "gamma": 1 }, "source": { "dataset": "beta", "id": "c2" } }
+  ],
+  "catalog": [
+    { "id": "k1", "title": "Pick", "traits": { "alpha": 1 }, "source": { "dataset": "beta", "id": "k1" } }
+  ]
+}

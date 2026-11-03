@@ -420,7 +420,7 @@ MVP must support:
 
 - **Classification:** known expected action.
 - **Preference:** no expected action; update user preference model.
-- **Quiz:** expected action with score and feedback.
+- **Quiz:** classification with feedback that pauses on each answer (`feedback.timing: "pause"`), not a separate mode *(v0.2, ADR 0002)*.
 
 ### FR-05: Feedback engine
 

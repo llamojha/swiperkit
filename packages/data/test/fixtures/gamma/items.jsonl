@@ -1,0 +1,9 @@
+{"code": "g01", "name": "Sample 01", "kind": "north", "w1": 2, "w2": 9, "w3": 1}
+{"code": "g02", "name": "Sample 02", "kind": "south", "w1": 7, "w2": 3, "w3": 8}
+{"code": "g03", "name": "Sample 03", "kind": "north", "w1": 10, "w2": 0, "w3": 10}
+{"code": "g04", "name": "Sample 04", "kind": "south", "w1": 0, "w2": 10, "w3": -5}
+{"code": "g05", "name": "Sample 05", "kind": "north", "w1": "7", "w2": 4, "w3": 4}
+{"code": "g06", "name": "Sample 06", "kind": "south", "w1": 5, "w2": null, "w3": 5}
+{"code": "g07", "name": "Sample 07", "kind": "north", "w1": 12, "w2": -3, "w3": 2}
+{"code": "g08", "name": "Sample 08", "kind": "south", "w1": 3.3333, "w2": 1.5}
+{"code": "g09", "name": "Sample 09", "kind": "north", "w1": 1e+308, "w2": 1e+308, "w3": -1e+308}

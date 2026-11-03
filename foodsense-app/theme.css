@@ -1,0 +1,97 @@
+/* FoodSense theme: kids and families. Light, warm, rounded sans, springy motion.
+   Palette: cream page, white card, warm ink, one terracotta accent, green and brick for right and wrong.
+   Custom properties only. Load after @swiperkit/ui tokens/base.css and before tokens/haunted.css. */
+[data-app="foodsense"] {
+  --sk-color-bg: #f8efdf;
+  --sk-color-text: #2b2118;
+  --sk-color-muted: #6a5846;
+  --sk-color-surface: #fffdf9;
+  --sk-color-on-surface: #2b2118;
+  --sk-color-surface-muted: #6a5846;
+  --sk-color-accent: #c2410c;
+  --sk-color-on-accent: #ffffff;
+  --sk-color-good: #1e7a3c;
+  --sk-color-bad: #b3361b;
+  --sk-color-track: #e8d8be;
+  --sk-color-gauge: #8f7d63;
+  --sk-color-wash: #f6e8d2;
+  --sk-color-focus: #1d4ed8;
+
+  --sk-art-1: #2f8f4e;
+  --sk-art-2: #9acb5f;
+  --sk-art-3: #5fb36f;
+
+  --sk-font: ui-rounded, "SF Pro Rounded", "Nunito", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --sk-leading: 1.5;
+  --sk-weight-title: 800;
+  --sk-caps: 0.1em;
+  --sk-text-xs: 0.8125rem;
+  --sk-text-sm: 0.9375rem;
+  --sk-text-base: 1.0625rem;
+  --sk-text-lg: 1.375rem;
+  --sk-text-xl: 1.875rem;
+  --sk-text-2xl: 2.5rem;
+  --sk-text-3xl: 4.5rem;
+
+  --sk-radius-card: 28px;
+  --sk-shadow-card: 0 20px 28px -18px rgb(80 50 20 / 0.38);
+  --sk-card-ratio: 1.2;
+  --sk-app-width: 480px;
+  --sk-stats-gap: 32px;
+
+  --sk-motion-fly: 400ms;
+  --sk-motion-ease-fly: cubic-bezier(0.5, 0, 0.9, 0.5);
+  --sk-motion-return: 460ms;
+  --sk-motion-ease-return: cubic-bezier(0.34, 1.8, 0.5, 1);
+  --sk-motion-flip: 420ms;
+  --sk-motion-pulse: 480ms;
+  --sk-motion-feedback: 240ms;
+  --sk-tilt-max: 12deg;
+
+  /* Scene palettes: one per art key in deck.json. Roles 1 (body), 2 (second part), 3 (detail). The backdrop uses --sk-art-bg. */
+  --sk-scene-apple-1: #d83a32; --sk-scene-apple-2: #3f9a4a; --sk-scene-apple-3: #7a4a2a;
+  --sk-scene-carrot-1: #e8731c; --sk-scene-carrot-2: #3f9a4a; --sk-scene-carrot-3: #f6b36b;
+  --sk-scene-spread-1: #5b3424; --sk-scene-spread-2: #c2410c; --sk-scene-spread-3: #f4e4c8;
+  --sk-scene-cookie-1: #c98a4b; --sk-scene-cookie-2: #5b3424; --sk-scene-cookie-3: #e3b277;
+  --sk-scene-peas-1: #4fa84f; --sk-scene-peas-2: #2f7d3a; --sk-scene-peas-3: #b9e08a;
+  --sk-scene-donut-1: #ee8daa; --sk-scene-donut-2: #d9a066; --sk-scene-donut-3: #fff3d1;
+  --sk-scene-yogurt-1: #4f86c6; --sk-scene-yogurt-2: #5aae6b; --sk-scene-yogurt-3: #f6f1e6;
+  --sk-scene-bread-1: #d9a066; --sk-scene-bread-2: #f3d9a4; --sk-scene-bread-3: #b87a3c;
+  --sk-scene-ice-cream-1: #ee8daa; --sk-scene-ice-cream-2: #d9a066; --sk-scene-ice-cream-3: #fff3d1;
+  --sk-scene-lentils-1: #b4531f; --sk-scene-lentils-2: #e0a33a; --sk-scene-lentils-3: #7a3e14;
+  --sk-scene-tomato-1: #d8432c; --sk-scene-tomato-2: #3f9a4a; --sk-scene-tomato-3: #7a4a2a;
+  --sk-scene-rice-1: #4f86c6; --sk-scene-rice-2: #fffaf0; --sk-scene-rice-3: #c9bfa8;
+  --sk-scene-salami-1: #a8322a; --sk-scene-salami-2: #f2b6a8; --sk-scene-salami-3: #7a2a22;
+  --sk-scene-sweetcorn-1: #f2b632; --sk-scene-sweetcorn-2: #7bb347; --sk-scene-sweetcorn-3: #c98a14;
+  --sk-scene-sausage-roll-1: #d9a066; --sk-scene-sausage-roll-2: #b5543a; --sk-scene-sausage-roll-3: #f3d9a4;
+  --sk-scene-crisps-1: #d8432c; --sk-scene-crisps-2: #f2b632; --sk-scene-crisps-3: #fff1d6;
+  --sk-scene-fizzy-orange-1: #f08a1c; --sk-scene-fizzy-orange-2: #3a2f2a; --sk-scene-fizzy-orange-3: #fbe3c4;
+  --sk-scene-cola-1: #6b2a1e; --sk-scene-cola-2: #3a2f2a; --sk-scene-cola-3: #f5efe6;
+}
+
+/* Haunted values for this app: every picture collapses to purples plus the one orange. Palette comes from tokens/haunted.css, which loads later and sets its own --sk-art-*; the :root prefix keeps this block winning when data-theme-variant sits on the app root itself. */
+[data-theme-variant="haunted"] [data-app="foodsense"],
+:root [data-app="foodsense"][data-theme-variant="haunted"] {
+  --sk-art-1: #ff8a3d;
+  --sk-art-2: #cfc4e6;
+  --sk-art-3: #7a6aa6;
+
+  --sk-scene-apple-1: var(--sk-art-1); --sk-scene-apple-2: var(--sk-art-2); --sk-scene-apple-3: var(--sk-art-3);
+  --sk-scene-carrot-1: var(--sk-art-1); --sk-scene-carrot-2: var(--sk-art-2); --sk-scene-carrot-3: var(--sk-art-3);
+  --sk-scene-spread-1: var(--sk-art-1); --sk-scene-spread-2: var(--sk-art-2); --sk-scene-spread-3: var(--sk-art-3);
+  --sk-scene-cookie-1: var(--sk-art-1); --sk-scene-cookie-2: var(--sk-art-2); --sk-scene-cookie-3: var(--sk-art-3);
+  --sk-scene-peas-1: var(--sk-art-1); --sk-scene-peas-2: var(--sk-art-2); --sk-scene-peas-3: var(--sk-art-3);
+  --sk-scene-donut-1: var(--sk-art-1); --sk-scene-donut-2: var(--sk-art-2); --sk-scene-donut-3: var(--sk-art-3);
+  --sk-scene-yogurt-1: var(--sk-art-1); --sk-scene-yogurt-2: var(--sk-art-2); --sk-scene-yogurt-3: var(--sk-art-3);
+  --sk-scene-bread-1: var(--sk-art-1); --sk-scene-bread-2: var(--sk-art-2); --sk-scene-bread-3: var(--sk-art-3);
+  --sk-scene-ice-cream-1: var(--sk-art-1); --sk-scene-ice-cream-2: var(--sk-art-2); --sk-scene-ice-cream-3: var(--sk-art-3);
+  --sk-scene-lentils-1: var(--sk-art-1); --sk-scene-lentils-2: var(--sk-art-2); --sk-scene-lentils-3: var(--sk-art-3);
+  --sk-scene-tomato-1: var(--sk-art-1); --sk-scene-tomato-2: var(--sk-art-2); --sk-scene-tomato-3: var(--sk-art-3);
+  --sk-scene-rice-1: var(--sk-art-1); --sk-scene-rice-2: var(--sk-art-2); --sk-scene-rice-3: var(--sk-art-3);
+  --sk-scene-salami-1: var(--sk-art-1); --sk-scene-salami-2: var(--sk-art-2); --sk-scene-salami-3: var(--sk-art-3);
+  --sk-scene-sweetcorn-1: var(--sk-art-1); --sk-scene-sweetcorn-2: var(--sk-art-2); --sk-scene-sweetcorn-3: var(--sk-art-3);
+  --sk-scene-sausage-roll-1: var(--sk-art-1); --sk-scene-sausage-roll-2: var(--sk-art-2); --sk-scene-sausage-roll-3: var(--sk-art-3);
+  --sk-scene-crisps-1: var(--sk-art-1); --sk-scene-crisps-2: var(--sk-art-2); --sk-scene-crisps-3: var(--sk-art-3);
+  --sk-scene-fizzy-orange-1: var(--sk-art-1); --sk-scene-fizzy-orange-2: var(--sk-art-2); --sk-scene-fizzy-orange-3: var(--sk-art-3);
+  --sk-scene-cola-1: var(--sk-art-1); --sk-scene-cola-2: var(--sk-art-2); --sk-scene-cola-3: var(--sk-art-3);
+}

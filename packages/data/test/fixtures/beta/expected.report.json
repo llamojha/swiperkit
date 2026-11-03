@@ -1,0 +1,100 @@
+{
+  "appId": "beta-app",
+  "catalog": {
+    "counts": {
+      "candidates": 8,
+      "dropped": 1,
+      "filteredOut": 0,
+      "read": 9,
+      "requested": 5,
+      "selected": 5
+    },
+    "drops": {
+      "no-traits": 1
+    },
+    "input": {
+      "format": "csv",
+      "path": "catalog.csv"
+    },
+    "samples": {
+      "no-traits": [
+        {
+          "index": 3,
+          "sourceId": "c04"
+        }
+      ]
+    }
+  },
+  "deck": {
+    "balance": {
+      "by": "category",
+      "groups": [
+        {
+          "available": 1,
+          "key": "",
+          "selected": 1
+        },
+        {
+          "available": 2,
+          "key": "east",
+          "selected": 2
+        },
+        {
+          "available": 4,
+          "key": "north",
+          "selected": 4
+        },
+        {
+          "available": 4,
+          "key": "south",
+          "selected": 4
+        }
+      ]
+    },
+    "counts": {
+      "candidates": 11,
+      "dropped": 1,
+      "filteredOut": 0,
+      "read": 12,
+      "requested": 24,
+      "selected": 11
+    },
+    "drops": {
+      "missing-title": 1
+    },
+    "input": {
+      "format": "json",
+      "path": "items.json"
+    },
+    "samples": {
+      "missing-title": [
+        {
+          "index": 5,
+          "sourceId": "b06"
+        }
+      ]
+    }
+  },
+  "deckId": "beta",
+  "mode": "preference",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 7,
+  "warnings": [
+    {
+      "code": "deck-size-outside-recommended",
+      "count": 1,
+      "message": "Deck has 11 cards; 20 to 30 is recommended."
+    },
+    {
+      "code": "image-without-alt",
+      "count": 1,
+      "message": "Records have an image source but no alt text, so the image was left out."
+    },
+    {
+      "code": "shortfall",
+      "count": 13,
+      "message": "deck selected 11 of 24 requested cards"
+    }
+  ]
+}

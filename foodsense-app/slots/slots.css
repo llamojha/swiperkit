@@ -1,0 +1,21 @@
+/* FoodSense slot extras that art/layout.css does not cover. Tokens only; scoped to the app root. Loaded last. */
+
+/* the stat row is drawn by swiper-ui; the icon, value and label stay together and always visible */
+[data-app="foodsense"] .sk-stat-visual { grid-template-columns: auto auto; justify-content: center; column-gap: 6px; row-gap: 1px; }
+[data-app="foodsense"] .sk-stat .sk-ico { align-self: center; color: var(--sk-color-accent); }
+[data-app="foodsense"] .sk-stat .sk-ico svg { display: block; width: 24px; height: 24px; }
+[data-app="foodsense"] .sk-stat .sk-val { align-self: center; font-weight: 800; }
+[data-app="foodsense"] .sk-stat .sk-lab { grid-column: 1 / -1; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-text); }
+
+/* footer: the data credit on the left, the Haunted toggle on the right */
+[data-app="foodsense"] .sk-footer { font-size: var(--sk-text-xs); color: var(--sk-color-muted); }
+[data-app="foodsense"] .sk-footer a { color: inherit; text-underline-offset: 3px; }
+[data-app="foodsense"] .sk-footer a:focus-visible { outline: var(--sk-focus-width) solid var(--sk-color-focus); outline-offset: var(--sk-focus-offset); }
+
+/* results: swiper-ui's "Results" heading keeps the focus and the screen-reader outline; the eyebrow is the visible label */
+[data-app="foodsense"] .sk-result-heading { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* smallest phones (320x568): a smaller prompt keeps the question on one line, so the answer line fits under the card without scrolling */
+@media (max-width: 359px) {
+  [data-app="foodsense"] .sk-prompt { font-size: var(--sk-text-base); }
+}

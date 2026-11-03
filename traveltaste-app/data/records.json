@@ -1,0 +1,481 @@
+[
+  {
+    "art": "white-terraces",
+    "country": "Turkey",
+    "kind": "A slow day",
+    "lead": "relaxation",
+    "line": "Bare feet, bright pools and a view over the whole valley.",
+    "place": "Pamukkale",
+    "qid": "Q105893254",
+    "short": "White spring terraces",
+    "title": "Wading through white terraces of warm water",
+    "url": "https://www.wikidata.org/wiki/Q105893254",
+    "weights": {
+      "nature": 1,
+      "relaxation": 3
+    }
+  },
+  {
+    "art": "backpacker-street",
+    "country": "Thailand",
+    "kind": "After dark",
+    "lead": "nightlife",
+    "line": "Noodles, buckets of ice and music pouring out of every doorway.",
+    "place": "Khaosan Road",
+    "qid": "Q1203550",
+    "short": "Backpacker street",
+    "title": "Joining a street party of backpackers and food carts",
+    "url": "https://www.wikidata.org/wiki/Q1203550",
+    "weights": {
+      "food": 1,
+      "nightlife": 3
+    }
+  },
+  {
+    "art": "ancient-dome",
+    "country": "Turkey",
+    "kind": "1 hour",
+    "lead": "culture",
+    "line": "A hall of gold mosaics and one huge dome, nearly 1,500 years old.",
+    "place": "Hagia Sophia",
+    "qid": "Q12506",
+    "short": "Ancient dome",
+    "title": "Standing under a giant ancient dome",
+    "url": "https://www.wikidata.org/wiki/Q12506",
+    "weights": {
+      "culture": 3
+    }
+  },
+  {
+    "art": "hilltop-temples",
+    "country": "Greece",
+    "kind": "Half a day",
+    "lead": "culture",
+    "line": "Walk up marble steps to columns older than most cities.",
+    "place": "Acropolis of Athens",
+    "qid": "Q131013",
+    "short": "Hilltop temples",
+    "title": "Climbing a hilltop of ancient temples",
+    "url": "https://www.wikidata.org/wiki/Q131013",
+    "weights": {
+      "culture": 3
+    }
+  },
+  {
+    "art": "covered-market",
+    "country": "Spain",
+    "kind": "A morning",
+    "lead": "food",
+    "line": "Taste fruit, ham and fresh juice from stall to stall.",
+    "place": "La Boqueria",
+    "qid": "Q1334899",
+    "short": "Covered market",
+    "title": "Grazing through a bustling covered market",
+    "url": "https://www.wikidata.org/wiki/Q1334899",
+    "weights": {
+      "culture": 1,
+      "food": 3
+    }
+  },
+  {
+    "art": "harbour-market",
+    "country": "United States",
+    "kind": "A morning",
+    "lead": "food",
+    "line": "Flowers, fresh seafood and street music above the water.",
+    "place": "Pike Place Market",
+    "qid": "Q1373418",
+    "short": "Harbour market",
+    "title": "Watching fish fly at a harbour-side market",
+    "url": "https://www.wikidata.org/wiki/Q1373418",
+    "weights": {
+      "culture": 1,
+      "food": 3
+    }
+  },
+  {
+    "art": "pointed-peak",
+    "country": "Switzerland",
+    "kind": "2 days",
+    "lead": "adventure",
+    "line": "Rope up, rise before dawn and stand on a ridge above the clouds.",
+    "place": "Matterhorn",
+    "qid": "Q1374",
+    "short": "Pointed-peak climb",
+    "title": "Climbing a pointed peak on the Swiss border",
+    "url": "https://www.wikidata.org/wiki/Q1374",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  {
+    "art": "lakeside-villas",
+    "country": "Italy",
+    "kind": "A long weekend",
+    "lead": "relaxation",
+    "line": "Ferries, coffee by the water and mountains fading into haze.",
+    "place": "Lake Como",
+    "qid": "Q15523",
+    "short": "Lakeside villas",
+    "title": "Idling on a lake with villas and gardens",
+    "url": "https://www.wikidata.org/wiki/Q15523",
+    "weights": {
+      "nature": 2,
+      "relaxation": 3
+    }
+  },
+  {
+    "art": "arctic-fishing-islands",
+    "country": "Norway",
+    "kind": "A week",
+    "lead": "nature",
+    "line": "Red cabins, midnight sun or northern lights, and peaks rising from the sea.",
+    "place": "Lofoten",
+    "qid": "Q186822",
+    "short": "Arctic fishing islands",
+    "title": "Driving between fishing huts and sharp sea cliffs",
+    "url": "https://www.wikidata.org/wiki/Q186822",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  {
+    "art": "turquoise-lakes",
+    "country": "Croatia",
+    "kind": "A full day",
+    "lead": "nature",
+    "line": "Sixteen lakes linked by waterfalls, with wooden paths just above the water.",
+    "place": "Plitvice Lakes National Park",
+    "qid": "Q189849",
+    "short": "Turquoise lakes",
+    "title": "Following boardwalks between turquoise lakes",
+    "url": "https://www.wikidata.org/wiki/Q189849",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  },
+  {
+    "art": "limestone-bay",
+    "country": "Vietnam",
+    "kind": "2 days",
+    "lead": "nature",
+    "line": "Glide by thousands of rocky islands in the morning mist.",
+    "place": "Ha Long Bay",
+    "qid": "Q190128",
+    "short": "Limestone bay",
+    "title": "Drifting past limestone towers in a green bay",
+    "url": "https://www.wikidata.org/wiki/Q190128",
+    "weights": {
+      "nature": 3,
+      "relaxation": 1
+    }
+  },
+  {
+    "art": "steaming-pools",
+    "country": "Hungary",
+    "kind": "An afternoon",
+    "lead": "relaxation",
+    "line": "Warm water, snow in the air and chess boards on floating tables.",
+    "place": "Széchenyi thermal bath",
+    "qid": "Q194783",
+    "short": "Steaming pools",
+    "title": "Soaking in steaming outdoor pools in winter",
+    "url": "https://www.wikidata.org/wiki/Q194783",
+    "weights": {
+      "relaxation": 3
+    }
+  },
+  {
+    "art": "palace-gallery",
+    "country": "France",
+    "kind": "A full day",
+    "lead": "culture",
+    "line": "Lose an afternoon among paintings and statues from every age.",
+    "place": "Louvre Museum",
+    "qid": "Q19675",
+    "short": "Palace museum",
+    "title": "Wandering a former palace full of art",
+    "url": "https://www.wikidata.org/wiki/Q19675",
+    "weights": {
+      "culture": 3
+    }
+  },
+  {
+    "art": "floating-lake",
+    "country": "Jordan",
+    "kind": "A lazy day",
+    "lead": "relaxation",
+    "line": "Read a book on the water, then rest on the shore in the warm sun.",
+    "place": "Dead Sea",
+    "qid": "Q23883",
+    "short": "Salty floating lake",
+    "title": "Floating on a lake too salty to sink in",
+    "url": "https://www.wikidata.org/wiki/Q23883",
+    "weights": {
+      "nature": 1,
+      "relaxation": 3
+    }
+  },
+  {
+    "art": "mont-blanc-loop",
+    "country": "France, Italy, Switzerland",
+    "kind": "10 days",
+    "lead": "adventure",
+    "line": "Cross three countries on foot, sleeping in mountain huts.",
+    "place": "Tour du Mont-Blanc",
+    "qid": "Q24777",
+    "short": "Mont Blanc loop",
+    "title": "Walking around the highest peak in the Alps",
+    "url": "https://www.wikidata.org/wiki/Q24777",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  {
+    "art": "dusk-food-square",
+    "country": "Morocco",
+    "kind": "After sunset",
+    "lead": "food",
+    "line": "Smoke, spice and lantern light over long tables of grilled food.",
+    "place": "Jemaa el-Fnaa",
+    "qid": "Q258348",
+    "short": "Night food stalls",
+    "title": "Dining in a square that fills with food stalls at dusk",
+    "url": "https://www.wikidata.org/wiki/Q258348",
+    "weights": {
+      "culture": 2,
+      "food": 3,
+      "nightlife": 2
+    }
+  },
+  {
+    "art": "bar-lined-lane",
+    "country": "Hong Kong",
+    "kind": "After dark",
+    "lead": "nightlife",
+    "line": "Rooftop drinks, crowded steps and the skyline lit up at midnight.",
+    "place": "Lan Kwai Fong",
+    "qid": "Q3124270",
+    "short": "Bar-lined lane",
+    "title": "Bar-hopping through a lively city lane",
+    "url": "https://www.wikidata.org/wiki/Q3124270",
+    "weights": {
+      "food": 1,
+      "nightlife": 3
+    }
+  },
+  {
+    "art": "himalayan-pass",
+    "country": "Nepal",
+    "kind": "2 weeks",
+    "lead": "adventure",
+    "line": "Tea-house stays, thin air and a white wall of peaks on the horizon.",
+    "place": "Annapurna Circuit",
+    "qid": "Q381683",
+    "short": "Himalayan pass",
+    "title": "Crossing a high Himalayan pass on foot",
+    "url": "https://www.wikidata.org/wiki/Q381683",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  {
+    "art": "neon-club-strip",
+    "country": "Germany",
+    "kind": "Until sunrise",
+    "lead": "nightlife",
+    "line": "Small stages, late bars and a port city that never seems to sleep.",
+    "place": "Reeperbahn",
+    "qid": "Q3976",
+    "short": "Neon club strip",
+    "title": "Wandering a neon strip of clubs and live music",
+    "url": "https://www.wikidata.org/wiki/Q3976",
+    "weights": {
+      "culture": 1,
+      "nightlife": 3
+    }
+  },
+  {
+    "art": "spice-market",
+    "country": "Austria",
+    "kind": "A slow morning",
+    "lead": "food",
+    "line": "Sample your way down a street of stalls, then sit down for brunch.",
+    "place": "Naschmarkt",
+    "qid": "Q417645",
+    "short": "Spice and olive market",
+    "title": "Browsing a long market of spices and olives",
+    "url": "https://www.wikidata.org/wiki/Q417645",
+    "weights": {
+      "culture": 1,
+      "food": 2
+    }
+  },
+  {
+    "art": "rockies-lake",
+    "country": "Canada",
+    "kind": "A weekend",
+    "lead": "nature",
+    "line": "Pine forests, snowy peaks and wildlife on every road.",
+    "place": "Banff National Park",
+    "qid": "Q41858",
+    "short": "Rocky Mountain lake",
+    "title": "Paddling a glacier-green lake in the Rockies",
+    "url": "https://www.wikidata.org/wiki/Q41858",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  },
+  {
+    "art": "carved-arch-palace",
+    "country": "Spain",
+    "kind": "Half a day",
+    "lead": "culture",
+    "line": "Courtyards, fountains and patterned ceilings above a sunny old town.",
+    "place": "Alhambra",
+    "qid": "Q47476",
+    "short": "Carved-arch palace",
+    "title": "Exploring a hilltop palace of carved arches",
+    "url": "https://www.wikidata.org/wiki/Q47476",
+    "weights": {
+      "culture": 3,
+      "nature": 1,
+      "relaxation": 1
+    }
+  },
+  {
+    "art": "renaissance-gallery",
+    "country": "Italy",
+    "kind": "A morning",
+    "lead": "culture",
+    "line": "Long corridors, famous faces and a river view through the windows.",
+    "place": "Uffizi Gallery",
+    "qid": "Q51252",
+    "short": "Renaissance gallery",
+    "title": "Spending a morning with Renaissance paintings",
+    "url": "https://www.wikidata.org/wiki/Q51252",
+    "weights": {
+      "culture": 3
+    }
+  },
+  {
+    "art": "jazz-street",
+    "country": "United States",
+    "kind": "After dark",
+    "lead": "nightlife",
+    "line": "Brass bands, packed rooms and an art market under string lights.",
+    "place": "Frenchmen Street",
+    "qid": "Q5502736",
+    "short": "Jazz street",
+    "title": "Catching live jazz in a tiny club",
+    "url": "https://www.wikidata.org/wiki/Q5502736",
+    "weights": {
+      "culture": 2,
+      "nightlife": 3
+    }
+  },
+  {
+    "art": "stone-road-trek",
+    "country": "Peru",
+    "kind": "4 days",
+    "lead": "adventure",
+    "line": "Climb ancient steps through cloud forest and arrive at sunrise.",
+    "place": "Inca Trail to Machu Picchu",
+    "qid": "Q6014019",
+    "short": "Stone-road trek",
+    "title": "Hiking an old stone road to a lost city",
+    "url": "https://www.wikidata.org/wiki/Q6014019",
+    "weights": {
+      "adventure": 3,
+      "culture": 2,
+      "nature": 1
+    }
+  },
+  {
+    "art": "hot-spring-town",
+    "country": "Japan",
+    "kind": "2 days",
+    "lead": "relaxation",
+    "line": "Soak in an outdoor bath with a view of Mount Fuji on clear days.",
+    "place": "Hakone",
+    "qid": "Q671040",
+    "short": "Hot-spring town",
+    "title": "Resting in a hot-spring town below a volcano",
+    "url": "https://www.wikidata.org/wiki/Q671040",
+    "weights": {
+      "culture": 1,
+      "nature": 1,
+      "relaxation": 3
+    }
+  },
+  {
+    "art": "kilimanjaro-summit",
+    "country": "Tanzania",
+    "kind": "6 days",
+    "lead": "adventure",
+    "line": "A slow climb from rainforest to a glacier at the top of the continent.",
+    "place": "Mount Kilimanjaro",
+    "qid": "Q7296",
+    "short": "Highest African peak",
+    "title": "Walking up Africa's highest mountain",
+    "url": "https://www.wikidata.org/wiki/Q7296",
+    "weights": {
+      "adventure": 3,
+      "nature": 2
+    }
+  },
+  {
+    "art": "blues-street",
+    "country": "United States",
+    "kind": "After dark",
+    "lead": "nightlife",
+    "line": "Door after door of guitars, brass and dancing until late.",
+    "place": "Beale Street",
+    "qid": "Q812917",
+    "short": "Blues street",
+    "title": "Following live blues down a neon street",
+    "url": "https://www.wikidata.org/wiki/Q812917",
+    "weights": {
+      "culture": 2,
+      "nightlife": 3
+    }
+  },
+  {
+    "art": "iron-arch-market",
+    "country": "United Kingdom",
+    "kind": "Lunchtime",
+    "lead": "food",
+    "line": "Cheese, pies and street food under old iron arches.",
+    "place": "Borough Market",
+    "qid": "Q894072",
+    "short": "London food market",
+    "title": "Eating your way round a London food market",
+    "url": "https://www.wikidata.org/wiki/Q894072",
+    "weights": {
+      "culture": 1,
+      "food": 3
+    }
+  },
+  {
+    "art": "granite-towers",
+    "country": "Chile",
+    "kind": "5 days",
+    "lead": "nature",
+    "line": "Wind, glaciers and three stone spires over a turquoise lake.",
+    "place": "Torres del Paine National Park",
+    "qid": "Q901646",
+    "short": "Patagonian towers",
+    "title": "Hiking below granite towers in Patagonia",
+    "url": "https://www.wikidata.org/wiki/Q901646",
+    "weights": {
+      "adventure": 1,
+      "nature": 3
+    }
+  }
+]

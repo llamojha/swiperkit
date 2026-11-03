@@ -1,0 +1,238 @@
+/* @swiperkit/ui structure. Reads --sk-* tokens only: no colour literals, no sizes that are theme decisions.
+   Load order in an app: this file (it imports the base tokens), then the app's theme.css, then haunted.css.
+   Grammar, top to bottom: progress line, stat row, prompt, one faint line, card stage, feedback slot, action buttons.
+   Fixed structural sizes that are not theme decisions stay literal: 1px hairlines, the 2px progress line,
+   44px minimum targets (as --sk-touch-target), the 12px viewport margin (in code). */
+@import "../tokens/base.css";
+
+.sk-session, .sk-session *, .sk-session *::before, .sk-session *::after { box-sizing: border-box; }
+
+.sk-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sk-i { width: 1.25em; height: 1.25em; flex: none; }
+.sk-i--state { width: calc(var(--sk-space-unit) * 12); height: calc(var(--sk-space-unit) * 12); }
+
+/* focus ring on every control */
+.sk-action:focus-visible, .sk-btn:focus-visible, .sk-why:focus-visible, .sk-toggle:focus-visible,
+.sk-stat:focus-visible, .sk-fb-msg:focus-visible, .sk-why-text:focus-visible, .sk-card:focus-visible, .sk-state h2:focus-visible, .sk-result:focus-visible {
+  outline: var(--sk-focus-width) solid var(--sk-color-focus);
+  outline-offset: var(--sk-focus-offset);
+  border-radius: var(--sk-radius-key);
+}
+.sk-stat:focus-visible { outline-offset: 0; }
+
+/* session frame */
+.sk-session {
+  width: 100%; max-width: var(--sk-app-width); min-height: 100dvh; margin: 0 auto;
+  padding: 0 var(--sk-app-pad-x) var(--sk-space-2);
+  display: flex; flex-direction: column; gap: var(--sk-space-1);
+  background-color: var(--sk-color-bg); color: var(--sk-color-text);
+  font-family: var(--sk-font); font-size: var(--sk-text-base); line-height: var(--sk-leading);
+}
+/* play screen: exactly one viewport tall, so the stage and the feedback slot share what is left instead of pushing the page (Req 22.2) */
+.sk-session[data-sk-screen="playing"] { height: 100dvh; }
+.sk-main { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--sk-space-1); min-width: 0; min-height: 0; }
+
+/* footer: app-owned last row, only its own height; the stage gives up the room. Not a focus trap, no tabindex. */
+.sk-footer { flex: none; min-width: 0; }
+
+/* progress: a 2px line */
+.sk-progress { flex: none; height: 2px; border-radius: 1px; background: var(--sk-color-track); overflow: hidden; }
+.sk-progress > i { display: block; height: 100%; width: 0; background: var(--sk-color-accent); transition: width var(--sk-motion-feedback) ease; }
+
+/* stat row: icon + value + label, always visible. The top slot shows the preview arrows or the change value. */
+.sk-stats { flex: none; display: flex; justify-content: center; gap: var(--sk-stats-gap); margin: 0; padding: 0; list-style: none; transition: opacity var(--sk-motion-fast) ease; }
+.sk-stat { position: relative; flex: 1 1 0; min-width: 0; transition: opacity var(--sk-motion-fast) ease; cursor: default; }
+.sk-stat-visual { display: grid; justify-items: center; align-content: start; row-gap: 2px; padding-top: calc(var(--sk-space-unit) * 4); }
+.sk-ico { display: block; transform-origin: 50% 100%; line-height: 1; }
+.sk-ico.is-pulse { animation: sk-pulse var(--sk-motion-pulse) ease-out; }
+@keyframes sk-pulse { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+.sk-val { font-size: var(--sk-text-lg); font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; color: var(--sk-color-text); }
+.sk-lab { font-size: var(--sk-label-size); font-weight: 600; letter-spacing: var(--sk-label-track); line-height: 1.15; white-space: nowrap; color: var(--sk-color-muted); }
+.sk-dot { display: block; width: 1.25em; height: 1.25em; border-radius: var(--sk-radius-pill); background: var(--sk-color-accent); }
+.sk-gauge { display: flex; align-items: flex-end; width: 1.1em; height: 1.4em; border-radius: var(--sk-radius-key); background: var(--sk-color-gauge); overflow: hidden; }
+.sk-gauge-fill { display: block; width: 100%; background: var(--sk-color-accent); transition: height var(--sk-motion-pulse) ease; }
+
+.sk-pre, .sk-delta { position: absolute; top: 0; left: 50%; translate: -50% 0; display: flex; align-items: flex-end; gap: 1px; height: calc(var(--sk-space-unit) * 4); line-height: 1; pointer-events: none; }
+.sk-pre { opacity: 0; transition: opacity var(--sk-motion-fast) ease; }
+.sk-arrow { display: block; }
+.sk-arrow--s { width: 0.75em; height: 0.75em; }
+.sk-arrow--m { width: 1em; height: 1em; }
+.sk-stat.is-pre .sk-pre { opacity: 1; }
+.sk-stat.is-up .sk-pre { color: var(--sk-color-good); }
+.sk-stat.is-down .sk-pre { color: var(--sk-color-bad); }
+.sk-stats.has-pre .sk-stat.is-dim { opacity: var(--sk-opacity-dim); }
+.sk-stat.is-pre .sk-lab { color: var(--sk-color-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.sk-stat.is-up .sk-lab { text-decoration-color: var(--sk-color-good); }
+.sk-stat.is-down .sk-lab { text-decoration-color: var(--sk-color-bad); }
+
+/* swipe change ("+12"): fades over the token hold time; with reduced motion it shows still, then the component removes it */
+.sk-delta { font-size: var(--sk-text-sm); font-weight: 700; font-variant-numeric: tabular-nums; animation: sk-delta var(--sk-motion-delta-hold) ease-out forwards; }
+.sk-delta--good { color: var(--sk-color-good); }
+.sk-delta--bad { color: var(--sk-color-bad); }
+.sk-delta--muted { color: var(--sk-color-muted); }
+@keyframes sk-delta { 0% { translate: -50% 5px; opacity: 0; } 12% { translate: -50% 0; opacity: 1; } 65% { opacity: 1; } 100% { translate: -50% -4px; opacity: 0; } }
+.sk-stats[data-reduced] .sk-delta { animation: none; opacity: 1; }
+.sk-stats[data-reduced] .sk-gauge-fill { transition: none; }
+
+.sk-prompt { flex: none; margin: var(--sk-space-1) 0 0; text-align: center; font-size: var(--sk-text-lg); font-weight: var(--sk-weight-title); line-height: 1.2; }
+.sk-hint { flex: none; margin: 0; min-height: 1.3em; text-align: center; font-size: var(--sk-text-xs); letter-spacing: 0.02em; color: var(--sk-color-muted); font-variant-numeric: tabular-nums; text-wrap: balance; }
+.sk-hint.is-live { color: var(--sk-color-text); }
+
+/* card stage: takes the height that is left; the card is sized inside it.
+   The card's height comes from the stage's percentage height (definite for an absolutely positioned child) and its
+   width follows from aspect-ratio. It must not use cqh: a size container whose height is only set by flex growth
+   gives cqh = 0 to its children in Chromium, so a cqh width collapsed the card to 0x0. cqw is safe (width is definite). */
+.sk-stage { position: relative; flex: 1 1 auto; margin-top: var(--sk-space-2); min-height: calc(var(--sk-space-unit) * 50); container-type: size; }
+.sk-card {
+  position: absolute; top: 50%; left: 50%; translate: -50% -50%; z-index: var(--sk-z-card);
+  width: auto; height: min(100%, calc(100cqw * var(--sk-card-ratio)), calc(var(--sk-card-max) * var(--sk-card-ratio)));
+  aspect-ratio: 1 / var(--sk-card-ratio);
+  border-radius: var(--sk-radius-card); box-shadow: var(--sk-shadow-card);
+  transform-style: preserve-3d; transform-origin: 50% 100%;
+  user-select: none; -webkit-user-select: none; -webkit-user-drag: none; cursor: grab; will-change: transform;
+}
+.sk-card[data-dragging] { cursor: grabbing; }
+.sk-card.is-leaving { z-index: var(--sk-z-card-leaving); pointer-events: none; }
+.sk-face {
+  position: absolute; inset: 0; overflow: hidden; border-radius: var(--sk-radius-card);
+  background: var(--sk-color-surface); color: var(--sk-color-on-surface);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.sk-front { container-type: size; }
+.sk-back { transform: rotateY(180deg); display: grid; place-items: center; }
+.sk-back-mark { display: var(--sk-motif-back-mark-display); }
+.sk-back-ghost { display: var(--sk-motif-back-ghost-display); color: var(--sk-color-accent); }
+.sk-back-ghost .sk-i { width: calc(var(--sk-space-unit) * 14); height: calc(var(--sk-space-unit) * 14); }
+
+.sk-card-default { height: 100%; display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center; gap: 2cqh; padding: 6cqh 6cqw; text-align: center; }
+.sk-card-img { max-width: 100%; max-height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.sk-glyph { font-size: 22cqh; line-height: 1; color: var(--sk-color-accent); }
+.sk-card-title { margin: 0; font-size: clamp(var(--sk-text-base), 7cqh, var(--sk-text-xl)); font-weight: var(--sk-weight-title); line-height: 1.15; overflow-wrap: anywhere; }
+.sk-card-desc { margin: 0; font-size: var(--sk-text-sm); color: var(--sk-color-surface-muted); }
+
+/* choice pill on the card's inner edge: right drag shows it top left, left drag top right */
+.sk-pill {
+  position: absolute; z-index: var(--sk-z-label); padding: var(--sk-space-1) var(--sk-space-3);
+  border-radius: var(--sk-radius-pill); background: var(--sk-color-on-surface); color: var(--sk-color-surface);
+  font-size: var(--sk-text-xs); font-weight: 700; letter-spacing: var(--sk-caps); text-transform: uppercase;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+}
+.sk-pill--right { top: var(--sk-space-3); left: var(--sk-space-3); }
+.sk-pill--left { top: var(--sk-space-3); right: var(--sk-space-3); }
+.sk-pill--up { top: var(--sk-space-3); left: 50%; translate: -50% 0; }
+.sk-pill--down { bottom: var(--sk-space-3); left: 50%; translate: -50% 0; }
+
+/* feedback: one quiet line in a reserved slot; it never blocks the next card */
+.sk-feedback { position: relative; flex: 0 1 auto; min-height: calc(var(--sk-text-sm) * 3.4); display: flex; align-items: stretch; justify-content: center; font-size: var(--sk-text-sm); }
+.sk-feedback:has(.sk-fb-row) { animation: sk-rise var(--sk-motion-feedback) ease-out; }
+/* The line is a message box over a controls row. When the slot is short the message scrolls inside its own box;
+   Why? and Next stay put, so Next is never pushed off screen. */
+.sk-fb-row { display: grid; grid-template-rows: auto auto; justify-items: center; align-content: center; gap: 2px; min-height: 0; max-height: 100%; min-width: 0; text-align: center; line-height: 1.3; }
+.sk-fb-msg { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2px var(--sk-space-2); min-height: 0; max-height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.sk-fb-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 var(--sk-space-2); }
+.sk-fb-ic { width: 1.2em; height: 1.2em; }
+.sk-fb-subject { font-weight: 700; }
+.sk-fb-subject::after { content: ":"; }
+.sk-fb-title { margin-left: var(--sk-space-1); }
+.sk-fb-title::after { content: "."; }
+.sk-feedback.is-fading { opacity: 0; transition: opacity var(--sk-motion-fade) ease-out; pointer-events: none; }
+.sk-fb--good .sk-fb-ic, .sk-fb--good .sk-fb-title { color: var(--sk-color-good); }
+.sk-fb--bad .sk-fb-ic, .sk-fb--bad .sk-fb-title { color: var(--sk-color-bad); }
+.sk-fb--neutral .sk-fb-ic { color: var(--sk-color-accent); }
+.sk-why { display: inline-flex; align-items: center; justify-content: center; min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-4); background: none; border: var(--sk-hairline) solid currentColor; border-radius: var(--sk-radius-pill); color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.sk-why[aria-expanded="true"] { color: var(--sk-color-accent); }
+.sk-why-text { position: absolute; left: 0; right: 0; bottom: calc(100% + var(--sk-space-1)); z-index: var(--sk-z-popover); margin: 0; padding: var(--sk-space-3) var(--sk-space-4); border-radius: var(--sk-radius-control); background: var(--sk-color-surface); color: var(--sk-color-on-surface); box-shadow: var(--sk-shadow-card); line-height: 1.4; text-align: left; max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; }
+.sk-why-text[hidden] { display: none; }
+@keyframes sk-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* action buttons: quiet text with a key cap and one muted line */
+.sk-actions { flex: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sk-space-2); }
+.sk-actions[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sk-actions[data-count="4"] { grid-template-columns: repeat(2, 1fr); }
+.sk-action { display: grid; align-content: center; justify-items: center; min-height: calc(var(--sk-touch-target) + var(--sk-space-3)); min-width: var(--sk-touch-target); padding: var(--sk-space-1) 2px; background: none; border: 0; color: var(--sk-color-text); font: inherit; line-height: 1.2; cursor: pointer; }
+.sk-action--left { justify-items: start; text-align: left; }
+.sk-action--right { justify-items: end; text-align: right; }
+.sk-action-top { display: inline-flex; align-items: center; gap: var(--sk-space-2); font-size: var(--sk-text-base); font-weight: var(--sk-weight-title); }
+.sk-action-sub { font-size: var(--sk-text-xs); letter-spacing: 0.02em; color: var(--sk-color-muted); }
+.sk-action:hover .sk-action-label { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: var(--sk-hairline); }
+.sk-action:active { opacity: var(--sk-opacity-dim); }
+.sk-action[disabled] { opacity: var(--sk-opacity-dim); cursor: not-allowed; }
+.sk-key { display: inline-block; min-width: 1.7em; padding: 0 0.4em; text-align: center; border: var(--sk-hairline) solid currentColor; border-radius: var(--sk-radius-key); font: inherit; font-size: var(--sk-text-xs); line-height: 1.5; font-weight: 600; }
+
+/* buttons used on state and result screens */
+.sk-btn { font: inherit; cursor: pointer; min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.sk-btn--primary { padding: 0 calc(var(--sk-space-unit) * 7); border: 0; border-radius: var(--sk-radius-pill); background: var(--sk-color-accent); color: var(--sk-color-on-accent); font-weight: var(--sk-weight-title); }
+.sk-btn--plain { padding: 0 var(--sk-space-4); background: none; border: 0; color: var(--sk-color-text); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: var(--sk-hairline); }
+
+/* theme variant toggle */
+.sk-toggle { flex: none; display: inline-flex; align-items: center; gap: var(--sk-space-2); min-height: var(--sk-touch-target); min-width: var(--sk-touch-target); padding: 0 var(--sk-space-1); background: none; border: 0; color: var(--sk-color-muted); font: inherit; font-size: var(--sk-text-xs); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; cursor: pointer; }
+.sk-toggle[aria-pressed="true"] { color: var(--sk-color-text); }
+.sk-toggle-dot { width: 0.8em; height: 0.8em; border: 2px solid currentColor; border-radius: var(--sk-radius-pill); }
+.sk-toggle-dot[data-on="true"] { background: var(--sk-color-accent); border-color: var(--sk-color-accent); }
+
+/* state screens: loading, empty, error, resume */
+.sk-state { flex: 1 1 auto; display: grid; justify-items: center; align-content: center; gap: var(--sk-space-3); padding: var(--sk-space-8) var(--sk-space-4); text-align: center; }
+.sk-state h2 { margin: 0; font-size: var(--sk-text-lg); font-weight: var(--sk-weight-title); }
+.sk-state p { margin: 0; max-width: 34ch; color: var(--sk-color-muted); }
+.sk-state-icon { display: var(--sk-motif-state-icon-display); color: var(--sk-color-accent); }
+.sk-state-ghost { display: var(--sk-motif-state-ghost-display); color: var(--sk-color-accent); }
+.sk-skeleton { width: min(100%, var(--sk-card-max)); aspect-ratio: 1 / var(--sk-card-ratio); max-height: 46vh; margin: var(--sk-space-6) auto 0; border-radius: var(--sk-radius-card); background: var(--sk-color-track); animation: sk-breathe 1.6s ease-in-out infinite; }
+@keyframes sk-breathe { 0%, 100% { opacity: var(--sk-opacity-dim); } 50% { opacity: 1; } }
+.sk-result { padding-bottom: var(--sk-space-4); }
+.sk-result:focus { outline: none; }
+.sk-result-heading { margin: 0 0 var(--sk-space-4); font-size: var(--sk-text-xl); font-weight: var(--sk-weight-title); text-align: center; }
+.sk-result-heading:focus-visible { outline: var(--sk-focus-width) solid var(--sk-color-focus); outline-offset: var(--sk-focus-offset); }
+.sk-result-block { display: grid; gap: var(--sk-space-2); padding: var(--sk-space-4) 0; border-top: var(--sk-hairline) solid var(--sk-color-track); }
+.sk-result-block:first-of-type { border-top: 0; }
+.sk-result-title { margin: 0; font-size: var(--sk-text-base); font-weight: var(--sk-weight-title); }
+.sk-result-score { justify-items: center; text-align: center; }
+.sk-result-value { margin: 0; font-size: var(--sk-text-3xl); font-weight: var(--sk-weight-title); line-height: 1.1; }
+.sk-result-caption, .sk-result-note, .sk-result-eyebrow, .sk-result-row-note { margin: 0; font-size: var(--sk-text-sm); color: var(--sk-color-muted); }
+.sk-result-eyebrow { font-size: var(--sk-text-xs); letter-spacing: var(--sk-label-track); text-transform: uppercase; }
+.sk-result-headline { margin: 0; font-size: var(--sk-text-lg); font-weight: var(--sk-weight-title); }
+.sk-result-line { margin: 0; }
+.sk-result-archetype { margin: 0; font-size: var(--sk-text-2xl); font-weight: var(--sk-weight-title); line-height: 1.15; }
+.sk-result-list { display: grid; gap: var(--sk-space-3); margin: 0; padding: 0; list-style: none; }
+.sk-result-row { display: grid; gap: 2px; }
+.sk-result-row--split { grid-template-columns: 1fr auto; align-items: baseline; gap: var(--sk-space-3); }
+.sk-result-row-main { font-weight: 600; }
+.sk-result-row-value { font-variant-numeric: tabular-nums; }
+.sk-result-trait { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px var(--sk-space-3); }
+.sk-result-trait-label { font-weight: 600; }
+.sk-result-trait-value { font-variant-numeric: tabular-nums; }
+.sk-result-trait[data-seen="false"] .sk-result-trait-value { color: var(--sk-color-muted); }
+.sk-gauge { grid-column: 1 / -1; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); overflow: hidden; }
+.sk-gauge-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-gauge); }
+.sk-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sk-space-2) var(--sk-space-4); margin-top: var(--sk-space-6); }
+
+/* below 360px: more than four stats wrap into rows of three */
+@media (max-width: 359px) {
+  .sk-stats[data-many] { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: var(--sk-space-2); }
+  .sk-hint { min-height: 2.6em; }
+  .sk-actions[data-count="3"] .sk-action-top { gap: var(--sk-space-1); font-size: var(--sk-text-sm); }
+  .sk-actions[data-count="3"] .sk-action-label { white-space: nowrap; }
+  .sk-actions[data-count="3"] .sk-action { padding-inline: 0; }
+  .sk-actions[data-count="3"] .sk-key { min-width: 0; padding: 0 0.25em; }
+}
+/* short viewports (Req 22.2): the stage keeps its 50-unit floor (the card stays at half its largest size, 160x200 at
+   320 wide), so the chrome around it gives up the height instead: a tighter footer line, stat padding and feedback slot. */
+@media (max-height: 640px) {
+  .sk-footer { line-height: 1.2; }
+  .sk-stat-visual { padding-top: var(--sk-space-1); }
+  .sk-feedback { min-height: calc(var(--sk-text-sm) * 2.4); }
+  .sk-stage { margin-top: 0; }
+}
+/* feedback pause (Req 22.2): the card cannot be answered until Next, so the stage floor drops to 30 units and the
+   card shrinks to make room for the answer line. The floor comes back with the next card. Inline feedback keeps the
+   50-unit floor (the next card is answerable) and its line scrolls inside its box instead. */
+.sk-main[data-sk-phase="feedback"] .sk-stage { min-height: calc(var(--sk-space-unit) * 30); }
+@media (min-width: 720px) {
+  .sk-session { padding: var(--sk-space-2) var(--sk-space-6) var(--sk-space-6); gap: var(--sk-space-2); }
+}
+
+/* reduced motion: the first paint is already correct (tokens also go to 0ms in base.css) */
+@media (prefers-reduced-motion: reduce) {
+  .sk-ico, .sk-gauge-fill, .sk-stat, .sk-stats, .sk-pre, .sk-feedback, .sk-card, .sk-skeleton, .sk-progress > i { animation: none !important; transition: none !important; }
+  .sk-ico { transform: none !important; }
+  .sk-delta { animation: none !important; opacity: 1; }
+}

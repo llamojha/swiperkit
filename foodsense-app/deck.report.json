@@ -1,0 +1,76 @@
+{
+  "appId": "foodsense",
+  "deck": {
+    "balance": {
+      "by": "expected",
+      "groups": [
+        {
+          "available": 16,
+          "key": "everyday",
+          "selected": 10
+        },
+        {
+          "available": 16,
+          "key": "sometimes",
+          "selected": 10
+        }
+      ]
+    },
+    "counts": {
+      "candidates": 32,
+      "dropped": 3,
+      "filteredOut": 0,
+      "read": 35,
+      "requested": 20,
+      "selected": 20
+    },
+    "drops": {
+      "no-rule-matched": 3
+    },
+    "input": {
+      "format": "json",
+      "path": "data/records.json"
+    },
+    "samples": {
+      "no-rule-matched": [
+        {
+          "index": 15,
+          "sourceId": "5000157145413"
+        },
+        {
+          "index": 17,
+          "sourceId": "5000169661420"
+        },
+        {
+          "index": 23,
+          "sourceId": "5022313729824"
+        }
+      ]
+    }
+  },
+  "deckId": "foodsense",
+  "expected": {
+    "rules": [
+      {
+        "action": "sometimes",
+        "index": 0,
+        "matched": 16
+      },
+      {
+        "action": "everyday",
+        "index": 1,
+        "matched": 16
+      }
+    ],
+    "selectedByAction": {
+      "everyday": 10,
+      "sometimes": 10
+    },
+    "undecided": 3
+  },
+  "mode": "classification",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 2026,
+  "warnings": []
+}

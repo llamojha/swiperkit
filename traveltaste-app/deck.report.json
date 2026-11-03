@@ -1,0 +1,76 @@
+{
+  "appId": "traveltaste",
+  "catalog": {
+    "counts": {
+      "candidates": 16,
+      "dropped": 0,
+      "filteredOut": 0,
+      "read": 16,
+      "requested": 1000,
+      "selected": 16
+    },
+    "drops": {},
+    "input": {
+      "format": "json",
+      "path": "data/destinations.json"
+    },
+    "samples": {}
+  },
+  "deck": {
+    "balance": {
+      "by": "meta.lead",
+      "groups": [
+        {
+          "available": 5,
+          "key": "adventure",
+          "selected": 4
+        },
+        {
+          "available": 5,
+          "key": "culture",
+          "selected": 4
+        },
+        {
+          "available": 5,
+          "key": "food",
+          "selected": 4
+        },
+        {
+          "available": 5,
+          "key": "nature",
+          "selected": 4
+        },
+        {
+          "available": 5,
+          "key": "nightlife",
+          "selected": 4
+        },
+        {
+          "available": 5,
+          "key": "relaxation",
+          "selected": 4
+        }
+      ]
+    },
+    "counts": {
+      "candidates": 30,
+      "dropped": 0,
+      "filteredOut": 0,
+      "read": 30,
+      "requested": 24,
+      "selected": 24
+    },
+    "drops": {},
+    "input": {
+      "format": "json",
+      "path": "data/records.json"
+    },
+    "samples": {}
+  },
+  "deckId": "traveltaste",
+  "mode": "preference",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 1031,
+  "warnings": []
+}

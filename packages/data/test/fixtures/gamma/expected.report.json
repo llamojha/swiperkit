@@ -1,0 +1,61 @@
+{
+  "appId": "gamma-app",
+  "catalog": {
+    "counts": {
+      "candidates": 3,
+      "dropped": 1,
+      "filteredOut": 0,
+      "read": 4,
+      "requested": 1000,
+      "selected": 3
+    },
+    "drops": {
+      "no-traits": 1
+    },
+    "input": {
+      "format": "json",
+      "path": "catalog.json"
+    },
+    "samples": {
+      "no-traits": [
+        {
+          "index": 2,
+          "sourceId": "k3"
+        }
+      ]
+    }
+  },
+  "deck": {
+    "counts": {
+      "candidates": 9,
+      "dropped": 0,
+      "filteredOut": 0,
+      "read": 9,
+      "requested": 24,
+      "selected": 9
+    },
+    "drops": {},
+    "input": {
+      "format": "jsonl",
+      "path": "items.jsonl"
+    },
+    "samples": {}
+  },
+  "deckId": "gamma",
+  "mode": "preference",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 3,
+  "warnings": [
+    {
+      "code": "deck-size-outside-recommended",
+      "count": 1,
+      "message": "Deck has 9 cards; 20 to 30 is recommended."
+    },
+    {
+      "code": "shortfall",
+      "count": 15,
+      "message": "deck selected 9 of 24 requested cards"
+    }
+  ]
+}

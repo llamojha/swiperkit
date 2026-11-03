@@ -1,0 +1,26 @@
+[
+  {
+    "code": "k1",
+    "name": "Option 1",
+    "a": 8,
+    "b": 2
+  },
+  {
+    "code": "k2",
+    "name": "Option 2",
+    "a": 3,
+    "b": 9
+  },
+  {
+    "code": "k3",
+    "name": "Option 3",
+    "a": "x",
+    "b": 1
+  },
+  {
+    "code": "k4",
+    "name": "Option 4",
+    "a": 0,
+    "b": 0
+  }
+]

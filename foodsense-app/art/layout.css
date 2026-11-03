@@ -1,0 +1,25 @@
+/* FoodSense card and result layout. Colours and sizes come only from --sk-* tokens, so both variants use it unchanged.
+   theme.css holds custom properties only (the theme test and check:tokens enforce that), so these classes live here.
+   The App Builder imports this file in app/layout.tsx after theme.css. */
+
+/* card face: round picture on a soft wash, big name, one muted line */
+[data-app="foodsense"] .fs-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 3cqh; height: 100%; padding: 9cqh 6cqw 7cqh; text-align: center; }
+[data-app="foodsense"] .fs-art { min-height: 0; display: grid; place-items: center; }
+[data-app="foodsense"] .fs-art svg { height: 100%; width: auto; max-width: 100%; aspect-ratio: 1; }
+[data-app="foodsense"] .fs-name { margin: 0; font-size: clamp(1.5rem, 7cqh, 2.25rem); font-weight: 800; line-height: 1.1; }
+[data-app="foodsense"] .fs-facts { margin: 4px 0 0; color: var(--sk-color-surface-muted); font-size: var(--sk-text-sm); }
+
+/* result: one centred column. Big score, one line, a clean list */
+[data-app="foodsense"] .fs-result { display: grid; justify-items: center; gap: 8px; padding-top: 16px; text-align: center; }
+[data-app="foodsense"] .fs-eyebrow { margin: 0; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+[data-app="foodsense"] .fs-score { margin: 0; font-size: var(--sk-text-3xl); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--sk-color-accent); font-variant-numeric: tabular-nums; }
+[data-app="foodsense"] .fs-score span { color: var(--sk-color-muted); font-size: 0.5em; font-weight: 700; }
+[data-app="foodsense"] .fs-msg { margin: 4px 0 0; font-size: var(--sk-text-lg); font-weight: 800; }
+[data-app="foodsense"] .fs-line { margin: 0; max-width: 34ch; color: var(--sk-color-muted); }
+[data-app="foodsense"] .fs-review-h { align-self: start; margin: 28px 0 0; font-size: var(--sk-text-xs); font-weight: 800; letter-spacing: var(--sk-caps); text-transform: uppercase; color: var(--sk-color-muted); }
+[data-app="foodsense"] .fs-review { width: 100%; margin: 8px 0 0; padding: 0; list-style: none; text-align: left; }
+[data-app="foodsense"] .fs-review li { display: grid; grid-template-columns: 44px 1fr; gap: 0 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--sk-color-track); }
+[data-app="foodsense"] .fs-review li:first-child { border-top: 0; }
+[data-app="foodsense"] .fs-review .fs-ill { grid-row: span 2; width: 44px; height: 44px; }
+[data-app="foodsense"] .fs-review strong { font-weight: 800; }
+[data-app="foodsense"] .fs-review p { margin: 2px 0 0; color: var(--sk-color-muted); font-size: var(--sk-text-sm); line-height: 1.35; }

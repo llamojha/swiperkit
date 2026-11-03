@@ -1,0 +1,1342 @@
+{
+  "source": {
+    "endpoint": "https://www.wikidata.org/wiki/Special:EntityData/{QID}.json",
+    "labelsEndpoint": "https://www.wikidata.org/w/api.php?action=wbgetentities&ids={QIDs}&props=labels&languages=en&format=json",
+    "licence": "CC0-1.0",
+    "pinned": "data/sources.json",
+    "retrieved": "2026-11-02",
+    "url": "https://www.wikidata.org"
+  },
+  "items": [
+    {
+      "coordinates": {
+        "lat": 31.62947,
+        "lon": -7.98108
+      },
+      "country": {
+        "id": "Q1028",
+        "label": "Morocco"
+      },
+      "description": "city in Marrakesh-Safi, Morocco",
+      "instanceOf": [
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        }
+      ],
+      "kind": "destination",
+      "label": "Marrakech",
+      "qid": "Q101625",
+      "wikivoyage": "Marrakech"
+    },
+    {
+      "coordinates": {
+        "lat": 37.9236,
+        "lon": 29.1223
+      },
+      "country": {
+        "id": "Q43",
+        "label": "Turkey"
+      },
+      "description": "hot springs in Turkey",
+      "instanceOf": [
+        {
+          "id": "Q177380",
+          "label": "hot spring"
+        }
+      ],
+      "kind": "card",
+      "label": "Pamukkale",
+      "qid": "Q105893254",
+      "wikivoyage": "Pamukkale"
+    },
+    {
+      "coordinates": {
+        "lat": 13.758888888889,
+        "lon": 100.49722222222
+      },
+      "country": {
+        "id": "Q869",
+        "label": "Thailand"
+      },
+      "description": "road in Bangkok, Thailand",
+      "instanceOf": [
+        {
+          "id": "Q79007",
+          "label": "street"
+        },
+        {
+          "id": "Q123705",
+          "label": "neighborhood"
+        }
+      ],
+      "kind": "card",
+      "label": "Khaosan Road",
+      "qid": "Q1203550",
+      "wikivoyage": "Bangkok/Khao San Road"
+    },
+    {
+      "coordinates": {
+        "lat": 41.00833333333333,
+        "lon": 28.98
+      },
+      "country": {
+        "id": "Q43",
+        "label": "Turkey"
+      },
+      "description": "mosque, museum, and former church in Istanbul, Turkey",
+      "instanceOf": [
+        {
+          "id": "Q120560",
+          "label": "minor basilica"
+        },
+        {
+          "id": "Q32815",
+          "label": "mosque"
+        },
+        {
+          "id": "Q33506",
+          "label": "museum"
+        },
+        {
+          "id": "Q96371632",
+          "label": "secularized church"
+        },
+        {
+          "id": "Q96440023",
+          "label": "secularized mosque"
+        },
+        {
+          "id": "Q811979",
+          "label": "built structure"
+        },
+        {
+          "id": "Q35112127",
+          "label": "historic building"
+        },
+        {
+          "id": "Q16970",
+          "label": "church building"
+        },
+        {
+          "id": "Q97588309",
+          "label": "former cathedral"
+        }
+      ],
+      "kind": "card",
+      "label": "Hagia Sophia",
+      "qid": "Q12506",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 37.971666666666664,
+        "lon": 23.726111111111113
+      },
+      "country": {
+        "id": "Q41",
+        "label": "Greece"
+      },
+      "description": "ancient citadel above the city of Athens",
+      "instanceOf": [
+        {
+          "id": "Q131668",
+          "label": "acropolis"
+        },
+        {
+          "id": "Q93342462",
+          "label": "Ancient Greek archaeological site"
+        }
+      ],
+      "kind": "card",
+      "label": "Acropolis of Athens",
+      "qid": "Q131013",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 17.060555555555556,
+        "lon": -96.72527777777778
+      },
+      "country": {
+        "id": "Q96",
+        "label": "Mexico"
+      },
+      "description": "capital of the Mexican state of Oaxaca",
+      "instanceOf": [
+        {
+          "id": "Q20202352",
+          "label": "locality of Mexico"
+        }
+      ],
+      "kind": "destination",
+      "label": "Oaxaca de Juárez",
+      "qid": "Q131429",
+      "wikivoyage": "Oaxaca (city)"
+    },
+    {
+      "coordinates": {
+        "lat": 41.381796,
+        "lon": 2.171549
+      },
+      "country": {
+        "id": "Q29",
+        "label": "Spain"
+      },
+      "description": "Public market in Barcelona, Spain",
+      "instanceOf": [
+        {
+          "id": "Q2080521",
+          "label": "market hall"
+        }
+      ],
+      "kind": "card",
+      "label": "La Boqueria",
+      "qid": "Q1334899",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 47.60944444444444,
+        "lon": -122.34166666666667
+      },
+      "country": {
+        "id": "Q30",
+        "label": "United States"
+      },
+      "description": "public market and tourist attraction in Seattle, Washington",
+      "instanceOf": [
+        {
+          "id": "Q15243209",
+          "label": "historic district"
+        },
+        {
+          "id": "Q1522620",
+          "label": "farmers' market"
+        },
+        {
+          "id": "Q132510",
+          "label": "market"
+        }
+      ],
+      "kind": "card",
+      "label": "Pike Place Market",
+      "qid": "Q1373418",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 45.97638888888889,
+        "lon": 7.658611111111111
+      },
+      "country": {
+        "id": "Q39",
+        "label": "Switzerland"
+      },
+      "description": "mountain in the Pennine Alps on the border between Switzerland and Italy",
+      "instanceOf": [
+        {
+          "id": "Q8502",
+          "label": "mountain"
+        }
+      ],
+      "kind": "card",
+      "label": "Matterhorn",
+      "qid": "Q1374",
+      "wikivoyage": "Matterhorn"
+    },
+    {
+      "coordinates": {
+        "lat": 46,
+        "lon": 9.2666666666667
+      },
+      "country": {
+        "id": "Q38",
+        "label": "Italy"
+      },
+      "description": "lake in Lombardy, Italy",
+      "instanceOf": [
+        {
+          "id": "Q211302",
+          "label": "glacial lake"
+        }
+      ],
+      "kind": "card",
+      "label": "Lake Como",
+      "qid": "Q15523",
+      "wikivoyage": "Lake Como"
+    },
+    {
+      "coordinates": {
+        "lat": 13.75,
+        "lon": 100.51666666667
+      },
+      "country": {
+        "id": "Q869",
+        "label": "Thailand"
+      },
+      "description": "capital of Thailand",
+      "instanceOf": [
+        {
+          "id": "Q515",
+          "label": "city"
+        },
+        {
+          "id": "Q15634695",
+          "label": "special administrative area of Thailand"
+        },
+        {
+          "id": "Q10864048",
+          "label": "first-level administrative division"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q174844",
+          "label": "megacity"
+        },
+        {
+          "id": "Q51929311",
+          "label": "largest city"
+        },
+        {
+          "id": "Q108178728",
+          "label": "national capital"
+        },
+        {
+          "id": "Q1066984",
+          "label": "financial center"
+        }
+      ],
+      "kind": "destination",
+      "label": "Bangkok",
+      "qid": "Q1861",
+      "wikivoyage": "Bangkok"
+    },
+    {
+      "coordinates": {
+        "lat": 68.33305555555556,
+        "lon": 14.66638888888889
+      },
+      "country": {
+        "id": "Q20",
+        "label": "Norway"
+      },
+      "description": "archipelago and traditional district in Nordland county, Norway",
+      "instanceOf": [
+        {
+          "id": "Q1402592",
+          "label": "island group"
+        },
+        {
+          "id": "Q33837",
+          "label": "archipelago"
+        },
+        {
+          "id": "Q82794",
+          "label": "region"
+        }
+      ],
+      "kind": "card",
+      "label": "Lofoten",
+      "qid": "Q186822",
+      "wikivoyage": "Lofoten"
+    },
+    {
+      "coordinates": {
+        "lat": 65,
+        "lon": -19
+      },
+      "country": {
+        "id": "Q189",
+        "label": "Iceland"
+      },
+      "description": "Nordic island country in the North Atlantic Ocean",
+      "instanceOf": [
+        {
+          "id": "Q112099",
+          "label": "island country"
+        },
+        {
+          "id": "Q3624078",
+          "label": "sovereign state"
+        },
+        {
+          "id": "Q6256",
+          "label": "country"
+        },
+        {
+          "id": "Q140892892",
+          "label": "country sometimes considered transcontinental"
+        }
+      ],
+      "kind": "destination",
+      "label": "Iceland",
+      "qid": "Q189",
+      "wikivoyage": "Iceland"
+    },
+    {
+      "coordinates": {
+        "lat": 44.493888888889,
+        "lon": 11.342777777778
+      },
+      "country": {
+        "id": "Q38",
+        "label": "Italy"
+      },
+      "description": "city and commune in Emilia-Romagna, Italy",
+      "instanceOf": [
+        {
+          "id": "Q747074",
+          "label": "comune of Italy"
+        }
+      ],
+      "kind": "destination",
+      "label": "Bologna",
+      "qid": "Q1891",
+      "wikivoyage": "Bologna"
+    },
+    {
+      "coordinates": {
+        "lat": 44.880445,
+        "lon": 15.616035
+      },
+      "country": {
+        "id": "Q224",
+        "label": "Croatia"
+      },
+      "description": "national park of Croatia, a UNESCO World Heritage Site",
+      "instanceOf": [
+        {
+          "id": "Q20537078",
+          "label": "national park of Croatia"
+        },
+        {
+          "id": "Q473972",
+          "label": "protected area"
+        }
+      ],
+      "kind": "card",
+      "label": "Plitvice Lakes National Park",
+      "qid": "Q189849",
+      "wikivoyage": "Plitvice Lakes National Park"
+    },
+    {
+      "coordinates": {
+        "lat": 20.9,
+        "lon": 107.2
+      },
+      "country": {
+        "id": "Q881",
+        "label": "Vietnam"
+      },
+      "description": "UNESCO World Heritage Site in Vietnam",
+      "instanceOf": [
+        {
+          "id": "Q39594",
+          "label": "bay"
+        }
+      ],
+      "kind": "card",
+      "label": "Ha Long Bay",
+      "qid": "Q190128",
+      "wikivoyage": "Ha Long Bay"
+    },
+    {
+      "coordinates": {
+        "lat": 47.518333333333,
+        "lon": 19.082222222222
+      },
+      "country": {
+        "id": "Q28",
+        "label": "Hungary"
+      },
+      "description": "public bath",
+      "instanceOf": [
+        {
+          "id": "Q785952",
+          "label": "bathhouse"
+        },
+        {
+          "id": "Q1341387",
+          "label": "spa"
+        },
+        {
+          "id": "Q1004887",
+          "label": "thermal bath"
+        }
+      ],
+      "kind": "card",
+      "label": "Széchenyi thermal bath",
+      "qid": "Q194783",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 48.861111111111114,
+        "lon": 2.3358333333333334
+      },
+      "country": {
+        "id": "Q142",
+        "label": "France"
+      },
+      "description": "art and archeology museum in Paris, France",
+      "instanceOf": [
+        {
+          "id": "Q207694",
+          "label": "art museum"
+        },
+        {
+          "id": "Q17431399",
+          "label": "national museum"
+        },
+        {
+          "id": "Q3329412",
+          "label": "archaeological museum"
+        },
+        {
+          "id": "Q570116",
+          "label": "tourist attraction"
+        },
+        {
+          "id": "Q11396960",
+          "label": "production company"
+        }
+      ],
+      "kind": "card",
+      "label": "Louvre Museum",
+      "qid": "Q19675",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 43.771388888889,
+        "lon": 11.254166666667
+      },
+      "country": {
+        "id": "Q38",
+        "label": "Italy"
+      },
+      "description": "Italian city and commune, located in Tuscany",
+      "instanceOf": [
+        {
+          "id": "Q747074",
+          "label": "comune of Italy"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q5119",
+          "label": "capital city"
+        },
+        {
+          "id": "Q4115680",
+          "label": "Italian city-state"
+        }
+      ],
+      "kind": "destination",
+      "label": "Florence",
+      "qid": "Q2044",
+      "wikivoyage": "Florence"
+    },
+    {
+      "coordinates": {
+        "lat": -8.507,
+        "lon": 115.262
+      },
+      "country": {
+        "id": "Q252",
+        "label": "Indonesia"
+      },
+      "description": "town in Bali, Indonesia",
+      "instanceOf": [
+        {
+          "id": "Q3957",
+          "label": "town"
+        }
+      ],
+      "kind": "destination",
+      "label": "Ubud",
+      "qid": "Q210654",
+      "wikivoyage": "Ubud"
+    },
+    {
+      "coordinates": {
+        "lat": 31.5207,
+        "lon": 35.4845
+      },
+      "country": {
+        "id": "Q810",
+        "label": "Jordan"
+      },
+      "description": "lake with no outflow (sea) in Western Asia",
+      "instanceOf": [
+        {
+          "id": "Q9019918",
+          "label": "endorheic lake"
+        },
+        {
+          "id": "Q2912558",
+          "label": "hypersaline lake"
+        }
+      ],
+      "kind": "card",
+      "label": "Dead Sea",
+      "qid": "Q23883",
+      "wikivoyage": "Dead Sea"
+    },
+    {
+      "coordinates": {
+        "lat": 45.78333333333333,
+        "lon": 6.966666666666667
+      },
+      "country": {
+        "id": "Q39",
+        "label": "Switzerland"
+      },
+      "description": "long distance hiking route in France, Italy and Switzerland",
+      "instanceOf": [
+        {
+          "id": "Q1486662",
+          "label": "GR"
+        }
+      ],
+      "kind": "card",
+      "label": "Tour du Mont-Blanc",
+      "qid": "Q24777",
+      "wikivoyage": "Tour du Mont Blanc"
+    },
+    {
+      "coordinates": {
+        "lat": 31.625971,
+        "lon": -7.989098
+      },
+      "country": {
+        "id": "Q1028",
+        "label": "Morocco"
+      },
+      "description": "urban square and market in Marrakech and Moroccan cultural heritage site",
+      "instanceOf": [
+        {
+          "id": "Q174782",
+          "label": "square"
+        },
+        {
+          "id": "Q219760",
+          "label": "bazaar"
+        }
+      ],
+      "kind": "card",
+      "label": "Jemaa el-Fnaa",
+      "qid": "Q258348",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 32.75,
+        "lon": -17
+      },
+      "country": {
+        "id": "Q45",
+        "label": "Portugal"
+      },
+      "description": "Autonomous Region of Portugal in the archipelago of Madeira",
+      "instanceOf": [
+        {
+          "id": "Q2914565",
+          "label": "autonomous region of Portugal"
+        },
+        {
+          "id": "Q26934845",
+          "label": "integral overseas territory"
+        },
+        {
+          "id": "Q3775649",
+          "label": "subregion of Portugal"
+        },
+        {
+          "id": "Q192611",
+          "label": "electoral unit"
+        }
+      ],
+      "kind": "destination",
+      "label": "Madeira",
+      "qid": "Q26253",
+      "wikivoyage": "Madeira"
+    },
+    {
+      "coordinates": {
+        "lat": 22.28086099742512,
+        "lon": 114.15570616722108
+      },
+      "country": {
+        "id": "Q148",
+        "label": "People's Republic of China"
+      },
+      "description": "small square of streets in Central, Hong Kong",
+      "instanceOf": [
+        {
+          "id": "Q79007",
+          "label": "street"
+        }
+      ],
+      "kind": "card",
+      "label": "Lan Kwai Fong",
+      "qid": "Q3124270",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 35.01161111111111,
+        "lon": 135.76811111111112
+      },
+      "country": {
+        "id": "Q17",
+        "label": "Japan"
+      },
+      "description": "city in the Kyōto Prefecture, Japan",
+      "instanceOf": [
+        {
+          "id": "Q1749269",
+          "label": "city designated by government ordinance"
+        },
+        {
+          "id": "Q65589340",
+          "label": "prefectural capital of Japan"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q494721",
+          "label": "city of Japan"
+        },
+        {
+          "id": "Q1200957",
+          "label": "tourist destination"
+        },
+        {
+          "id": "Q129268952",
+          "label": "former national capital"
+        },
+        {
+          "id": "Q1187811",
+          "label": "college town"
+        },
+        {
+          "id": "Q11422368",
+          "label": "city for international conferences and tourism"
+        }
+      ],
+      "kind": "destination",
+      "label": "Kyoto",
+      "qid": "Q34600",
+      "wikivoyage": "Kyoto"
+    },
+    {
+      "coordinates": {
+        "lat": 28.794671,
+        "lon": 83.937368
+      },
+      "country": {
+        "id": "Q837",
+        "label": "Nepal"
+      },
+      "description": "long-distance trail in Nepal",
+      "instanceOf": [
+        {
+          "id": "Q2143825",
+          "label": "hiking trail"
+        },
+        {
+          "id": "Q13405588",
+          "label": "long-distance trail"
+        },
+        {
+          "id": "Q628179",
+          "label": "trail"
+        }
+      ],
+      "kind": "card",
+      "label": "Annapurna Circuit",
+      "qid": "Q381683",
+      "wikivoyage": "Annapurna Circuit"
+    },
+    {
+      "coordinates": {
+        "lat": 53.549444444444,
+        "lon": 9.9622777777778
+      },
+      "country": {
+        "id": "Q183",
+        "label": "Germany"
+      },
+      "description": "street in Hamburg's St. Pauli district",
+      "instanceOf": [
+        {
+          "id": "Q79007",
+          "label": "street"
+        }
+      ],
+      "kind": "card",
+      "label": "Reeperbahn",
+      "qid": "Q3976",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 41.01,
+        "lon": 28.960277777778
+      },
+      "country": {
+        "id": "Q43",
+        "label": "Turkey"
+      },
+      "description": "largest city in Turkey",
+      "instanceOf": [
+        {
+          "id": "Q2716259",
+          "label": "metropolitan municipality in Turkey"
+        },
+        {
+          "id": "Q27554677",
+          "label": "former capital"
+        },
+        {
+          "id": "Q174844",
+          "label": "megacity"
+        },
+        {
+          "id": "Q51929311",
+          "label": "largest city"
+        },
+        {
+          "id": "Q2264924",
+          "label": "port city"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q15661340",
+          "label": "ancient city"
+        }
+      ],
+      "kind": "destination",
+      "label": "Istanbul",
+      "qid": "Q406",
+      "wikivoyage": "Istanbul"
+    },
+    {
+      "coordinates": {
+        "lat": 48.1989,
+        "lon": 16.3636
+      },
+      "country": {
+        "id": "Q40",
+        "label": "Austria"
+      },
+      "description": "square and market in Vienna, Austria",
+      "instanceOf": [
+        {
+          "id": "Q13033698",
+          "label": "market square"
+        }
+      ],
+      "kind": "card",
+      "label": "Naschmarkt",
+      "qid": "Q417645",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 51.166666666667,
+        "lon": -115.55
+      },
+      "country": {
+        "id": "Q16",
+        "label": "Canada"
+      },
+      "description": "national park in Alberta, Canada",
+      "instanceOf": [
+        {
+          "id": "Q1896949",
+          "label": "national park of Canada"
+        },
+        {
+          "id": "Q46169",
+          "label": "national park"
+        }
+      ],
+      "kind": "card",
+      "label": "Banff National Park",
+      "qid": "Q41858",
+      "wikivoyage": "Banff National Park"
+    },
+    {
+      "coordinates": {
+        "lat": 37.17634,
+        "lon": -3.58821
+      },
+      "country": {
+        "id": "Q29",
+        "label": "Spain"
+      },
+      "description": "palace and fortress complex in Granada, Andalusia, Spain",
+      "instanceOf": [
+        {
+          "id": "Q1497375",
+          "label": "architectural ensemble"
+        },
+        {
+          "id": "Q16560",
+          "label": "palace"
+        },
+        {
+          "id": "Q1107656",
+          "label": "garden"
+        },
+        {
+          "id": "Q61760621",
+          "label": "group of monuments"
+        }
+      ],
+      "kind": "card",
+      "label": "Alhambra",
+      "qid": "Q47476",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 43.76833333333333,
+        "lon": 11.255277777777778
+      },
+      "country": {
+        "id": "Q38",
+        "label": "Italy"
+      },
+      "description": "palace and art museum in Florence, Italy",
+      "instanceOf": [
+        {
+          "id": "Q16560",
+          "label": "palace"
+        },
+        {
+          "id": "Q24699794",
+          "label": "museum building"
+        },
+        {
+          "id": "Q207694",
+          "label": "art museum"
+        }
+      ],
+      "kind": "card",
+      "label": "Uffizi Gallery",
+      "qid": "Q51252",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 18.788888888889,
+        "lon": 98.983333333333
+      },
+      "country": {
+        "id": "Q869",
+        "label": "Thailand"
+      },
+      "description": "city in Chiang Mai province, Thailand",
+      "instanceOf": [
+        {
+          "id": "Q15141632",
+          "label": "thesaban nakhon"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        }
+      ],
+      "kind": "destination",
+      "label": "Chiang Mai",
+      "qid": "Q52028",
+      "wikivoyage": "Chiang Mai"
+    },
+    {
+      "coordinates": {
+        "lat": 29.99585,
+        "lon": -90.06037
+      },
+      "country": {
+        "id": "Q30",
+        "label": "United States"
+      },
+      "description": "street in New Orleans",
+      "instanceOf": [
+        {
+          "id": "Q557904",
+          "label": "service street"
+        }
+      ],
+      "kind": "card",
+      "label": "Frenchmen Street",
+      "qid": "Q5502736",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": -13.516944444444444,
+        "lon": -71.9786111111111
+      },
+      "country": {
+        "id": "Q419",
+        "label": "Peru"
+      },
+      "description": "historic city of Peru, capital of the Department of Cusco",
+      "instanceOf": [
+        {
+          "id": "Q515",
+          "label": "city"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q15243209",
+          "label": "historic district"
+        },
+        {
+          "id": "Q702492",
+          "label": "urban area"
+        }
+      ],
+      "kind": "destination",
+      "label": "Cusco",
+      "qid": "Q5582862",
+      "wikivoyage": "Cuzco"
+    },
+    {
+      "coordinates": {
+        "lat": 38.708042,
+        "lon": -9.139016
+      },
+      "country": {
+        "id": "Q45",
+        "label": "Portugal"
+      },
+      "description": "municipality and capital city of Portugal",
+      "instanceOf": [
+        {
+          "id": "Q15647906",
+          "label": "city of Portugal"
+        },
+        {
+          "id": "Q108178728",
+          "label": "national capital"
+        },
+        {
+          "id": "Q129676344",
+          "label": "large city"
+        }
+      ],
+      "kind": "destination",
+      "label": "Lisbon",
+      "qid": "Q597",
+      "wikivoyage": "Lisbon"
+    },
+    {
+      "coordinates": {
+        "lat": -13.2581,
+        "lon": -72.2633
+      },
+      "country": {
+        "id": "Q419",
+        "label": "Peru"
+      },
+      "description": "Ancient trail in Peru",
+      "instanceOf": [
+        {
+          "id": "Q839954",
+          "label": "archaeological site"
+        },
+        {
+          "id": "Q5004679",
+          "label": "path"
+        },
+        {
+          "id": "Q2065736",
+          "label": "cultural property"
+        }
+      ],
+      "kind": "card",
+      "label": "Inca Trail to Machu Picchu",
+      "qid": "Q6014019",
+      "wikivoyage": "Inca Trail"
+    },
+    {
+      "coordinates": {
+        "lat": -45.031111111111,
+        "lon": 168.6625
+      },
+      "country": {
+        "id": "Q664",
+        "label": "New Zealand"
+      },
+      "description": "resort town in Otago Region, New Zealand",
+      "instanceOf": [
+        {
+          "id": "Q515",
+          "label": "city"
+        },
+        {
+          "id": "Q702492",
+          "label": "urban area"
+        }
+      ],
+      "kind": "destination",
+      "label": "Queenstown",
+      "qid": "Q613602",
+      "wikivoyage": "Queenstown (New Zealand)"
+    },
+    {
+      "coordinates": {
+        "lat": 52.516666666667,
+        "lon": 13.383333333333
+      },
+      "country": {
+        "id": "Q183",
+        "label": "Germany"
+      },
+      "description": "federated state, capital and largest city of Germany",
+      "instanceOf": [
+        {
+          "id": "Q1901835",
+          "label": "seat of government"
+        },
+        {
+          "id": "Q200250",
+          "label": "metropolis"
+        },
+        {
+          "id": "Q1307779",
+          "label": "integrated municipality"
+        },
+        {
+          "id": "Q15974307",
+          "label": "Unitary municipality in Germany"
+        },
+        {
+          "id": "Q42744322",
+          "label": "urban municipality in Germany"
+        },
+        {
+          "id": "Q133442",
+          "label": "city-state"
+        },
+        {
+          "id": "Q114401982",
+          "label": "independent city in Berlin"
+        },
+        {
+          "id": "Q51929311",
+          "label": "largest city"
+        },
+        {
+          "id": "Q1221156",
+          "label": "federated state of Germany"
+        },
+        {
+          "id": "Q257391",
+          "label": "federal capital"
+        },
+        {
+          "id": "Q707813",
+          "label": "Hanseatic city"
+        },
+        {
+          "id": "Q67123843",
+          "label": "town divided by border"
+        }
+      ],
+      "kind": "destination",
+      "label": "Berlin",
+      "qid": "Q64",
+      "wikivoyage": "Berlin"
+    },
+    {
+      "coordinates": {
+        "lat": 35.23236111111111,
+        "lon": 139.10694444444445
+      },
+      "country": {
+        "id": "Q17",
+        "label": "Japan"
+      },
+      "description": "town in Ashigarashimo district, Kanagawa prefecture, Japan",
+      "instanceOf": [
+        {
+          "id": "Q1059478",
+          "label": "town of Japan"
+        },
+        {
+          "id": "Q11422368",
+          "label": "city for international conferences and tourism"
+        },
+        {
+          "id": "Q1200957",
+          "label": "tourist destination"
+        }
+      ],
+      "kind": "card",
+      "label": "Hakone",
+      "qid": "Q671040",
+      "wikivoyage": "Hakone"
+    },
+    {
+      "coordinates": {
+        "lat": -3.0666666666667,
+        "lon": 37.359166666667
+      },
+      "country": {
+        "id": "Q924",
+        "label": "Tanzania"
+      },
+      "description": "mountain massif in Kilimanjaro National Park in Tanzania",
+      "instanceOf": [
+        {
+          "id": "Q1061151",
+          "label": "massif"
+        },
+        {
+          "id": "Q1325302",
+          "label": "dormant volcano"
+        }
+      ],
+      "kind": "card",
+      "label": "Mount Kilimanjaro",
+      "qid": "Q7296",
+      "wikivoyage": "Mount Kilimanjaro"
+    },
+    {
+      "coordinates": {
+        "lat": 35.139444,
+        "lon": -90.051944
+      },
+      "country": {
+        "id": "Q30",
+        "label": "United States"
+      },
+      "description": "historic district in Memphis, Tennessee, United States",
+      "instanceOf": [
+        {
+          "id": "Q20856087",
+          "label": "NRHP district"
+        }
+      ],
+      "kind": "card",
+      "label": "Beale Street",
+      "qid": "Q812917",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": 51.50555555555555,
+        "lon": -0.09083333333333334
+      },
+      "country": {
+        "id": "Q145",
+        "label": "United Kingdom"
+      },
+      "description": "food market in Southwark, Central London, England",
+      "instanceOf": [
+        {
+          "id": "Q41176",
+          "label": "building"
+        },
+        {
+          "id": "Q28142754",
+          "label": "food market"
+        },
+        {
+          "id": "Q163740",
+          "label": "nonprofit organization"
+        }
+      ],
+      "kind": "card",
+      "label": "Borough Market",
+      "qid": "Q894072",
+      "wikivoyage": null
+    },
+    {
+      "coordinates": {
+        "lat": -50.98305556,
+        "lon": -72.96638889
+      },
+      "country": {
+        "id": "Q298",
+        "label": "Chile"
+      },
+      "description": "national park in southern Chilean Patagonia",
+      "instanceOf": [
+        {
+          "id": "Q46169",
+          "label": "national park"
+        },
+        {
+          "id": "Q570116",
+          "label": "tourist attraction"
+        }
+      ],
+      "kind": "card",
+      "label": "Torres del Paine National Park",
+      "qid": "Q901646",
+      "wikivoyage": "Torres del Paine National Park"
+    },
+    {
+      "coordinates": {
+        "lat": 41.7225,
+        "lon": 44.7925
+      },
+      "country": {
+        "id": "Q230",
+        "label": "Georgia"
+      },
+      "description": "capital and the largest city of Georgia (country)",
+      "instanceOf": [
+        {
+          "id": "Q1210300",
+          "label": "Mkhare"
+        },
+        {
+          "id": "Q1549591",
+          "label": "big city"
+        },
+        {
+          "id": "Q515",
+          "label": "city"
+        },
+        {
+          "id": "Q108178728",
+          "label": "national capital"
+        },
+        {
+          "id": "Q56061",
+          "label": "administrative territorial entity"
+        },
+        {
+          "id": "Q141223668",
+          "label": "self-governing city of Georgia"
+        }
+      ],
+      "kind": "destination",
+      "label": "Tbilisi",
+      "qid": "Q994",
+      "wikivoyage": "Tbilisi"
+    }
+  ]
+}

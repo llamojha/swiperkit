@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "0.1.0",
+  "app": { "id": "beta-taste", "name": "Beta Taste", "instruction": "Keep what you like, pass on the rest." },
+  "mode": "preference",
+  "deck": {
+    "id": "beta-deck",
+    "input": { "path": "data/raw/items.jsonl", "format": "jsonl" },
+    "map": {
+      "id": "code",
+      "title": "name",
+      "traits": {
+        "alpha": { "field": "a", "scale": [10, 0] },
+        "beta": { "fields": ["a", "b", "c"], "combine": "mean", "scale": [0, 10] },
+        "gamma": { "fields": ["a", "b"], "combine": "difference", "scale": [-5, 5] }
+      },
+      "source": { "dataset": "beta", "idField": "code" }
+    },
+    "select": { "size": 30, "seed": 11 },
+    "catalog": {
+      "input": { "path": "data/raw/catalog.json", "format": "json" },
+      "map": {
+        "id": "code",
+        "title": "name",
+        "traits": { "alpha": { "const": 1 }, "beta": { "const": 0.2 } },
+        "source": { "dataset": "beta", "idField": "code" }
+      }
+    }
+  },
+  "traits": {
+    "items": [
+      { "id": "alpha", "label": "Alpha" },
+      { "id": "beta", "label": "Beta" },
+      { "id": "gamma", "label": "Gamma" }
+    ]
+  },
+  "actions": [
+    { "id": "like", "label": "Like", "direction": "right", "key": "ArrowRight" },
+    { "id": "pass", "label": "Pass", "direction": "left", "key": "ArrowLeft" }
+  ],
+  "order": { "strategy": "adaptive" },
+  "effects": {
+    "like": [{ "traits": 0.6 }, { "flag": "liked" }],
+    "pass": [{ "traits": -0.3 }]
+  },
+  "result": [
+    {
+      "strategy": "trait-profile",
+      "archetypes": { "alpha": "Alpha type", "beta": "Beta type", "gamma": "Gamma type" },
+      "blends": { "alpha+beta": "Alpha-beta mix" },
+      "fallback": "Balanced"
+    },
+    { "strategy": "recommend" }
+  ],
+  "theme": { "id": "beta-theme" }
+}
