@@ -17,10 +17,11 @@ export default function CardFace({ card }: CardFaceProps) {
         <h2 className="tt-title">{card.title}</h2>
         {card.description ? (
           <p className="tt-line">
-            {card.description.split(" · ").map((piece, i) => (
+            {card.description.split(" · ").map((piece, i, pieces) => (
               <span key={piece}>
                 {i > 0 ? " · " : null}
-                <span className="tt-nowrap">{piece}</span>
+                {/* Only short "·" pieces stay whole; a plain sentence has to wrap inside the card. */}
+                {pieces.length > 1 ? <span className="tt-nowrap">{piece}</span> : piece}
               </span>
             ))}
           </p>
