@@ -1,11 +1,13 @@
 import { defaultCopy } from "./defaults";
 
 export type CopyKey = keyof typeof defaultCopy;
+/** `results.meters.end.<meter>.<min|max>` is looked up first for the ending line when an app sets it. */
+type EndingKey = `results.meters.end.${string}`;
 export type CopyOverrides = Partial<
-  Record<CopyKey | `action.${string}.sub` | `variants.${string}.${string}`, string>
+  Record<CopyKey | `action.${string}.sub` | EndingKey | `variants.${string}.${string}`, string>
 >;
 export type CopyVars = Readonly<Record<string, string | number>>;
-export type CopyFn = (key: CopyKey | `action.${string}.sub`, vars?: CopyVars) => string;
+export type CopyFn = (key: CopyKey | `action.${string}.sub` | EndingKey, vars?: CopyVars) => string;
 
 const PLACEHOLDER = /\{\{|\}\}|\{([A-Za-z0-9_.-]+)\}/g;
 
