@@ -118,15 +118,15 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
   - Done when: a report in `~/Dev/personal/hackathons/kiroween-2026/` (written by the owner's session from QA's findings) gives the verdict "works" with no open blocker; every requirement id of this spec is covered by a passing check listed in the report.
   - [x] 6.1 `[QA]` Extend `e2e/support` `playThrough` with an option that plays until the results heading appears (an early end counts), and add a `MODE` value to the CONFIG block of `e2e/templates/app-smoke.spec.ts` (`"cards"` keeps today's behaviour exactly; `"until-results"` uses the new option). Existing app specs stay unchanged and pass.
     - _Requirements: 13.2, 11.1_
-  - [ ] 6.2 `[QA]` Proof app e2e at 390x844 and 320x568: keyboard play to the results; bars and deltas visible and labelled; lessons present and ordered; card, buttons and key hints on screen; reduced motion (`prefers-reduced-motion`) check; one early end and one normal finish by scripted choices (use a seed or `order: sequential` in a test-only run).
+  - [x] 6.2 `[QA]` Proof app e2e at 390x844 and 320x568: keyboard play to the results; bars and deltas visible and labelled; lessons present and ordered; card, buttons and key hints on screen; reduced motion (`prefers-reduced-motion`) check; one early end and one normal finish by scripted choices (use a seed or `order: sequential` in a test-only run).
     - _Requirements: 8.1, 8.5, 8.6, 9.2, 9.6, 9.7, 13.2_
-  - [ ] 6.3 `[QA]` Keyboard-only walkthrough and live-region check with the Playwright MCP (announcement text for a change and for an early end), plus a 7-bar fixture config rendered in a component test or a throwaway page to confirm the strip scrolls and the card stays on screen at 320x568.
+  - [x] 6.3 `[QA]` Keyboard-only walkthrough and live-region check with the Playwright MCP (announcement text for a change and for an early end), plus a 7-bar fixture config rendered in a component test or a throwaway page to confirm the strip scrolls and the card stays on screen at 320x568.
     - _Requirements: 9.3, 9.5, 9.7_
-  - [ ] 6.4 `[QA]` Run the generator cases m01 (success) and m02 (stop, names `deny_time`) with a fresh mate each, verify with `verify-run.mjs`, record in `docs/demo/generator-runs/` and `docs/demo/generator-tests.md`.
+  - [x] 6.4 `[QA]` Run the generator cases m01 (success) and m02 (stop, names `deny_time`) with a fresh mate each, verify with `verify-run.mjs`, record in `docs/demo/generator-runs/` and `docs/demo/generator-tests.md`.
     - _Requirements: 10.9, 13.3_
-  - [ ] 6.5 `[QA]` Compatibility proof: `git diff --stat <phase-base> -- foodsense-app traveltaste-app recycle-app` is empty; the legacy fixtures test passes; `pnpm -r --if-present deck:check` passes; load a saved session of each shipped app (recorded before the change) in the changed build and confirm it resumes.
+  - [x] 6.5 `[QA]` Compatibility proof: `git diff --stat <phase-base> -- foodsense-app traveltaste-app recycle-app` is empty; the legacy fixtures test passes; `pnpm -r --if-present deck:check` passes; load a saved session of each shipped app (recorded before the change) in the changed build and confirm it resumes.
     - _Requirements: 7.1, 7.4, 7.8, 11.2, 13.4_
-  - [ ] 6.6 `[QA]` Run `pnpm check`, `pnpm build:site`, `pnpm test:e2e`, `node --test "e2e/generator/*.test.mjs"`; list the result and any open defect for the owner.
+  - [x] 6.6 `[QA]` Run `pnpm check`, `pnpm build:site`, `pnpm test:e2e`, `node --test "e2e/generator/*.test.mjs"`; list the result and any open defect for the owner.
     - _Requirements: 13.2, 11.1, 11.3, 11.4, 11.6_
 
 ## Contract changes needing the Producer's approval
