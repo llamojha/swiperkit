@@ -29,7 +29,11 @@ export type CompiledCardMap = CompiledCommon & {
   tags?: string;
   meta: readonly (readonly [string, CompiledSource])[];
   expected?: CompiledSource;
+  /** Meters mode: per action, per meter, the field path or constant that gives the amount (declared order). */
+  meters?: readonly (readonly [string, readonly (readonly [string, MeterSource])[]])[];
 };
+
+export type MeterSource = { path: string } | { const: number };
 
 /** A catalog map with every template parsed. */
 export type CompiledCatalogMap = CompiledCommon;
@@ -124,8 +128,16 @@ export function compileCardMap(
     if (compiled !== undefined) meta.push([key, compiled]);
   }
   if (c.errors.length > 0 || common === undefined) return err(c.errors);
+  const meters =
+    map.meters === undefined
+      ? undefined
+      : Object.entries(map.meters).map(
+          ([action, row]) =>
+            [action, Object.entries(row).map(([meter, s]): [string, MeterSource] => [meter, typeof s === "string" ? { path: s } : s])] as const,
+        );
   return ok({
     ...common,
+    ...(meters === undefined ? {} : { meters }),
     ...(explanation === undefined ? {} : { explanation }),
     ...(glyph === undefined ? {} : { glyph }),
     ...(category === undefined ? {} : { category }),
@@ -246,9 +258,37 @@ export function mapCard(map: CompiledCardMap, record: Record<string, unknown>): 
   const expected = map.expected === undefined ? undefined : resolveText(map.expected, record);
   if (expected !== undefined) draft["expected"] = expected;
 
+  if (map.meters !== undefined) {
+    const amounts = readMeters(map.meters, record);
+    if (!("meters" in amounts)) return drop("bad-meter-value", sourceId, amounts.path);
+    draft["meters"] = amounts.meters;
+  }
+
   const parsed = CardSchema.safeParse(draft);
   if (!parsed.success) return drop("invalid-card", sourceId, firstIssuePath(parsed.error.issues));
   return { ok: true, item: parsed.data, warnings };
+}
+
+/** A card's amounts need a finite whole number in [-1000, 1000]; anything else is never read as 0 (Req 6.3). */
+function isAmount(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && Math.abs(value) <= 1000;
+}
+
+function readMeters(
+  map: NonNullable<CompiledCardMap["meters"]>,
+  record: Record<string, unknown>,
+): { meters: Record<string, Record<string, number>> } | { path: string } {
+  const meters: Record<string, Record<string, number>> = {};
+  for (const [action, row] of map) {
+    const amounts: Record<string, number> = {};
+    for (const [meter, source] of row) {
+      const value = "const" in source ? source.const : resolvePath(record, source.path);
+      if (!isAmount(value)) return { path: "path" in source ? source.path : `meters.${action}.${meter}` };
+      Object.defineProperty(amounts, meter, { value: value === 0 ? 0 : value, enumerable: true, writable: true, configurable: true });
+    }
+    Object.defineProperty(meters, action, { value: amounts, enumerable: true, writable: true, configurable: true });
+  }
+  return { meters };
 }
 
 /**

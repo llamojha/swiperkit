@@ -44,13 +44,13 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.8, 2.1, 2.2, 2.3, 2.4, N5_
   - [x] 1.5 `[Engine]` Add `packages/core/src/meters.ts` (`applyMeterStep`, `endedBy`, `replay`) and integrate it in `engine.ts`: conditional `meters` in `createSession`, the meter step after `applyEffects` in `applyAction` with `outcome.meterDeltas` only in meters mode, the end check, `selectNext` completing when `state.ended` is set, `advance` after an ending answer, and the meters-mode additions to `checkState` (replay equality, range, no answer after an end, `ended` iff last, relaxed complete-with-queue only with `ended`, `meters` or `ended` rejected in other modes). Compute `meter-summary` in `results.ts`; extend `ResultSection` and export the new types from `index.ts`.
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 4.3, 4.4, 4.5, 4.6, 4.7, 5.4, 7.2, 7.3, 7.5, 7.6, 7.7, 11.5_
-  - [ ] 1.6 `[Engine]` Core unit tests: `applyMeterStep` (clamp low, clamp high, zero, `-0`); `endedBy` (each side, `both`, first in declaration order, no `endWhen`); engine early end with timing `pause` and `inline`; early end on the first and on the last card; normal finish; restore rejections (wrong `meters`, an answer after an end, `ended` without cause, `meters` in another mode); `deckFingerprint` of a deck without `meters` unchanged; existing tests untouched.
+  - [x] 1.6 `[Engine]` Core unit tests: `applyMeterStep` (clamp low, clamp high, zero, `-0`); `endedBy` (each side, `both`, first in declaration order, no `endWhen`); engine early end with timing `pause` and `inline`; early end on the first and on the last card; normal finish; restore rejections (wrong `meters`, an answer after an end, `ended` without cause, `meters` in another mode); `deckFingerprint` of a deck without `meters` unchanged; existing tests untouched.
     - _Requirements: 3.1, 3.2, 3.5, 4.3, 4.4, 4.5, 4.7, 7.5, 7.6, 7.8, 11.1_
-  - [ ] 1.7 `[Engine]` Property tests for meters (neutral ids): invariants 1 to 7 as restated in Requirement 12.1 to 12.6, and M1 and M2 of 12.8.
+  - [x] 1.7 `[Engine]` Property tests for meters (neutral ids): invariants 1 to 7 as restated in Requirement 12.1 to 12.6, and M1 and M2 of 12.8.
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.8_
-  - [ ] 1.8 `[Engine]` Data: `map.meters` compile and read in `packages/data/src/pipeline/map.ts` (field path or const, whole number in range), the drop reason `bad-meter-value` in `errors.ts` and the report counters; tests with numeric strings, blank cells and a missing column; deterministic build with `map.meters`.
+  - [x] 1.8 `[Engine]` Data: `map.meters` compile and read in `packages/data/src/pipeline/map.ts` (field path or const, whole number in range), the drop reason `bad-meter-value` in `errors.ts` and the report counters; tests with numeric strings, blank cells and a missing column; deterministic build with `map.meters`.
     - _Requirements: 6.3, 6.5, 6.6, 12.7, N2_
-  - [ ] 1.9 `[Engine]` Checkpoint: `pnpm check` passes; `git diff --stat -- foodsense-app traveltaste-app recycle-app` is empty.
+  - [x] 1.9 `[Engine]` Checkpoint: `pnpm check` passes; `git diff --stat -- foodsense-app traveltaste-app recycle-app` is empty.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6_
 
 - [ ] 2. UI (T4, PR 2)
