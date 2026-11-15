@@ -56,19 +56,19 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
 - [ ] 2. UI (T4, PR 2)
   - Depends on: group 1 merged (types, `meter-summary`, `meterDeltas`).
   - Done when: UI component tests pass for a meters config at 1, 3, 6 and 7 bars with the stub engine; `pnpm check:tokens` passes with the new token pair; copy defaults contain every key of design "Copy keys added" except the lesson keys of group 3; the viewport check at 390x844 and 320x568 is run on the proof app in group 6 (the repository has no other built meters app to run it on).
-  - [ ] 2.1 `[UI]` Re-export `MeterDef`, `MetersConfig` in `contract-stub.ts`. In `views/stats.ts` add the `meter` stat kind, `defaultStats` for meters, `buildStats` for meters (value, fill, loss side, icon, sentence with the risk sentence) and `decorateStats` deltas for meters. In `views/deltas.ts` add `meterDeltasOf` and `meterTone`.
+  - [x] 2.1 `[UI]` Re-export `MeterDef`, `MetersConfig` in `contract-stub.ts`. In `views/stats.ts` add the `meter` stat kind, `defaultStats` for meters, `buildStats` for meters (value, fill, loss side, icon, sentence with the risk sentence) and `decorateStats` deltas for meters. In `views/deltas.ts` add `meterDeltasOf` and `meterTone`.
     - _Requirements: 8.1, 8.2, 8.3, 9.1, 9.4, 11.5_
-  - [ ] 2.2 `[UI]` In `views/feedback.ts` add the meters branch of `buildFeedback` (bars that rose and fell, no lesson, `why` null) and of `buildAnnouncement` (reuse `announce.preference` and `announce.change.*`, append `announce.ended` on an early end); make `previewFor` return `NO_PREVIEW` for meters.
+  - [x] 2.2 `[UI]` In `views/feedback.ts` add the meters branch of `buildFeedback` (bars that rose and fell, no lesson, `why` null) and of `buildAnnouncement` (reuse `announce.preference` and `announce.change.*`, append `announce.ended` on an early end); make `previewFor` return `NO_PREVIEW` for meters.
     - _Requirements: 8.4, 8.8, 9.5_
-  - [ ] 2.3 `[UI]` Render: `StatRow` meter gauge with the loss tick, one-line label with `title`, snap strip and scroll-into-view on focus for 7 or more bars, no fill transition and no pulse under reduced motion. Wire `SwipeSession` and the session controller so the stats get `state.meters` and the outcome deltas, and so a `complete` state with `ended` goes to the results screen (including after a `pause` feedback).
+  - [x] 2.3 `[UI]` Render: `StatRow` meter gauge with the loss tick, one-line label with `title`, snap strip and scroll-into-view on focus for 7 or more bars, no fill transition and no pulse under reduced motion. Wire `SwipeSession` and the session controller so the stats get `state.meters` and the outcome deltas, and so a `complete` state with `ended` goes to the results screen (including after a `pause` feedback).
     - _Requirements: 8.1, 8.2, 8.4, 9.1, 9.2, 9.3, 9.4, 9.6, 9.7_
   - [ ] 2.4 `[Designer]` Tokens and design note: `--sk-gauge-tick` (or the nearest existing token) with its pair in `required-pairs.json` for the neutral and Haunted variants; a short section in `docs/design/` for the meters stat row, the end screen and the 320 px behaviour (minimum column width, label cut, strip). Review the screenshots of group 6 for polish.
     - _Requirements: 9.2, 9.3, 9.4, 9.9, N4_
   - [ ] 2.5 `[UI]` `ResultSections.tsx`: `MeterSummary` (heading for normal finish or early end, the per-bar rows with start mark, value and range, the per-bar and side override key). Styles for the rows in `packages/ui/src/styles/` using tokens only. Add the copy keys of design "Copy keys added" except the lesson keys; update `swiper-ui` design "Copy keys" table.
     - _Requirements: 8.5, 8.6, 9.8, N4, N6_
-  - [ ] 2.6 `[UI]` Component tests (jsdom, `test/stub-engine.ts` extended for meters): stats at 1, 3, 6 and 7 bars, tone rules, clamped delta shown as applied, feedback lines, announcement text, `ResultSections` for finish and early end, no preview in meters mode, every new copy key present with no emoji, static test (no `next` import, no domain word) still passes.
+  - [x] 2.6 `[UI]` Component tests (jsdom, `test/stub-engine.ts` extended for meters): stats at 1, 3, 6 and 7 bars, tone rules, clamped delta shown as applied, feedback lines, announcement text, `ResultSections` for finish and early end, no preview in meters mode, every new copy key present with no emoji, static test (no `next` import, no domain word) still passes.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.8, 9.1, 9.3, 9.5, 9.8, N4_
-  - [ ] 2.7 `[UI]` Checkpoint: `pnpm check` passes.
+  - [x] 2.7 `[UI]` Checkpoint: `pnpm check` passes.
     - _Requirements: 11.1, 11.4_
 
 - [ ] 3. Lessons data and strategy (T5, PR 3)
