@@ -66,7 +66,7 @@ describe("defaultCopy (Req 21.1)", () => {
     for (const [key, value] of Object.entries(defaultCopy)) expect(banned.test(value), key).toBe(false);
   });
   it("only uses placeholders that formatCopy can fill from the documented names", () => {
-    const known = new Set(["position", "total", "answered", "value", "label", "percent", "action", "traits", "answer", "card", "points", "streak", "changes", "trait", "delta", "correct", "bestStreak", "title"]);
+    const known = new Set(["position", "total", "answered", "value", "label", "percent", "action", "traits", "answer", "card", "points", "streak", "changes", "trait", "delta", "correct", "bestStreak", "title", "min", "max", "start", "limit"]);
     for (const [key, value] of Object.entries(defaultCopy)) {
       for (const m of value.matchAll(/\{([A-Za-z]+)\}/g)) expect(known.has(m[1] ?? ""), `${key}: ${m[1]}`).toBe(true);
     }
