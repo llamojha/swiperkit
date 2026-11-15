@@ -8,6 +8,8 @@ import type {
   ResultStrategyConfig,
   SessionState,
 } from "@swiperkit/schema";
+import { lessonLines } from "./lessons.js";
+import type { LessonLine } from "./lessons.js";
 import { replay } from "./meters.js";
 import { readOwn } from "./own.js";
 import type { Registry } from "./registry.js";
@@ -46,6 +48,7 @@ export type ResultSection =
       meters: { id: string; label: string; start: number; min: number; max: number; value: number; movement: number }[];
       ending: { meter: string; label: string; side: "min" | "max" } | null;
     }
+  | { kind: "lessons"; lines: LessonLine[]; available: number }
   | { kind: "custom"; name: string; data: JsonValue | null; error?: EngineError };
 
 export type SessionResult = { answered: number; total: number; sections: ResultSection[] };
@@ -158,6 +161,10 @@ function meterSummary({ config, deck, state }: Inputs): ResultSection {
   return { kind: "meter-summary", answered, total, meters, ending };
 }
 
+function lessons({ config, deck, state }: Inputs, { limit }: Strategy<"lessons">): ResultSection {
+  return { kind: "lessons", ...lessonLines(config, deck, state, limit) };
+}
+
 /** Calls the registered result on copies of its inputs; any failure becomes `data: null` + `error`. */
 function custom({ config, deck, registry, state }: Inputs, strategy: Strategy<"custom">): ResultSection {
   const { name } = strategy;
@@ -191,6 +198,8 @@ function section(inputs: Inputs, strategy: ResultStrategyConfig): ResultSection 
       return recommend(inputs, strategy);
     case "meter-summary":
       return meterSummary(inputs);
+    case "lessons":
+      return lessons(inputs, strategy);
     case "custom":
       return custom(inputs, strategy);
   }
