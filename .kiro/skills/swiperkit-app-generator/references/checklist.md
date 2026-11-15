@@ -29,6 +29,15 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] Nothing was written outside `<name>-app/`, except the `pnpm-lock.yaml` importer entry for the new app (recorded in the log)
 - [ ] Base commit and date recorded in `GENERATION.md` (not in `deck.json`)
 - [ ] Final state written: generated | needs-input | core-gap
+
+Meters mode only (the Decision names `meters`):
+- [ ] Mode `meters` logged with the brief sentence that decided it; the `Meters` table has 1 to 6 valid rows, and no `Ends the run at` side equals its bar's `Start`
+- [ ] Column map logged: every action-by-bar pair has a whole-number column with its fill rate (at most 5 percent not numeric), mapped under `map.meters`; `map.lessons` and `map.explanation` mapped from `lesson_<action>` and `note`
+- [ ] Lesson coverage logged: at least 80 percent of records have a line (own or `note`) for every action; the share with their own line is stated
+- [ ] No amount or lesson was computed, scaled or written by the generator (stop rules 3 and 9); `data/prepare.mjs` does not touch them
+- [ ] `deck.drops['bad-meter-value']` is at most 20 percent of `deck.counts.read`
+- [ ] Playability (step 6.3): the three scripted runs are logged with their card index or `finished`, and none ended at card 3 or earlier
+- [ ] `result` is `meter-summary` then `lessons`; `order` is not `adaptive`; the e2e spec uses `MODE` `"until-results"`
 ```
 
 For `needs-input` and `core-gap`, tick only what was reached, strike through the rest with "not reached", and state the gap under "Gaps" (the missing section, the sample shortfall with numbers, or the generic capability with the ADR 0002 stage and the smallest config field or extension point that would provide it).
