@@ -170,7 +170,7 @@ function expectedLessons(answers: Run["answers"], limit = 3) {
     if (text === undefined) return [];
     let driver: string | null = null;
     for (const m of rank) if (r.applied[m] !== 0 && (driver === null || Math.abs(r.applied[m]!) > Math.abs(r.applied[driver]!))) driver = m;
-    return [{ ...r, text, driver, delta: driver === null ? 0 : r.applied[driver]!, rank: driver === null ? 99 : rank.indexOf(driver) }];
+    return [{ ...r, text, driver, delta: driver === null ? 0 : r.applied[driver]!, rank: driver === null ? 99 : rank.indexOf(driver as (typeof METERS)[number]) }];
   });
   const endedEarly = Object.values(bars).some((v) => v === 0);
   const last = rows.length - 1;
