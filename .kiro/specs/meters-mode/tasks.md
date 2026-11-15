@@ -74,17 +74,17 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
 - [ ] 3. Lessons data and strategy (T5, PR 3)
   - Depends on: group 1 merged. The `Lessons` component needs group 2 task 2.5.
   - Done when: a scripted run of the worked example in a test returns exactly the bars, ending and lesson lines listed in `design.md` "Worked example"; the end screen shows them in a component test; `pnpm check` is green.
-  - [ ] 3.1 `[Engine]` Schema: optional `lessons` on `CardSchema` (no default), `lessons` in `CardMapSchema`, the `lessons` result strategy with `limit` (1 to 8, default 3), `missing-lessons-map`, `lessons-not-allowed`, `strategy-mode-mismatch` for `lessons` outside meters mode; tests for each.
+  - [x] 3.1 `[Engine]` Schema: optional `lessons` on `CardSchema` (no default), `lessons` in `CardMapSchema`, the `lessons` result strategy with `limit` (1 to 8, default 3), `missing-lessons-map`, `lessons-not-allowed`, `strategy-mode-mismatch` for `lessons` outside meters mode; tests for each.
     - _Requirements: 5.1, 5.2, 5.3, 2.4, 6.1, N5_
-  - [ ] 3.2 `[Engine]` Data: map `lessons` (value source per action) onto the card, empty or missing cell leaves the action without a line, over-long text drops as `invalid-card`; test with the worked example CSV (`r08` has no `lesson_deny`).
+  - [x] 3.2 `[Engine]` Data: map `lessons` (value source per action) onto the card, empty or missing cell leaves the action without a line, over-long text drops as `invalid-card`; test with the worked example CSV (`r08` has no `lesson_deny`).
     - _Requirements: 6.4, 6.5, 12.7_
-  - [ ] 3.3 `[Engine]` Add `packages/core/src/lessons.ts` (`lessonLines`) and the `lessons` case in `results.ts`; export `LessonLine`. Implement the ordering of design "Lessons" exactly: pinned first, driver rank, absolute delta, answer order; tie rule for the driver; fallback to `explanation`; `available`; never throws.
+  - [x] 3.3 `[Engine]` Add `packages/core/src/lessons.ts` (`lessonLines`) and the `lessons` case in `results.ts`; export `LessonLine`. Implement the ordering of design "Lessons" exactly: pinned first, driver rank, absolute delta, answer order; tie rule for the driver; fallback to `explanation`; `available`; never throws.
     - _Requirements: 5.5, 5.6, 5.7, 5.8, 5.9_
-  - [ ] 3.4 `[Engine]` Unit and golden tests: driver ties, equal deltas, no driver (all zero), missing text skipped, fallback source, `limit`, `available`, pinned only on early end, the two scripted runs of the worked example and the `r08` fallback case; property M3; a timing guard with 24 meters and 1000 answers that finishes well under a second.
+  - [x] 3.4 `[Engine]` Unit and golden tests: driver ties, equal deltas, no driver (all zero), missing text skipped, fallback source, `limit`, `available`, pinned only on early end, the two scripted runs of the worked example and the `r08` fallback case; property M3; a timing guard with 24 meters and 1000 answers that finishes well under a second.
     - _Requirements: 5.5, 5.6, 5.7, 5.8, 12.3, 12.5, 12.8, 12.9, N3_
   - [ ] 3.5 `[UI]` `Lessons` section component (card title, "you chose", driver bar with signed delta, text, stopper marker, empty line), lesson copy keys, component test for ordered output, empty state and early-end pin.
     - _Requirements: 8.5, 8.6, 8.7, 9.8, N6_
-  - [ ] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
+  - [x] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
     - _Requirements: 11.1, 11.3_
 
 - [ ] 4. Generator and skill (T6, PR 4)
