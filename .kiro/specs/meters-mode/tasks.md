@@ -22,7 +22,7 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
 
 - [ ] 0. Approval and amendments (PR 0)
   - Depends on: owner approval of this spec at G2.
-  - [ ] 0.1 `[Producer]` Set `Status: approved` in `requirements.md` after the owner approves at G2. Record the approval date in the session log.
+  - [x] 0.1 `[Producer]` Set `Status: approved` in `requirements.md` after the owner approves at G2. Record the approval date in the session log.
     - _Requirements: all (gate)_
   - [ ] 0.2 `[SpecArchitect]` Add a dated amendment paragraph (as the 2026-11-02 trait-sources amendment did) to the head of `swiper-schema`, `swiper-data`, `swiper-core`, `swiper-ui` and `app-generator` requirements, naming the meters-mode requirement ids each one gains, and add the matching rows to their `tasks.md` (group "meters-mode amendment", unticked, pointing at this spec). The older specs stay approved; nothing in them changes meaning for the two existing modes.
     - _Requirements: 11.1, 11.2_

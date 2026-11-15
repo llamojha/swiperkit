@@ -1,6 +1,4 @@
-Status: draft
-
-> **Not approved.** Written by the Spec Architect for gate G2. No task in `tasks.md` may start until the owner approves this spec and the Producer sets the first line to `Status: approved`. Decisions D1 to D5 of `plan-core-and-docs.md` (meters is a third mode, 1 to 24 bars with three as the documented default, amounts in card data mapped from a CSV, lessons authored as data, optional early end) are approved and are not reopened here.
+Status: approved
 
 # Requirements: meters-mode
 

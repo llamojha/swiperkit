@@ -456,6 +456,7 @@ Bounds check of the example: always-deny finishes (budget 50, trust 5, time 50 a
 | R5 | `SCHEMA_VERSION`, key and `format` do not change | Saved sessions of shipped apps must load; the change is additive. |
 | R6 | Lessons are authored data, never generated | Product rule: no model call in the swipe loop; generator stop rule 3. |
 | R7 | Two result strategies, not one | The summary of the bars is needed even when an app wants no lessons. |
+| R8 | Owner approval at G2 on 2026-11-15, all four defaults of the open questions below accepted: lessons ordered by travel (total movement per bar); no preview of which bars a swipe touches; generator and default layout limited to 6 bars while the schema allows 24; the proof app's own CC0 CSV counts as the dataset for the generator's licence rule | Owner decision. Product name stays SwiperKit |
 
 ## Risks and open questions for the owner
 
@@ -465,7 +466,7 @@ Risks:
 2. A second hand-written CSV is the weak point of the generator claim. The proof app's CSV is original work; the brief must say so, and the demo must show a brief plus a CSV in, an app out.
 3. Balance. Amounts that end the run too soon make the game feel unfair. The playability check reports it and the Curator tunes the CSV; the engine never auto-balances.
 
-Open questions (each has a default that will be built if the owner does not answer):
+Open questions (answered by the owner on 2026-11-15: all four defaults accepted, see R8):
 
 1. Order lessons by travel (default) or by net change from the start value? Recommendation: travel. A bar that swung up and down taught more than a bar that never moved; net change would hide it.
 2. Show a preview of which bars a swipe will touch (marks without numbers)? Recommendation: no in this release. The existing preview code reads trait weights; meters would need its own marks and design review. Revisit after submission.
