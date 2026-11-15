@@ -119,8 +119,9 @@ describe("meters answers (Req 8.2, 8.4, 9.1, 9.5)", () => {
     await firstCard();
     press("ArrowLeft"); // refuse: -60 on bar-1 reaches 0, the run ends
     const heading = await screen.findByRole("heading", { name: "Results" });
-    expect(document.activeElement).toBe(heading);
-    expect(live()).toContain("The run is over. Bar 1 reached its lowest point.");
+    // Focus and the announcement are set in effects after the heading is in the DOM, so wait for them.
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+    await waitFor(() => expect(live()).toContain("The run is over. Bar 1 reached its lowest point."));
     expect(live()).not.toContain("last card");
   });
 
@@ -139,7 +140,7 @@ describe("meters answers (Req 8.2, 8.4, 9.1, 9.5)", () => {
     await firstCard();
     press("ArrowLeft");
     await screen.findByRole("heading", { name: "Results" });
-    expect(live()).toContain("The run is over. Bar 1 reached its lowest point.");
+    await waitFor(() => expect(live()).toContain("The run is over. Bar 1 reached its lowest point."));
   });
 
   it("keeps the early-end announcement after the results open (D3: results.announce must not replace it)", async () => {
