@@ -30,7 +30,7 @@ foodsense-app/      Application 1
 traveltaste-app/    Application 2
 recycle-app/        Application 3 (serves at /which-bin/), generated from briefs/recycle/
 templates/next-app/ The app skeleton every app is copied from
-briefs/             Briefs and dataset samples for generated apps
+briefs/             Briefs and dataset samples for generated apps (briefs/rehearsal/ is the one to try)
 site/               Landing page of the shared site
 scripts/            Repo checks and the site build (build-site.mjs)
 e2e/                Playwright tests and the generator test tools
@@ -42,7 +42,9 @@ docs/               PRD, decisions, hackathon reference, session logs
 Requires Node 26 or newer (`engines.node` is `>=26`, `.nvmrc` is `26`) and pnpm 11 (`packageManager` is `pnpm@11.1.1`). With Node installed, `corepack enable` makes the right pnpm available. About 4 GB of free memory is enough for every command below.
 
 ```bash
-corepack enable
+git clone https://github.com/llamojha/swiperkit.git && cd swiperkit   # the repo is private until submission
+nvm install          # reads .nvmrc (Node 26); any Node 26 install works
+corepack enable      # may need sudo if Node is installed system-wide
 pnpm install
 pnpm check         # boundary check, typecheck, tests, deck checks (about 30 s)
 pnpm --filter foodsense-app dev    # one app on http://localhost:3000
@@ -50,7 +52,7 @@ pnpm build:site    # every app under its own path, written to dist/site/
 pnpm test:e2e      # Playwright smoke and accessibility tests; builds every app first
 ```
 
-The first `pnpm test:e2e` run needs the Playwright browser: `pnpm exec playwright install chromium`.
+`pnpm test:e2e` rebuilds each app's `out/` without a base path, and `pnpm build:site` rebuilds it with one, so run them one after the other and never rely on `out/` between them. The first `pnpm test:e2e` run needs the Playwright browser: `pnpm exec playwright install chromium`.
 
 ## Create a new app
 
@@ -58,17 +60,17 @@ A new app is a folder `<name>-app/` copied from `templates/next-app/` and filled
 
 **Prerequisites:** the setup above, and [Kiro](https://kiro.dev) (IDE, CLI or Crew). The generator is a Kiro skill, so there is no way to run it without a Kiro agent opened on this repo.
 
-**1. Write the brief and add the data.** Create `briefs/<name>/BRIEF.md` and put a sample of the dataset next to it as `sample.json`, `sample.jsonl` or `sample.csv`. The sample needs at least 40 records with a unique id field. The brief needs the sections Audience, Decision and Dataset; the Dataset section must name the licence (with a link) and the retrieval date, or the run stops with `needs-input`. Goal, Tone and Constraints are optional. The format, with a filled example, is in `.kiro/skills/swiperkit-app-generator/references/brief.md`. Working examples: `briefs/rehearsal/` (JSON) and `briefs/college-majors/` (CSV). An optional `App id: <name>` line under the title sets the app name.
+**1. Write the brief and add the data.** Create `briefs/<name>/BRIEF.md` and put a sample of the dataset next to it as `sample.json`, `sample.jsonl` or `sample.csv`. The sample needs at least 40 records with a unique id field. The brief needs the sections Audience, Decision and Dataset; the Dataset section must name the licence (with a link) and the retrieval date, or the run stops with `needs-input`. Goal, Tone and Constraints are optional. The format, with a filled example, is in `.kiro/skills/swiperkit-app-generator/references/brief.md`. Working examples: `briefs/rehearsal/` (JSON) and `briefs/college-majors/` (CSV). An optional `App id: <name>` line under the title sets the app name and wins over the folder name. The app folder is `<name>-app/`. To try the flow without writing a brief, use `briefs/rehearsal/` as it is (its `App id:` is `instruments`, so the app is `instruments-app/`).
 
-**2. Run the skill.** In Kiro, with this repo as the workspace, ask:
+**2. Run the skill.** In Kiro, with this repo as the workspace (trust the workspace and allow file writes and shell commands when asked; the skill is picked up from `.kiro/skills/` automatically; from a terminal, `kiro-cli chat` in the repo root works), ask:
 
 ```text
 Use the swiperkit-app-generator skill on briefs/<name>/BRIEF.md
 ```
 
-In the Kiro IDE you can also run the user-triggered hook "New SwiperKit app from a brief". A run takes about 5 to 9 minutes. It ends in one of three states, written to `<name>-app/GENERATION.md`: `generated`, `needs-input` (something is missing, and the log says what) or `core-gap` (the brief needs something the core cannot do). It does not commit.
+In the Kiro IDE you can also run the user-triggered hook "New SwiperKit app from a brief". A run takes about 5 to 9 minutes. It ends in one of three states, written to `<name>-app/GENERATION.md`: `generated`, `needs-input` (something is missing, and the log says what) or `core-gap` (the brief needs something the core cannot do). It does not commit. For `needs-input`, read the Gaps section of `GENERATION.md`, fix the brief or the sample, and run again. For `core-gap`, the core cannot express the brief yet, so stop and change the brief.
 
-**3. Preview.**
+**3. Preview.** `pnpm install` links the new app into the workspace.
 
 ```bash
 pnpm install
@@ -77,8 +79,8 @@ pnpm --filter <name>-app dev    # http://localhost:3000
 
 **4. Register the app on the site.** The skill never edits root files, so make these two edits yourself:
 
-- Add `{ dir: "<name>-app", path: "<name>" }` to the `APPS` array in `scripts/build-site.mjs`. `path` is the URL segment (lowercase letters, digits, hyphens). It can differ from the folder name: `recycle-app/` is served at `/which-bin/`.
-- Add a card for the app to the list in `site/index.html`, copying an existing `<li class="card">` and pointing its link to `./<path>/`.
+- Add `{ dir: "<name>-app", path: "<name>" }` as a new line after the last entry of the `APPS` array in `scripts/build-site.mjs`. `path` is the URL segment (lowercase letters, digits, hyphens). It can differ from the folder name: `recycle-app/` is served at `/which-bin/`.
+- Add a card for the app to the list in `site/index.html`, copying an existing `<li class="card">` and changing its title (`h2`), one-line description (`p`), mode label (`span.mode`), accent colour (`--card-accent`) and link (`href="./<path>/"`).
 
 **5. Build and test.**
 
@@ -90,7 +92,7 @@ pnpm test:e2e      # runs the app's own e2e spec; rebuilds every app without a b
 
 To look at the built site, serve `dist/site/` with any static server, for example `python3 -m http.server 8080 --directory dist/site`, then open http://localhost:8080/.
 
-**6. Deploy to your own Vercel project.** The site is static. Import the repo in Vercel and set:
+**6. Deploy to your own Vercel project.** The site is static. Commit the app and the two root edits (`git add <name>-app scripts/build-site.mjs site/index.html pnpm-lock.yaml && git commit`), push to your own Git host, then import the repo in a Vercel account (free plan is enough) and set:
 
 | Setting | Value |
 |---|---|
@@ -100,11 +102,11 @@ To look at the built site, serve `dist/site/` with any static server, for exampl
 | Output directory | `dist/site` |
 | Node.js version | 26.x |
 
-Any static host works with the same build command and output directory. Keep the attribution file of each app next to its data (`<name>-app/ATTRIBUTION.md`).
+The app is then live at `https://<your-project>.vercel.app/<path>/`. Any static host works with the same build command and output directory. The generator writes `<name>-app/ATTRIBUTION.md`; keep it next to the data and review the licence line.
 
 ## Category: Skeleton Crew
 
-SwiperKit is the skeleton: a lean core that holds no domain logic. FoodSense and TravelTaste are two apps built on it with different purposes, modes and results. A third app can be generated from a new spec without changing the core.
+SwiperKit is the skeleton: a lean core that holds no domain logic. FoodSense and TravelTaste are two apps built on it with different purposes, modes and results. Which Bin? is a third app, generated from a brief without changing the core, and the steps above create more.
 
 ## Prior work disclosure
 
