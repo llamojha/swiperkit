@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { resolveCopy } from "../src/copy/copy";
 import { meterDeltasOf, meterTone } from "../src/views/deltas";
+import { buildAnnouncement, buildFeedback } from "../src/views/feedback";
+import { NO_PREVIEW, previewFor } from "../src/views/preview";
 import { buildStats, decorateStats, defaultStats } from "../src/views/stats";
 import { applied, barId, metersConfig, metersDeck, realEngine } from "./meters-fixtures";
 
@@ -90,5 +92,82 @@ describe("meter deltas and tone (Req 8.2, 9.1)", () => {
 
   it("meterDeltasOf is empty without meterDeltas", () => {
     expect(meterDeltasOf({ meterDeltas: undefined })).toEqual([]);
+  });
+});
+
+describe("meters feedback and announcement (Req 8.4, 8.8, 9.5)", () => {
+  // bar-1: +10 / -10, bar-2: +5 / -5, bar-3: 0.
+  const deck = metersDeck(3, [{ accept: [10, -5, 0], refuse: [-10, 5, 0] }, { accept: [0, 0, 0], refuse: [0, 0, 0] }, { accept: [-60, 0, 0], refuse: [0, 0, 0] }]);
+  const config = metersConfig({ bars: 3 });
+  const run = (timing: "inline" | "end" = "inline") => {
+    const cfg = metersConfig({ bars: 3, timing });
+    const engine = realEngine(cfg, deck);
+    return { cfg, engine, s0: engine.createSession({ seed: 1 }) };
+  };
+  const input = (cfg: typeof config, outcome: NonNullable<ReturnType<typeof applied>["outcome"]>) => ({ config: cfg, outcome, copy, subject: "Case 1", key: 1, deltas: [] });
+
+  it("names the bars that rose and fell, with no lesson and no title", () => {
+    const { cfg, engine, s0 } = run();
+    const { outcome } = applied(engine.applyAction(s0, "accept"));
+    const fb = buildFeedback(input(cfg, outcome!));
+    expect(fb).toMatchObject({ tone: "neutral", icon: "none", title: null, why: null, text: "Bar 1 rose. Bar 2 fell." });
+  });
+
+  it("is good when bars only rose, bad when they only fell, and says nothing changed otherwise", () => {
+    const { cfg, engine, s0 } = run();
+    const up = applied(engine.applyAction(s0, "accept")).outcome!;
+    expect(buildFeedback(input(cfg, { ...up, meterDeltas: [{ meter: "bar-1", delta: 3 }, { meter: "bar-3", delta: 1 }] }))).toMatchObject({ tone: "good", icon: "up", text: "Bar 1 and Bar 3 rose." });
+    expect(buildFeedback(input(cfg, { ...up, meterDeltas: [{ meter: "bar-1", delta: -3 }] }))).toMatchObject({ tone: "bad", icon: "down", text: "Bar 1 fell." });
+    expect(buildFeedback(input(cfg, { ...up, meterDeltas: [] }))).toMatchObject({ tone: "neutral", icon: "none", text: "Nothing changed." });
+  });
+
+  it("builds no feedback line for timing end", () => {
+    const { cfg, engine, s0 } = run("end");
+    const { outcome } = applied(engine.applyAction(s0, "accept"));
+    expect(buildFeedback(input(cfg, outcome!))).toBeNull();
+  });
+
+  it("announces the change with the existing keys, in bar order", () => {
+    const { cfg, engine, s0 } = run();
+    const { outcome } = applied(engine.applyAction(s0, "accept"));
+    expect(buildAnnouncement(input(cfg, outcome!))).toBe("Case 1: Accept. Bar 1 up 10 and Bar 2 down 5.");
+  });
+
+  it("announces a clamped change as applied, not as the card amount", () => {
+    const { cfg, engine, s0 } = run();
+    const nearTop = { ...s0, meters: { ...s0.meters, "bar-1": 95 } };
+    const { outcome } = applied(engine.applyAction(nearTop, "accept")); // +10 on 95 applies +5
+    expect(buildAnnouncement(input(cfg, outcome!))).toContain("Bar 1 up 5");
+  });
+
+  it("appends the ending line on an early end, even with timing end", () => {
+    for (const timing of ["inline", "end"] as const) {
+      const { cfg, engine, s0 } = run(timing);
+      let state = s0;
+      let last = null as ReturnType<typeof applied>["outcome"];
+      for (const id of ["accept", "accept", "accept"]) {
+        const t = applied(engine.applyAction(state, id));
+        state = t.state;
+        last = t.outcome;
+        if (state.ended !== undefined) break;
+      }
+      expect(state.ended).toEqual({ meter: "bar-1", side: "min" });
+      const text = buildAnnouncement({ ...input(cfg, last!), ended: state.ended });
+      expect(text.endsWith("The run is over. Bar 1 reached its lowest point.")).toBe(true);
+      if (timing === "end") expect(text).toBe("The run is over. Bar 1 reached its lowest point.");
+    }
+  });
+
+  it("uses the per-limit copy for a bar that ends at its highest point", () => {
+    const { cfg, engine, s0 } = run();
+    const { outcome } = applied(engine.applyAction(s0, "accept"));
+    expect(buildAnnouncement({ ...input(cfg, outcome!), ended: { meter: "bar-2", side: "max" } })).toContain("Bar 2 reached its highest point.");
+  });
+
+  it("never previews in meters mode", () => {
+    const { cfg, engine, s0 } = run();
+    const card = engine.currentCard(s0)!;
+    const action = cfg.actions[1]!;
+    expect(previewFor({ config: cfg, card, action, copy })).toBe(NO_PREVIEW);
   });
 });
