@@ -31,6 +31,8 @@ export type CompiledCardMap = CompiledCommon & {
   expected?: CompiledSource;
   /** Meters mode: per action, per meter, the field path or constant that gives the amount (declared order). */
   meters?: readonly (readonly [string, readonly (readonly [string, MeterSource])[]])[];
+  /** Meters mode: per action, the source of its lesson line. */
+  lessons?: readonly (readonly [string, CompiledSource])[];
 };
 
 export type MeterSource = { path: string } | { const: number };
@@ -127,6 +129,11 @@ export function compileCardMap(
     const compiled = c.source(source, [...base, "meta", key]);
     if (compiled !== undefined) meta.push([key, compiled]);
   }
+  const lessons: [string, CompiledSource][] = [];
+  for (const [action, source] of Object.entries(map.lessons ?? {})) {
+    const compiled = c.source(source, [...base, "lessons", action]);
+    if (compiled !== undefined) lessons.push([action, compiled]);
+  }
   if (c.errors.length > 0 || common === undefined) return err(c.errors);
   const meters =
     map.meters === undefined
@@ -138,6 +145,7 @@ export function compileCardMap(
   return ok({
     ...common,
     ...(meters === undefined ? {} : { meters }),
+    ...(map.lessons === undefined ? {} : { lessons }),
     ...(explanation === undefined ? {} : { explanation }),
     ...(glyph === undefined ? {} : { glyph }),
     ...(category === undefined ? {} : { category }),
@@ -262,6 +270,16 @@ export function mapCard(map: CompiledCardMap, record: Record<string, unknown>): 
     const amounts = readMeters(map.meters, record);
     if (!("meters" in amounts)) return drop("bad-meter-value", sourceId, amounts.path);
     draft["meters"] = amounts.meters;
+  }
+
+  if (map.lessons !== undefined) {
+    // an empty or missing cell leaves the action without a line; the card stays
+    const lines: Record<string, string> = {};
+    for (const [action, source] of map.lessons) {
+      const text = resolveText(source, record);
+      if (text !== undefined) Object.defineProperty(lines, action, { value: text, enumerable: true, writable: true, configurable: true });
+    }
+    if (Object.keys(lines).length > 0) draft["lessons"] = lines;
   }
 
   const parsed = CardSchema.safeParse(draft);
