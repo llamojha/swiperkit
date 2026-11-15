@@ -278,6 +278,9 @@ export function SwipeSession(props: SwipeSessionProps) {
   const resultsFresh = ui.screen === "results" && ui.fresh;
   useEffect(() => {
     if (!resultsFresh || engine === null) return;
+    // An early end was announced with the answer ("The run is over. ..."); a second announcement would replace it
+    // before a screen reader reads it. The results heading takes focus and says the rest.
+    if (ui.state.ended !== undefined) return;
     const result =
       engine.getResult(ui.state) ?? { answered: ui.state.answers.length, total: engine.progress(ui.state).total, sections: [] };
     announce(copyRef.current("results.announce", resultsAnnounceVars(result)));

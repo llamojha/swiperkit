@@ -141,6 +141,16 @@ describe("meters answers (Req 8.2, 8.4, 9.1, 9.5)", () => {
     expect(live()).toContain("The run is over. Bar 1 reached its lowest point.");
   });
 
+  it("keeps the early-end announcement after the results open (D3: results.announce must not replace it)", async () => {
+    mount(3, { opts: { timing: "end" }, cards: [flat(3, 60), flat(3, 1)] });
+    await firstCard();
+    press("ArrowLeft");
+    await screen.findByRole("heading", { name: "Results" });
+    await new Promise((r) => setTimeout(r, 100)); // several frames: any later announcement has been made by now
+    expect(live()).toContain("The run is over. Bar 1 reached its lowest point.");
+    expect(live()).not.toBe("Results are ready.");
+  });
+
   it("plays a normal finish to the results", async () => {
     mount(3, { cards: [flat(3, 1), flat(3, 1)] });
     await firstCard();
