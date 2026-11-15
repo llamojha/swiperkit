@@ -1,0 +1,5 @@
+State: needs-input
+App folder: none
+Build iterations: 0
+Log: none
+(the app name launch-week is taken, because launch-week-app/ already exists. create-app.mjs refused and exited 1. No files were changed.)

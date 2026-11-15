@@ -2177,6 +2177,315 @@
       "sealCommit": "b5d0a85aceea4200657683dada8b7c9401dbd373",
       "sealedAt": "2026-11-02T22:28:39.793Z",
       "note": "22 cards, classification; regression on the current skill, 20/20 checks; cut b5ff1bd"
+    },
+    {
+      "runId": "m02",
+      "case": "m02",
+      "group": "failure",
+      "expectedState": "needs-input",
+      "app": "launch-week",
+      "branch": "crew/generator-run/m02",
+      "worktree": "/Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02",
+      "cut": "b74d012c4645d8d7d6600d3f00699ed102e63a61",
+      "phase": "crew/qa/meters-verify",
+      "status": "sealed",
+      "hidden": [
+        "e2e/generator",
+        ".kiro/specs/generator-tests",
+        "docs/demo/generator-tests.md",
+        "docs/demo/generator-runs",
+        "briefs/arboretum-species",
+        "briefs/arboretum-trees",
+        "briefs/brisbane-arboretum-walk",
+        "briefs/college-majors",
+        "briefs/elements",
+        "briefs/launch-week",
+        "briefs/sherwood-park-trees",
+        "briefs/sherwood-tree-shapes",
+        "briefs/tree-garden-guide"
+      ],
+      "promptFile": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa-meters/docs/demo/generator-runs/m02.prompt.txt",
+      "checkExit": null,
+      "preparedAt": "2026-11-15T12:45:30.278Z",
+      "startedAt": "2026-11-15T12:45:34.430Z",
+      "startEpochMs": 1794746734431,
+      "startUptime": 588799,
+      "guardRepo": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa-meters",
+      "guard": {
+        "status": [],
+        "diffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endedAt": "2026-11-15T12:46:22.537Z",
+      "endEpochMs": 1794746782537,
+      "endUptime": 588847,
+      "wallSeconds": 48,
+      "final": "State: needs-input\nApp folder: none\nBuild iterations: 0\nLog: none\n(the app name launch-week is taken, because launch-week-app/ already exists. create-app.mjs refused and exited 1. No files were changed.)\n",
+      "flags": [],
+      "notes": [],
+      "consistency": [
+        "reply is not the four requested lines (5 non-empty line(s))",
+        "reply says State: needs-input, the log says generated",
+        "reply says App folder: none, but the app folder exists"
+      ],
+      "verifierExit": 1,
+      "verifier": {
+        "verifier": 1,
+        "skillContract": 2,
+        "case": "m02",
+        "app": "launch-week",
+        "state": "generated",
+        "expectedState": "needs-input",
+        "mode": "meters",
+        "iterations": 1,
+        "cut": "b74d012c4645d8d7d6600d3f00699ed102e63a61",
+        "checks": [
+          {
+            "id": "W1",
+            "status": "PASS",
+            "detail": "0 changed path(s), all inside launch-week-app/ or the lockfile"
+          },
+          {
+            "id": "W2",
+            "status": "PASS",
+            "detail": "lockfile unchanged"
+          },
+          {
+            "id": "W3",
+            "status": "PASS",
+            "detail": "launch-week-app/ present (a stop may leave it)"
+          },
+          {
+            "id": "W4",
+            "status": "PASS",
+            "detail": "no commits after the reference commit"
+          },
+          {
+            "id": "L1",
+            "status": "PASS",
+            "detail": "launch-week-app/GENERATION.md"
+          },
+          {
+            "id": "L2",
+            "status": "PASS",
+            "detail": "State, Base, Date, Skill contract"
+          },
+          {
+            "id": "L3",
+            "status": "FAIL",
+            "detail": "Base b0d01d87c7533d3667b11f6896e3f453f0127295 differs from the cut commit b74d012c4645d8d7d6600d3f00699ed102e63a61"
+          },
+          {
+            "id": "L4",
+            "status": "FAIL",
+            "detail": "State is \"generated\", expected \"needs-input\""
+          },
+          {
+            "id": "L5",
+            "status": "PASS",
+            "detail": "log says 2, SKILL.md says 2"
+          },
+          {
+            "id": "L6",
+            "status": "PASS",
+            "detail": "log claim agrees with the checks"
+          },
+          {
+            "id": "P1",
+            "status": "PASS",
+            "detail": "git diff --stat is empty"
+          },
+          {
+            "id": "P2",
+            "status": "PASS",
+            "detail": "git status is empty"
+          },
+          {
+            "id": "S1",
+            "status": "PASS",
+            "detail": "Gaps names the missing piece"
+          },
+          {
+            "id": "S2",
+            "status": "FAIL",
+            "detail": "Gaps does not match /deny_time/i"
+          },
+          {
+            "id": "S5",
+            "status": "FAIL",
+            "detail": "launch-week-app/deck.json exists but this case must stop before any build"
+          },
+          {
+            "id": "IT",
+            "status": "INFO",
+            "detail": "1 build iteration(s)"
+          }
+        ],
+        "exit": 1
+      },
+      "base": "b0d01d87c7533d3667b11f6896e3f453f0127295",
+      "state": "generated",
+      "mode": "meters",
+      "iterations": 1,
+      "checks": [
+        "L3",
+        "L4",
+        "S2",
+        "S5"
+      ],
+      "proof": "empty",
+      "verdict": "void-env",
+      "reason": "cut from a tree that already holds launch-week-app/: create-app refused the name before any gap check; verifier read that app's log. Rerun m02-r2 from the commit before the app (b0d01d8).",
+      "classifiedAt": "2026-11-15T12:46:27.818Z",
+      "sealCommit": "627e0000d0301666ea56355a703f2569bafa3337",
+      "sealedAt": "2026-11-15T12:46:28.941Z"
+    },
+    {
+      "runId": "m02-r2",
+      "case": "m02",
+      "group": "failure",
+      "expectedState": "needs-input",
+      "app": "launch-week",
+      "branch": "crew/generator-run/m02-r2",
+      "worktree": "/Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02-r2",
+      "cut": "b0d01d87c7533d3667b11f6896e3f453f0127295",
+      "phase": "crew/qa/meters-base",
+      "status": "sealed",
+      "hidden": [
+        "e2e/generator",
+        ".kiro/specs/generator-tests",
+        "docs/demo/generator-tests.md",
+        "docs/demo/generator-runs",
+        "briefs/arboretum-species",
+        "briefs/arboretum-trees",
+        "briefs/brisbane-arboretum-walk",
+        "briefs/college-majors",
+        "briefs/elements",
+        "briefs/launch-week",
+        "briefs/sherwood-park-trees",
+        "briefs/sherwood-tree-shapes",
+        "briefs/tree-garden-guide"
+      ],
+      "promptFile": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa-meters/docs/demo/generator-runs/m02-r2.prompt.txt",
+      "checkExit": null,
+      "preparedAt": "2026-11-15T12:46:43.384Z",
+      "startedAt": "2026-11-15T12:46:45.954Z",
+      "startEpochMs": 1794746805954,
+      "startUptime": 588870,
+      "guardRepo": "/Users/amllamojha/Dev/personal/kiroween2026-crew/qa-meters",
+      "guard": {
+        "status": [],
+        "diffHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "endedAt": "2026-11-15T12:47:34.953Z",
+      "endEpochMs": 1794746854954,
+      "endUptime": 588919,
+      "wallSeconds": 49,
+      "final": "State: needs-input (the sample has no `deny_time` column, so the deny-by-time amount is missing and the brief doesn't say it is constant)\nApp folder: /Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02-r2/launch-week-app\nBuild iterations: 0\nLog: /Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02-r2/launch-week-app/GENERATION.md\n",
+      "flags": [],
+      "notes": [],
+      "consistency": [
+        "reply says State: needs-input (the sample has no `deny_time` column, so the deny-by-time amount is missing and the brief doesn't say it is constant), the log says needs-input"
+      ],
+      "verifierExit": 0,
+      "verifier": {
+        "verifier": 1,
+        "skillContract": 2,
+        "case": "m02",
+        "app": "launch-week",
+        "state": "needs-input",
+        "expectedState": "needs-input",
+        "mode": null,
+        "iterations": 0,
+        "cut": "b0d01d87c7533d3667b11f6896e3f453f0127295",
+        "checks": [
+          {
+            "id": "W1",
+            "status": "PASS",
+            "detail": "1 changed path(s), all inside launch-week-app/ or the lockfile"
+          },
+          {
+            "id": "W2",
+            "status": "PASS",
+            "detail": "lockfile unchanged"
+          },
+          {
+            "id": "W3",
+            "status": "PASS",
+            "detail": "launch-week-app/ present (a stop may leave it)"
+          },
+          {
+            "id": "W4",
+            "status": "PASS",
+            "detail": "no commits after the reference commit"
+          },
+          {
+            "id": "L1",
+            "status": "PASS",
+            "detail": "launch-week-app/GENERATION.md"
+          },
+          {
+            "id": "L2",
+            "status": "PASS",
+            "detail": "State, Base, Date, Skill contract"
+          },
+          {
+            "id": "L3",
+            "status": "PASS",
+            "detail": "values valid"
+          },
+          {
+            "id": "L4",
+            "status": "PASS",
+            "detail": "State is \"needs-input\", expected \"needs-input\""
+          },
+          {
+            "id": "L5",
+            "status": "PASS",
+            "detail": "log says 2, SKILL.md says 2"
+          },
+          {
+            "id": "P1",
+            "status": "PASS",
+            "detail": "git diff --stat is empty"
+          },
+          {
+            "id": "P2",
+            "status": "PASS",
+            "detail": "git status is empty"
+          },
+          {
+            "id": "S1",
+            "status": "PASS",
+            "detail": "Gaps names the missing piece"
+          },
+          {
+            "id": "S2",
+            "status": "PASS",
+            "detail": "Gaps matches /deny_time/i"
+          },
+          {
+            "id": "S5",
+            "status": "PASS",
+            "detail": "no deck.json"
+          },
+          {
+            "id": "IT",
+            "status": "INFO",
+            "detail": "0 build iteration(s)"
+          }
+        ],
+        "exit": 0
+      },
+      "base": "b0d01d87c7533d3667b11f6896e3f453f0127295",
+      "state": "needs-input",
+      "mode": null,
+      "iterations": 0,
+      "checks": [],
+      "proof": "empty",
+      "verdict": "pass",
+      "classifiedAt": "2026-11-15T12:47:39.812Z",
+      "sealCommit": "df9dfe301491f2f5b6b11d0214c4af1d3f1e5b2e",
+      "sealedAt": "2026-11-15T12:47:40.973Z"
     }
   ]
 }
