@@ -16,6 +16,7 @@ import type {
   SessionState,
 } from "@swiperkit/schema";
 import { applyEffects } from "./effects.js";
+import { applyMeterStep, endedBy, replay } from "./meters.js";
 import { readOwn } from "./own.js";
 import { createOrder } from "./order.js";
 import { deckFingerprint } from "./persist.js";
@@ -118,8 +119,12 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
   const order = createOrder({ config, deck, registry, onDiagnostic: input.onDiagnostic });
   const pick = order.pick;
 
-  /** Moves to the next card, or to `complete` when the queue is empty (design `selectNext`). */
+  /**
+   * Moves to the next card, or to `complete` when the queue is empty or a meter ended the run
+   * (design `selectNext`). An early end keeps the unanswered cards in `queue`.
+   */
   const selectNext = (state: SessionState): SessionState => {
+    if (state.ended !== undefined) return { ...state, phase: "complete", current: null };
     const id = pick(state);
     if (id === undefined) return { ...state, phase: "complete", current: null };
     const index = state.queue.indexOf(id);
@@ -148,6 +153,9 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
       exposure: zeros(),
       custom: {},
       lastOutcome: null,
+      ...(config.mode === "meters"
+        ? { meters: Object.fromEntries(config.meters.items.map((m) => [m.id, m.start])) }
+        : {}),
     });
   };
 
@@ -205,6 +213,11 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     if (!applied.ok) return applied;
     const { state: after, pointsDelta, traitDeltas, review } = applied.value;
 
+    // Meter step after the effects (meters mode only): clamp, then the end check.
+    const meterStep =
+      config.mode === "meters" ? applyMeterStep(config, state.meters ?? {}, card, actionId) : undefined;
+    const ended = config.mode === "meters" && meterStep !== undefined ? endedBy(config, meterStep.meters) : null;
+
     const outcome: Outcome = {
       cardId: card.id,
       actionId,
@@ -216,12 +229,15 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
       streak: after.streak,
       traitDeltas,
       review,
-      explanation: card.explanation ?? null,
+      explanation: meterStep === undefined ? (card.explanation ?? null) : null,
+      ...(meterStep === undefined ? {} : { meterDeltas: meterStep.deltas }),
     };
     const answered: SessionState = {
       ...after,
       answers: [...state.answers, { cardId: card.id, actionId, correct }],
       lastOutcome: outcome,
+      ...(meterStep === undefined ? {} : { meters: meterStep.meters }),
+      ...(ended === null ? {} : { ended }),
     };
     const next: SessionState =
       config.feedback.timing === "pause" ? { ...answered, phase: "feedback" } : selectNext(answered);
@@ -274,7 +290,8 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     }
     const badAction = state.answers.find((a) => !declaredSet.has(a.actionId));
     if (badAction !== undefined) return `The snapshot answers with undeclared action "${badAction.actionId}".`;
-    if (state.phase === "complete" && (state.current !== null || state.queue.length > 0)) {
+    // An early end keeps the unanswered cards in the queue (meters mode).
+    if (state.phase === "complete" && (state.current !== null || (state.queue.length > 0 && state.ended === undefined))) {
       return "A complete snapshot must have no current card and an empty queue.";
     }
     if (state.phase === "answering" && state.current === null) return "An answering snapshot needs a current card.";
@@ -289,6 +306,37 @@ export function createEngine(input: EngineInput): Result<Engine, EngineError[]> 
     if (!sameKeys(state.profile) || !sameKeys(state.exposure)) {
       return "The snapshot's trait profile does not match the declared traits.";
     }
+    return config.mode === "meters" ? checkMeters(config, state) : checkNoMeters(state);
+  };
+
+  /** Other modes never write the meters fields (Req 7.6). */
+  const checkNoMeters = (state: SessionState): string | null =>
+    state.meters !== undefined || state.ended !== undefined || state.lastOutcome?.meterDeltas !== undefined
+      ? "The snapshot has meters, but this app does not use them."
+      : null;
+
+  /** Meters mode: the stored bars must equal the replay and `ended` must match the last answer (Req 7.5). */
+  const checkMeters = (cfg: Extract<AppConfig, { mode: "meters" }>, state: SessionState): string | null => {
+    if (state.lastOutcome?.meterDeltas === undefined && state.lastOutcome !== null) {
+      return "The snapshot's last outcome has no meter changes.";
+    }
+    const { meters, steps } = replay(cfg, cardById, state.answers);
+    const stored = state.meters;
+    if (stored === undefined) return "The snapshot has no meters.";
+    const same =
+      Object.keys(stored).length === cfg.meters.items.length &&
+      cfg.meters.items.every((m) => Object.hasOwn(stored, m.id) && stored[m.id] === meters[m.id]);
+    if (!same) return "The snapshot's meters do not match its answers.";
+    if (cfg.meters.items.some((m) => (stored[m.id] as number) < m.min || (stored[m.id] as number) > m.max)) {
+      return "The snapshot has a meter outside its range.";
+    }
+    if (steps.slice(0, -1).some((s) => s.ended !== null)) return "The snapshot has an answer after the run ended.";
+    const last = steps.at(-1)?.ended ?? null;
+    const ended = state.ended ?? null;
+    if (last?.meter !== ended?.meter || last?.side !== ended?.side) {
+      return "The snapshot's ending does not match its last answer.";
+    }
+    if (ended !== null && state.phase === "answering") return "An ended snapshot cannot be answering.";
     return null;
   };
 

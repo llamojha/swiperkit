@@ -24,6 +24,8 @@ describe("legacy session fixtures", () => {
       expect(restored.ok).toBe(true);
       if (!restored.ok) return;
       expect(engine.serialize(restored.value)).toBe(raw);
+      // deckFingerprint of a deck without meters is unchanged (meters-mode Req 7.8)
+      expect((JSON.parse(raw) as { fingerprint: string }).fingerprint).toBe(engine.fingerprint);
     });
   }
 });

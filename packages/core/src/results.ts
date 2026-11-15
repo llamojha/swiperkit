@@ -8,6 +8,7 @@ import type {
   ResultStrategyConfig,
   SessionState,
 } from "@swiperkit/schema";
+import { replay } from "./meters.js";
 import { readOwn } from "./own.js";
 import type { Registry } from "./registry.js";
 import type { EngineError } from "./result.js";
@@ -38,6 +39,13 @@ export type ResultSection =
     }
   | { kind: "trait-profile"; traits: TraitScore[]; archetype: Archetype }
   | { kind: "recommend"; items: { id: CardId; title: string; match: number; percent: number }[] }
+  | {
+      kind: "meter-summary";
+      answered: number;
+      total: number;
+      meters: { id: string; label: string; start: number; min: number; max: number; value: number; travel: number }[];
+      ending: { meter: string; label: string; side: "min" | "max" } | null;
+    }
   | { kind: "custom"; name: string; data: JsonValue | null; error?: EngineError };
 
 export type SessionResult = { answered: number; total: number; sections: ResultSection[] };
@@ -130,6 +138,26 @@ function recommend({ deck, scores }: Inputs, { topN }: Strategy<"recommend">): R
   return { kind: "recommend", items: ranked.slice(0, topN) };
 }
 
+/** Final bars against their start and range, with travel (sum of absolute applied changes) per bar. */
+function meterSummary({ config, deck, state }: Inputs): ResultSection {
+  const answered = state.answers.length;
+  const total = deck.cards.length;
+  if (config.mode !== "meters") return { kind: "meter-summary", answered, total, meters: [], ending: null };
+  const { steps } = replay(config, new Map(deck.cards.map((c) => [c.id, c])), state.answers);
+  const meters = config.meters.items.map((m, i) => ({
+    id: m.id,
+    label: m.label,
+    start: m.start,
+    min: m.min,
+    max: m.max,
+    value: readOwn(state.meters ?? {}, m.id) ?? m.start,
+    travel: steps.reduce((sum, s) => sum + Math.abs(s.applied[i] ?? 0), 0),
+  }));
+  const label = (id: string) => config.meters.items.find((m) => m.id === id)?.label ?? id;
+  const ending = state.ended === undefined ? null : { ...state.ended, label: label(state.ended.meter) };
+  return { kind: "meter-summary", answered, total, meters, ending };
+}
+
 /** Calls the registered result on copies of its inputs; any failure becomes `data: null` + `error`. */
 function custom({ config, deck, registry, state }: Inputs, strategy: Strategy<"custom">): ResultSection {
   const { name } = strategy;
@@ -161,6 +189,8 @@ function section(inputs: Inputs, strategy: ResultStrategyConfig): ResultSection 
       return traitProfile(inputs, strategy);
     case "recommend":
       return recommend(inputs, strategy);
+    case "meter-summary":
+      return meterSummary(inputs);
     case "custom":
       return custom(inputs, strategy);
   }
