@@ -130,7 +130,7 @@ Write `deck.config.ts` (input, map, select, optional catalog) and `swiper.config
   | `note` | `map.explanation` |
 
   Every action must name every bar. A zero is a `0` cell; an empty or missing cell drops the card (`bad-meter-value`), it is never read as zero. Use `{ const: n }` instead of a column only when the brief says a pair is constant. Do not write `balanceBy` (there is no answer to balance); keep `size`, `seed` and `dedupeBy` as below.
-- **Size and balance.** `select.size` between 20 and 30. `balanceBy: "expected"` in classification, a mapped field in preference, none in meters. `seed` an integer. Source of truth: the brief's seed if it gives one, else the design's, else 2026; name which one you used in the log. (If the brief says 2026 and the design says 7, the brief wins because it is the run's input.) `dedupeBy: "title"` when titles can repeat.
+- **Size and balance.** `select.size` between 20 and 30. `balanceBy: "expected"` in classification, a mapped field in preference, none in meters. `seed` an integer. Source of truth: the brief's seed if it gives one, else the design's, else 2026; name which one you used in the log. (If the brief says 2026 and the design says 7, the brief wins because it is the run's input.) `dedupeBy: "title"` when titles can repeat. In `meters` mode, when the brief gives no size, use 24 (a run ends after a handful of cards, so the deck only needs enough variety that two runs differ); stay inside 20 to 30 and write the size and the reason in the log. Reading the design for a seed is optional: if you did not read it, and the brief gives no seed, use 2026.
 - **No custom function** (registered by name in `registry.ts`) unless the brief cannot be met with the built-in stages. If you register one, justify it in the log; `registry.ts` stays `defineRegistry({})` otherwise.
 - **Copy.** Put wording in `copy` (step 7), not in components.
 - **Validate.** After writing, run the app's config through `parseAppConfig` and fix the config, never the schema, until it passes. The quickest check:
@@ -180,6 +180,18 @@ Exit codes of the CLI: 0 built, 1 build error (invalid config, reader error), 2 
 
 **Copy.** Put the player-facing words in `copy` in `swiper.config.ts`, on the keys listed in `.kiro/specs/swiper-ui/design.md` "Copy keys" (read only; defaults are in `packages/ui/src/copy/defaults.ts`). Write at least: `prompt` (the question the player answers), `hint.first` (first-run line), `action.<id>.sub` for every action (a short sublabel from the brief's vocabulary), `results.score.high` / `.mid` / `.low` (classification and preference; in `meters` mode write instead `results.meters.title`, `results.meters.finished`, `results.meters.ended`, `results.lessons.title` and `results.lessons.empty`, plus a short hint line that names what ends the run), `state.loading.*`, `state.empty.*`, `state.error.*`, `state.resume.*`. Keep the default `feedback.*` and, in meters mode, the default `stat.meter.*` and `announce.*` keys unless the brief's tone needs a change; write heading and ending lines only, never a lesson (lessons are sample data, stop rule 3). Everyday words, no engine terms, no emoji, no scolding on a wrong answer. Put the app name and the one-line `instruction` in `app`; `app.description` is accepted too (up to 200 characters) and is worth setting. Add a Haunted copy map under `variants.haunted.` keys (`variants.haunted.prompt`, `variants.haunted.hint.first`, sublabels, result lines): it changes wording only, never an action label or a rule.
 
+Copy syntax: `copy` is one flat object, declared as `const COPY = { ... }` and passed as `copy: COPY` in `defineAppConfig`. Every key is a string and the dots are part of the key, so a key with a dot is quoted. The Haunted key for any entry is the same key with `variants.haunted.` in front of it:
+
+```ts
+const COPY = {
+  prompt: "Which request do you take?",
+  "hint.first": "Swipe right to accept, left to deny.",
+  "action.accept.sub": "say yes",
+  "variants.haunted.prompt": "A spooky request. Which do you take?",
+  "variants.haunted.action.accept.sub": "say yes, if you dare",
+};
+```
+
 If the brief asks for a closing line such as "Check your local rules too", put it in `app.instruction` or a copy key, and once only.
 
 **ATTRIBUTION.md.** Fill every section: Source (dataset name and URL), Licence (name, link to its text, the exact attribution line), Retrieved (date), Files (the files that hold the data), Changes made (fields kept, records dropped by which rule, text cleaned, answer rules in words), Own work (code, theme, wording; say no third-party image or asset is used, or list it). Stop with `needs-input` if the licence does not permit reuse with attribution.
@@ -212,7 +224,7 @@ Run `pnpm --filter <name>-app test` now. It must pass before step 8.
 
 ### 9. Prove
 
-1. Write `<name>-app/boundary-words.json`: a JSON array of lowercase, alphanumeric domain words from the brief that no package may contain (for example the topic and its category words). Do not include a word that also names a generic code concept (for example `bin`, which `packages/data` uses for its CLI entry, or `item`, `card`, `list`). Check each candidate word with `git grep -niwl "<word>" -- packages/`; any hit means the word is also used generically, so drop it (for example `strings` is a code word and `percussion` is not). A word with no hit is safe to list.
+1. Write `<name>-app/boundary-words.json`: a JSON array of lowercase, alphanumeric domain words from the brief that no package may contain (for example the topic and its category words). Do not include a word that also names a generic code concept (for example `bin`, which `packages/data` uses for its CLI entry, or `item`, `card`, `list`). Check each candidate word with `git grep -niwl "<word>" -- packages/`; any hit means the word is also used generically, so drop it (for example `strings` is a code word and `percussion` is not). A word with no hit is safe to list. List 5 to 10 words; fewer is fine when the brief has few domain words, and a short list that passes is better than a long one with hits. In `meters` mode the bar names and the app name are usually generic words that packages use, so expect to drop them and prefer words from the request texts.
 2. Run and capture the output of:
 
    ```sh

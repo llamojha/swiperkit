@@ -116,7 +116,7 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
 - [ ] 6. Verification (T8, PR 6)
   - Depends on: groups 1 to 5 merged; 6.1 can start after group 2.
   - Done when: a report in `~/Dev/personal/hackathons/kiroween-2026/` (written by the owner's session from QA's findings) gives the verdict "works" with no open blocker; every requirement id of this spec is covered by a passing check listed in the report.
-  - [ ] 6.1 `[QA]` Extend `e2e/support` `playThrough` with an option that plays until the results heading appears (an early end counts), and add a `MODE` value to the CONFIG block of `e2e/templates/app-smoke.spec.ts` (`"cards"` keeps today's behaviour exactly; `"until-results"` uses the new option). Existing app specs stay unchanged and pass.
+  - [x] 6.1 `[QA]` Extend `e2e/support` `playThrough` with an option that plays until the results heading appears (an early end counts), and add a `MODE` value to the CONFIG block of `e2e/templates/app-smoke.spec.ts` (`"cards"` keeps today's behaviour exactly; `"until-results"` uses the new option). Existing app specs stay unchanged and pass.
     - _Requirements: 13.2, 11.1_
   - [ ] 6.2 `[QA]` Proof app e2e at 390x844 and 320x568: keyboard play to the results; bars and deltas visible and labelled; lessons present and ordered; card, buttons and key hints on screen; reduced motion (`prefers-reduced-motion`) check; one early end and one normal finish by scripted choices (use a seed or `order: sequential` in a test-only run).
     - _Requirements: 8.1, 8.5, 8.6, 9.2, 9.6, 9.7, 13.2_
