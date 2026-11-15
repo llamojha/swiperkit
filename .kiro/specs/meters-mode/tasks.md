@@ -104,13 +104,13 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
 - [ ] 5. Proof app (T7, PR 5)
   - Depends on: groups 1 to 4 merged.
   - Done when: `git diff --stat <base> -- packages/` and `git status --porcelain -- packages/` print nothing for the run; the app is registered on the site at its own path; its tests are green; `GENERATION.md` says `generated`, mode `meters`, `Skill contract: 2`.
-  - [ ] 5.1 `[AppBuilder]` Run the skill (fresh mate, contract 2) on the m01 brief; record the base commit first. The run must produce `<name>-app/` with every template file filled and no change outside it (apart from the lockfile importer entry).
+  - [x] 5.1 `[AppBuilder]` Run the skill (fresh mate, contract 2) on the m01 brief; record the base commit first. The run must produce `<name>-app/` with every template file filled and no change outside it (apart from the lockfile importer entry).
     - _Requirements: 13.1, 10.3_
-  - [ ] 5.2 `[AppBuilder]` Register the app on the site (path, landing page entry) as `SKILL.md` step 10 and the README "Create a new app" section describe, and add its e2e spec from the template (meters variant of task 6.1).
+  - [x] 5.2 `[AppBuilder]` Register the app on the site (path, landing page entry) as `SKILL.md` step 10 and the README "Create a new app" section describe, and add its e2e spec from the template (meters variant of task 6.1).
     - _Requirements: 13.1, 13.2_
-  - [ ] 5.3 `[Curator]` Review `deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json`; confirm the amounts and the playability numbers.
+  - [x] 5.3 `[Curator]` Review `deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json`; confirm the amounts and the playability numbers.
     - _Requirements: 6.3, 6.5, 10.7_
-  - [ ] 5.4 `[AppBuilder]` Checkpoint: `pnpm check`, `pnpm --filter <name>-app test`, `pnpm check:boundaries`, and the proof commands of the skill's step 9 pass.
+  - [x] 5.4 `[AppBuilder]` Checkpoint: `pnpm check`, `pnpm --filter <name>-app test`, `pnpm check:boundaries`, and the proof commands of the skill's step 9 pass.
     - _Requirements: 13.1, 11.2, 11.3_
 
 - [ ] 6. Verification (T8, PR 6)
