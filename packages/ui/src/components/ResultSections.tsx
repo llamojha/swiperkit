@@ -4,7 +4,7 @@ import type { CopyFn } from "../copy/copy";
 
 export type ResultSectionsProps = { result: SessionResult; config: AppConfig; deck: Deck; copy: CopyFn };
 
-/** Default renderers for the five result kinds, in the order the engine returned them (Req 17.1, 17.2). */
+/** Default renderers for the result kinds, in the order the engine returned them (Req 17.1, 17.2). */
 export function ResultSections({ result, config, deck, copy }: ResultSectionsProps) {
   return (
     <>
@@ -19,6 +19,9 @@ export function ResultSections({ result, config, deck, copy }: ResultSectionsPro
             return <TraitProfile key={key} section={section} copy={copy} />;
           case "recommend":
             return <Recommend key={key} section={section} copy={copy} />;
+          case "meter-summary":
+            return <MeterSummary key={key} section={section} copy={copy} />;
+          // Lessons slot (task 3.5): the `lessons` section renders here, after the bars, in the order the app's `result` list gives.
           case "custom":
             return null; // only the `results` slot renders custom sections
         }
@@ -118,6 +121,38 @@ function Recommend({ section, copy }: { section: Of<"recommend">; copy: CopyFn }
         ))}
       </ul>
       <p className="sk-result-note">{copy("results.recommend.note")}</p>
+    </section>
+  );
+}
+
+const percentOf = (n: number, min: number, max: number): number => (max > min ? Math.round(((n - min) / (max - min)) * 100) : 0);
+
+/** The ending line: the app's own `results.meters.end.<bar>.<side>` when set, else the default. */
+function endingLine(ending: NonNullable<Of<"meter-summary">["ending"]>, copy: CopyFn): string {
+  const vars = { label: ending.label, limit: copy(`meters.limit.${ending.side}`) };
+  return copy(`results.meters.end.${ending.meter}.${ending.side}`, vars) || copy("results.meters.ended", vars);
+}
+
+function MeterSummary({ section, copy }: { section: Of<"meter-summary">; copy: CopyFn }) {
+  return (
+    <section className="sk-result-block sk-result-meters" aria-labelledby="sk-result-meters-title">
+      <h3 id="sk-result-meters-title" className="sk-result-title">
+        {copy("results.meters.title")}
+      </h3>
+      <p className="sk-result-headline">{section.ending ? endingLine(section.ending, copy) : copy("results.meters.finished")}</p>
+      <ul className="sk-result-list">
+        {section.meters.map((m) => (
+          <li key={m.id} className="sk-result-meter" data-ended={section.ending?.meter === m.id ? "true" : undefined}>
+            <span className="sk-result-meter-line">
+              {copy("results.meters.row", { label: m.label, value: m.value, start: m.start, min: m.min, max: m.max })}
+            </span>
+            <span className="sk-mbar" aria-hidden="true">
+              <span className="sk-mbar-fill" style={{ width: `${percentOf(m.value, m.min, m.max)}%` }} />
+              <span className="sk-mbar-start" style={{ left: `${percentOf(m.start, m.min, m.max)}%` }} />
+            </span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

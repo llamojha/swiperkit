@@ -14,6 +14,7 @@
     { "fg": "bad", "bg": "surface", "kind": "text", "use": "wrong-answer text and icon on the card" },
     { "fg": "accent", "bg": "bg", "kind": "ui", "use": "accent icons and gauge fill on the page" },
     { "fg": "gauge", "bg": "bg", "kind": "ui", "use": "empty part of a gauge on the page" },
+    { "fg": "bad", "bg": "bg", "kind": "ui", "use": "loss tick past the end of a bar gauge, on the page (the tick sits outside the track)" },
     { "fg": "focus", "bg": "bg", "kind": "ui", "use": "focus ring on the page" },
     { "fg": "focus", "bg": "surface", "kind": "ui", "use": "focus ring on the card" }
   ]

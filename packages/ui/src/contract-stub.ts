@@ -18,6 +18,8 @@ export type {
   Issue,
   JsonPrimitive,
   JsonValue,
+  MeterDef,
+  MetersConfig,
   Outcome,
   PreferenceConfig,
   SessionState,

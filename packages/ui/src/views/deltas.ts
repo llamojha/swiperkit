@@ -1,4 +1,4 @@
-import type { AppConfig, Card, TraitId, TraitScore } from "../contract-stub";
+import type { AppConfig, Card, MetersConfig, Outcome, TraitId, TraitScore } from "../contract-stub";
 
 /** How long a change value such as "+12" stays on screen (ms). Mirrors `--sk-motion-delta-hold`. */
 export const DELTA_HOLD_MS = 1700;
@@ -40,4 +40,19 @@ export function formatDelta(value: number): string {
 export type DeltaTone = "good" | "bad" | "muted";
 export function deltaTone(value: number): DeltaTone {
   return value > 0 ? "good" : value < 0 ? "bad" : "muted";
+}
+
+/** Applied changes of one answer in meters mode, in declaration order, straight from the outcome (no percent maths). */
+export function meterDeltasOf(outcome: Pick<Outcome, "meterDeltas">): { id: string; value: number }[] {
+  return (outcome.meterDeltas ?? []).map((d) => ({ id: d.meter, value: d.delta }));
+}
+
+/**
+ * "bad" when the change moves toward the side that ends the run, "good" when it moves away from it,
+ * "muted" for a bar that cannot end the run, for side "both" and for a zero change.
+ */
+export function meterTone(endWhen: MetersConfig["endWhen"], meterId: string, delta: number): DeltaTone {
+  const side = endWhen !== undefined && Object.hasOwn(endWhen.at, meterId) ? endWhen.at[meterId] : undefined;
+  if (delta === 0 || (side !== "min" && side !== "max")) return "muted";
+  return (side === "min") === delta < 0 ? "bad" : "good";
 }

@@ -52,6 +52,20 @@
 .sk-gauge { display: flex; align-items: flex-end; width: 1.1em; height: 1.4em; border-radius: var(--sk-radius-key); background: var(--sk-color-gauge); overflow: hidden; }
 .sk-gauge-fill { display: block; width: 100%; background: var(--sk-color-accent); transition: height var(--sk-motion-pulse) ease; }
 
+/* meters: a vertical gauge, a loss tick past the end that ends the run, a one-line label cut with an ellipsis */
+.sk-mgauge { position: relative; display: block; width: 1.1em; height: 1.4em; margin-block: 3px; }
+.sk-mgauge-track { display: flex; align-items: flex-end; width: 100%; height: 100%; border-radius: var(--sk-radius-key); background: var(--sk-color-gauge); overflow: hidden; }
+.sk-mgauge-fill { display: block; width: 100%; background: var(--sk-color-accent); transition: height var(--sk-motion-pulse) ease; }
+.sk-gauge-tick { position: absolute; left: -3px; right: -3px; height: 2px; border-radius: 1px; background: var(--sk-color-bad); }
+.sk-gauge-tick--min { bottom: -3px; }
+.sk-gauge-tick--max { top: -3px; }
+.sk-stats[data-meters] { gap: var(--sk-space-1); }
+.sk-stats[data-meters] .sk-stat-visual { width: 100%; min-width: 0; }
+.sk-stats[data-meters] .sk-lab { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* 7 or more bars: a horizontal strip with a fixed height; each bar keeps a readable width and focus scrolls it into view */
+.sk-stats[data-strip] { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.sk-stats[data-strip] .sk-stat { flex: 0 0 calc(var(--sk-touch-target) * 1.5); scroll-snap-align: start; }
+
 .sk-pre, .sk-delta { position: absolute; top: 0; left: 50%; translate: -50% 0; display: flex; align-items: flex-end; gap: 1px; height: calc(var(--sk-space-unit) * 4); line-height: 1; pointer-events: none; }
 .sk-pre { opacity: 0; transition: opacity var(--sk-motion-fast) ease; }
 .sk-arrow { display: block; }
@@ -72,7 +86,7 @@
 .sk-delta--muted { color: var(--sk-color-muted); }
 @keyframes sk-delta { 0% { translate: -50% 5px; opacity: 0; } 12% { translate: -50% 0; opacity: 1; } 65% { opacity: 1; } 100% { translate: -50% -4px; opacity: 0; } }
 .sk-stats[data-reduced] .sk-delta { animation: none; opacity: 1; }
-.sk-stats[data-reduced] .sk-gauge-fill { transition: none; }
+.sk-stats[data-reduced] .sk-gauge-fill, .sk-stats[data-reduced] .sk-mgauge-fill { transition: none; }
 
 .sk-prompt { flex: none; margin: var(--sk-space-1) 0 0; text-align: center; font-size: var(--sk-text-lg); font-weight: var(--sk-weight-title); line-height: 1.2; }
 .sk-hint { flex: none; margin: 0; min-height: 1.3em; text-align: center; font-size: var(--sk-text-xs); letter-spacing: 0.02em; color: var(--sk-color-muted); font-variant-numeric: tabular-nums; text-wrap: balance; }
@@ -203,11 +217,17 @@
 .sk-result-trait[data-seen="false"] .sk-result-trait-value { color: var(--sk-color-muted); }
 .sk-gauge { grid-column: 1 / -1; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); overflow: hidden; }
 .sk-gauge-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-gauge); }
+.sk-result-meter { display: grid; gap: var(--sk-space-2); }
+.sk-result-meter-line { font-variant-numeric: tabular-nums; }
+.sk-result-meter[data-ended] .sk-result-meter-line { font-weight: 600; }
+.sk-mbar { position: relative; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); }
+.sk-mbar-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-accent); }
+.sk-mbar-start { position: absolute; top: calc(var(--sk-space-1) * -1); bottom: calc(var(--sk-space-1) * -1); width: 2px; translate: -1px 0; background: var(--sk-color-text); }
 .sk-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sk-space-2) var(--sk-space-4); margin-top: var(--sk-space-6); }
 
 /* below 360px: more than four stats wrap into rows of three */
 @media (max-width: 359px) {
-  .sk-stats[data-many] { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: var(--sk-space-2); }
+  .sk-stats[data-many]:not([data-meters]) { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center; row-gap: var(--sk-space-2); }
   .sk-hint { min-height: 2.6em; }
   .sk-actions[data-count="3"] .sk-action-top { gap: var(--sk-space-1); font-size: var(--sk-text-sm); }
   .sk-actions[data-count="3"] .sk-action-label { white-space: nowrap; }
@@ -232,7 +252,7 @@
 
 /* reduced motion: the first paint is already correct (tokens also go to 0ms in base.css) */
 @media (prefers-reduced-motion: reduce) {
-  .sk-ico, .sk-gauge-fill, .sk-stat, .sk-stats, .sk-pre, .sk-feedback, .sk-card, .sk-skeleton, .sk-progress > i { animation: none !important; transition: none !important; }
+  .sk-ico, .sk-gauge-fill, .sk-mgauge-fill, .sk-stat, .sk-stats, .sk-pre, .sk-feedback, .sk-card, .sk-skeleton, .sk-progress > i { animation: none !important; transition: none !important; }
   .sk-ico { transform: none !important; }
   .sk-delta { animation: none !important; opacity: 1; }
 }
