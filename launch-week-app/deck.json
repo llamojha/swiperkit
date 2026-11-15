@@ -1,0 +1,680 @@
+{
+  "build": {
+    "seed": 2026,
+    "size": 24
+  },
+  "cards": [
+    {
+      "explanation": "Every demo costs build days.",
+      "id": "r05",
+      "lessons": {
+        "accept": "A good demo built confidence upstairs and used up team days.",
+        "deny": "Saying no protected the plan and cost goodwill with sponsors."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 0,
+          "time": -16,
+          "trust": 10
+        },
+        "deny": {
+          "budget": 0,
+          "time": 12,
+          "trust": -12
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r05"
+      },
+      "tags": [],
+      "title": "Executives want an extra demo",
+      "traits": {}
+    },
+    {
+      "explanation": "Morale is cheap to keep and costly to rebuild.",
+      "id": "r08",
+      "lessons": {
+        "accept": "A small celebration lifted morale for a small price."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -8,
+          "time": -5,
+          "trust": 16
+        },
+        "deny": {
+          "budget": 8,
+          "time": 5,
+          "trust": -10
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r08"
+      },
+      "tags": [],
+      "title": "The team asks for a small celebration",
+      "traits": {}
+    },
+    {
+      "explanation": "Silence is read as bad news.",
+      "id": "r15",
+      "lessons": {
+        "accept": "Daily calls kept the sponsor calm and cut into building time.",
+        "deny": "No daily calls gave focus and the sponsor felt shut out."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 0,
+          "time": -14,
+          "trust": 12
+        },
+        "deny": {
+          "budget": 0,
+          "time": 10,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r15"
+      },
+      "tags": [],
+      "title": "The sponsor wants a daily update call",
+      "traits": {}
+    },
+    {
+      "explanation": "Price and trust pull in opposite directions.",
+      "id": "r17",
+      "lessons": {
+        "accept": "The discount kept the customer and drained the budget.",
+        "deny": "Holding the price protected the budget and strained the relationship."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -16,
+          "time": 0,
+          "trust": 10
+        },
+        "deny": {
+          "budget": 14,
+          "time": 0,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r17"
+      },
+      "tags": [],
+      "title": "A big customer asks for a discount",
+      "traits": {}
+    },
+    {
+      "explanation": "Moving is a project of its own.",
+      "id": "r18",
+      "lessons": {
+        "accept": "The saving was real and the move cost days and morale.",
+        "deny": "Staying put cost money and kept the team settled."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 14,
+          "time": -14,
+          "trust": -12
+        },
+        "deny": {
+          "budget": -8,
+          "time": 8,
+          "trust": 6
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r18"
+      },
+      "tags": [],
+      "title": "The office lease has a cheaper option far away",
+      "traits": {}
+    },
+    {
+      "explanation": "Juniors need room to try.",
+      "id": "r19",
+      "lessons": {
+        "accept": "The intern learned fast and the work needed careful review.",
+        "deny": "Declining kept quality high and discouraged a keen helper."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 10,
+          "time": -8,
+          "trust": 6
+        },
+        "deny": {
+          "budget": -5,
+          "time": 6,
+          "trust": -8
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r19"
+      },
+      "tags": [],
+      "title": "An intern offers to build the dashboard",
+      "traits": {}
+    },
+    {
+      "explanation": "A late fix costs more than an early review.",
+      "id": "r20",
+      "lessons": {
+        "accept": "The review caught problems and added a week.",
+        "deny": "Skipping it saved a week and left a risk nobody owned."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -8,
+          "time": -14,
+          "trust": 8
+        },
+        "deny": {
+          "budget": 8,
+          "time": 12,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r20"
+      },
+      "tags": [],
+      "title": "Legal wants one more review",
+      "traits": {}
+    },
+    {
+      "explanation": "Debt comes due eventually.",
+      "id": "r23",
+      "lessons": {
+        "accept": "The upgrade removed a worry and cost money and days.",
+        "deny": "Postponing saved effort now and left the worry in place."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -14,
+          "time": -16,
+          "trust": 6
+        },
+        "deny": {
+          "budget": 10,
+          "time": 12,
+          "trust": -8
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r23"
+      },
+      "tags": [],
+      "title": "An old system needs a risky upgrade",
+      "traits": {}
+    },
+    {
+      "explanation": "Attention is paid for in hours.",
+      "id": "r24",
+      "lessons": {
+        "accept": "The interview raised the profile and took a team lead for a day.",
+        "deny": "Declining kept the day and missed some attention."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 6,
+          "time": -14,
+          "trust": 10
+        },
+        "deny": {
+          "budget": -4,
+          "time": 8,
+          "trust": -6
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r24"
+      },
+      "tags": [],
+      "title": "A press reporter wants an interview",
+      "traits": {}
+    },
+    {
+      "explanation": "Skills compound slowly.",
+      "id": "r25",
+      "lessons": {
+        "accept": "Training cost money and days and the team grew in confidence.",
+        "deny": "Cutting training saved money and left people stuck."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -12,
+          "time": -8,
+          "trust": 14
+        },
+        "deny": {
+          "budget": 10,
+          "time": 6,
+          "trust": -12
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r25"
+      },
+      "tags": [],
+      "title": "The team asks for training budget",
+      "traits": {}
+    },
+    {
+      "explanation": "People stay where they can grow.",
+      "id": "r28",
+      "lessons": {
+        "accept": "The switch motivated a teammate and slowed handover for a while.",
+        "deny": "Saying no kept the plan and a teammate lost heart."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -4,
+          "time": -10,
+          "trust": 14
+        },
+        "deny": {
+          "budget": 4,
+          "time": 8,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r28"
+      },
+      "tags": [],
+      "title": "A teammate wants to switch roles",
+      "traits": {}
+    },
+    {
+      "explanation": "Slow builds tax everyone.",
+      "id": "r30",
+      "lessons": {
+        "accept": "Paying someone to fix the build bought days back.",
+        "deny": "Leaving it alone saved money and the delay grew."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -8,
+          "time": 16,
+          "trust": 4
+        },
+        "deny": {
+          "budget": 4,
+          "time": -12,
+          "trust": -6
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r30"
+      },
+      "tags": [],
+      "title": "The build is slow and nobody owns it",
+      "traits": {}
+    },
+    {
+      "explanation": "Waiting customers do not wait quietly.",
+      "id": "r32",
+      "lessons": {
+        "accept": "Pausing the work to clear the backlog helped customers and cost days.",
+        "deny": "Ignoring the backlog saved days and customers noticed."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -10,
+          "time": -12,
+          "trust": 12
+        },
+        "deny": {
+          "budget": 6,
+          "time": 10,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r32"
+      },
+      "tags": [],
+      "title": "A support backlog is piling up",
+      "traits": {}
+    },
+    {
+      "explanation": "One slip is a conversation and two are a pattern.",
+      "id": "r33",
+      "lessons": {
+        "accept": "Giving more time kept goodwill and cost days.",
+        "deny": "Holding the deadline kept the plan and strained the relationship."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 0,
+          "time": -8,
+          "trust": 10
+        },
+        "deny": {
+          "budget": 0,
+          "time": 6,
+          "trust": -10
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r33"
+      },
+      "tags": [],
+      "title": "A teammate misses a deadline",
+      "traits": {}
+    },
+    {
+      "explanation": "Bulk deals fix cash and break schedules.",
+      "id": "r34",
+      "lessons": {
+        "accept": "The bulk deal saved money and needed a long wait for delivery.",
+        "deny": "Buying in small lots cost more and kept things moving."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 12,
+          "time": -14,
+          "trust": -4
+        },
+        "deny": {
+          "budget": -8,
+          "time": 6,
+          "trust": 4
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r34"
+      },
+      "tags": [],
+      "title": "A supplier offers a bulk deal",
+      "traits": {}
+    },
+    {
+      "explanation": "Pride in the work is part of the pay.",
+      "id": "r35",
+      "lessons": {
+        "accept": "Open sourcing won respect and took review days.",
+        "deny": "Keeping it closed saved effort and cooled the team."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -8,
+          "time": -10,
+          "trust": 14
+        },
+        "deny": {
+          "budget": 4,
+          "time": 6,
+          "trust": -12
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r35"
+      },
+      "tags": [],
+      "title": "The team wants to open source a tool",
+      "traits": {}
+    },
+    {
+      "explanation": "Audits do not go away when postponed.",
+      "id": "r36",
+      "lessons": {
+        "accept": "Preparing for the audit cost money and days and kept the books clean.",
+        "deny": "Pushing the audit back saved the week and unsettled the auditors."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -12,
+          "time": -14,
+          "trust": 8
+        },
+        "deny": {
+          "budget": 10,
+          "time": 10,
+          "trust": -14
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r36"
+      },
+      "tags": [],
+      "title": "An audit is scheduled during launch week",
+      "traits": {}
+    },
+    {
+      "explanation": "A fast apology is cheap.",
+      "id": "r37",
+      "lessons": {
+        "accept": "Dropping everything to fix it cost days and won the customer back.",
+        "deny": "Putting it in the queue saved days and the customer lost patience."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -8,
+          "time": -16,
+          "trust": 14
+        },
+        "deny": {
+          "budget": 6,
+          "time": 8,
+          "trust": -16
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r37"
+      },
+      "tags": [],
+      "title": "A customer reports a serious bug",
+      "traits": {}
+    },
+    {
+      "explanation": "Distractions arrive looking like chances.",
+      "id": "r39",
+      "lessons": {
+        "accept": "The joint project brought money and distracted the plan.",
+        "deny": "Declining kept focus and left money on the table."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 10,
+          "time": -14,
+          "trust": -6
+        },
+        "deny": {
+          "budget": -6,
+          "time": 8,
+          "trust": 6
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r39"
+      },
+      "tags": [],
+      "title": "A rival offers a joint project",
+      "traits": {}
+    },
+    {
+      "explanation": "Interruptions are a hidden cost.",
+      "id": "r40",
+      "lessons": {
+        "accept": "Quiet days gave the team time to build and the sponsor missed the updates."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 0,
+          "time": 10,
+          "trust": 14
+        },
+        "deny": {
+          "budget": 0,
+          "time": -8,
+          "trust": -12
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r40"
+      },
+      "tags": [],
+      "title": "The team proposes a no-meeting day",
+      "traits": {}
+    },
+    {
+      "explanation": "A date moved twice stops meaning anything.",
+      "id": "r41",
+      "lessons": {
+        "accept": "Holding the date saved the week and the team felt the squeeze.",
+        "deny": "Moving the date eased the team and cost money and credibility."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 10,
+          "time": 16,
+          "trust": -12
+        },
+        "deny": {
+          "budget": -8,
+          "time": -14,
+          "trust": 8
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r41"
+      },
+      "tags": [],
+      "title": "The launch date might slip a week",
+      "traits": {}
+    },
+    {
+      "explanation": "Free attention still has a cost.",
+      "id": "r43",
+      "lessons": {
+        "accept": "The ad brought attention and some people felt the pitch was pushy.",
+        "deny": "Declining kept the message honest and missed an easy boost."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 8,
+          "time": -10,
+          "trust": -6
+        },
+        "deny": {
+          "budget": -4,
+          "time": 6,
+          "trust": 4
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r43"
+      },
+      "tags": [],
+      "title": "A friend offers free advertising",
+      "traits": {}
+    },
+    {
+      "explanation": "Openness is slow and it builds trust.",
+      "id": "r44",
+      "lessons": {
+        "accept": "Sharing the full plan won trust and pulled hours from the work.",
+        "deny": "Keeping the plan private saved hours and raised doubts."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": 0,
+          "time": -12,
+          "trust": 12
+        },
+        "deny": {
+          "budget": 0,
+          "time": 10,
+          "trust": -12
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r44"
+      },
+      "tags": [],
+      "title": "A group asks to see the plan in detail",
+      "traits": {}
+    },
+    {
+      "explanation": "Burnout is a debt with high interest.",
+      "id": "r45",
+      "lessons": {
+        "accept": "Time off for the lead cost days and money and rebuilt energy.",
+        "deny": "Pushing on saved days and risked losing the lead."
+      },
+      "meta": {},
+      "meters": {
+        "accept": {
+          "budget": -10,
+          "time": -14,
+          "trust": 16
+        },
+        "deny": {
+          "budget": 8,
+          "time": 12,
+          "trust": -16
+        }
+      },
+      "source": {
+        "dataset": "launch-week-requests",
+        "id": "r45"
+      },
+      "tags": [],
+      "title": "The team lead is burning out",
+      "traits": {}
+    }
+  ],
+  "id": "launch-week",
+  "schemaVersion": "0.1.0"
+}
