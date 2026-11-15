@@ -64,7 +64,7 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
     - _Requirements: 8.1, 8.2, 8.4, 9.1, 9.2, 9.3, 9.4, 9.6, 9.7_
   - [ ] 2.4 `[Designer]` Tokens and design note: `--sk-gauge-tick` (or the nearest existing token) with its pair in `required-pairs.json` for the neutral and Haunted variants; a short section in `docs/design/` for the meters stat row, the end screen and the 320 px behaviour (minimum column width, label cut, strip). Review the screenshots of group 6 for polish.
     - _Requirements: 9.2, 9.3, 9.4, 9.9, N4_
-  - [ ] 2.5 `[UI]` `ResultSections.tsx`: `MeterSummary` (heading for normal finish or early end, the per-bar rows with start mark, value and range, the per-bar and side override key). Styles for the rows in `packages/ui/src/styles/` using tokens only. Add the copy keys of design "Copy keys added" except the lesson keys; update `swiper-ui` design "Copy keys" table.
+  - [x] 2.5 `[UI]` `ResultSections.tsx`: `MeterSummary` (heading for normal finish or early end, the per-bar rows with start mark, value and range, the per-bar and side override key). Styles for the rows in `packages/ui/src/styles/` using tokens only. Add the copy keys of design "Copy keys added" except the lesson keys; update `swiper-ui` design "Copy keys" table.
     - _Requirements: 8.5, 8.6, 9.8, N4, N6_
   - [x] 2.6 `[UI]` Component tests (jsdom, `test/stub-engine.ts` extended for meters): stats at 1, 3, 6 and 7 bars, tone rules, clamped delta shown as applied, feedback lines, announcement text, `ResultSections` for finish and early end, no preview in meters mode, every new copy key present with no emoji, static test (no `next` import, no domain word) still passes.
     - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.8, 9.1, 9.3, 9.5, 9.8, N4_
@@ -82,7 +82,7 @@ Cut line (plan): if group 1 is not green by Tue 24 Nov 2026, stop the meters wor
     - _Requirements: 5.5, 5.6, 5.7, 5.8, 5.9_
   - [x] 3.4 `[Engine]` Unit and golden tests: driver ties, equal deltas, no driver (all zero), missing text skipped, fallback source, `limit`, `available`, pinned only on early end, the two scripted runs of the worked example and the `r08` fallback case; property M3; a timing guard with 24 meters and 1000 answers that finishes well under a second.
     - _Requirements: 5.5, 5.6, 5.7, 5.8, 12.3, 12.5, 12.8, 12.9, N3_
-  - [ ] 3.5 `[UI]` `Lessons` section component (card title, "you chose", driver bar with signed delta, text, stopper marker, empty line), lesson copy keys, component test for ordered output, empty state and early-end pin.
+  - [x] 3.5 `[UI]` `Lessons` section component (card title, "you chose", driver bar with signed delta, text, stopper marker, empty line), lesson copy keys, component test for ordered output, empty state and early-end pin.
     - _Requirements: 8.5, 8.6, 8.7, 9.8, N6_
   - [x] 3.6 `[Engine]` Checkpoint: `pnpm check` passes.
     - _Requirements: 11.1, 11.3_
