@@ -2,6 +2,7 @@ import "./setup-dom";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SwipeSession, type SwipeSessionProps } from "../src/session/SwipeSession";
+import { createMemoryStore } from "./stub-core";
 import { defaultAmounts, metersDeckInput, metersInput, type CardAmounts, type MetersFixtureOptions } from "./meters-fixtures";
 
 beforeEach(() => {
@@ -186,5 +187,23 @@ describe("reduced motion (Req 9.6)", () => {
     await firstCard();
     press("ArrowRight");
     await waitFor(() => expect(document.querySelector(".sk-ico.is-pulse")).not.toBeNull());
+  });
+});
+
+describe("reload during pause feedback (D4)", () => {
+  it("Keep going after a reload shows the feedback and Next, and the player can continue", async () => {
+    const store = createMemoryStore();
+    const first = mount(3, { opts: { timing: "pause" }, cards: [flat(3, 5), flat(3, 5), flat(3, 5)], storage: store });
+    await firstCard();
+    press("ArrowRight");
+    await screen.findByRole("button", { name: "Next" });
+    first.unmount();
+
+    mount(3, { opts: { timing: "pause" }, cards: [flat(3, 5), flat(3, 5), flat(3, 5)], storage: store });
+    fireEvent.click(await screen.findByRole("button", { name: "Keep going" }));
+    const next = await screen.findByRole("button", { name: "Next" });
+    expect(document.querySelector(".sk-feedback")?.textContent ?? "").not.toBe("");
+    fireEvent.click(next);
+    await screen.findByRole("group", { name: /Card 2 of/ });
   });
 });

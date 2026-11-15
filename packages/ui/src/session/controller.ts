@@ -71,7 +71,9 @@ export function uiReducer(ui: UiState, event: UiEvent): UiState {
     }
 
     case "keep-going":
-      return ui.screen === "resume" ? playing(ui.state) : ui;
+      // A snapshot saved during pause-timing feedback has no outcome in the UI state yet; without it the feedback line
+      // and its Next button never render and the player is stuck. The engine keeps the last outcome in the snapshot.
+      return ui.screen === "resume" ? { ...playing(ui.state), outcome: ui.state.phase === "feedback" ? ui.state.lastOutcome : null } : ui;
 
     case "restart":
       return ui.screen === "resume" || ui.screen === "results" ? playing(event.state) : ui;
