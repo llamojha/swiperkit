@@ -43,7 +43,7 @@ export type ResultSection =
       kind: "meter-summary";
       answered: number;
       total: number;
-      meters: { id: string; label: string; start: number; min: number; max: number; value: number; travel: number }[];
+      meters: { id: string; label: string; start: number; min: number; max: number; value: number; movement: number }[];
       ending: { meter: string; label: string; side: "min" | "max" } | null;
     }
   | { kind: "custom"; name: string; data: JsonValue | null; error?: EngineError };
@@ -138,7 +138,7 @@ function recommend({ deck, scores }: Inputs, { topN }: Strategy<"recommend">): R
   return { kind: "recommend", items: ranked.slice(0, topN) };
 }
 
-/** Final bars against their start and range, with travel (sum of absolute applied changes) per bar. */
+/** Final bars against their start and range, with movement (sum of absolute applied changes) per bar. */
 function meterSummary({ config, deck, state }: Inputs): ResultSection {
   const answered = state.answers.length;
   const total = deck.cards.length;
@@ -151,7 +151,7 @@ function meterSummary({ config, deck, state }: Inputs): ResultSection {
     min: m.min,
     max: m.max,
     value: readOwn(state.meters ?? {}, m.id) ?? m.start,
-    travel: steps.reduce((sum, s) => sum + Math.abs(s.applied[i] ?? 0), 0),
+    movement: steps.reduce((sum, s) => sum + Math.abs(s.applied[i] ?? 0), 0),
   }));
   const label = (id: string) => config.meters.items.find((m) => m.id === id)?.label ?? id;
   const ending = state.ended === undefined ? null : { ...state.ended, label: label(state.ended.meter) };

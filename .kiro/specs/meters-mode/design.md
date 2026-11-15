@@ -9,7 +9,7 @@ build time:  brief + CSV -> deck.config.ts (map.meters, map.lessons) -> deck.jso
 run time:    swiper.config.ts (mode "meters", meters.items, meters.endWhen)
              -> engine: effects (non-trait) -> meter step (clamp) -> end check -> outcome.meterDeltas
              -> session state (+ meters, + ended) -> localStorage (same key, same format)
-             -> result: meter-summary + lessons (replay of answers, ordered by travel) -> UI
+             -> result: meter-summary + lessons (replay of answers, ordered by movement) -> UI
 ```
 
 Nothing in the loop calls a model. The lesson text exists in `deck.json` before the first swipe.
@@ -24,7 +24,7 @@ Each row is the chosen default and one line on the alternative that was rejected
 | 2 | Per-card effects | The card carries `meters[actionId][meterId]` whole numbers; action-level `effects` stay for the six non-trait primitives; the `traits` effect and card trait weights are not used in this mode; schema bound `[-1000, 1000]`, deck bound `|amount| <= max - min` | Action coefficient times a card weight (the current `traits` form): it cannot give accept and deny independent amounts. A `{ meters: true }` marker effect was also rejected: it adds a config line with no meaning | Per-card amounts |
 | 3 | Value model | Resource: `value = clamp(value + amount, min, max)` on whole numbers, in declaration order, applied delta recorded | Normalised 0..1 evidence average: it never reaches a limit on one card | Value model |
 | 4 | End rules | Optional `meters.endWhen.at: { meterId: "min" \| "max" \| "both" }`; unlisted meters never end the run; first listed meter in declaration order wins; early end keeps the unanswered queue and sets `ended` | A flag on each meter item (spreads the rule over the declaration) or a rule-language expression over state (more power, needs a state evaluator; such a need is `core-gap`) | End rules |
-| 5 | Lessons | `card.lessons[actionId]`, fallback `card.explanation`; ordered by driver-meter rank (travel, then declaration order), the ending answer pinned first; default 3 lines, 1 to 8; strategies `meter-summary` and `lessons` | Group lines per bar (more UI, same information); order by net change (a bar that went up and back down would look quiet) | Lessons |
+| 5 | Lessons | `card.lessons[actionId]`, fallback `card.explanation`; ordered by driver-meter rank (movement, then declaration order), the ending answer pinned first; default 3 lines, 1 to 8; strategies `meter-summary` and `lessons` | Group lines per bar (more UI, same information); order by net change (a bar that went up and back down would look quiet) | Lessons |
 | 6 | Result and deltas | Reuse the stat row delta (`+12`, `−8`) with the applied value; one feedback line of bars that rose and fell, no lesson during play; end screen shows `meter-summary` then `lessons` | Show the lesson after each choice: it spoils the end screen and slows play | Result and deltas |
 | 7 | Persistence | Same key and format; optional `meters` and `ended` in state, written in meters mode only; restore replays the answers and rejects a mismatch; legacy fixtures prove old sessions load byte-identically | Bump `format` to 2 or the schema version: it would invalidate every saved session of the shipped apps | Persistence |
 | 8 | Generator | Contract version 2; `Meters` brief section; columns `<action>_<meter>`, `lesson_<action>`, `note`; new `needs-input` and `core-gap` rules; playability check with the engine | Let the generator write lessons or amounts: stop rule 3 forbids invented data and nobody can verify it | Generator |
@@ -193,23 +193,23 @@ export function lessonLines(config: MetersConfig, deck: Deck, state: SessionStat
 Algorithm (all steps are total functions of config, deck and `state.answers`):
 
 1. `steps = replay(...)`. If the replay disagrees with `state.meters` the state was already rejected at restore, so the function uses the replay and does not throw.
-2. `travel[m] = sum over steps of |applied[m]|`. `rank` sorts meters by `travel` descending, then declaration index ascending. `rank[m]` is the position.
+2. `movement[m] = sum over steps of |applied[m]|`. `rank` sorts meters by `movement` descending, then declaration index ascending. `rank[m]` is the position.
 3. For each step `i` (answer order, 1-based): `driver = argmax_m |applied[m]|`; if several meters tie on the maximum, pick the one with the lowest `rank`. If the maximum is 0, `driver = null`. `delta = applied[driver]`.
 4. `text = card.lessons?.[actionId] ?? card.explanation`; no text means the answer is skipped. `source` records which one was used.
 5. `pinned = (state.ended !== undefined and i is the last step)`; a pinned line without text is skipped, and nothing else is pinned.
 6. Sort by: pinned first; then drivers before `null`; then `rank[driver]` ascending; then `|delta|` descending; then `i` ascending. This is a total order (answer order is unique), so the result does not depend on the sort's stability.
 7. `available` is the count of lines before the limit; return the first `limit` lines.
 
-`results.ts` gains two cases in `section()`: `meter-summary` (reads `state.meters`, the replay for `travel`, `state.ended`) and `lessons` (calls `lessonLines`). `ResultSection` gains:
+`results.ts` gains two cases in `section()`: `meter-summary` (reads `state.meters`, the replay for `movement`, `state.ended`) and `lessons` (calls `lessonLines`). `ResultSection` gains:
 
 ```ts
 | { kind: "meter-summary"; answered: number; total: number;
-    meters: { id: string; label: string; start: number; min: number; max: number; value: number; travel: number }[];
+    meters: { id: string; label: string; start: number; min: number; max: number; value: number; movement: number }[];
     ending: { meter: string; label: string; side: "min" | "max" } | null }
 | { kind: "lessons"; lines: LessonLine[]; available: number }
 ```
 
-Decision on "moved most": travel (sum of absolute applied deltas) rather than net change, so a bar that swung up and down is not hidden. The owner may prefer net change; it is one line in step 2 and the golden test (see Open questions).
+Decision on "moved most": movement (sum of absolute applied deltas) rather than net change, so a bar that swung up and down is not hidden. The owner may prefer net change; it is one line in step 2 and the golden test (see Open questions).
 
 ## Result and deltas
 
@@ -427,7 +427,7 @@ Run A, scripted: accept on every card, sequential order. Applied deltas as (budg
 | r04 | +10, -5, -20 | 50, 55, 10 |
 | r05 | 0, +10, -10 (requested -25, clamped at 0) | 50, 65, 0 |
 
-Time equals its `min`, which is listed, so the run ends at r05: `ended = { meter: "time", side: "min" }`, three cards stay in the queue. `meter-summary`: budget 50 (travel 50), trust 65 (45), time 0 (90); `ending` is Time at its lowest point. Rank: time, budget, trust. Lessons with `limit 3`, in order:
+Time equals its `min`, which is listed, so the run ends at r05: `ended = { meter: "time", side: "min" }`, three cards stay in the queue. `meter-summary`: budget 50 (movement 50), trust 65 (45), time 0 (90); `ending` is Time at its lowest point. Rank: time, budget, trust. Lessons with `limit 3`, in order:
 
 1. r05, accept, driver Time, -10, pinned: "A good demo built confidence upstairs and used up team days."
 2. r01, accept, driver Time, -25: "Rush fees helped the budget but a squeezed schedule wore the team down."
@@ -435,7 +435,7 @@ Time equals its `min`, which is listed, so the run ends at r05: `ended = { meter
 
 r04 has the same absolute delta as r03 (20) and comes later, so it is cut by the limit; `available` is 5.
 
-Run B, scripted: deny, accept, deny, accept, deny, accept, deny, accept (sequential order). Final bars: budget 5, trust 95, time 20. The run finishes (no bar reached 0); `ending` is `null`. Travel: budget 65, trust 95, time 120; rank: time, trust, budget. Drivers: r01 deny ties trust 10 and time 10 and picks time (better rank); r05 deny ties trust 15 and time 15 and picks time; r06 accept is budget (30). Lessons with `limit 3`:
+Run B, scripted: deny, accept, deny, accept, deny, accept, deny, accept (sequential order). Final bars: budget 5, trust 95, time 20. The run finishes (no bar reached 0); `ending` is `null`. Movement: budget 65, trust 95, time 120; rank: time, trust, budget. Drivers: r01 deny ties trust 10 and time 10 and picks time (better rank); r05 deny ties trust 15 and time 15 and picks time; r06 accept is budget (30). Lessons with `limit 3`:
 
 1. r07, deny, driver Time, -25: "Fixing it first earned respect and cost two days of schedule."
 2. r04, accept, driver Time, -20: "A discount helped the budget but waiting for parts burned schedule."
@@ -456,7 +456,7 @@ Bounds check of the example: always-deny finishes (budget 50, trust 5, time 50 a
 | R5 | `SCHEMA_VERSION`, key and `format` do not change | Saved sessions of shipped apps must load; the change is additive. |
 | R6 | Lessons are authored data, never generated | Product rule: no model call in the swipe loop; generator stop rule 3. |
 | R7 | Two result strategies, not one | The summary of the bars is needed even when an app wants no lessons. |
-| R8 | Owner approval at G2 on 2026-11-15, all four defaults of the open questions below accepted: lessons ordered by travel (total movement per bar); no preview of which bars a swipe touches; generator and default layout limited to 6 bars while the schema allows 24; the proof app's own CC0 CSV counts as the dataset for the generator's licence rule | Owner decision. Product name stays SwiperKit |
+| R8 | Owner approval at G2 on 2026-11-15, all four defaults of the open questions below accepted: lessons ordered by movement (total movement per bar); no preview of which bars a swipe touches; generator and default layout limited to 6 bars while the schema allows 24; the proof app's own CC0 CSV counts as the dataset for the generator's licence rule | Owner decision. Product name stays SwiperKit |
 
 ## Risks and open questions for the owner
 
@@ -468,7 +468,16 @@ Risks:
 
 Open questions (answered by the owner on 2026-11-15: all four defaults accepted, see R8):
 
-1. Order lessons by travel (default) or by net change from the start value? Recommendation: travel. A bar that swung up and down taught more than a bar that never moved; net change would hide it.
+1. Order lessons by movement (default) or by net change from the start value? Recommendation: movement. A bar that swung up and down taught more than a bar that never moved; net change would hide it.
 2. Show a preview of which bars a swipe will touch (marks without numbers)? Recommendation: no in this release. The existing preview code reads trait weights; meters would need its own marks and design review. Revisit after submission.
 3. Cap the generator and default UI at 6 bars while the schema allows 24? Recommendation: yes; 24 bars stay valid for an app with its own stat slot, and the scroll strip keeps 7 to 24 usable.
 4. Does a CSV written by the Curator count as a dataset under the generator's licence rule? Recommendation: yes, with the brief stating "original work, CC0 1.0, retrieved on the authoring date"; no Devpost rule is touched because the content is ours.
+
+## Amendments during implementation
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-11-15 | The per-bar metric "travel" is named `movement` in the glossary, the `meter-summary` section and the lessons algorithm. | `travel` is on the domain-word list of `scripts/check-boundaries.mjs`, so a field of that name cannot exist in `packages/`. The rule is unchanged: the sum of the absolute applied changes. |
+| 2026-11-15 | `config.effects` of a meters config defaults to `{}` instead of being optional, and `traits` is declared as an always-absent key on the meters member. | A parsed meters config then always has an `effects` record and `config.traits` types as absent, so every reader of `AppConfig` in `core`, `data` and `ui` still compiles with no edit. Authored configs are unchanged: `effects` may still be omitted and a `traits` block is still rejected. |
+| 2026-11-15 | The schema type `MetersConfig` is the `meters` block (`items`, `endWhen`); the whole meters-mode config type is `MetersModeConfig`. | The design used `MetersConfig` for both. The contract list (item 1) and task 2.1 name `MetersConfig` as the block. |
+| 2026-11-15 | Group 1 leaves out everything of group 3: the `lessons` result strategy, `card.lessons`, `map.lessons` and their codes (`missing-lessons-map`, `lessons-not-allowed`, `lessons` `unknown-action`). | Tasks 3.1 and 3.2 own them. `arbMetersConfig` and `arbMetersDeck` have no lessons for the same reason. The golden test of group 1 covers bars and endings; the lesson lines are asserted in task 3.4. |

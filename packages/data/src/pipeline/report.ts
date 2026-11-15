@@ -30,7 +30,7 @@ export type BuildReport = {
   schemaVersion: string;
   appId: string;
   deckId: string;
-  mode: "classification" | "preference";
+  mode: "classification" | "preference" | "meters";
   seed: number;
   deck: SectionReport;
   catalog?: SectionReport;

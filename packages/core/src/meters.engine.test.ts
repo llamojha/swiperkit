@@ -287,9 +287,9 @@ describe("golden worked example, bars and endings (Req 12.9)", () => {
     });
     expect(summary).toMatchObject({
       meters: [
-        { id: "alpha", value: 50, travel: 50 },
-        { id: "beta", value: 65, travel: 45 },
-        { id: "gamma", value: 0, travel: 90 },
+        { id: "alpha", value: 50, movement: 50 },
+        { id: "beta", value: 65, movement: 45 },
+        { id: "gamma", value: 0, movement: 90 },
       ],
     });
     expect(state.lastOutcome?.meterDeltas).toEqual([{ meter: "beta", delta: 10 }, { meter: "gamma", delta: -10 }]);
@@ -303,9 +303,9 @@ describe("golden worked example, bars and endings (Req 12.9)", () => {
     expect(e.getResult(state)?.sections[0]).toMatchObject({
       ending: null,
       meters: [
-        { id: "alpha", travel: 65 },
-        { id: "beta", travel: 95 },
-        { id: "gamma", travel: 120 },
+        { id: "alpha", movement: 65 },
+        { id: "beta", movement: 95 },
+        { id: "gamma", movement: 120 },
       ],
     });
   });
