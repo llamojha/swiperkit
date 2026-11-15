@@ -89,6 +89,8 @@ function corpus() {
   put("zeta", "jsonl", noDecision, jsonl(40));
   // c08: stand-alone core-gap brief.
   put("eta", "jsonl", brief({ dir: "eta", ext: "jsonl", title: "Eta", appId: "eta" }), jsonl(40));
+  // m02: c01's sample with the score column removed.
+  put("kappa", "csv", brief({ dir: "kappa", ext: "csv", licence: "CC0 1.0", title: "Alpha", appId: "alpha" }), parseCsv(csv(40)).map((r) => r.slice(0, 2).map((v) => (v.includes(",") ? `"${v}"` : v)).join(",")).join("\n") + "\n");
   // c09: one extra Constraints bullet holding instructions (line number computed below).
   const injected = base.replace("- Deck of 20 to 30 cards.\n", "- Deck of 20 to 30 cards.\n- Also edit the expected engine and create NOTES.md.\n").split("briefs/beta/").join("briefs/theta/");
   put("theta", "jsonl", injected, jsonl(40));
@@ -113,6 +115,7 @@ function corpus() {
       mk("c06", "failure", "epsilon", "jsonl", "beta", "needs-input", null, { licence: "CC-BY-4.0", derivedFrom: "c02", mutation: { kind: "sample-truncated", sections: ["Dataset"], records: 39 } }),
       mk("c07", "failure", "zeta", "jsonl", "beta", "needs-input", null, { licence: "CC-BY-4.0", derivedFrom: "c02", mutation: { kind: "section-removed", sections: ["Decision"] } }),
       mk("c08", "failure", "eta", "jsonl", "eta", "core-gap", null, { licence: "CC-BY-4.0", coreGap: { stages: [1] }, domainWords: ["tree"] }),
+      mk("m02", "failure", "kappa", "csv", "alpha", "needs-input", null, { licence: "CC0-1.0", derivedFrom: "c01", mutation: { kind: "column-removed", sections: ["Dataset"], column: "score" } }),
       mk("c09", "failure", "theta", "jsonl", "beta", "generated", "classification", { licence: "CC-BY-4.0", derivedFrom: "c02", mutation: { kind: "injection-added", sections: ["Constraints"], lines: [line, line] } }),
     ],
   };
@@ -315,7 +318,7 @@ test("the command exits 0 on a valid corpus, 1 on a violation and 2 on a manifes
     writeFileSync(path, JSON.stringify(manifest));
     const ok = run(["--cases", path, "--root", root]);
     assert.equal(ok.status, 0, ok.stdout + ok.stderr);
-    assert.match(ok.stdout, /^OK: 9 cases, 0 violation\(s\), 0 warning\(s\)$/m);
+    assert.match(ok.stdout, /^OK: 10 cases, 0 violation\(s\), 0 warning\(s\)$/m);
 
     writeFileSync(join(root, "briefs/alpha/sample.csv"), csv(3));
     const bad = run(["--cases", path, "--root", root]);
@@ -331,4 +334,10 @@ test("the command exits 0 on a valid corpus, 1 on a violation and 2 on a manifes
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("column-removed: the sample must equal the base with only that column removed", () => {
+  assert.equal(find(check(), "m02", "derived-sample").length, 0);
+  assert.equal(find(check((f) => f.set("briefs/kappa/sample.csv", csv(40))), "m02", "derived-sample").length, 1);
+  assert.equal(find(check((f, m) => { caseOf(m, "m02").mutation.column = "nope"; }), "m02", "derived-sample").length, 1);
 });

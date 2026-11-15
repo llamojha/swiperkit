@@ -250,6 +250,13 @@ function checkDerived(entry, loaded, fail) {
     const baseCount = a.length;
     const stale = new RegExp(`\\b${baseCount} (sample )?records\\b`).exec(briefText);
     if (stale) fail(c.id, "stated-count", `the brief still states "${stale[0]}", the base count`);
+  } else if (kind === "column-removed") {
+    const a = parseCsv(base.sampleText);
+    const at = a[0].indexOf(c.mutation.column);
+    const want = at < 0 ? null : a.map((r) => r.filter((_, i) => i !== at));
+    if (!want || JSON.stringify(parseCsv(entry.sampleText)) !== JSON.stringify(want)) {
+      fail(c.id, "derived-sample", `the sample must be ${base.c.id}'s sample with only the column ${c.mutation.column} removed`);
+    }
   } else if (entry.sampleText !== base.sampleText) {
     fail(c.id, "derived-sample", `the sample must be byte-identical to ${base.c.id}'s sample`);
   }

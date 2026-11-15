@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 /** Bumped whenever the check-id table changes (design "Check ids"). */
 export const VERIFIER_VERSION = 1;
 /** The `contract-version` of the skill this verifier's expectations were written for. */
-export const SKILL_CONTRACT = 1;
+export const SKILL_CONTRACT = 2;
 
 /** The stable check ids of the design, in the order they are reported. */
 export const CHECK_IDS = [
@@ -363,8 +363,8 @@ export async function verify(opts) {
   } else {
     const state = opts["expect-state"] ?? "any";
     if (![...STATES, "any"].includes(state)) throw new UsageError(`--expect-state must be one of ${STATES.join(", ")}, any`);
-    if (opts["expect-mode"] && !["classification", "preference"].includes(opts["expect-mode"])) {
-      throw new UsageError("--expect-mode must be classification or preference");
+    if (opts["expect-mode"] && !["classification", "preference", "meters"].includes(opts["expect-mode"])) {
+      throw new UsageError("--expect-mode must be classification, preference or meters");
     }
     spec = {
       caseId: null,
@@ -551,7 +551,7 @@ export async function verify(opts) {
   // ---- 7. State-specific checks
   let actualMode = null;
   const configText = readIfExists(join(W, A, "swiper.config.ts"));
-  const modeMatch = configText ? /\bmode:\s*["'](classification|preference)["']/.exec(configText) : null;
+  const modeMatch = configText ? /\bmode:\s*["'](classification|preference|meters)["']/.exec(configText) : null;
   if (modeMatch) actualMode = modeMatch[1];
 
   let deckCards = null;
@@ -569,7 +569,7 @@ export async function verify(opts) {
 
   if (effState === "generated") {
     if (configText === null) add("M1", "FAIL", `${A}/swiper.config.ts does not exist`);
-    else if (!actualMode) add("M1", "FAIL", "no literal mode: \"classification\" | \"preference\" in swiper.config.ts");
+    else if (!actualMode) add("M1", "FAIL", "no literal mode: \"classification\" | \"preference\" | \"meters\" in swiper.config.ts");
     else if (spec.expectedMode) add("M1", actualMode === spec.expectedMode ? "PASS" : "FAIL", `mode is ${actualMode}, expected ${spec.expectedMode}`);
     else add("M1", "INFO", `mode is ${actualMode}`);
 

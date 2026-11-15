@@ -19,6 +19,8 @@ Every record has exactly one outcome: `read = filteredOut + dropped + candidates
 
 ## Health
 
+In `meters` mode the health rule below also needs `bad-meter-value` drops of at most 20 percent of `deck.counts.read`; `unbalanced-answers` and `expected` do not apply (there is no answer to balance).
+
 The deck is healthy when all hold:
 
 1. the build succeeded (exit code 0),
@@ -48,6 +50,7 @@ Other warnings (`image-without-alt`, `tags-truncated`) do not make the deck unhe
 | `duplicate-id` | Two records had the same id | The id field is not unique: pick a unique field. |
 | `duplicate` | `dedupeBy` found the same value again | Expected; keep. If it removes most records, `dedupeBy` names a field with few distinct values. |
 | `no-traits` | A preference card had no trait values | Map a field that exists; check `scale`. |
+| `bad-meter-value` | A meters card had an amount that is empty, not a number, not whole or outside `[-1000, 1000]` (`meters` mode only). An amount larger than the bar's range is not a drop: it is an error of the deck check (`meter-amount-out-of-range`), so fix the sample | Read `deck.samples` for the column and the value. A stray text value or a blank cell is a problem in the sample: more than 5 percent in one column is `needs-input` naming the column and the share, and the generator does not patch it. More than 20 percent of `deck.counts.read` dropped is unhealthy for the same reason. Never turn a blank into `0`. |
 | `not-an-object`, `malformed-line` | The input is not records | A reader or `recordsAt` problem. |
 
 `deck.counts.filteredOut` is the records `select.filter` removed. A large number is normal when the sample includes non-target categories on purpose.

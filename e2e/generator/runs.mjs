@@ -46,8 +46,8 @@ const EVIDENCE_DIR = "docs/demo/generator-runs";
 const RESULTS_FILE = "docs/demo/generator-tests.md";
 /** The skill's own worked examples stay visible even when a manifest case uses one (c10 uses briefs/recycle). */
 const ALWAYS_VISIBLE = ["briefs/recycle", "briefs/rehearsal"];
-const RUN_ID = /^c[0-9]{2}(-r[0-9]+)?$/;
-const CASE_ID = /^c[0-9]{2}$/;
+const RUN_ID = /^[cm][0-9]{2}(-r[0-9]+)?$/;
+const CASE_ID = /^[cm][0-9]{2}$/;
 
 export class UsageError extends Error {}
 export class ToolingError extends Error {}

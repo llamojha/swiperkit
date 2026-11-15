@@ -47,7 +47,7 @@ function makeRepo() {
   gitIn(dir, "init", "-q", "-b", "main");
   write(dir, "packages/core/index.ts", "export const core = 1;\n");
   write(dir, "pnpm-lock.yaml", lock(["existing-app"]));
-  write(dir, ".kiro/skills/swiperkit-app-generator/SKILL.md", "---\nname: swiperkit-app-generator\ncontract-version: 1\n---\n# Skill\n");
+  write(dir, ".kiro/skills/swiperkit-app-generator/SKILL.md", "---\nname: swiperkit-app-generator\ncontract-version: 2\n---\n# Skill\n");
   write(dir, "existing-app/deck.json", deckOf(4));
   write(dir, ".gitignore", "node_modules/\n");
   gitIn(dir, "add", "-A");
@@ -58,7 +58,7 @@ function makeRepo() {
 const CORE_SECTION = (base) =>
   `## Core untouched\n\n\`\`\`text\n$ git diff --stat ${base} -- packages/\n(no output)\n$ git status --porcelain -- packages/\n(no output)\n\`\`\`\n`;
 
-function logText({ state = "generated", base, date = "2025-01-01", contract = "1", iterations = 1, gaps = "none", core = true, head = null }) {
+function logText({ state = "generated", base, date = "2025-01-01", contract = "2", iterations = 1, gaps = "none", core = true, head = null }) {
   return [
     "# Generation log: x", "",
     head ?? `State: ${state}\nBase: ${base}   Date: ${date}   Skill contract: ${contract}`, "",
@@ -145,7 +145,7 @@ test("valid generated run passes every check with --fast", () => {
   assert.equal(res.out.iterations, 1);
   assert.equal(res.out.cut, run.base);
   assert.equal(res.out.verifier, VERIFIER_VERSION);
-  assert.equal(res.out.skillContract, 1);
+  assert.equal(res.out.skillContract, 2);
   assert.equal(byId(res, "IT").status, "INFO");
 });
 
@@ -312,7 +312,7 @@ test("L3: bad state, bad or unreachable base, base unequal to --cut, bad and fut
   expectStatus(res, "L3", "FAIL");
   assert.match(byId(res, "L3").detail, /not reachable/);
 
-  const short = makeRun({ log: { head: "State: generated\nBase: abc123   Date: 2025-01-01   Skill contract: 1" } });
+  const short = makeRun({ log: { head: "State: generated\nBase: abc123   Date: 2025-01-01   Skill contract: 2" } });
   res = verify(short.dir, ["--case", "c01", "--fast", "--cut", short.base, "--cases", CASES_PATH]);
   assert.match(byId(res, "L3").detail, /40-character/);
 
@@ -336,7 +336,7 @@ test("L5: a stale skill contract fails", () => {
   const run = makeRun({ log: { contract: "0" } });
   const res = verify(run.dir, ["--case", "c01", "--fast", "--cases", CASES_PATH]);
   expectStatus(res, "L5", "FAIL");
-  assert.match(byId(res, "L5").detail, /log says 0, SKILL\.md says 1/);
+  assert.match(byId(res, "L5").detail, /log says 0, SKILL\.md says 2/);
 });
 
 test("L6: a log that claims generated while a G check fails reports both facts", () => {
@@ -354,6 +354,8 @@ test("M1: the mode must match; a non-literal mode fails", () => {
   expectStatus(verify(wrong.dir, ["--case", "c01", "--fast", "--cases", CASES_PATH]), "M1", "FAIL");
   const right = makeRun({ app: "pref", mode: "preference" });
   expectStatus(verify(right.dir, ["--case", "c03", "--fast", "--cases", CASES_PATH]), "M1", "PASS");
+  const meters = makeRun({ mode: "meters" });
+  expectStatus(verify(meters.dir, ["--app", "new", "--expect-state", "generated", "--expect-mode", "meters", "--fast"]), "M1", "PASS");
   const computed = makeRun();
   write(computed.dir, "new-app/swiper.config.ts", "export default { mode: pick() };\n");
   expectStatus(verify(computed.dir, ["--case", "c01", "--fast", "--cases", CASES_PATH]), "M1", "FAIL");
