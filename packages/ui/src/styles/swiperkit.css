@@ -223,6 +223,10 @@
 .sk-mbar { position: relative; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); }
 .sk-mbar-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-accent); }
 .sk-mbar-start { position: absolute; top: calc(var(--sk-space-1) * -1); bottom: calc(var(--sk-space-1) * -1); width: 2px; translate: -1px 0; background: var(--sk-color-text); }
+.sk-lesson { display: grid; gap: var(--sk-space-1); }
+.sk-lesson-moved { justify-self: start; max-width: 100%; padding: 0 var(--sk-space-2); border-radius: var(--sk-radius-pill); border: 1px solid var(--sk-color-muted); color: var(--sk-color-text); font-size: var(--sk-text-sm); font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sk-lesson-stopper { font-size: var(--sk-text-sm); font-weight: 700; color: var(--sk-color-bad); }
+.sk-lesson[data-pinned] { padding-inline-start: var(--sk-space-3); border-inline-start: 3px solid var(--sk-color-bad); }
 .sk-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sk-space-2) var(--sk-space-4); margin-top: var(--sk-space-6); }
 
 /* below 360px: more than four stats wrap into rows of three */

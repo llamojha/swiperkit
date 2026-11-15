@@ -83,6 +83,11 @@ export const defaultCopy = {
   "results.meters.finished": "You reached the last card.",
   "results.meters.ended": "The run ended early. {label} reached its {limit}.",
   "results.meters.row": "{label}: {value}, started at {start}, range {min} to {max}.",
+  "results.lessons.title": "Lessons learned",
+  "results.lessons.item": "{card}: you chose {action}.",
+  "results.lessons.moved": "{label} {delta}",
+  "results.lessons.stopper": "This choice ended the run.",
+  "results.lessons.empty": "No lessons were written for your choices.",
   "results.recommend.title": "You may enjoy",
   "results.recommend.match": "{percent}% match",
   "results.recommend.note":

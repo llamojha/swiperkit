@@ -21,7 +21,8 @@ export function ResultSections({ result, config, deck, copy }: ResultSectionsPro
             return <Recommend key={key} section={section} copy={copy} />;
           case "meter-summary":
             return <MeterSummary key={key} section={section} copy={copy} />;
-          // Lessons slot (task 3.5): the `lessons` section renders here, after the bars, in the order the app's `result` list gives.
+          case "lessons":
+            return <Lessons key={key} section={section} copy={copy} />;
           case "custom":
             return null; // only the `results` slot renders custom sections
         }
@@ -153,6 +154,34 @@ function MeterSummary({ section, copy }: { section: Of<"meter-summary">; copy: C
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+const signed = (n: number): string => (n > 0 ? `+${n}` : String(n));
+
+function Lessons({ section, copy }: { section: Of<"lessons">; copy: CopyFn }) {
+  return (
+    <section className="sk-result-block sk-result-lessons" aria-labelledby="sk-result-lessons-title">
+      <h3 id="sk-result-lessons-title" className="sk-result-title">
+        {copy("results.lessons.title")}
+      </h3>
+      {section.lines.length === 0 ? (
+        <p className="sk-result-line">{copy("results.lessons.empty")}</p>
+      ) : (
+        <ol className="sk-result-list">
+          {section.lines.map((line) => (
+            <li key={`${line.cardId}-${line.actionId}`} className="sk-lesson" data-pinned={line.pinned ? "true" : undefined}>
+              <span className="sk-result-row-main">{copy("results.lessons.item", { card: line.title, action: line.actionLabel })}</span>
+              {line.pinned ? <span className="sk-lesson-stopper">{copy("results.lessons.stopper")}</span> : null}
+              {line.meterLabel === null ? null : (
+                <span className="sk-lesson-moved">{copy("results.lessons.moved", { label: line.meterLabel, delta: signed(line.delta) })}</span>
+              )}
+              <span className="sk-result-row-note">{line.text}</span>
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }
