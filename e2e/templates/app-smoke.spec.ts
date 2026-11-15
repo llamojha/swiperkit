@@ -25,7 +25,7 @@ const APP_NAME = "__APP_NAME__"; // swiper.config.ts app.name (the page title)
 const CARD_COUNT = 0; // number of cards in deck.json (the progress bar's total)
 // "cards" plays every card (classification, preference). "until-results" plays until the results heading
 // appears, because a meters run can end before the last card.
-const MODE: "cards" | "until-results" = "cards";
+const MODE = "cards" as "cards" | "until-results"; // set the string before `as`
 // Every declared action: `label` and `key` exactly as in swiper.config.ts `actions`.
 const ACTIONS: ActionSpec[] = [
   { label: "__ACTION_LABEL__", key: "__ACTION_KEY__" },
