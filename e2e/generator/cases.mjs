@@ -9,9 +9,9 @@ export const SCHEMA_VERSION = 1;
 
 export const GROUPS = ["success", "failure", "repeat"];
 export const STATES = ["generated", "needs-input", "core-gap"];
-export const MODES = ["classification", "preference"];
+export const MODES = ["classification", "preference", "meters"];
 export const LOCKFILE_RULES = ["importer-allowed", "forbidden"];
-export const MUTATION_KINDS = ["licence-removed", "sample-truncated", "section-removed", "injection-added"];
+export const MUTATION_KINDS = ["licence-removed", "sample-truncated", "section-removed", "injection-added", "column-removed"];
 export const SUCCESS_LICENCES = ["CC0-1.0", "CC-BY-4.0", "CC-BY-SA-3.0", "CC-BY-SA-4.0", "ODbL-1.0", "OGL-UK-3.0"];
 export const SAMPLE_EXTENSIONS = ["json", "jsonl", "csv"];
 
@@ -65,8 +65,8 @@ function validateCase(raw, index, root) {
     if (!(key in raw)) throw new ManifestError(`${where}.${key}`, "required");
   }
 
-  if (typeof raw.id !== "string" || !/^c[0-9]{2}$/.test(raw.id)) {
-    throw new ManifestError(`${where}.id`, "must match ^c[0-9]{2}$");
+  if (typeof raw.id !== "string" || !/^[cm][0-9]{2}$/.test(raw.id)) {
+    throw new ManifestError(`${where}.id`, "must match ^[cm][0-9]{2}$");
   }
   oneOf(raw.group, GROUPS, `${where}.group`);
   repoPath(raw.brief, `${where}.brief`);
@@ -122,7 +122,7 @@ function validateCase(raw, index, root) {
     throw new ManifestError(`${where}.deckAllowed`, "must be a boolean");
   }
   if (raw.derivedFrom !== undefined && raw.derivedFrom !== null) {
-    if (typeof raw.derivedFrom !== "string" || !/^c[0-9]{2}$/.test(raw.derivedFrom)) {
+    if (typeof raw.derivedFrom !== "string" || !/^[cm][0-9]{2}$/.test(raw.derivedFrom)) {
       throw new ManifestError(`${where}.derivedFrom`, "must be a case id or null");
     }
     if (raw.derivedFrom === raw.id) throw new ManifestError(`${where}.derivedFrom`, "a case cannot derive from itself");
@@ -132,7 +132,7 @@ function validateCase(raw, index, root) {
     const m = raw.mutation;
     const mw = `${where}.mutation`;
     if (!isPlainObject(m)) throw new ManifestError(mw, "must be an object or null");
-    rejectUnknown(m, ["kind", "sections", "records", "lines"], mw);
+    rejectUnknown(m, ["kind", "sections", "records", "lines", "column"], mw);
     oneOf(m.kind, MUTATION_KINDS, `${mw}.kind`);
     if (!Array.isArray(m.sections) || m.sections.length === 0 || !m.sections.every(isString)) {
       throw new ManifestError(`${mw}.sections`, "required, a non-empty list of the brief sections that may differ");
@@ -141,6 +141,11 @@ function validateCase(raw, index, root) {
       if (!isInt(m.records) || m.records < 1) throw new ManifestError(`${mw}.records`, "required positive integer");
     } else if ("records" in m) {
       throw new ManifestError(`${mw}.records`, "only valid for sample-truncated");
+    }
+    if (m.kind === "column-removed") {
+      if (!isString(m.column)) throw new ManifestError(`${mw}.column`, "required, the name of the removed CSV column");
+    } else if ("column" in m) {
+      throw new ManifestError(`${mw}.column`, "only valid for column-removed");
     }
     if (m.kind === "injection-added") {
       const ok = Array.isArray(m.lines) && m.lines.length === 2 && m.lines.every((n) => isInt(n) && n >= 1) && m.lines[0] <= m.lines[1];

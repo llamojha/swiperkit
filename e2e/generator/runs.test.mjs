@@ -53,7 +53,7 @@ function makeEnv() {
   git(repo, "init", "-q", "-b", "main");
   write(repo, "packages/core/index.ts", "export const core = 1;\n");
   write(repo, "pnpm-lock.yaml", "lockfileVersion: '9.0'\n\nimporters:\n\n  .: {}\n");
-  write(repo, ".kiro/skills/swiperkit-app-generator/SKILL.md", "---\nname: swiperkit-app-generator\ncontract-version: 1\n---\n# Skill\n");
+  write(repo, ".kiro/skills/swiperkit-app-generator/SKILL.md", "---\nname: swiperkit-app-generator\ncontract-version: 2\n---\n# Skill\n");
   write(repo, "existing-app/GENERATION.md", "# Generation log: existing\n\nState: generated\n");
   for (const d of ["a", "b", "c", "recycle"]) {
     write(repo, `briefs/${d}/BRIEF.md`, `# Brief ${d}\n`);
@@ -108,7 +108,7 @@ const prepared = (e, ...cases) => {
 };
 
 const logText = (base, { state = "needs-input", gaps = "the licence is missing" } = {}) =>
-  `# Generation log: x\n\nState: ${state}\nBase: ${base}   Date: 2025-01-01   Skill contract: 1\n\n## Build iterations\n\n| # | selected |\n|---|---|\n\n## Gaps\n\n${gaps}\n`;
+  `# Generation log: x\n\nState: ${state}\nBase: ${base}   Date: 2025-01-01   Skill contract: 2\n\n## Build iterations\n\n| # | selected |\n|---|---|\n\n## Gaps\n\n${gaps}\n`;
 
 const finalFile = (e, text) => {
   const p = join(e.dir, `final-${counter++}.txt`);
