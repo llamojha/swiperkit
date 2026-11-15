@@ -352,6 +352,20 @@ Placeholders in braces. Defaults are domain-free; apps override in `config.copy`
 | `results.profile.eyebrow` | `Your type` | |
 | `results.traits.title` / `.note` | `Your traits` / `Each starts at 50%, which is neutral.` | |
 | `results.trait.unseen` | `not seen yet` | |
+| `stat.meter.sentence` | `{label}: {value} of {max}.` | label, value, min, max |
+| `stat.meter.risk.min` / `.max` / `.both` | `The run ends if it reaches {min}.` / `... {max}.` / `... {min} or {max}.` | min, max |
+| `feedback.meters.up` / `.down` | `{traits} rose.` / `{traits} fell.` | traits |
+| `meters.limit.min` / `.max` | `lowest point` / `highest point` | |
+| `announce.ended` | `The run is over. {label} reached its {limit}.` | label, limit |
+| `results.meters.title` | `Where you ended up` | |
+| `results.meters.finished` | `You reached the last card.` | |
+| `results.meters.ended` | `The run ended early. {label} reached its {limit}.` | label, limit |
+| `results.meters.end.<id>.<min or max>` | (none; looked up first when present) | label, limit |
+| `results.meters.row` | `{label}: {value}, started at {start}, range {min} to {max}.` | label, value, start, min, max |
+| `results.lessons.title` | `Lessons learned` | |
+| `results.lessons.item` | `{card}: you chose {action}.` | card, action |
+| `results.lessons.moved` | `{label} {delta}` (delta is signed) | label, delta |
+| `results.lessons.stopper` / `.empty` | `This choice ended the run.` / `No lessons were written for your choices.` | |
 | `results.recommend.title` | `You may enjoy` | |
 | `results.recommend.match` | `{percent}% match` | percent |
 | `results.recommend.note` | `Match is the average of your trait scores, weighted by how strongly each item has that trait.` | |
