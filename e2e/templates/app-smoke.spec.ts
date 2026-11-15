@@ -23,6 +23,9 @@ const APP_DIR = "__APP_DIR__"; // folder of the app, relative to the repo root, 
 const APP_ID = "__APP_ID__"; // swiper.config.ts app.id
 const APP_NAME = "__APP_NAME__"; // swiper.config.ts app.name (the page title)
 const CARD_COUNT = 0; // number of cards in deck.json (the progress bar's total)
+// "cards" plays every card (classification, preference). "until-results" plays until the results heading
+// appears, because a meters run can end before the last card.
+const MODE: "cards" | "until-results" = "cards";
 // Every declared action: `label` and `key` exactly as in swiper.config.ts `actions`.
 const ACTIONS: ActionSpec[] = [
   { label: "__ACTION_LABEL__", key: "__ACTION_KEY__" },
@@ -48,7 +51,7 @@ test.beforeEach(async ({ page }) => {
 
 test(`${APP_NAME}: plays every card with the keyboard and reaches the results`, async ({ page }) => {
   await expect(page).toHaveTitle(APP_NAME);
-  await playThrough(page, { cardCount: CARD_COUNT, keys: ACTIONS.map((a) => a.key) });
+  await playThrough(page, { cardCount: CARD_COUNT, keys: ACTIONS.map((a) => a.key), untilResults: MODE === "until-results" });
   await expect(page.getByRole("button", { name: "Play again" })).toBeVisible();
 });
 
@@ -71,7 +74,7 @@ for (const viewport of VIEWPORTS) {
     });
 
     test(`${APP_NAME}: plays every card with the card on screen`, async ({ page }) => {
-      await playThrough(page, { cardCount: CARD_COUNT, keys: ACTIONS.map((a) => a.key) });
+      await playThrough(page, { cardCount: CARD_COUNT, keys: ACTIONS.map((a) => a.key), untilResults: MODE === "until-results" });
     });
   });
 }

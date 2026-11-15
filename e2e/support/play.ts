@@ -108,9 +108,15 @@ async function readStep(page: Page, answeredBefore: number): Promise<Step> {
  * Action keys are cycled in order, so the run is deterministic whatever the shuffled card order is.
  * When feedback pauses on a Next control, the helper checks that the control has focus and presses Enter.
  * Timing is read from the page, never slept.
+ * With `untilResults` the run may end before the last card (a meters run ends when a bar hits its end value):
+ * after each answer it waits for either the next card or the results heading, and stops at the results.
+ * Without it, behaviour is unchanged: exactly `cardCount` cards are played and each next card is asserted.
  */
-export async function playThrough(page: Page, options: { cardCount: number; keys: readonly string[] }): Promise<void> {
-  const { cardCount, keys } = options;
+export async function playThrough(
+  page: Page,
+  options: { cardCount: number; keys: readonly string[]; untilResults?: boolean },
+): Promise<void> {
+  const { cardCount, keys, untilResults = false } = options;
   if (keys.length === 0) throw new Error("playThrough: keys is empty");
   await waitForPlaying(page, cardCount);
   await assertCardOnScreen(page, { index: 0 });
@@ -132,6 +138,19 @@ export async function playThrough(page: Page, options: { cardCount: number; keys
       await expect(nextButton(page)).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(nextButton(page)).toBeHidden();
+    }
+    if (untilResults) {
+      const nextCard = page.getByRole("group", { name: new RegExp(`^Card ${i + 2} of \\d+`) });
+      let where = "waiting" as "results" | "card" | "waiting";
+      await expect
+        .poll(
+          async () => (where = (await resultsHeading(page).isVisible()) ? "results" : (await nextCard.isVisible()) ? "card" : "waiting"),
+          { message: `card ${i + 1}: neither the results nor card ${i + 2} appeared` },
+        )
+        .not.toBe("waiting");
+      if (where === "results") break;
+      await assertCardOnScreen(page, { index: i + 1 });
+      continue;
     }
     // Cards remain: the next card must be on screen too.
     if (i + 1 < cardCount) await assertCardOnScreen(page, { index: i + 1 });
