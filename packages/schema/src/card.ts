@@ -35,6 +35,8 @@ export const CardSchema = z.strictObject({
   expected: ActionIdSchema.optional(),
   // meters mode: absent unless set, so the bytes of every existing deck stay the same
   meters: z.record(ActionIdSchema, z.record(MeterIdSchema, MeterAmountSchema)).optional(),
+  // meters mode: one authored line per action, shown on the end screen
+  lessons: z.record(ActionIdSchema, z.string().min(1).max(300)).optional(),
   actions: z
     .array(ActionIdSchema)
     .min(1)

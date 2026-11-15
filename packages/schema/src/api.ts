@@ -150,6 +150,11 @@ function checkMetersCard(
 ): void {
   const actions = new Set(config.actions.map((a) => a.id));
   const meters = new Map(config.meters.items.map((m) => [m.id, m]));
+  for (const action of Object.keys(card.lessons ?? {})) {
+    if (!actions.has(action)) {
+      add("unknown-action", ["cards", i, "lessons", action], `Card lessons name undeclared action "${action}".`);
+    }
+  }
   if (card.meters === undefined) {
     add("missing-meters", ["cards", i], `Card "${card.id}" has no meters.`);
     return;
@@ -228,6 +233,7 @@ export function checkDeckAgainstConfig(deck: Deck, config: AppConfig): Issue[] {
     if (config.mode === "meters") checkMetersCard(card, i, config, available, add);
     else {
       if (card.meters !== undefined) add("meters-not-allowed", ["cards", i, "meters"], "Only meters mode uses card meters.");
+      if (card.lessons !== undefined) add("lessons-not-allowed", ["cards", i, "lessons"], "Only meters mode uses card lessons.");
     }
   });
 

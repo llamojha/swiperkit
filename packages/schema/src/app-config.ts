@@ -74,6 +74,7 @@ export const ResultStrategySchema = z.discriminatedUnion("strategy", [
     topN: z.number().int().min(1).max(10).default(3),
   }),
   z.strictObject({ strategy: z.literal("meter-summary") }),
+  z.strictObject({ strategy: z.literal("lessons"), limit: z.number().int().min(1).max(8).default(3) }),
   z.strictObject({
     strategy: z.literal("custom"),
     name: FunctionNameSchema,
@@ -375,7 +376,7 @@ function checkResults(config: ParsedConfig, ctx: z.RefinementCtx): void {
     const name = strategy.strategy;
     const classificationOnly = name === "score-summary" || name === "category-breakdown";
     const preferenceOnly = name === "trait-profile" || name === "recommend";
-    const metersOnly = name === "meter-summary";
+    const metersOnly = name === "meter-summary" || name === "lessons";
     if (
       (classificationOnly && config.mode !== "classification") ||
       (preferenceOnly && config.mode !== "preference") ||
@@ -400,6 +401,9 @@ function checkResults(config: ParsedConfig, ctx: z.RefinementCtx): void {
           ["result", i, "by"],
         );
       }
+    }
+    if (strategy.strategy === "lessons" && config.deck.map.lessons === undefined && config.deck.map.explanation === undefined) {
+      addCustomIssue(ctx, "missing-lessons-map", "The lessons result needs deck.map.lessons or deck.map.explanation.", at);
     }
     if (strategy.strategy === "trait-profile") checkTraitProfile(config, strategy, i, ctx);
     if (strategy.strategy === "recommend" && config.deck.catalog === undefined) {
@@ -451,9 +455,17 @@ function checkMetersMap(config: ParsedConfig, ctx: z.RefinementCtx): void {
     if (map.meters !== undefined) {
       addCustomIssue(ctx, "meters-map-wrong-mode", "deck.map.meters only works in meters mode.", ["deck", "map", "meters"]);
     }
+    if (map.lessons !== undefined) {
+      addCustomIssue(ctx, "meters-map-wrong-mode", "deck.map.lessons only works in meters mode.", ["deck", "map", "lessons"]);
+    }
     return;
   }
   const actions = config.actions.map((a) => a.id);
+  for (const id of Object.keys(map.lessons ?? {})) {
+    if (!actions.includes(id)) {
+      addCustomIssue(ctx, "unknown-action", `deck.map.lessons names undeclared action "${id}".`, ["deck", "map", "lessons", id]);
+    }
+  }
   const meters = config.meters.items.map((m) => m.id);
   if (map.meters === undefined) {
     addCustomIssue(ctx, "missing-meters-map", "Meters mode needs deck.map.meters.", ["deck", "map"]);

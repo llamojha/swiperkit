@@ -150,6 +150,8 @@ export const CardMapSchema = z.strictObject({
   meters: z
     .record(ActionIdSchema, z.record(MeterIdSchema, z.union([FieldPathSchema, z.strictObject({ const: MeterAmountSchema })])))
     .optional(),
+  // meters mode: the lesson line of each action
+  lessons: z.record(ActionIdSchema, ValueSourceSchema).optional(),
   source: z.strictObject({
     dataset: IdSchema,
     idField: FieldPathSchema,
