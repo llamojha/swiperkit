@@ -130,6 +130,33 @@ Write `deck.config.ts` (input, map, select, optional catalog) and `swiper.config
   | `note` | `map.explanation` |
 
   Every action must name every bar. A zero is a `0` cell; an empty or missing cell drops the card (`bad-meter-value`), it is never read as zero. Use `{ const: n }` instead of a column only when the brief says a pair is constant. Do not write `balanceBy` (there is no answer to balance); keep `size`, `seed` and `dedupeBy` as below.
+
+  A complete `swiper.config.ts` for a three-bar app (replace every value from the brief; `deck` is the import of `deck.config.ts`, as in the template):
+
+  ```ts
+  export default defineAppConfig({
+    schemaVersion: SCHEMA_VERSION,
+    app: { id: "<name>", name: "<Name>", instruction: "<one line>", description: "<up to 200 characters>" },
+    deck,
+    mode: "meters",
+    actions: [
+      { id: "accept", label: "Accept", direction: "right", key: "ArrowRight" },
+      { id: "deny", label: "Deny", direction: "left", key: "ArrowLeft" },
+    ],
+    meters: {
+      items: [
+        { id: "budget", label: "Budget", start: 50, min: 0, max: 100 },
+        { id: "trust", label: "Trust", start: 50, min: 0, max: 100 },
+        { id: "time", label: "Time", start: 50, min: 0, max: 100 },
+      ],
+      endWhen: { at: { budget: "min", trust: "min", time: "min" } }, // omit when every row says none
+    },
+    order: { strategy: "shuffle" },
+    result: [{ strategy: "meter-summary" }, { strategy: "lessons", limit: 3 }],
+    copy: { prompt: "...", "hint.first": "...", "variants.haunted.prompt": "..." },
+    theme: { id: "<name>", variants: [{ id: "haunted", label: "Haunted" }] },
+  });
+  ```
 - **Size and balance.** `select.size` between 20 and 30. `balanceBy: "expected"` in classification, a mapped field in preference, none in meters. `seed` an integer. Source of truth: the brief's seed if it gives one, else the design's, else 2026; name which one you used in the log. (If the brief says 2026 and the design says 7, the brief wins because it is the run's input.) `dedupeBy: "title"` when titles can repeat. In `meters` mode, when the brief gives no size, use 24 (a run ends after a handful of cards, so the deck only needs enough variety that two runs differ); stay inside 20 to 30 and write the size and the reason in the log. Reading the design for a seed is optional: if you did not read it, and the brief gives no seed, use 2026.
 - **No custom function** (registered by name in `registry.ts`) unless the brief cannot be met with the built-in stages. If you register one, justify it in the log; `registry.ts` stays `defineRegistry({})` otherwise.
 - **Copy.** Put wording in `copy` (step 7), not in components.
@@ -171,14 +198,14 @@ Exit codes of the CLI: 0 built, 1 build error (invalid config, reader error), 2 
 
 1. `theme.css` is tokens only: custom properties named `--sk-*`, nothing else (`pnpm check:tokens` and `app.test.ts` fail otherwise). No layout, no selectors for components. Layout belongs in `slots/slots.css` and only if the app has slots. A generated app normally has none (the default card face and results are a finished product).
 2. Change the scope: replace every `[data-app="starter"]` with `[data-app="<name>"]`. The scope, `app.id` in `swiper.config.ts`, `theme.id` and the folder id are all the same string.
-3. Choose a palette distinct from FoodSense and TravelTaste: one background, one card (surface), one ink, one accent, plus good and bad. Derive the rest (muted, track, gauge, wash, focus) from them. Replace the colour tokens and the `--sk-art-*` roles; leave type, spacing, layout and motion tokens as in the template.
+3. Choose a palette distinct from FoodSense and TravelTaste: one background, one card (surface), one ink, one accent, plus good and bad. Derive the rest (muted, track, gauge, wash, focus) from them. Replace the colour tokens and the `--sk-art-*` roles; leave type, spacing, layout and motion tokens as in the template. Check the palette differs: `for a in foodsense traveltaste; do comm -12 <(grep -ho '#[0-9a-fA-F]\{6\}' <name>-app/theme.css | tr A-F a-f | sort -u) <(grep -ho '#[0-9a-fA-F]\{6\}' $a-app/theme.css | tr A-F a-f | sort -u); done` (zsh or bash). The background, surface and accent hex values must not appear in the output (`on-accent`, `focus` and Haunted `--sk-art-*` values may); log the output.
 4. Every pair in `packages/ui/src/tokens/required-pairs.json` must reach WCAG AA: 4.5 for text pairs, 3 for UI pairs, in the neutral AND the Haunted variant. Use opaque six-digit hex for colours. Fix the palette, never the test. Check with `pnpm --filter <name>-app test` (the theme tests).
 5. Keep the Haunted block under `[data-theme-variant="haunted"] [data-app="<name>"]` (it remaps `--sk-art-*`; the Haunted palette itself comes from `@swiperkit/ui/haunted.css`). Change only the art values if the neutral art values changed.
 6. If you add a slot (rare): keep a visually hidden `h2` "Results" when a custom `results` slot replaces the results screen, put the variant toggle and the data credit in the `footer` of `SwipeSession` (as `app/Game.tsx` does), and check that the page fits at 390x844 and 320x568. Without slots, still check that fit in step 8.
 
 **Shell.** In `app/Game.tsx` replace the `DATA_CREDIT` text with the data credit: dataset name and licence name in one short line. Keep it to about 60 characters so the footer, which also holds the variant toggle, fits at 320px. If the licence requires an exact attribution line, keep that line verbatim even when it is longer than 60 characters, and make it fit by layout (wrap the credit, shrink the toggle's gap), not by cutting words. Either way, step 8's 320px check must pass. Change nothing else in `app/`; it holds no game rule.
 
-**Copy.** Put the player-facing words in `copy` in `swiper.config.ts`, on the keys listed in `.kiro/specs/swiper-ui/design.md` "Copy keys" (read only; defaults are in `packages/ui/src/copy/defaults.ts`). Write at least: `prompt` (the question the player answers), `hint.first` (first-run line), `action.<id>.sub` for every action (a short sublabel from the brief's vocabulary), `results.score.high` / `.mid` / `.low` (classification and preference; in `meters` mode write instead `results.meters.title`, `results.meters.finished`, `results.meters.ended`, `results.lessons.title` and `results.lessons.empty`, plus a short hint line that names what ends the run), `state.loading.*`, `state.empty.*`, `state.error.*`, `state.resume.*`. Keep the default `feedback.*` and, in meters mode, the default `stat.meter.*` and `announce.*` keys unless the brief's tone needs a change; write heading and ending lines only, never a lesson (lessons are sample data, stop rule 3). Everyday words, no engine terms, no emoji, no scolding on a wrong answer. Put the app name and the one-line `instruction` in `app`; `app.description` is accepted too (up to 200 characters) and is worth setting. Add a Haunted copy map under `variants.haunted.` keys (`variants.haunted.prompt`, `variants.haunted.hint.first`, sublabels, result lines): it changes wording only, never an action label or a rule.
+**Copy.** Put the player-facing words in `copy` in `swiper.config.ts`, on the keys defined in `packages/ui/src/copy/defaults.ts` (read only; it lists every key with its default. An unknown key is silently ignored, so copy a key name exactly. A Haunted key is the same name behind `variants.haunted.`, written as one flat string key). Write at least: `prompt` (the question the player answers), `hint.first` (first-run line), `action.<id>.sub` for every action (a short sublabel from the brief's vocabulary), `results.score.high` / `.mid` / `.low` (classification and preference; in `meters` mode write instead `results.meters.title`, `results.meters.finished`, `results.meters.ended`, `results.lessons.title` and `results.lessons.empty`, plus a short hint line that names what ends the run), `state.loading.*`, `state.empty.*`, `state.error.*`, `state.resume.*`. Keep the default `feedback.*` and, in meters mode, the default `stat.meter.*` and `announce.*` keys unless the brief's tone needs a change; write heading and ending lines only, never a lesson (lessons are sample data, stop rule 3). Everyday words, no engine terms, no emoji, no scolding on a wrong answer. Put the app name and the one-line `instruction` in `app`; `app.description` is accepted too (up to 200 characters) and is worth setting. Add a Haunted copy map under `variants.haunted.` keys (`variants.haunted.prompt`, `variants.haunted.hint.first`, sublabels, result lines): it changes wording only, never an action label or a rule.
 
 Copy syntax: `copy` is one flat object, declared as `const COPY = { ... }` and passed as `copy: COPY` in `defineAppConfig`. Every key is a string and the dots are part of the key, so a key with a dot is quoted. The Haunted key for any entry is the same key with `variants.haunted.` in front of it:
 

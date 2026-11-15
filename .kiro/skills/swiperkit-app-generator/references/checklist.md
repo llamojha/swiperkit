@@ -8,7 +8,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] App name source logged (caller `name`, `App id:` line, brief title, or folder name as fallback)
 - [ ] Mode, action ids, labels (plain words, no emoji), directions and keys logged with the reason
 - [ ] `deck.config.ts` and `swiper.config.ts` pass `parseAppConfig`; no custom function (or it is justified in the log)
-- [ ] Rule inputs are in `meta`; `select.size` is 20 to 30; `balanceBy` is set
+- [ ] Rule inputs are in `meta`; `select.size` is 20 to 30; `balanceBy` is set (meters mode: absent, there is no answer to balance)
 - [ ] `pnpm --filter <name>-app deck:build` is healthy: 20 to 30 selected, no `shortfall`, `unbalanced-answers` or `deck-size-outside-recommended`
 - [ ] Every build iteration (at most 5) is in the table with counts, warnings and the one change
 - [ ] `pnpm --filter <name>-app deck:check` exits 0; `deck.json` and `deck.report.json` are the committed files
