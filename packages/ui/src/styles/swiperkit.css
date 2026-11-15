@@ -59,6 +59,7 @@
 .sk-gauge-tick { position: absolute; left: -3px; right: -3px; height: 2px; border-radius: 1px; background: var(--sk-color-bad); }
 .sk-gauge-tick--min { bottom: -3px; }
 .sk-gauge-tick--max { top: -3px; }
+.sk-stats[data-meters] { gap: var(--sk-space-1); }
 .sk-stats[data-meters] .sk-stat-visual { width: 100%; min-width: 0; }
 .sk-stats[data-meters] .sk-lab { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 /* 7 or more bars: a horizontal strip with a fixed height; each bar keeps a readable width and focus scrolls it into view */
