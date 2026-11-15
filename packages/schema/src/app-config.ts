@@ -11,6 +11,7 @@ import {
   TraitIdSchema,
   addCustomIssue,
 } from "./primitives.js";
+import { MetersSchema } from "./meters.js";
 import { RuleSchema } from "./rule.js";
 import { SchemaVersionSchema } from "./version.js";
 
@@ -72,6 +73,7 @@ export const ResultStrategySchema = z.discriminatedUnion("strategy", [
     strategy: z.literal("recommend"),
     topN: z.number().int().min(1).max(10).default(3),
   }),
+  z.strictObject({ strategy: z.literal("meter-summary") }),
   z.strictObject({
     strategy: z.literal("custom"),
     name: FunctionNameSchema,
@@ -121,12 +123,25 @@ const PreferenceConfigSchema = z.strictObject({
   effects: z.record(ActionIdSchema, EffectListSchema), // keys == action ids (crossFieldChecks)
 });
 
+const MetersConfigSchema = z.strictObject({
+  ...Base,
+  mode: z.literal("meters"),
+  meters: MetersSchema,
+  traits: z.never().optional(), // a traits block is rejected here; the key exists so code that reads `config.traits` still types
+  // keys must be declared actions; actions may be omitted. Defaults to {} so a parsed config always has a record.
+  effects: z.record(ActionIdSchema, EffectListSchema).default({}),
+});
+
 const AppConfigShape = z.discriminatedUnion("mode", [
   ClassificationConfigSchema,
   PreferenceConfigSchema,
+  MetersConfigSchema,
 ]);
 
 type ParsedConfig = z.output<typeof AppConfigShape>;
+
+/** Declared trait ids: meters mode has no traits. */
+const traitIdsOf = (config: ParsedConfig): string[] => (config.traits?.items ?? []).map((t) => t.id);
 type Feedback = z.output<typeof FeedbackSchema>;
 
 // Tolerance for float rounding when summing coefficients (0.1 + 0.2 + 0.7 = 1.0000000000000002).
@@ -199,6 +214,27 @@ function checkEffects(config: ParsedConfig, ctx: z.RefinementCtx): void {
       }
     }
   }
+  if (config.mode === "meters") {
+    const declared = new Set(config.actions.map((a) => a.id));
+    for (const [id, list] of Object.entries(config.effects)) {
+      if (!declared.has(id)) {
+        addCustomIssue(ctx, "effects-action-mismatch", `Effects name undeclared action "${id}".`, [
+          "effects",
+          id,
+        ]);
+      }
+      list.forEach((effect, i) => {
+        if ("traits" in effect) {
+          addCustomIssue(ctx, "meters-traits-effect", "A traits effect has no meaning in meters mode.", [
+            "effects",
+            id,
+            i,
+          ]);
+        }
+      });
+    }
+    return;
+  }
   for (const { path, list } of effectLists(config)) {
     let sum = 0;
     for (const effect of list) {
@@ -244,7 +280,7 @@ function checkExpected(config: ParsedConfig, ctx: z.RefinementCtx): void {
 }
 
 function checkDeckLinks(config: ParsedConfig, ctx: z.RefinementCtx): void {
-  const declared = new Set((config.traits?.items ?? []).map((t) => t.id));
+  const declared = new Set(traitIdsOf(config));
   const sections: { path: string[]; traits: Record<string, unknown> | undefined }[] = [
     { path: ["deck", "map", "traits"], traits: config.deck.map.traits },
     { path: ["deck", "catalog", "map", "traits"], traits: config.deck.catalog?.map.traits },
@@ -290,7 +326,7 @@ function checkTraitProfile(
   index: number,
   ctx: z.RefinementCtx,
 ): void {
-  const order = (config.traits?.items ?? []).map((t) => t.id);
+  const order = traitIdsOf(config);
   const declared = new Set(order);
   for (const id of order) {
     if (!(id in strategy.archetypes)) {
@@ -339,9 +375,11 @@ function checkResults(config: ParsedConfig, ctx: z.RefinementCtx): void {
     const name = strategy.strategy;
     const classificationOnly = name === "score-summary" || name === "category-breakdown";
     const preferenceOnly = name === "trait-profile" || name === "recommend";
+    const metersOnly = name === "meter-summary";
     if (
       (classificationOnly && config.mode !== "classification") ||
-      (preferenceOnly && config.mode !== "preference")
+      (preferenceOnly && config.mode !== "preference") ||
+      (metersOnly && config.mode !== "meters")
     ) {
       addCustomIssue(
         ctx,
@@ -370,6 +408,82 @@ function checkResults(config: ParsedConfig, ctx: z.RefinementCtx): void {
   });
 }
 
+function checkMeters(config: ParsedConfig, ctx: z.RefinementCtx): void {
+  if (config.mode !== "meters") return;
+  const seen = new Set<string>();
+  config.meters.items.forEach((m, i) => {
+    const at = ["meters", "items", i];
+    if (seen.has(m.id)) {
+      addCustomIssue(ctx, "duplicate-meter", `Duplicate meter id "${m.id}".`, [...at, "id"]);
+    }
+    seen.add(m.id);
+    if (m.min >= m.max) {
+      addCustomIssue(ctx, "bad-meter-range", `Meter "${m.id}" needs min below max.`, [...at, "max"]);
+    } else if (m.start < m.min || m.start > m.max) {
+      addCustomIssue(ctx, "start-out-of-range", `Meter "${m.id}" starts outside [min, max].`, [...at, "start"]);
+    }
+  });
+  const byId = new Map(config.meters.items.map((m) => [m.id, m]));
+  for (const [id, side] of Object.entries(config.meters.endWhen?.at ?? {})) {
+    const path = ["meters", "endWhen", "at", id];
+    const meter = byId.get(id);
+    if (meter === undefined) {
+      addCustomIssue(ctx, "end-unknown-meter", `endWhen names undeclared meter "${id}".`, path);
+    } else if (
+      (side !== "max" && meter.start === meter.min) ||
+      (side !== "min" && meter.start === meter.max)
+    ) {
+      addCustomIssue(ctx, "end-start-on-limit", `Meter "${id}" starts on a side that ends the run.`, path);
+    }
+  }
+  if (config.order.strategy === "adaptive") {
+    addCustomIssue(ctx, "meters-order-adaptive", "Adaptive order needs traits; use another order in meters mode.", [
+      "order",
+      "strategy",
+    ]);
+  }
+}
+
+/** The meters map of the deck config against the declared actions and meters (Req 6.2). */
+function checkMetersMap(config: ParsedConfig, ctx: z.RefinementCtx): void {
+  const map = config.deck.map;
+  if (config.mode !== "meters") {
+    if (map.meters !== undefined) {
+      addCustomIssue(ctx, "meters-map-wrong-mode", "deck.map.meters only works in meters mode.", ["deck", "map", "meters"]);
+    }
+    return;
+  }
+  const actions = config.actions.map((a) => a.id);
+  const meters = config.meters.items.map((m) => m.id);
+  if (map.meters === undefined) {
+    addCustomIssue(ctx, "missing-meters-map", "Meters mode needs deck.map.meters.", ["deck", "map"]);
+  } else {
+    const base = ["deck", "map", "meters"];
+    for (const id of Object.keys(map.meters)) {
+      if (!actions.includes(id)) {
+        addCustomIssue(ctx, "unknown-action", `deck.map.meters names undeclared action "${id}".`, [...base, id]);
+      }
+    }
+    for (const action of actions) {
+      const row = map.meters[action];
+      if (row === undefined) {
+        addCustomIssue(ctx, "meters-map-incomplete", `deck.map.meters has no entry for action "${action}".`, [...base, action]);
+        continue;
+      }
+      for (const id of Object.keys(row)) {
+        if (!meters.includes(id)) {
+          addCustomIssue(ctx, "unknown-meter", `deck.map.meters names undeclared meter "${id}".`, [...base, action, id]);
+        }
+      }
+      for (const meter of meters) {
+        if (!(meter in row)) {
+          addCustomIssue(ctx, "meters-map-incomplete", `deck.map.meters.${action} has no source for meter "${meter}".`, [...base, action, meter]);
+        }
+      }
+    }
+  }
+}
+
 function checkTheme(config: ParsedConfig, ctx: z.RefinementCtx): void {
   const seen = new Set<string>();
   (config.theme.variants ?? []).forEach((variant, i) => {
@@ -393,10 +507,12 @@ export function crossFieldChecks(config: ParsedConfig, ctx: z.RefinementCtx): vo
   checkDeckLinks(config, ctx);
   checkTraits(config, ctx);
   checkResults(config, ctx);
+  checkMeters(config, ctx);
+  checkMetersMap(config, ctx);
   checkTheme(config, ctx);
 }
 
-/** Fills `feedback.timing`: `pause` in classification, `inline` in preference (Req 11.1). */
+/** Fills `feedback.timing`: `pause` in classification, `inline` in preference and meters (Req 11.1). */
 export function applyModeDefaults(config: ParsedConfig) {
   const fallback = (timing: Feedback["timing"]): Feedback => ({ timing });
   if (config.mode === "classification") {
@@ -420,3 +536,4 @@ export type AppConfig = z.output<typeof AppConfigSchema>;
 export type AppConfigInput = z.input<typeof AppConfigSchema>;
 export type ClassificationConfig = Extract<AppConfig, { mode: "classification" }>;
 export type PreferenceConfig = Extract<AppConfig, { mode: "preference" }>;
+export type MetersModeConfig = Extract<AppConfig, { mode: "meters" }>;

@@ -734,3 +734,140 @@ function forcePath(target: Json, path: string, value: unknown): void {
   }
   node[parts[parts.length - 1] as string] = value;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Meters mode (meters-mode spec, task 1.4). `arbAppConfigInput` keeps its two default modes.
+// ---------------------------------------------------------------------------------------------
+
+export interface MetersConfigOptions {
+  /** Most bars to declare (1 to 24). Default 6. */
+  maxMeters?: number;
+  /** `true`: always an `endWhen`; `false`: never; unset: either. */
+  endWhen?: boolean;
+}
+
+const METER_POOL = Array.from({ length: 24 }, (_, i) => `bar${i + 1}`);
+
+type MeterShape = { id: string; label: string; min: number; max: number; start: number };
+
+const arbMeter = (id: string): fc.Arbitrary<MeterShape> =>
+  fc
+    .tuple(fc.integer({ min: -20, max: 20 }), fc.integer({ min: 1, max: 100 }), fc.double({ min: 0, max: 1, noNaN: true }), fc.nat(9))
+    .map(([min, span, ratio, edge]) => {
+      const max = min + span;
+      // one start in five sits on a limit, so end-on-start rules and clamping both get drawn
+      const start = edge === 0 ? min : edge === 1 ? max : Math.min(max, min + Math.floor(ratio * span));
+      return { id, label: `Bar ${id}`, min, max, start };
+    });
+
+/** A parsed meters-mode app config: 1 to `maxMeters` bars, optional `endWhen`, no custom functions. */
+export function arbMetersConfig(options: MetersConfigOptions = {}): fc.Arbitrary<AppConfig> {
+  const maxMeters = Math.min(Math.max(options.maxMeters ?? 6, 1), 24);
+  return fc
+    .tuple(
+      fc.shuffledSubarray([...ACTION_POOL], { minLength: 2, maxLength: 4 }),
+      fc.integer({ min: 1, max: maxMeters }).chain((n) => fc.tuple(...METER_POOL.slice(0, n).map(arbMeter))),
+      fc.constantFrom("pause", "inline", "end", "none"),
+      fc.constantFrom<"sequential" | "shuffle" | "balanced">("sequential", "shuffle", "balanced"),
+      fc.nat(1), // 1: add a non-trait effect
+    )
+    .chain(([actions, meters, timing, order, withEffects]) => {
+      const sideFor = (m: MeterShape): fc.Arbitrary<"min" | "max" | "both"> =>
+        m.start === m.min ? fc.constant("max") : m.start === m.max ? fc.constant("min") : fc.constantFrom("min", "max", "both");
+      const arbEnd =
+        options.endWhen === false
+          ? fc.constant(undefined)
+          : fc
+              .shuffledSubarray(meters, { minLength: options.endWhen === true ? 1 : 0, maxLength: meters.length })
+              .chain((subset) =>
+                subset.length === 0
+                  ? fc.constant(undefined)
+                  : fc.tuple(...subset.map(sideFor)).map((sides) => ({
+                      at: Object.fromEntries(subset.map((m, i) => [m.id, sides[i] as string])),
+                    })),
+              );
+      return arbEnd.map((endWhen) => {
+        const actionIds = actions.map((a) => a.id);
+        const result: Json[] = [{ strategy: "meter-summary" }];
+        const input = {
+          schemaVersion: SCHEMA_VERSION,
+          app: { id: "alpha-app", name: "Alpha App", instruction: "Pick one." },
+          mode: "meters",
+          deck: {
+            id: "alpha-deck",
+            input: { path: "data/raw/items.json", format: "json" },
+            map: {
+              id: "code",
+              title: "name",
+              explanation: "note",
+              meters: Object.fromEntries(
+                actionIds.map((a) => [a, Object.fromEntries(meters.map((m) => [m.id, `${a}_${m.id}`]))]),
+              ),
+              source: { dataset: "alpha", idField: "code" },
+            },
+            select: { size: 10, seed: 1 },
+          },
+          actions: actions.map((a) => ({ ...a })),
+          feedback: { timing },
+          meters: {
+            items: meters.map((m) => ({ id: m.id, label: m.label, min: m.min, max: m.max, start: m.start })),
+            ...(endWhen === undefined ? {} : { endWhen }),
+          },
+          order: { strategy: order },
+          result,
+          ...(withEffects === 1 ? { effects: { [actionIds[0] as string]: [{ score: 1 }] } } : {}),
+          theme: { id: "alpha-theme" },
+        };
+        return AppConfigSchema.parse(input);
+      });
+    });
+}
+
+/**
+ * Decks that satisfy `checkDeckAgainstConfig(deck, config)` for a meters config: every available
+ * action names every bar with a whole amount inside the bar's range.
+ */
+export function arbMetersDeck(
+  config: AppConfig,
+  options: { min?: number; max?: number } = {},
+): fc.Arbitrary<Deck> {
+  if (config.mode !== "meters") throw new Error("arbMetersDeck needs a meters config");
+  const meters = config.meters.items;
+  const actionIds = config.actions.map((a) => a.id);
+  const min = Math.max(options.min ?? 1, 0);
+  const max = Math.min(Math.max(options.max ?? 30, min), 1000);
+  const arbAmount = (m: MeterShape | (typeof meters)[number]) =>
+    fc.oneof(
+      { weight: 6, arbitrary: fc.integer({ min: -(m.max - m.min), max: m.max - m.min }) },
+      { weight: 1, arbitrary: fc.constant(0) },
+      { weight: 1, arbitrary: fc.constantFrom(-(m.max - m.min), m.max - m.min) },
+    );
+  const arbRow = fc.tuple(...meters.map(arbAmount)).map((v) => Object.fromEntries(meters.map((m, i) => [m.id, v[i] as number])));
+  const arbCard = (index: number): fc.Arbitrary<Card> =>
+    fc
+      .record(
+        {
+          rows: fc.tuple(...actionIds.map(() => arbRow)),
+          explanation: arbWord,
+          subset: fc.shuffledSubarray([...actionIds], { minLength: 1, maxLength: actionIds.length }),
+        },
+        { requiredKeys: ["rows", "subset"] },
+      )
+      .map(({ rows, explanation, subset }) => {
+        return compact({
+          id: `card-${index}`,
+          title: `Card ${index}`,
+          explanation,
+          meters: Object.fromEntries(actionIds.map((a, i) => [a, rows[i]])),
+          actions: subset.length === actionIds.length ? undefined : subset,
+          source: { dataset: "alpha", id: `card-${index}` },
+          tags: [],
+          traits: {},
+          meta: {},
+        }) as unknown as Card;
+      });
+  return fc
+    .integer({ min, max })
+    .chain((n) => fc.tuple(...Array.from({ length: n }, (_, i) => arbCard(i))))
+    .map((cards) => ({ schemaVersion: SCHEMA_VERSION, id: config.deck.id, cards }) as unknown as Deck);
+}

@@ -86,7 +86,10 @@ export type {
   AppConfigInput,
   ClassificationConfig,
   PreferenceConfig,
+  MetersModeConfig,
 } from "./app-config.js";
+export { MeterIdSchema, MeterDefSchema, MeterAmountSchema, EndSideSchema, MetersSchema } from "./meters.js";
+export type { MeterDef, EndSide, MetersConfig } from "./meters.js";
 export {
   OutcomeSchema,
   SessionStateSchema,

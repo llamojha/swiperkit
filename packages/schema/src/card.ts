@@ -7,6 +7,7 @@ import {
   TraitIdSchema,
   addCustomIssue,
 } from "./primitives.js";
+import { MeterAmountSchema, MeterIdSchema } from "./meters.js";
 import { SchemaVersionSchema } from "./version.js";
 
 // alt "" means decorative (Req 8.7)
@@ -32,6 +33,8 @@ export const CardSchema = z.strictObject({
   traits: TraitWeightsSchema.default({}),
   meta: z.record(IdSchema, JsonPrimitiveSchema).default({}),
   expected: ActionIdSchema.optional(),
+  // meters mode: absent unless set, so the bytes of every existing deck stay the same
+  meters: z.record(ActionIdSchema, z.record(MeterIdSchema, MeterAmountSchema)).optional(),
   actions: z
     .array(ActionIdSchema)
     .min(1)
