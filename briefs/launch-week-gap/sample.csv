@@ -1,0 +1,46 @@
+id,request,accept_budget,accept_trust,accept_time,deny_budget,deny_trust,lesson_accept,lesson_deny,note
+r01,A client wants delivery two weeks early,15,-10,-16,-5,8,Rush fees helped the budget but a squeezed schedule wore the team down.,Holding the date protected the team and gave up the rush fee.,A rushed date is paid for twice.
+r02,The team asks to stop working weekends,-6,16,-12,6,-14,Rest rebuilt trust but the plan lost two working days.,Weekend work bought time and spent the team's goodwill.,Goodwill is a budget too.
+r03,A tool promises to save time,-16,0,18,0,-5,The tool paid back in schedule at the price of budget.,Skipping the tool saved money and the old way kept eating hours.,Tools trade money for hours.
+r04,A supplier is late and offers a discount,10,-5,-15,-12,5,The discount helped the budget but waiting for parts burned schedule.,Switching suppliers cost money and showed the team you would act.,A discount is not free if you wait for it.
+r05,Executives want an extra demo,0,10,-16,0,-12,A good demo built confidence upstairs and used up team days.,Saying no protected the plan and cost goodwill with sponsors.,Every demo costs build days.
+r06,Hire a contractor for two months,-16,8,20,10,-12,The contractor bought time and eased the load and the budget paid for it.,Using the current team saved money and wore everyone out.,Extra hands cost money and save hours.
+r07,A known bug is minor. Ship anyway?,5,-16,22,-5,10,Shipping on time saved days and risked credibility if the bug bites.,Fixing it first earned respect and cost two days.,Shipping a known bug borrows trust.
+r08,The team asks for a small celebration,-8,16,-5,8,-10,A small celebration lifted morale for a small price.,,Morale is cheap to keep and costly to rebuild.
+r09,A customer wants a custom feature for free,-10,14,-14,6,-12,The customer was delighted and the feature ate budget and days.,Saying no kept the plan and left the customer cooler.,Free work is never free.
+r10,A new hire needs two weeks of mentoring,-6,8,-12,8,-10,Mentoring paid off in trust and cost two weeks of senior time.,Skipping it saved days and left the new hire guessing.,Onboarding is an investment.
+r11,A rival ships a feature we planned,-8,-4,-14,6,-6,Chasing the rival burned budget and days and shook the plan.,Staying on course kept the schedule and left some people uneasy.,Copying a rival rarely wins the race.
+r12,A key engineer wants a week off,0,16,-12,5,-16,The week off earned loyalty and left a gap in the schedule.,Refusing kept the schedule and cost trust with a key person.,Tired people slow everything anyway.
+r13,Finance asks for a weekly cost report,-5,10,-10,5,-12,The reports reassured finance and took hours from the team.,Declining saved hours and made finance suspicious.,Reports are a cost of trust.
+r14,A vendor offers a free trial of a new platform,8,-6,-16,-5,4,The trial looked free and moving the work over cost days.,Passing kept the work steady and missed a possible saving.,Switching tools costs more than it shows.
+r15,The sponsor wants a daily update call,0,12,-14,0,-14,Daily calls kept the sponsor calm and cut into building time.,No daily calls gave focus and the sponsor felt shut out.,Silence is read as bad news.
+r16,A teammate proposes a risky shortcut,8,-14,18,-6,10,The shortcut saved time and cost a lot of trust when it broke.,Doing it the slow way cost days and kept the team calm.,A shortcut that breaks costs twice.
+r17,A big customer asks for a discount,-16,10,0,14,-14,The discount kept the customer and drained the budget.,Holding the price protected the budget and strained the relationship.,Price and trust pull in opposite directions.
+r18,The office lease has a cheaper option far away,14,-12,-14,-8,6,The saving was real and the move cost days and morale.,Staying put cost money and kept the team settled.,Moving is a project of its own.
+r19,An intern offers to build the dashboard,10,6,-8,-5,-8,The intern learned fast and the work needed careful review.,Declining kept quality high and discouraged a keen helper.,Juniors need room to try.
+r20,Legal wants one more review,-8,8,-14,8,-14,The review caught problems and added a week.,Skipping it saved a week and left a risk nobody owned.,A late fix costs more than an early review.
+r21,The team wants better chairs,-12,16,0,8,-12,The chairs cost money and the team felt valued.,Keeping the old chairs saved money and people grumbled.,Small comforts have a long reach.
+r22,A partner asks to join the launch event,-6,8,-10,4,-10,Joining strengthened the partner and took prep days.,Declining kept the event simple and cooled the partner.,Partners remember who showed up.
+r23,An old system needs a risky upgrade,-14,6,-16,10,-8,The upgrade removed a worry and cost money and days.,Postponing saved effort now and left the worry in place.,Debt comes due eventually.
+r24,A press reporter wants an interview,6,10,-14,-4,-6,The interview raised the profile and took a team lead for a day.,Declining kept the day and missed some attention.,Attention is paid for in hours.
+r25,The team asks for training budget,-12,14,-8,10,-12,Training cost money and days and the team grew in confidence.,Cutting training saved money and left people stuck.,Skills compound slowly.
+r26,A late scope change arrives from sales,12,-10,-16,-10,8,The sales change brought money and wrecked the schedule.,,Late scope costs more than it earns.
+r27,Pay for a faster server,-14,0,16,6,-4,The faster server bought days and cost a lot.,Staying with the slow server saved money and lost days.,Speed has a price.
+r28,A teammate wants to switch roles,-4,14,-10,4,-14,The switch motivated a teammate and slowed handover for a while.,Saying no kept the plan and a teammate lost heart.,People stay where they can grow.
+r29,A client asks for a longer warranty,-10,12,0,8,-12,The longer warranty won trust and set aside money for repairs.,Refusing the warranty saved money and clients doubted the quality.,A warranty is a promise with a cost.
+r30,The build is slow and nobody owns it,-8,4,16,4,-6,Paying someone to fix the build bought days back.,Leaving it alone saved money and the delay grew.,Slow builds tax everyone.
+r31,Leadership asks for a bigger launch,-16,8,-14,10,-14,A bigger launch pleased leaders and stretched the money and the schedule.,Keeping the launch small protected the plan and disappointed leaders.,Big launches need a big runway.
+r32,A support backlog is piling up,-10,12,-12,6,-14,Pausing the work to clear the backlog helped customers and cost days.,Ignoring the backlog saved days and customers noticed.,Waiting customers do not wait quietly.
+r33,A teammate misses a deadline,0,10,-8,0,-10,Giving more time kept goodwill and cost days.,Holding the deadline kept the plan and strained the relationship.,One slip is a conversation and two are a pattern.
+r34,A supplier offers a bulk deal,12,-4,-14,-8,4,The bulk deal saved money and needed a long wait for delivery.,Buying in small lots cost more and kept things moving.,Bulk deals fix cash and break schedules.
+r35,The team wants to open source a tool,-8,14,-10,4,-12,Open sourcing won respect and took review days.,Keeping it closed saved effort and cooled the team.,Pride in the work is part of the pay.
+r36,An audit is scheduled during launch week,-12,8,-14,10,-14,Preparing for the audit cost money and days and kept the books clean.,Pushing the audit back saved the week and unsettled the auditors.,Audits do not go away when postponed.
+r37,A customer reports a serious bug,-8,14,-16,6,-16,Dropping everything to fix it cost days and won the customer back.,Putting it in the queue saved days and the customer lost patience.,A fast apology is cheap.
+r38,Offer overtime pay for the last stretch,-16,-4,16,8,6,Overtime pay bought days and the team was tired.,Declining overtime saved money and the team kept its evenings.,Hours bought with money come back as fatigue.
+r39,A rival offers a joint project,10,-6,-14,-6,6,The joint project brought money and distracted the plan.,Declining kept focus and left money on the table.,Distractions arrive looking like chances.
+r40,The team proposes a no-meeting day,0,14,10,0,-12,Quiet days gave the team time to build and the sponsor missed the updates.,,Interruptions are a hidden cost.
+r41,The launch date might slip a week,10,-12,16,-8,8,Holding the date saved the week and the team felt the squeeze.,Moving the date eased the team and cost money and credibility.,A date moved twice stops meaning anything.
+r42,A tester finds a design flaw,-12,10,-16,8,-14,Fixing the flaw cost days and money and gave confidence.,Leaving it saved days and left a flaw in the product.,A flaw found late is a flaw found by customers.
+r43,A friend offers free advertising,8,-6,-10,-4,4,The ad brought attention and some people felt the pitch was pushy.,Declining kept the message honest and missed an easy boost.,Free attention still has a cost.
+r44,A group asks to see the plan in detail,0,12,-12,0,-12,Sharing the full plan won trust and pulled hours from the work.,Keeping the plan private saved hours and raised doubts.,Openness is slow and it builds trust.
+r45,The team lead is burning out,-10,16,-14,8,-16,Time off for the lead cost days and money and rebuilt energy.,Pushing on saved days and risked losing the lead.,Burnout is a debt with high interest.
