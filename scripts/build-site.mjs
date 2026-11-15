@@ -18,6 +18,7 @@ export const APPS = [
   { dir: "foodsense-app", path: "foodsense" },
   { dir: "traveltaste-app", path: "traveltaste" },
   { dir: "recycle-app", path: "which-bin" },
+  { dir: "launch-week-app", path: "launch-week" },
 ];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
