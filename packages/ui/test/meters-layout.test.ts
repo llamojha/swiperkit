@@ -34,6 +34,12 @@ describe("bars layout (Req 9.2, 9.3)", () => {
     expect(col).toMatch(/scroll-snap-align:\s*start/);
   });
 
+  it("reserves a slot for the change number above the icon, also on short screens (D1)", () => {
+    expect(rule(".sk-stats[data-meters] .sk-stat-visual")).toMatch(/padding-top:\s*calc\(var\(--sk-space-unit\) \* 5\)/);
+    expect(css).toMatch(/\.sk-stats:not\(\[data-meters\]\) \.sk-stat-visual\s*\{[^}]*padding-top/);
+    expect(rule(".sk-stats[data-meters] .sk-delta")).toMatch(/top:\s*var\(--sk-space-1\)/);
+  });
+
   it("draws the loss tick from existing tokens only, as a shape past the gauge end", () => {
     expect(rule(".sk-gauge-tick")).toMatch(/background:\s*var\(--sk-color-bad\)/);
     expect(rule(".sk-gauge-tick--min")).toMatch(/bottom:\s*-/);

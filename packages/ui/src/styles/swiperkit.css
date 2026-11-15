@@ -85,6 +85,11 @@
 .sk-delta--bad { color: var(--sk-color-bad); }
 .sk-delta--muted { color: var(--sk-color-muted); }
 @keyframes sk-delta { 0% { translate: -50% 5px; opacity: 0; } 12% { translate: -50% 0; opacity: 1; } 65% { opacity: 1; } 100% { translate: -50% -4px; opacity: 0; } }
+/* bars: the change number has its own slot above the icon (padding of 5 units; the number is 4 units tall and sits 1 unit down so its
+   rise stays inside the slot). The slot is kept on short screens too, and the strip has no clipping above it. */
+.sk-stats[data-meters] .sk-stat-visual { padding-top: calc(var(--sk-space-unit) * 5); }
+.sk-stats[data-meters] .sk-delta { top: var(--sk-space-1); animation-name: sk-delta-bar; }
+@keyframes sk-delta-bar { 0% { translate: -50% 0; opacity: 0; } 12% { opacity: 1; } 65% { opacity: 1; } 100% { translate: -50% calc(var(--sk-space-1) * -1); opacity: 0; } }
 .sk-stats[data-reduced] .sk-delta { animation: none; opacity: 1; }
 .sk-stats[data-reduced] .sk-gauge-fill, .sk-stats[data-reduced] .sk-mgauge-fill { transition: none; }
 
@@ -242,7 +247,7 @@
    320 wide), so the chrome around it gives up the height instead: a tighter footer line, stat padding and feedback slot. */
 @media (max-height: 640px) {
   .sk-footer { line-height: 1.2; }
-  .sk-stat-visual { padding-top: var(--sk-space-1); }
+  .sk-stats:not([data-meters]) .sk-stat-visual { padding-top: var(--sk-space-1); }
   .sk-feedback { min-height: calc(var(--sk-text-sm) * 2.4); }
   .sk-stage { margin-top: 0; }
 }
