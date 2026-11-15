@@ -217,6 +217,12 @@
 .sk-result-trait[data-seen="false"] .sk-result-trait-value { color: var(--sk-color-muted); }
 .sk-gauge { grid-column: 1 / -1; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); overflow: hidden; }
 .sk-gauge-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-gauge); }
+.sk-result-meter { display: grid; gap: var(--sk-space-2); }
+.sk-result-meter-line { font-variant-numeric: tabular-nums; }
+.sk-result-meter[data-ended] .sk-result-meter-line { font-weight: 600; }
+.sk-mbar { position: relative; display: block; height: var(--sk-space-2); border-radius: var(--sk-radius-pill); background: var(--sk-color-track); }
+.sk-mbar-fill { display: block; height: 100%; border-radius: inherit; background: var(--sk-color-accent); }
+.sk-mbar-start { position: absolute; top: calc(var(--sk-space-1) * -1); bottom: calc(var(--sk-space-1) * -1); width: 2px; translate: -1px 0; background: var(--sk-color-text); }
 .sk-result-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sk-space-2) var(--sk-space-4); margin-top: var(--sk-space-6); }
 
 /* below 360px: more than four stats wrap into rows of three */
