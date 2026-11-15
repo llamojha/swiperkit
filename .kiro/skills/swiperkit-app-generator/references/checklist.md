@@ -16,6 +16,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] `app.id`, `theme.id`, the folder id and the `theme.css` scope are all `<name>`
 - [ ] Copy is written (prompt, first-run line, sublabels, state screens, result lines) with a `variants.haunted.` map that changes wording only; no engine terms, no emoji
 - [ ] `ATTRIBUTION.md` has every section filled (source, licence with link, retrieval date, files, changes, own work); no `TODO`
+- [ ] `app.name` and `app.instruction` in `swiper.config.ts` are the app's own, not the template's "Starter" values (`app.test.ts` enforces it)
 - [ ] `README.md` has no `TODO`; `app/Game.tsx` shows the real data credit; `package.json` description is the app's own
 - [ ] `grep -rIn TODO <name>-app --exclude-dir=node_modules --exclude-dir=out --exclude-dir=.next` matches only `app.test.ts` (and `GENERATION.md` before it is written)
 - [ ] Odd or misleading source descriptions kept (and listed under Gaps) or dropped by a rule or filter, with the counter named
@@ -28,6 +29,7 @@ Paste this into `<name>-app/GENERATION.md` under "Tests" (or at the end of "Core
 - [ ] `git status --porcelain -- packages/` printed nothing
 - [ ] Nothing was written outside `<name>-app/`, except the `pnpm-lock.yaml` importer entry for the new app (recorded in the log)
 - [ ] Base commit and date recorded in `GENERATION.md` (not in `deck.json`)
+- [ ] Final message lists the next steps: preview command, the two site-registration edits (`APPS` in `scripts/build-site.mjs`, a card in `site/index.html`), and `pnpm check` plus `pnpm test:e2e`
 - [ ] Final state written: generated | needs-input | core-gap
 
 Meters mode only (the Decision names `meters`):

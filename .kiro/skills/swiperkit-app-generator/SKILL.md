@@ -192,7 +192,7 @@ If the brief asks for a closing line such as "Check your local rules too", put i
 grep -rIn TODO <name>-app --exclude-dir=node_modules --exclude-dir=out --exclude-dir=.next
 ```
 
-Only `app.test.ts` (its own checks) and `GENERATION.md` (until step 10) may still match. `data/raw/SOURCE.md` must be clean. Keep `e2e` in the `exclude` list of the app's `tsconfig.json` (the template has it since `ccfb824`); removing it makes the app build type-check the Playwright specs.
+Only `app.test.ts` (its own checks) and `GENERATION.md` (until step 10) may still match. `create-app.mjs` replaces only the placeholder id, so also check that `app.name` and `app.instruction` in `swiper.config.ts` are your own words: `app.test.ts` fails while they still read "Starter" and "Sort each card left or right.". `data/raw/SOURCE.md` must be clean. Keep `e2e` in the `exclude` list of the app's `tsconfig.json` (the template has it since `ccfb824`); removing it makes the app build type-check the Playwright specs.
 
 Run `pnpm --filter <name>-app test` now. It must pass before step 8.
 
@@ -231,5 +231,9 @@ Run `pnpm --filter <name>-app test` now. It must pass before step 8.
 2. Paste the checklist from `references/checklist.md` with every box ticked or marked with the reason.
 3. State: `generated` only if every check in the checklist passed; otherwise `needs-input` or `core-gap` with the details under Gaps. A run that stopped early still writes a short `GENERATION.md` (State, Base, Date, Brief, Gaps); keep the other headings with "not reached".
 4. Final message to the user: the state, the app folder, the iteration count, the test results, the proof (the three commands and their output), and the files the owners review (Curator: `deck.config.ts`, `data/`, `deck.json`, `deck.report.json`, `ATTRIBUTION.md`, `boundary-words.json`, the `expected` block; Designer: `theme.css`; QA: `e2e/`).
+5. End the final message with the next steps for the person, because this skill never writes outside `<name>-app/`:
+   - Preview: `pnpm --filter <name>-app dev`, then open the printed local URL.
+   - Put it on the site, two edits at the repo root: add `{ dir: "<name>-app", path: "<path>" }` to the `APPS` array in `scripts/build-site.mjs` (`path` is the URL segment: lowercase letters, digits, hyphens), and add a card for it in `site/index.html`, copying an existing card. Then `pnpm build:site` writes `dist/site/<path>/`.
+   - Check everything: `pnpm check`, then `pnpm test:e2e` (it rebuilds every app first).
 
 Do not commit or push unless asked.

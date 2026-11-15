@@ -34,6 +34,13 @@ describe("config and deck", () => {
     expect(config.app.id).toMatch(/^[a-z][a-z0-9-]*$/);
   });
 
+  // create-app.mjs replaces only the id, so a copied app keeps the template's name and instruction until someone edits them.
+  it.skipIf(isTemplate)("app.name and app.instruction are not the template values", async () => {
+    const { app } = await loadConfig();
+    expect(app.name, "set app.name in swiper.config.ts").not.toBe("Starter");
+    expect(app.instruction, "set app.instruction in swiper.config.ts").not.toBe("Sort each card left or right.");
+  });
+
   it("deck.json parses", () => {
     expect(loadDeck().cards.length).toBeGreaterThan(0);
   });
