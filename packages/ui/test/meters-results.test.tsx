@@ -71,7 +71,7 @@ describe("MeterSummary (Req 8.5, 8.6, 9.8)", () => {
     }
   });
 
-  it("has a heading with focus and the Play again button (the lessons slot comes with group 3)", () => {
+  it("has a heading with focus and the Play again button", () => {
     show(play([flat(3, 1), flat(3, 1)], ["accept", "accept"]));
     expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Results" }));
     expect(screen.getByRole("button", { name: "Play again" })).toBeTruthy();
@@ -103,8 +103,10 @@ describe("meters copy (Req N4, N6)", () => {
     }
   });
 
-  it("leaves the lesson keys for group 3", () => {
-    expect(Object.keys(defaultCopy).filter((k) => k.startsWith("results.lessons."))).toEqual([]);
+  it("has the five lesson keys (task 3.5)", () => {
+    expect(Object.keys(defaultCopy).filter((k) => k.startsWith("results.lessons.")).sort()).toEqual(
+      ["empty", "item", "moved", "stopper", "title"].map((k) => `results.lessons.${k}`),
+    );
   });
 
   it("resolves a haunted variant override for a meters key", () => {
