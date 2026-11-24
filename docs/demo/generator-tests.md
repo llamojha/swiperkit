@@ -22,12 +22,14 @@ The table is written by `node e2e/generator/runs.mjs report` from the ledger `do
 | c01 | success | preference | generated / generated | 1 | 7 min 21 s | empty | pass (24 cards, preference; reversed scale and difference trait forms used, 20/20 checks; closes the c01 void-case; cut b5ff1bd) | [c01-r2](generator-runs/c01-r2.md) |
 | c03 | success | preference | generated / generated | 2 | 7 min 43 s | empty | pass (24 cards, preference recommend; heat is combine mean over melt and boil, brief without per-item reasons, 20/20 checks; closes the c03 void-case; cut b5ff1bd) | [c03-r2](generator-runs/c03-r2.md) |
 | c02 | success | classification | generated / generated | 2 | 8 min 05 s | empty | pass (22 cards, classification; regression on the current skill, 20/20 checks; cut b5ff1bd) | [c02-r2](generator-runs/c02-r2.md) |
+| m02 | failure | meters | needs-input / generated | 1 | 48 s | empty | void-env: cut from a tree that already holds launch-week-app/: create-app refused the name before any gap check; verifier read that app's log. Rerun m02-r2 from the commit before the app (b0d01d8). | [m02](generator-runs/m02.md) |
+| m02 | failure | n/a | needs-input / needs-input | 0 | 49 s | empty | pass | [m02-r2](generator-runs/m02-r2.md) |
 <!-- runs:end -->
 
 ## Summary
 
 <!-- summary:begin -->
-- failure: 5 of 5 case(s) pass
+- failure: 6 of 6 case(s) pass
 - repeat: 1 of 1 case(s) pass
 - success: 3 of 3 case(s) pass
 - open: none
@@ -71,3 +73,8 @@ The first pass exposed that preference mode could not express a trait from two f
 - The first pass used three different cut commits (see the top). After it, c10, c01, c03 and c02 were rerun; c04, c06, c07, c08 and c09 were not repeated on the final skill and core.
 - Mate traces are the session message logs; they show tool calls but a mate could still have used knowledge from the shared model.
 - Preference mode has one passing run per case (c01-r2, c03-r2); its three trait forms are covered by those two briefs only, and recommend reasons are not covered.
+
+## Meters cases (skill contract 2)
+
+- **m01 (success), recorded from the T7 report.** Run 1 stopped with `core-gap` (the e2e helper `playThrough` had no until-results mode; fixed in `7304676`, `dc2a5b1`, `b0d01d8`, a harness change that left `packages/` untouched). Run 2 (fresh subagent `0b9b62e5cb047c85`, skill and brief only, base `b0d01d8`) ended `generated`, mode `meters`, 1 build iteration, `Skill contract: 2`, app `launch-week-app/` (24 cards from 45, 0 dropped), `git diff --stat b0d01d8 -- packages/` empty. It was run by the Producer's mate outside `runs.mjs`, so it has no ledger row; its evidence is `launch-week-app/GENERATION.md` and `docs/demo/generator-runs/` entries of T7.
+- **m02 (stop).** The first attempt (`m02`) is `void-env`: it was cut from a tree that already held `launch-week-app/`, so `create-app.mjs` refused the name before any gap check and the verifier read that app's log. The rerun `m02-r2`, cut from `b0d01d8` (before the proof app), ended `needs-input` naming `deny_time`, 0 build iterations, no `deck.json`, 14 of 14 checks. Lesson for the case design: run m02 from a tree without `launch-week-app/`, or give the brief another app id.

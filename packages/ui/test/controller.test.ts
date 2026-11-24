@@ -73,6 +73,16 @@ describe("resume, restart", () => {
     expect(ui).toMatchObject({ screen: "playing", state: afterOne, finishing: false });
   });
 
+  it("Keep going on a saved feedback snapshot restores the outcome, so the feedback and Next show (D4)", () => {
+    const pauseEngine = mustEngine(classificationConfig("pause"), classificationDeck(2));
+    const answered = must(pauseEngine.applyAction(pauseEngine.createSession({ seed: 1 }), "odd"));
+    expect(answered.state.phase).toBe("feedback");
+    const saved = run([{ type: "load-start" }, loaded({ stored: answered.state })]);
+    const ui = uiReducer(saved, { type: "keep-going" });
+    expect(ui).toMatchObject({ screen: "playing", outcome: answered.state.lastOutcome, finishing: false });
+    expect(ui.screen === "playing" && ui.outcome).not.toBeNull();
+  });
+
   it("Start over and Play again begin the new state", () => {
     expect(uiReducer(resume, { type: "restart", state: fresh })).toMatchObject({ screen: "playing", state: fresh });
     const results = run([{ type: "load-start" }, loaded({ stored: complete })]);

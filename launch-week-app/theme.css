@@ -1,0 +1,118 @@
+/* Starter theme: the full @swiperkit/ui token list with the neutral values from packages/ui/src/tokens/base.css.
+   Replace the values to give an app its own look; keep every colour pair above WCAG AA (app.test.ts checks it).
+   Custom properties only, scoped to [data-app="<app id>"]. The scope must equal app.id in swiper.config.ts.
+   Load order: @swiperkit/ui/styles.css (imports base.css), this file, then @swiperkit/ui/haunted.css. */
+[data-app="launch-week"] {
+  /* Colour: page. text and muted sit on bg. */
+  --sk-color-bg: #eef1f5;
+  --sk-color-text: #1b2433;
+  --sk-color-muted: #4a5568;
+  /* Colour: card. on-surface and surface-muted sit on surface. */
+  --sk-color-surface: #fffdf8;
+  --sk-color-on-surface: #1b2433;
+  --sk-color-surface-muted: #4f5a6b;
+  /* Colour: accent, and the label on an accent fill. */
+  --sk-color-accent: #b24a12;
+  --sk-color-on-accent: #ffffff;
+  /* Colour: right and wrong. */
+  --sk-color-good: #1f6b4f;
+  --sk-color-bad: #a3262f;
+  /* Colour: structure and focus. */
+  --sk-color-track: #d9dee7;
+  --sk-color-gauge: #7a8596;
+  --sk-color-wash: #e3e8ef;
+  --sk-color-focus: #1d4ed8;
+
+  /* Illustration roles. */
+  --sk-art-bg: var(--sk-color-wash);
+  --sk-art-1: #2f4a6d;
+  --sk-art-2: #9fb3cc;
+  --sk-art-3: #d98a3d;
+
+  /* Type. */
+  --sk-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sk-leading: 1.45;
+  --sk-weight-title: 700;
+  --sk-caps: 0.12em;
+  --sk-label-size: var(--sk-text-xs);
+  --sk-label-track: 0.04em;
+  --sk-text-xs: 0.75rem;
+  --sk-text-sm: 0.875rem;
+  --sk-text-base: 1rem;
+  --sk-text-lg: 1.25rem;
+  --sk-text-xl: 1.75rem;
+  --sk-text-2xl: 2.5rem;
+  --sk-text-3xl: 4rem;
+
+  /* Spacing. */
+  --sk-space-unit: 4px;
+  --sk-space-1: calc(var(--sk-space-unit) * 1);
+  --sk-space-2: calc(var(--sk-space-unit) * 2);
+  --sk-space-3: calc(var(--sk-space-unit) * 3);
+  --sk-space-4: calc(var(--sk-space-unit) * 4);
+  --sk-space-6: calc(var(--sk-space-unit) * 6);
+  --sk-space-8: calc(var(--sk-space-unit) * 8);
+
+  /* Radius and shadow. */
+  --sk-radius-card: 16px;
+  --sk-radius-control: 12px;
+  --sk-radius-key: 4px;
+  --sk-radius-pill: 999px;
+  --sk-shadow-card: 0 18px 28px -18px rgb(0 0 0 / 0.35);
+
+  /* Lines and focus. */
+  --sk-hairline: 1px;
+  --sk-focus-width: 2px;
+  --sk-focus-offset: 3px;
+  --sk-opacity-dim: 0.45;
+
+  /* Layout. */
+  --sk-viewport-min: 320px;
+  --sk-viewport-ref: 390px;
+  --sk-breakpoint-narrow: 360px;
+  --sk-breakpoint-wide: 720px;
+  --sk-app-width: 520px;
+  --sk-app-pad-x: 16px;
+  --sk-card-ratio: 1.25;
+  --sk-card-max: 340px;
+  --sk-stats-gap: 20px;
+  --sk-touch-target: 44px;
+
+  /* Motion. Reduced motion is handled in base.css and wins over these values. */
+  --sk-motion-fly: 360ms;
+  --sk-motion-ease-fly: ease-in;
+  --sk-motion-return: 280ms;
+  --sk-motion-ease-return: ease-out;
+  --sk-motion-flip: 420ms;
+  --sk-motion-pulse: 420ms;
+  --sk-motion-feedback: 240ms;
+  --sk-motion-fade: 160ms;
+  --sk-motion-fast: 140ms;
+  --sk-motion-delta-hold: 1700ms;
+  --sk-tilt-max: 10deg;
+
+  /* Layers. */
+  --sk-z-base: 0;
+  --sk-z-card: 1;
+  --sk-z-card-leaving: 2;
+  --sk-z-label: 2;
+  --sk-z-popover: 5;
+  --sk-z-overlay: 10;
+
+  /* Motif hooks: the default look shows the app mark and the state icons. */
+  --sk-motif-back-mark-display: block;
+  --sk-motif-back-ghost-display: none;
+  --sk-motif-state-icon-display: block;
+  --sk-motif-state-ghost-display: none;
+}
+
+/* Haunted values for this app (docs/design/README.md "Haunted theme layer"). The page, card, text and status colours,
+   the shadow and the motif hooks come from @swiperkit/ui/haunted.css; this block repeats the illustration roles
+   so an app can change them without leaving this file. Wording changes live in swiper.config.ts under variants.haunted. */
+[data-theme-variant="haunted"] [data-app="launch-week"],
+[data-app="launch-week"][data-theme-variant="haunted"] {
+  --sk-art-bg: #241c33;
+  --sk-art-1: #3d3258;
+  --sk-art-2: #cfc4e6;
+  --sk-art-3: #ff8a3d;
+}

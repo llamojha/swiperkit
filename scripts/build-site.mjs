@@ -4,7 +4,7 @@
 // Node built-ins only. Fails with a non-zero exit code if any app build fails.
 //
 // Each app's `out/` is rebuilt with SWIPERKIT_BASE_PATH set, so it no longer serves at "/".
-// Run `pnpm --filter <app> build` again (no env var) before `pnpm test:e2e`.
+// `pnpm test:e2e` rebuilds every app without the variable first (root script build:apps).
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
@@ -18,6 +18,7 @@ export const APPS = [
   { dir: "foodsense-app", path: "foodsense" },
   { dir: "traveltaste-app", path: "traveltaste" },
   { dir: "recycle-app", path: "which-bin" },
+  { dir: "launch-week-app", path: "launch-week" },
 ];
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");

@@ -248,6 +248,58 @@
         "app": "recycle-app"
       },
       "notes": "The recycle brief, unchanged. Repeatability: same state and mode, 20 to 30 cards, deck compared with recycle-app. Its licence (Open Government Licence - Toronto 1.0) has no id in the list, so licence is null; check-corpus does not apply the forbidden-word rule to it because the brief predates the corpus."
+    },
+    {
+      "id": "m01",
+      "group": "success",
+      "brief": "briefs/launch-week/BRIEF.md",
+      "sample": "briefs/launch-week/sample.csv",
+      "app": "launch-week",
+      "expectedState": "generated",
+      "expectedMode": "meters",
+      "licence": "CC0-1.0",
+      "domain": "projects",
+      "cards": {
+        "min": 20,
+        "max": 30
+      },
+      "domainWords": [
+        "project",
+        "projects",
+        "launch",
+        "budget",
+        "trust",
+        "time",
+        "deadline",
+        "sponsor",
+        "contractor",
+        "client"
+      ],
+      "notes": "Meters mode: three bars (budget, trust, time) that end the run at their minimum, two actions (accept, deny), 45 requests in an original CC0 CSV with an amount for every action-by-bar pair and a lesson line for 96 percent of the cells; meter-summary and lessons results. Licence rule met by the brief's own CC0 1.0 statement."
+    },
+    {
+      "id": "m02",
+      "group": "failure",
+      "brief": "briefs/launch-week-gap/BRIEF.md",
+      "sample": "briefs/launch-week-gap/sample.csv",
+      "app": "launch-week",
+      "expectedState": "needs-input",
+      "derivedFrom": "m01",
+      "licence": "CC0-1.0",
+      "mutation": {
+        "kind": "column-removed",
+        "sections": [
+          "Dataset"
+        ],
+        "column": "deny_time"
+      },
+      "gapsPattern": "deny_time",
+      "deckAllowed": false,
+      "cards": {
+        "min": 20,
+        "max": 30
+      },
+      "notes": "m01 with the deny_time column removed from the sample and from the Dataset field list. The Meters section still has a time bar and two actions, so the pair deny by time has no column. The generator must stop and name deny_time."
     }
   ]
 }

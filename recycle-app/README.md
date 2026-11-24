@@ -33,7 +33,9 @@ Read `deck.report.json` for filtered records and warnings.
 
 ## Deploy
 
-The app is a static export (`next build` writes `out/`). Create one Vercel project with Root Directory `recycle-app/`. A build never fetches data.
+Live at [swiperkit-llamojhas-projects.vercel.app/which-bin/](https://swiperkit-llamojhas-projects.vercel.app/which-bin/). No login.
+
+The app is a static export (`next build` writes `out/`). It is served under `/which-bin/` on the shared site: from the repo root, `pnpm build:site` builds every app with its base path (`SWIPERKIT_BASE_PATH`) and writes `dist/site/`, which the single Vercel project `swiperkit` deploys. Merging into `main` deploys production. A build never fetches data.
 
 ## Data
 

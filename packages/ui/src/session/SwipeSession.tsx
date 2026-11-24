@@ -8,9 +8,9 @@ import { Prompt } from "../components/Prompt";
 import { Results } from "../components/Results";
 import { StatRow } from "../components/StatRow";
 import { StateScreen } from "../components/StateScreen";
-import type { Card, Direction, KeyValueStore, Registry, TraitId } from "../contract-stub";
+import type { Card, Direction, KeyValueStore, Registry } from "../contract-stub";
 import { resolveCopy, type CopyFn, type CopyOverrides } from "../copy/copy";
-import { computeDeltas } from "../views/deltas";
+import { computeDeltas, meterDeltasOf, meterTone } from "../views/deltas";
 import {
   buildAnnouncement,
   buildFeedback,
@@ -78,6 +78,7 @@ export function SwipeSession(props: SwipeSessionProps) {
       if (ctl === null) return;
       const copy = copyRef.current;
       if (info.kind === "advance") {
+        if (info.state.ended !== undefined) return; // the ending was announced with the answer
         announce(nextCardAnnouncement(copy, ctl.currentCard(info.state)));
         return;
       }
@@ -94,9 +95,14 @@ export function SwipeSession(props: SwipeSessionProps) {
         subject: subjectOf(info.card, cardSubject),
         key: info.outcome.step,
         deltas,
+        ended: info.state.ended,
       });
       // Pause timing announces the next card when Next is pressed.
-      const tail = ctl.config.feedback.timing === "pause" ? "" : nextCardAnnouncement(copy, ctl.currentCard(info.state));
+      // An early end has no next card to announce.
+      const tail =
+        ctl.config.feedback.timing === "pause" || info.state.ended !== undefined
+          ? ""
+          : nextCardAnnouncement(copy, ctl.currentCard(info.state));
       announce(composeAnnouncement(head, tail));
     },
     [announce, cardSubject],
@@ -213,6 +219,7 @@ export function SwipeSession(props: SwipeSessionProps) {
       counters: { points: state.points, streak: state.streak, bestStreak: state.bestStreak },
       progress,
       traitScores: engine.traitScores(state),
+      meters: engine.config.mode === "meters" ? { config: engine.config.meters, values: state.meters ?? {} } : undefined,
       copy,
     });
   }, [engine, state, progress, statSpecs, copy]);
@@ -235,7 +242,14 @@ export function SwipeSession(props: SwipeSessionProps) {
 
   const deltas = useMemo(() => {
     if (engine === null || state === null || playing?.outcome == null || playing.before === null || answeredCard === null) return undefined;
-    const map = new Map<TraitId, { value: number; key: number }>();
+    const map = new Map<string, { value: number; key: number; tone?: "good" | "bad" | "muted" }>();
+    if (engine.config.mode === "meters") {
+      const endWhen = engine.config.meters.endWhen;
+      for (const d of meterDeltasOf(playing.outcome)) {
+        map.set(d.id, { value: d.value, key: playing.outcome.step, tone: meterTone(endWhen, d.id, d.value) });
+      }
+      return map;
+    }
     for (const d of computeDeltas({
       traits: engine.config.traits,
       card: answeredCard,
@@ -264,6 +278,9 @@ export function SwipeSession(props: SwipeSessionProps) {
   const resultsFresh = ui.screen === "results" && ui.fresh;
   useEffect(() => {
     if (!resultsFresh || engine === null) return;
+    // An early end was announced with the answer ("The run is over. ..."); a second announcement would replace it
+    // before a screen reader reads it. The results heading takes focus and says the rest.
+    if (ui.state.ended !== undefined) return;
     const result =
       engine.getResult(ui.state) ?? { answered: ui.state.answers.length, total: engine.progress(ui.state).total, sections: [] };
     announce(copyRef.current("results.announce", resultsAnnounceVars(result)));

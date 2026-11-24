@@ -78,11 +78,11 @@ Dependency names: `schema N`, `core N`, `data N`, `ui N`, `gen N` = task group N
   - [x] 5.8 `[AppBuilder]` Checkpoint: `pnpm check` passes, `pnpm --filter traveltaste-app build` produces `out/`, `git diff --stat main -- packages/` is empty.
     - _Requirements: 1.4, 15.3_
 
-- [ ] 6. Deploy (PR 6)
+- [x] 6. Deploy (PR 6)
   - Depends on: group 5; fs 6 (same site-build pattern).
-  - [ ] 6.1 `[AppBuilder]` Add `traveltaste-app` to the app list of `scripts/build-site.mjs` at `/traveltaste/` (no new Vercel project), confirm offline build, check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` under 80 KB), and put the production URL in the README.
+  - [x] 6.1 `[AppBuilder]` Add `traveltaste-app` to the app list of `scripts/build-site.mjs` at `/traveltaste/` (no new Vercel project), confirm offline build, check it on the shared preview URL and the production URL (logged-out use on a phone, no third-party request, first card within 2 s on throttled 4G, `deck.json` under 80 KB), and put the production URL in the README.
     - _Requirements: 15.3, 15.4, 15.5, N2, N5_
-  - [ ] 6.2 `[AppBuilder]` Checkpoint: `pnpm check` passes.
+  - [x] 6.2 `[AppBuilder]` Checkpoint: `pnpm check` passes.
 
 - [x] 7. End-to-end tests (PR 7)
   - Depends on: group 5; gen 2 (e2e support, `e2e/playwright.config.ts`).

@@ -26,6 +26,11 @@ export const defaultCopy = {
   "stat.trait.sentence": "{label}: {percent} percent. 50 percent is neutral.",
   "stat.trait.unseen.sentence": "{label}: not seen yet.",
 
+  "stat.meter.sentence": "{label}: {value} of {max}.",
+  "stat.meter.risk.min": "The run ends if it reaches {min}.",
+  "stat.meter.risk.max": "The run ends if it reaches {max}.",
+  "stat.meter.risk.both": "The run ends if it reaches {min} or {max}.",
+
   "preview.up": "{action}: {traits} go up",
   "preview.down": "{action}: {traits} go down",
 
@@ -36,6 +41,8 @@ export const defaultCopy = {
   "feedback.up": "{traits} went up.",
   "feedback.down": "{traits} went down a little.",
   "feedback.none": "Nothing changed.",
+  "feedback.meters.up": "{traits} rose.",
+  "feedback.meters.down": "{traits} fell.",
   "feedback.why": "Why?",
   "feedback.next": "Next",
 
@@ -46,6 +53,7 @@ export const defaultCopy = {
   "announce.change.up": "{trait} up {delta}",
   "announce.change.down": "{trait} down {delta}",
   "announce.change.none": "{trait} unchanged",
+  "announce.ended": "The run is over. {label} reached its {limit}.",
   "announce.next": "Next: {card}.",
   "announce.last": "That was the last card.",
 
@@ -69,6 +77,17 @@ export const defaultCopy = {
   "results.traits.title": "Your traits",
   "results.traits.note": "Each starts at 50%, which is neutral.",
   "results.trait.unseen": "not seen yet",
+  "meters.limit.min": "lowest point",
+  "meters.limit.max": "highest point",
+  "results.meters.title": "Where you ended up",
+  "results.meters.finished": "You reached the last card.",
+  "results.meters.ended": "The run ended early. {label} reached its {limit}.",
+  "results.meters.row": "{label}: {value}, started at {start}, range {min} to {max}.",
+  "results.lessons.title": "Lessons learned",
+  "results.lessons.item": "{card}: you chose {action}.",
+  "results.lessons.moved": "{label} {delta}",
+  "results.lessons.stopper": "This choice ended the run.",
+  "results.lessons.empty": "No lessons were written for your choices.",
   "results.recommend.title": "You may enjoy",
   "results.recommend.match": "{percent}% match",
   "results.recommend.note":

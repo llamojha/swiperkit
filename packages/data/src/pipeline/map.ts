@@ -29,7 +29,13 @@ export type CompiledCardMap = CompiledCommon & {
   tags?: string;
   meta: readonly (readonly [string, CompiledSource])[];
   expected?: CompiledSource;
+  /** Meters mode: per action, per meter, the field path or constant that gives the amount (declared order). */
+  meters?: readonly (readonly [string, readonly (readonly [string, MeterSource])[]])[];
+  /** Meters mode: per action, the source of its lesson line. */
+  lessons?: readonly (readonly [string, CompiledSource])[];
 };
+
+export type MeterSource = { path: string } | { const: number };
 
 /** A catalog map with every template parsed. */
 export type CompiledCatalogMap = CompiledCommon;
@@ -123,9 +129,23 @@ export function compileCardMap(
     const compiled = c.source(source, [...base, "meta", key]);
     if (compiled !== undefined) meta.push([key, compiled]);
   }
+  const lessons: [string, CompiledSource][] = [];
+  for (const [action, source] of Object.entries(map.lessons ?? {})) {
+    const compiled = c.source(source, [...base, "lessons", action]);
+    if (compiled !== undefined) lessons.push([action, compiled]);
+  }
   if (c.errors.length > 0 || common === undefined) return err(c.errors);
+  const meters =
+    map.meters === undefined
+      ? undefined
+      : Object.entries(map.meters).map(
+          ([action, row]) =>
+            [action, Object.entries(row).map(([meter, s]): [string, MeterSource] => [meter, typeof s === "string" ? { path: s } : s])] as const,
+        );
   return ok({
     ...common,
+    ...(meters === undefined ? {} : { meters }),
+    ...(map.lessons === undefined ? {} : { lessons }),
     ...(explanation === undefined ? {} : { explanation }),
     ...(glyph === undefined ? {} : { glyph }),
     ...(category === undefined ? {} : { category }),
@@ -246,9 +266,47 @@ export function mapCard(map: CompiledCardMap, record: Record<string, unknown>): 
   const expected = map.expected === undefined ? undefined : resolveText(map.expected, record);
   if (expected !== undefined) draft["expected"] = expected;
 
+  if (map.meters !== undefined) {
+    const amounts = readMeters(map.meters, record);
+    if (!("meters" in amounts)) return drop("bad-meter-value", sourceId, amounts.path);
+    draft["meters"] = amounts.meters;
+  }
+
+  if (map.lessons !== undefined) {
+    // an empty or missing cell leaves the action without a line; the card stays
+    const lines: Record<string, string> = {};
+    for (const [action, source] of map.lessons) {
+      const text = resolveText(source, record);
+      if (text !== undefined) Object.defineProperty(lines, action, { value: text, enumerable: true, writable: true, configurable: true });
+    }
+    if (Object.keys(lines).length > 0) draft["lessons"] = lines;
+  }
+
   const parsed = CardSchema.safeParse(draft);
   if (!parsed.success) return drop("invalid-card", sourceId, firstIssuePath(parsed.error.issues));
   return { ok: true, item: parsed.data, warnings };
+}
+
+/** A card's amounts need a finite whole number in [-1000, 1000]; anything else is never read as 0 (Req 6.3). */
+function isAmount(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && Math.abs(value) <= 1000;
+}
+
+function readMeters(
+  map: NonNullable<CompiledCardMap["meters"]>,
+  record: Record<string, unknown>,
+): { meters: Record<string, Record<string, number>> } | { path: string } {
+  const meters: Record<string, Record<string, number>> = {};
+  for (const [action, row] of map) {
+    const amounts: Record<string, number> = {};
+    for (const [meter, source] of row) {
+      const value = "const" in source ? source.const : resolvePath(record, source.path);
+      if (!isAmount(value)) return { path: "path" in source ? source.path : `meters.${action}.${meter}` };
+      Object.defineProperty(amounts, meter, { value: value === 0 ? 0 : value, enumerable: true, writable: true, configurable: true });
+    }
+    Object.defineProperty(meters, action, { value: amounts, enumerable: true, writable: true, configurable: true });
+  }
+  return { meters };
 }
 
 /**

@@ -1,5 +1,7 @@
 import { z } from "zod";
+import { MeterAmountSchema, MeterIdSchema } from "./meters.js";
 import {
+  ActionIdSchema,
   FieldPathSchema,
   IdSchema,
   JsonPrimitiveSchema,
@@ -144,6 +146,12 @@ export const CardMapSchema = z.strictObject({
   traits: TraitSourcesSchema.optional(),
   meta: z.record(IdSchema, ValueSourceSchema).optional(),
   expected: ValueSourceSchema.optional(),
+  // meters mode: the amount each action adds to each meter
+  meters: z
+    .record(ActionIdSchema, z.record(MeterIdSchema, z.union([FieldPathSchema, z.strictObject({ const: MeterAmountSchema })])))
+    .optional(),
+  // meters mode: the lesson line of each action
+  lessons: z.record(ActionIdSchema, ValueSourceSchema).optional(),
   source: z.strictObject({
     dataset: IdSchema,
     idField: FieldPathSchema,

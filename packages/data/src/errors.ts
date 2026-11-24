@@ -38,7 +38,8 @@ export type DropReason =
   | "unknown-expected"
   | "duplicate-id"
   | "duplicate"
-  | "no-traits";
+  | "no-traits"
+  | "bad-meter-value";
 
 export type WarningCode =
   | "shortfall"

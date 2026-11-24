@@ -140,3 +140,20 @@ test("CC-BY-SA-3.0 is an allowed success licence and manifest-level notes load",
   assert.equal(loaded.cases[0].licence, "CC-BY-SA-3.0");
   assert.equal(loaded.notes, "c05 pending");
 });
+
+test("meters mode, an m-prefixed id and the column-removed mutation are accepted", () => {
+  const m01 = success({ id: "m01", expectedMode: "meters", app: "alpha" });
+  const m02 = stop({ id: "m02", derivedFrom: "m01", mutation: { kind: "column-removed", sections: ["Dataset"], column: "deny_time" } });
+  const loaded = validateManifest(manifest(m01, m02));
+  assert.equal(getCase(loaded, "m01").expectedMode, "meters");
+  assert.equal(getCase(loaded, "m02").mutation.column, "deny_time");
+});
+
+test("column-removed needs a column, and only it may carry one", () => {
+  const field = (mutation) => {
+    try { validateManifest(manifest(success(), stop({ mutation }))); } catch (err) { return err.field; }
+    return null;
+  };
+  assert.equal(field({ kind: "column-removed", sections: ["Dataset"] }), "cases[1].mutation.column");
+  assert.equal(field({ kind: "licence-removed", sections: ["Dataset"], column: "x" }), "cases[1].mutation.column");
+});

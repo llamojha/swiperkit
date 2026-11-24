@@ -22,4 +22,5 @@ export {
 export type { KeyValueStore, StorageLike, CompletedSummary } from "./persist.js";
 export { selectArchetype } from "./scores.js";
 export type { TraitScore, Archetype } from "./scores.js";
+export type { LessonLine } from "./lessons.js";
 export type { SessionResult, ResultSection, CategoryCount } from "./results.js";

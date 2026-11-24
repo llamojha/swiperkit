@@ -8,6 +8,7 @@ import {
   JsonValueSchema,
   TraitIdSchema,
 } from "./primitives.js";
+import { MeterIdSchema } from "./meters.js";
 import { SchemaVersionSchema } from "./version.js";
 
 // z.number() rejects NaN and +-Infinity in Zod 4, so every number below is finite (Req 15.2).
@@ -27,6 +28,7 @@ export const OutcomeSchema = z.strictObject({
   traitDeltas: z.array(z.strictObject({ trait: TraitIdSchema, delta: Num })),
   review: z.boolean(),
   explanation: z.string().nullable(),
+  meterDeltas: z.array(z.strictObject({ meter: MeterIdSchema, delta: z.number().int() })).optional(), // meters mode only
 });
 
 /** The engine session state (meaning: swiper-core design, "Session state"). */
@@ -51,6 +53,9 @@ export const SessionStateSchema = z.strictObject({
   exposure: z.record(TraitIdSchema, z.number().min(0)),
   custom: z.record(FunctionNameSchema, JsonValueSchema),
   lastOutcome: OutcomeSchema.nullable(),
+  // meters mode only; written by the engine only in that mode, so other modes serialise as before
+  meters: z.record(MeterIdSchema, z.number().int()).optional(),
+  ended: z.strictObject({ meter: MeterIdSchema, side: z.enum(["min", "max"]) }).optional(),
 });
 
 /** The `localStorage` envelope: untrusted input, validated at load (Req 15.1). */

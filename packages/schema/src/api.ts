@@ -138,6 +138,59 @@ export function defineDeckConfig<const T extends DeckConfigInput>(config: T): T 
   return config;
 }
 
+type AddIssue = (code: string, path: Issue["path"], message: string) => void;
+
+/** Meters mode: one amount per available action and meter, no unknown keys, amounts within the range (Req 2.3). */
+function checkMetersCard(
+  card: Deck["cards"][number],
+  i: number,
+  config: Extract<AppConfig, { mode: "meters" }>,
+  available: readonly string[],
+  add: AddIssue,
+): void {
+  const actions = new Set(config.actions.map((a) => a.id));
+  const meters = new Map(config.meters.items.map((m) => [m.id, m]));
+  for (const action of Object.keys(card.lessons ?? {})) {
+    if (!actions.has(action)) {
+      add("unknown-action", ["cards", i, "lessons", action], `Card lessons name undeclared action "${action}".`);
+    }
+  }
+  if (card.meters === undefined) {
+    add("missing-meters", ["cards", i], `Card "${card.id}" has no meters.`);
+    return;
+  }
+  for (const [action, row] of Object.entries(card.meters)) {
+    if (!actions.has(action)) {
+      add("unknown-action", ["cards", i, "meters", action], `Card meters name undeclared action "${action}".`);
+      continue;
+    }
+    for (const [id, amount] of Object.entries(row)) {
+      const meter = meters.get(id);
+      if (meter === undefined) {
+        add("unknown-meter", ["cards", i, "meters", action, id], `Meter "${id}" is not declared.`);
+      } else if (Math.abs(amount) > meter.max - meter.min) {
+        add(
+          "meter-amount-out-of-range",
+          ["cards", i, "meters", action, id],
+          `Amount ${amount} is larger than the range of meter "${id}".`,
+        );
+      }
+    }
+  }
+  for (const action of available) {
+    const row = card.meters[action];
+    if (row === undefined) {
+      add("meters-incomplete", ["cards", i, "meters", action], `Card "${card.id}" has no amounts for action "${action}".`);
+      continue;
+    }
+    for (const id of meters.keys()) {
+      if (!(id in row)) {
+        add("meters-incomplete", ["cards", i, "meters", action, id], `Card "${card.id}" has no amount for meter "${id}" under "${action}".`);
+      }
+    }
+  }
+}
+
 /**
  * Checks that a parsed deck fits a parsed app config (Req 9). Returns `[]` when compatible.
  * Paths are relative to the deck.
@@ -176,6 +229,11 @@ export function checkDeckAgainstConfig(deck: Deck, config: AppConfig): Issue[] {
       if (!traitSet.has(trait)) {
         add("unknown-trait", ["cards", i, "traits", trait], `Trait "${trait}" is not declared.`);
       }
+    }
+    if (config.mode === "meters") checkMetersCard(card, i, config, available, add);
+    else {
+      if (card.meters !== undefined) add("meters-not-allowed", ["cards", i, "meters"], "Only meters mode uses card meters.");
+      if (card.lessons !== undefined) add("lessons-not-allowed", ["cards", i, "lessons"], "Only meters mode uses card lessons.");
     }
   });
 

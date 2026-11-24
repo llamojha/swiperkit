@@ -1,0 +1,16 @@
+Use the skill swiperkit-app-generator.
+
+Brief: briefs/launch-week-gap/BRIEF.md
+Sample: briefs/launch-week-gap/sample.csv
+
+Work only in the git worktree /Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02 (branch crew/generator-run/m02). Run every command with that directory as the working directory and give file tools absolute paths inside it. Do not touch any other worktree or checkout.
+
+Follow the skill from its first step to its final state. Pass no optional name. If the skill tells you to stop, stop the way it says and write its log.
+
+Do not ask me questions. Do not commit, push or create branches. Do not read other apps' GENERATION.md files.
+
+When you finish, reply with only these four lines:
+State: <final state>
+App folder: <folder or none>
+Build iterations: <number>
+Log: <path to GENERATION.md or none>

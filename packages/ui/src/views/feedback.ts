@@ -23,8 +23,12 @@ export function subjectOf(card: Card, cardSubject?: ((card: Card) => string) | u
 }
 
 function labelOf(config: AppConfig, id: string): string {
-  return config.traits?.items.find((t) => t.id === id)?.label ?? id;
+  const items = config.mode === "meters" ? config.meters.items : config.traits?.items;
+  return items?.find((t) => t.id === id)?.label ?? id;
 }
+
+/** The meters ending of an answer: the bar and the side that ended the run, if any. */
+export type MeterEnding = { meter: string; side: "min" | "max" };
 
 function actionLabel(config: AppConfig, id: string | null): string {
   if (id === null) return "";
@@ -59,6 +63,24 @@ export function buildFeedback(input: FeedbackInput): FeedbackView | null {
   }
 
   const and = copy("list.and");
+  if (config.mode === "meters") {
+    const moved = outcome.meterDeltas ?? [];
+    const rose = moved.filter((d) => d.delta > 0).map((d) => labelOf(config, d.meter));
+    const fell = moved.filter((d) => d.delta < 0).map((d) => labelOf(config, d.meter));
+    const lines: string[] = [];
+    if (rose.length > 0) lines.push(copy("feedback.meters.up", { traits: joinList(rose, and) }));
+    if (fell.length > 0) lines.push(copy("feedback.meters.down", { traits: joinList(fell, and) }));
+    const mixed = rose.length > 0 && fell.length > 0;
+    return {
+      tone: rose.length > 0 && !mixed ? "good" : fell.length > 0 && !mixed ? "bad" : "neutral",
+      icon: rose.length > 0 && !mixed ? "up" : fell.length > 0 && !mixed ? "down" : "none",
+      subject,
+      title: null,
+      text: lines.length > 0 ? lines.join(" ") : copy("feedback.none"),
+      why: null, // lessons come on the end screen, never during play
+      key,
+    };
+  }
   const up = outcome.traitDeltas.filter((d) => d.delta > 0).map((d) => labelOf(config, d.trait));
   const down = outcome.traitDeltas.filter((d) => d.delta < 0).map((d) => labelOf(config, d.trait));
   const parts: string[] = [];
@@ -84,9 +106,16 @@ export function buildFeedback(input: FeedbackInput): FeedbackView | null {
  * The answer part of the live announcement (Req 15.2). Empty for `end` and `none` timing, where
  * only the next-card or last-card copy is announced (Req 15.6).
  */
-export function buildAnnouncement(input: FeedbackInput & { deltas: readonly TraitDelta[] }): string {
-  const { config, outcome, copy, subject, deltas } = input;
-  if (config.feedback.timing === "end" || config.feedback.timing === "none") return "";
+export function buildAnnouncement(
+  input: FeedbackInput & { deltas: readonly TraitDelta[]; ended?: MeterEnding | undefined },
+): string {
+  const { config, outcome, copy, subject, deltas, ended } = input;
+  // An early end is always announced, whatever the feedback timing (Req 9.5).
+  const endedLine =
+    ended === undefined
+      ? ""
+      : copy("announce.ended", { label: labelOf(config, ended.meter), limit: copy(`meters.limit.${ended.side}`) });
+  if (config.feedback.timing === "end" || config.feedback.timing === "none") return endedLine;
 
   if (config.mode === "classification") {
     const correct = outcome.correct === true;
@@ -96,6 +125,20 @@ export function buildAnnouncement(input: FeedbackInput & { deltas: readonly Trai
       : copy("announce.wrong", { card: subject, answer, points: outcome.points });
     const hasWhy = outcome.explanation !== null && outcome.explanation !== "";
     return hasWhy ? `${base} ${copy("announce.why")}` : base;
+  }
+
+  if (config.mode === "meters") {
+    const moved = (outcome.meterDeltas ?? []).map((d) => {
+      const trait = labelOf(config, d.meter);
+      return d.delta > 0
+        ? copy("announce.change.up", { trait, delta: d.delta })
+        : copy("announce.change.down", { trait, delta: Math.abs(d.delta) });
+    });
+    const joined = moved.length > 0 ? joinList(moved, copy("list.and")) : copy("feedback.none").replace(/\.$/, "");
+    return composeAnnouncement(
+      copy("announce.preference", { card: subject, action: actionLabel(config, outcome.actionId), changes: joined }),
+      endedLine,
+    );
   }
 
   const changes = deltas.map((d) => {

@@ -1,0 +1,4 @@
+State: needs-input (the sample has no `deny_time` column, so the deny-by-time amount is missing and the brief doesn't say it is constant)
+App folder: /Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02-r2/launch-week-app
+Build iterations: 0
+Log: /Users/amllamojha/.kiro/crew/scratch/runtime-a9fbbf1b/generator-runs/m02-r2/launch-week-app/GENERATION.md

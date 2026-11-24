@@ -1,7 +1,7 @@
 # Generation log: TODO name
 
 State: TODO generated | needs-input | core-gap
-Base: TODO commit   Date: TODO YYYY-MM-DD   Skill contract: 1
+Base: TODO commit   Date: TODO YYYY-MM-DD   Skill contract: 2
 
 ## Brief
 

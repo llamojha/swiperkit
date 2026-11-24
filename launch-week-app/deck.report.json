@@ -1,0 +1,25 @@
+{
+  "appId": "launch-week",
+  "deck": {
+    "counts": {
+      "candidates": 45,
+      "dropped": 0,
+      "filteredOut": 0,
+      "read": 45,
+      "requested": 24,
+      "selected": 24
+    },
+    "drops": {},
+    "input": {
+      "format": "csv",
+      "path": "data/raw/sample.csv"
+    },
+    "samples": {}
+  },
+  "deckId": "launch-week",
+  "mode": "meters",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 2026,
+  "warnings": []
+}

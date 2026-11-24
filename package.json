@@ -18,7 +18,8 @@
     "check:generator": "node --test \"e2e/generator/*.test.mjs\" && node e2e/generator/check-corpus.mjs",
     "check:tokens": "node packages/ui/src/tokens/check-tokens.mjs",
     "typecheck:tests": "tsc -p tsconfig.tests.json",
-    "test:e2e": "playwright test -c e2e/playwright.config.ts",
+    "build:apps": "pnpm --filter \"./*-app\" --filter ./templates/next-app build",
+    "test:e2e": "pnpm build:apps && playwright test -c e2e/playwright.config.ts",
     "build:site": "node scripts/build-site.mjs"
   },
   "devDependencies": {
