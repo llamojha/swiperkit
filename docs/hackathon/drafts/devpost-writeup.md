@@ -51,7 +51,7 @@ SwiperKit is a skeleton for swipe apps. A card deck, the meaning of each swipe a
 
 ## Inspiration
 
-[OWNER: write two sentences of your own origin story here. I have not invented one. The last year's winner, Impulse Kit, opened with a personal reason, and judges read that as the human part of the entry. Keep it first person and specific, with no more than two sentences.]
+I wanted people to learn by doing something interactive, not by reading about it. I also love how swiping left or right feels, so I built SwiperKit to put the two together: any dataset becomes a swipe game that teaches.
 
 The category brief asked for a skeleton lean enough to be clear and flexible enough for several uses, proven with two distinct applications. We took that literally. The proof is not two quizzes with different pictures. FoodSense has right answers and a score. TravelTaste has no right answer and builds a profile. Both run on the same four packages.
 
