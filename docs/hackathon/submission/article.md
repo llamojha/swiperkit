@@ -1,7 +1,7 @@
 ---
-title: "The brief that made my Kiro app generator refuse: building SwiperKit"
+title: "Kiroween 2026: Building a swipe app skeleton with Kiro"
 published: false
-description: "One skeleton, four swipe apps. How a guard script, a generator skill and a refusal (core-gap) proved the core is generic, with the commands to repeat it."
+description: "SwiperKit turns any dataset into a swipe game. How a generic skeleton, a guard script and a Kiro generator skill produced four apps, with the commands to repeat it."
 tags: kiro, kiroween, hackathon, typescript
 ---
 
