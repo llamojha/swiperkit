@@ -2,7 +2,7 @@
 
 *This post was written as part of the Kiroween 2026 hackathon (category: Skeleton Crew). The project is SwiperKit.*
 
-[ORIGIN: two sentences on why SwiperKit exists]
+I wanted people to learn by doing something interactive, not by reading about it. I also love how swiping left or right feels, so I built SwiperKit to put the two together: any dataset becomes a swipe game that teaches.
 
 The first real brief I gave the SwiperKit generator did not produce an app. It produced a refusal: `State: core-gap`, with two paragraphs on what the core could not express. That refusal was the best evidence I have that the core is generic. This post shows how the skeleton, the generator skill and that stop fit together, with the commands and files so you can repeat it.
 
@@ -130,7 +130,7 @@ Write the first brief to fail on purpose. The `core-gap` brief taught more than 
 ## Owner checklist (delete before publishing)
 
 Fill:
-- [ORIGIN: two sentences on why SwiperKit exists] near the top. First person, yours.
+- Origin sentences near the top: written from your own words (edit freely).
 - [REPO URL] (twice) once the repo is public with the MIT licence visible in About. The README says the repo is private until submission, and the clone command in it only works after that.
 - [VIDEO URL] after the upload. The video is not uploaded yet. If it is not up in time, delete that sentence.
 - Screenshots: slot 1 needs one frame exported from `C09.mp4`. Slots 2 and 3 are ready PNGs. The folder is `hackathons/kiroween-2026/video/hyperframes-project/assets/captures/`. C17 shows branch `phase/2-polish`; retake it on `main` if you prefer.
