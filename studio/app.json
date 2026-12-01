@@ -1,0 +1,45 @@
+{
+  "name": "swiperkit-studio",
+  "version": "0.1.0",
+  "displayName": "SwiperKit Studio",
+  "description": "Turn a licensed dataset and an approved brief into a new SwiperKit app, built by a small crew of agents in a git worktree.",
+  "author": "Alvaro Llamojha",
+  "license": "MIT",
+  "minKiroCrewVersion": "0.13.1",
+  "iconPath": "assets/icon.png",
+  "tags": ["swiperkit", "generator", "kiroween"],
+  "agents": [
+    "agents/brief-writer.json",
+    "agents/generator.json"
+  ],
+  "skills": [
+    "skills/studio-brief-writer"
+  ],
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/swiperkit-studio",
+        "label": "SwiperKit Studio",
+        "icon": "Layers"
+      }
+    ]
+  },
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes"
+    }
+  },
+  "permissions": {
+    "api": [
+      "/api/apps/swiperkit-studio",
+      "/api/spawn"
+    ],
+    "storage": true,
+    "network": true,
+    "spawn": true
+  },
+  "dependencies": {
+    "commands": ["git", "node", "pnpm"]
+  }
+}

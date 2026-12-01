@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Studio safety guard",
+  "description": "When backend or page code changes, run the safety scan (no shell=True, os.system, eval, dangerouslySetInnerHTML, vendored generator skill) and the backend tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["backend/**/*.py", "ui/src/**/*.ts", "ui/src/**/*.tsx", "app.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Backend or page code changed. Run `python3 scripts/safety_scan.py` and `.venv/bin/python -m pytest -q`. Fix any finding in the code, never in the scan. Report the result in one line."
+  }
+}

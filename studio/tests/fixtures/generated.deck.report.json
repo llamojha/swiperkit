@@ -1,0 +1,70 @@
+{
+  "appId": "recycle",
+  "deck": {
+    "balance": {
+      "by": "expected",
+      "groups": [
+        {
+          "available": 14,
+          "key": "compost",
+          "selected": 8
+        },
+        {
+          "available": 14,
+          "key": "garbage",
+          "selected": 8
+        },
+        {
+          "available": 14,
+          "key": "recycle",
+          "selected": 8
+        }
+      ]
+    },
+    "counts": {
+      "candidates": 42,
+      "dropped": 0,
+      "filteredOut": 12,
+      "read": 54,
+      "requested": 24,
+      "selected": 24
+    },
+    "drops": {},
+    "input": {
+      "format": "json",
+      "path": "data/records.json"
+    },
+    "samples": {}
+  },
+  "deckId": "recycle",
+  "expected": {
+    "rules": [
+      {
+        "action": "recycle",
+        "index": 0,
+        "matched": 14
+      },
+      {
+        "action": "compost",
+        "index": 1,
+        "matched": 14
+      },
+      {
+        "action": "garbage",
+        "index": 2,
+        "matched": 14
+      }
+    ],
+    "selectedByAction": {
+      "compost": 8,
+      "garbage": 8,
+      "recycle": 8
+    },
+    "undecided": 0
+  },
+  "mode": "classification",
+  "reportVersion": 1,
+  "schemaVersion": "0.1.0",
+  "seed": 2026,
+  "warnings": []
+}
